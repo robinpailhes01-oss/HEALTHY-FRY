@@ -1,0 +1,190 @@
+{
+  "titre": "Muffins express à l'Airfryer",
+  "handle": "@healthyfry",
+  "duree_min": 62,
+  "voix": {
+    "elevenlabs_id": "KSyQzmsYhFbuOhqj1Xxv",
+    "nom": "Léa - UGC creator (FR)",
+    "modele": "eleven_v3",
+    "stabilite": 0.5,
+    "style": 0.45,
+    "vitesse": 1.0
+  },
+  "accroche_video": "muffins/accroche_veo.mp4",
+  "accroche_debut": 2.0,
+  "musique": null,
+  "assets": {
+    "hero": "muffins/cut/muffin_hero.png",
+    "plat": "muffins/cut/muffins_plat.png",
+    "lait": "muffins/cut/lait.png",
+    "huile": "muffins/cut/huile.png",
+    "fruits": "muffins/cut/fruits_rouges.png",
+    "pate": "muffins/cut/pate.png",
+    "moules": "muffins/cut/moules.png",
+    "oeuf": "../cut/oeuf.png",
+    "farine": "../cut/farine.png",
+    "sucre": "madeleines/cut/sucre_blanc.png",
+    "airfryer": "../cut/airfryer.png"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "lignes": [
+        "DES MUFFINS",
+        "PRÊTS EN",
+        "12 MIN !"
+      ],
+      "badge": "ZÉRO FOUR",
+      "voix": "[excited] Des muffins moelleux comme à la boulangerie… en douze minutes à l'airfryer !"
+    },
+    {
+      "type": "promesse",
+      "titre": "LE GOÛTER EXPRESS",
+      "stats": [
+        [
+          "7",
+          "INGRÉDIENTS"
+        ],
+        [
+          "12",
+          "MINUTES"
+        ],
+        [
+          "6",
+          "MUFFINS"
+        ]
+      ],
+      "voix": "Sept ingrédients, douze minutes de cuisson, et six muffins tout gonflés. [laughs] Les enfants vont adorer."
+    },
+    {
+      "type": "ingredients",
+      "titre": "POUR 6 MUFFINS",
+      "items": [
+        {
+          "img": "farine",
+          "label": "150 g farine",
+          "mot": "farine"
+        },
+        {
+          "img": "sucre",
+          "label": "60 g sucre",
+          "mot": "sucre"
+        },
+        {
+          "img": "oeuf",
+          "label": "1 œuf",
+          "mot": "œuf"
+        },
+        {
+          "img": "lait",
+          "label": "80 ml lait",
+          "mot": "lait"
+        },
+        {
+          "img": "huile",
+          "label": "40 ml huile",
+          "mot": "huile"
+        },
+        {
+          "img": "fruits",
+          "label": "Fruits rouges",
+          "mot": "fruits"
+        }
+      ],
+      "voix": "Pour six muffins : cent cinquante grammes de farine, soixante grammes de sucre, un œuf, quatre-vingts millilitres de lait, quarante d'huile neutre, une cuillère de levure, et des fruits rouges."
+    },
+    {
+      "type": "etape",
+      "texte": "Œuf + sucre",
+      "items": [
+        "oeuf",
+        "sucre"
+      ],
+      "couleurs": [
+        "#FFFFFF",
+        "#F6E7B0",
+        "#E8B04A"
+      ],
+      "voix": "Mélange l'œuf avec le sucre, puis ajoute le lait et l'huile."
+    },
+    {
+      "type": "etape",
+      "texte": "Farine + levure",
+      "items": [
+        "farine",
+        "lait",
+        "huile"
+      ],
+      "resultat": "pate",
+      "couleurs": [
+        "#FFFFFF",
+        "#F4E3C1",
+        "#FFF3C4"
+      ],
+      "voix": "Incorpore la farine et la levure, juste ce qu'il faut pour qu'il n'y ait plus de grumeaux."
+    },
+    {
+      "type": "astuce",
+      "tag": "⚠️ L'ERREUR À ÉVITER",
+      "alerte": true,
+      "hero": "pate",
+      "texte": "Trop mélanger = des muffins plats et durs",
+      "voix": "L'erreur à éviter : trop mélanger la pâte ! Sinon, tes muffins seront plats et tout durs."
+    },
+    {
+      "type": "etape",
+      "texte": "Dans les moules + fruits",
+      "items": [
+        "fruits"
+      ],
+      "resultat": "moules",
+      "couleurs": [
+        "#3B3F8C",
+        "#C8304A",
+        "#6A2E6E"
+      ],
+      "voix": "Verse la pâte dans des moules en silicone, aux deux tiers, et ajoute des fruits rouges sur le dessus."
+    },
+    {
+      "type": "cuisson",
+      "temp": 180,
+      "minutes": 12,
+      "dans": "moules",
+      "voix": "Airfryer : cent quatre-vingts degrés, douze minutes. Pique avec un couteau : il doit ressortir sec."
+    },
+    {
+      "type": "resultat",
+      "labels": [
+        "DÔME DORÉ",
+        "CŒUR MOELLEUX"
+      ],
+      "voix": "[excited] Regarde-moi ce dôme ! Tout doré dessus, et ultra moelleux dedans, avec les fruits qui fondent."
+    },
+    {
+      "type": "astuce",
+      "hero": "plat",
+      "texte": "Remplace les fruits par des pépites de chocolat",
+      "voix": "Mon astuce : remplace les fruits rouges par des pépites de chocolat. [whispers] Version gourmande validée."
+    },
+    {
+      "type": "cta",
+      "titre": "Enregistre la recette",
+      "texte": "Une recette Airfryer chaque jour 💚",
+      "hero": "plat",
+      "voix": "Enregistre la recette pour le goûter de demain, et abonne-toi pour une recette airfryer chaque jour !"
+    }
+  ],
+  "legende": "Des muffins moelleux comme à la boulangerie… en 12 min à l'airfryer 🧁😍\n\n🛒 Pour 6 muffins :\n• 150 g de farine\n• 60 g de sucre\n• 1 œuf\n• 80 ml de lait\n• 40 ml d'huile neutre\n• 1 c.à.c de levure chimique\n• Fruits rouges (ou pépites de chocolat)\n\n👩‍🍳 Préparation :\n1. Mélange l'œuf et le sucre, puis ajoute le lait et l'huile\n2. Incorpore la farine et la levure (sans trop mélanger !)\n3. Verse dans des moules en silicone aux ⅔, ajoute les fruits\n4. Airfryer 180°C, 12 min\n\n💡 L'astuce : version gourmande avec des pépites de chocolat\n\nEnregistre la recette pour le goûter 💚 Et dis-moi en commentaire quelle recette tu veux demain 👇",
+  "hashtags": [
+    "airfryer",
+    "recetteairfryer",
+    "muffins",
+    "recettefacile",
+    "gouter",
+    "dessertrapide",
+    "healthyfry",
+    "airfryerfrance",
+    "foodtok",
+    "recettegourmande"
+  ]
+}
