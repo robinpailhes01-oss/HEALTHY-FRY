@@ -10,7 +10,7 @@ _Mis à jour le 12/12/2026._
 | 2. Recherche Reddit / X / forums : tunnel, structure, parcours, design | Fait → `docs/app/02-recherche-communaute-tunnel.md` |
 | 3. Concept | Tranché le 12/12/2026 : un ensemble des familles gagnantes, ultra simple (`docs/decisions.md`) |
 | 4. Offre : gratuit ou bloqué, prix, durée de l'essai | Tranché le 12/12/2026 (`docs/decisions.md`) |
-| 5. Maquette cliquable du tunnel (11 écrans) | Fait, en attente des retours de Robin → https://claude.ai/artifact/KwMhUAYNLxBE5UTDiyf4Gd (copie dans `docs/app/maquette-tunnel/`) |
+| 5. Maquette cliquable du tunnel (11 écrans) | Version 2 faite (style natif iOS, couleurs seules reprises), en attente des retours de Robin → https://claude.ai/artifact/KwMhUAYNLxBE5UTDiyf4Gd (copie dans `docs/app/maquette-tunnel/`) |
 | 6. Installation des outils (Expo, Mobile App Design, puis RevenueCat) | En attente de Robin |
 | 7. Construction de l'app | Pas commencé |
 
@@ -18,7 +18,8 @@ Choix faits dans la maquette, à confirmer par Robin :
 - Nom de la formule payante : « Healthy Fry+ » (provisoire).
 - L'essai de 3 jours s'applique aux deux formules.
 - Tailles d'airfryer proposées : moins de 4 L, 4 à 6 L, plus de 6 L, double tiroir.
-- Mascotte : un petit airfryer souriant.
+- Style : titres à empattements, textes en police système iPhone, pas de mascotte (détail dans `docs/app/maquette-tunnel/README.md`).
+- Images des plats : illustrations provisoires. À trancher : vraies photos prises par Robin, ou images générées (payant, à valider).
 
 Travail de contenu révélé par la maquette (avant de construire) :
 - Environ la moitié des recettes salées les plus vues sont des bouchées d'apéro ou de fêtes : il manque des vrais dîners pour remplir des semaines.

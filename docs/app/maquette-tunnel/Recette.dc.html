@@ -8,66 +8,61 @@
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap" rel="stylesheet">
 <style>
 body{margin:0}
-a{color:#2E5E3A}a:hover{color:#1F3A27}
+a{color:#2E5E3A}a:hover{color:#16261B}
 </style>
 </helmet>
-<div style="width: 390px; height: 1480px; box-sizing: border-box; background: #F4EFE4; font-family: Poppins, sans-serif; color: #1F3A27; display: flex; flex-direction: column">
-<div style="position: relative">
-<img src="/_blob/6cbe85179ddc8880eb1722fe9f6a0113" alt="Pavé de saumon doré aux herbes" style="display: block; width: 100%; height: 240px; object-fit: cover">
-<a href="Accueil.dc.html" aria-label="Retour" style="position: absolute; top: 16px; left: 16px; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 22px; background: #FFFFFF"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="#2E5E3A" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<div style="width: 390px; height: 1700px; box-sizing: border-box; background: #F4EFE4; font-family: -apple-system, 'SF Pro Text', Inter, sans-serif; color: #16261B; -webkit-font-smoothing: antialiased; display: flex; flex-direction: column">
+<div style="position: relative; height: 380px; background: #DCE4D1">
+<img src="/_blob/f8a0ed74b3c1d73b4f56bbc343033f9e" alt="Assiette de saumon doré, citron et herbes" style="display: block; width: 100%; height: 100%; object-fit: cover">
+<a href="Accueil.dc.html" aria-label="Retour" style="position: absolute; top: 52px; left: 20px; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 22px; background: rgba(251,248,241,0.92); box-shadow: 0 6px 16px rgba(22,38,27,0.12)"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="#16261B" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </div>
-<div style="padding: 20px 24px 28px; display: flex; flex-direction: column; gap: 20px">
-<div style="display: flex; flex-direction: column; gap: 10px">
-<h1 style="margin: 0; font-size: 26px; line-height: 1.18; font-weight: 800; color: #2E5E3A">Pavé de saumon citron et herbes</h1>
-<div style="display: flex; gap: 8px; flex-wrap: wrap">
-<div style="padding: 6px 12px; border-radius: 14px; background: #FFFFFF; font-size: 13px; font-weight: 600">Pour 2</div>
-<div style="padding: 6px 12px; border-radius: 14px; background: #FFFFFF; font-size: 13px; font-weight: 600">180 °C</div>
-<div style="padding: 6px 12px; border-radius: 14px; background: #FFFFFF; font-size: 13px; font-weight: 600">{{timeLabel}}</div>
+<div style="position: relative; margin-top: -32px; border-radius: 32px 32px 0 0; background: #F4EFE4; padding: 30px 24px 32px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<h1 style="margin: 0; font-family: Newsreader, ui-serif, Georgia, serif; font-weight: 500; letter-spacing: -0.015em; color: #16261B; font-size: 34px; line-height: 1.06">Pavé de saumon, citron et herbes</h1>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0">
+<div style="display: flex; flex-direction: column; gap: 4px; padding-left: 0"><div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #56635A">Portions</div><div style="font-size: 19px; font-weight: 600; letter-spacing: -0.01em">2</div></div>
+<div style="display: flex; flex-direction: column; gap: 4px; padding-left: 16px; border-left: 1px solid #E0D9C9"><div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #56635A">Chaleur</div><div style="font-size: 19px; font-weight: 600; letter-spacing: -0.01em">180 °C</div></div>
+<div style="display: flex; flex-direction: column; gap: 4px; padding-left: 16px; border-left: 1px solid #E0D9C9"><div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #56635A">Cuisson</div><div style="font-size: 19px; font-weight: 600; letter-spacing: -0.01em">{{timeLabel}}</div></div>
 </div>
-</div>
-<div style="background: #E3EBDD; border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 12px">
-<div style="display: flex; flex-direction: column; gap: 2px">
-<div style="font-size: 15px; font-weight: 700">Réglé pour ton airfryer</div>
-<div style="font-size: 13px; color: #3D4F42">Panier moyen, 4 à 6 litres</div>
-</div>
-<div role="group" aria-label="État du saumon" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 4px; background: #FFFFFF; border-radius: 14px">
-<button type="button" aria-pressed="{{onFresh}}" onClick="{{pickFresh}}" style="height: 44px; border-radius: 11px; border: none; background: {{bgFresh}}; color: {{fgFresh}}; font-family: Poppins, sans-serif; font-size: 14px; font-weight: 700; cursor: pointer">Frais</button>
-<button type="button" aria-pressed="{{onFrozen}}" onClick="{{pickFrozen}}" style="height: 44px; border-radius: 11px; border: none; background: {{bgFrozen}}; color: {{fgFrozen}}; font-family: Poppins, sans-serif; font-size: 14px; font-weight: 700; cursor: pointer">Surgelé</button>
-</div>
-</div>
-<div style="display: flex; flex-direction: column; gap: 8px">
-<h2 style="margin: 0; font-size: 18px; font-weight: 700">Ingrédients</h2>
-<ul style="margin: 0; padding: 0 0 0 20px; font-size: 15px; line-height: 1.9">
-<li>2 pavés de saumon</li>
-<li>2 c. à c. d'huile d'olive</li>
-<li>Le jus d'un citron</li>
-<li>Aneth ou persil</li>
-<li>Sel, poivre</li>
-</ul>
 </div>
 <div style="display: flex; flex-direction: column; gap: 12px">
-<h2 style="margin: 0; font-size: 18px; font-weight: 700">Étapes</h2>
-<div style="display: flex; gap: 12px"><div style="flex: none; width: 28px; height: 28px; border-radius: 14px; background: #2E5E3A; color: #FFFFFF; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center">1</div><div style="display: flex; flex-direction: column; gap: 6px"><div style="font-size: 15px; line-height: 1.45">Badigeonne le saumon d'huile et de citron.</div><div style="padding: 8px 12px; border-radius: 12px; background: #FFFFFF; font-size: 13px; line-height: 1.4; color: #3D4F42">Sèche-le bien avant : il dorera mieux.</div></div></div>
-<div style="display: flex; gap: 12px"><div style="flex: none; width: 28px; height: 28px; border-radius: 14px; background: #2E5E3A; color: #FFFFFF; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center">2</div><div style="font-size: 15px; line-height: 1.45">Saupoudre d'herbes, de sel et de poivre.</div></div>
-<div style="display: flex; gap: 12px"><div style="flex: none; width: 28px; height: 28px; border-radius: 14px; background: #2E5E3A; color: #FFFFFF; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center">3</div><div style="display: flex; flex-direction: column; gap: 6px"><div style="font-size: 15px; line-height: 1.45">Dans l'airfryer à 180 °C. Lance le minuteur juste en dessous.</div><div style="padding: 8px 12px; border-radius: 12px; background: #FFFFFF; font-size: 13px; line-height: 1.4; color: #3D4F42">Une seule couche dans le panier, sans chevaucher.</div></div></div>
-</div>
-<div style="background: #2E5E3A; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; align-items: center; gap: 12px; color: #FFFFFF">
-<div style="font-size: 14px; font-weight: 600">Minuteur de cuisson</div>
-<div aria-live="off" style="font-size: 56px; line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums">{{clock}}</div>
-<div style="font-size: 13px; text-align: center; color: #E3EBDD">{{hint}}</div>
-<div style="width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
-<button type="button" onClick="{{toggleRun}}" style="height: 52px; border-radius: 16px; border: none; background: #F4EFE4; color: #1F3A27; font-family: Poppins, sans-serif; font-size: 16px; font-weight: 700; cursor: pointer">{{runLabel}}</button>
-<button type="button" onClick="{{reset}}" style="height: 52px; border-radius: 16px; border: 2px solid #F4EFE4; background: #2E5E3A; color: #FFFFFF; font-family: Poppins, sans-serif; font-size: 16px; font-weight: 700; cursor: pointer">Remettre à zéro</button>
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px"><div style="font-size: 16px; font-weight: 600; letter-spacing: -0.01em">Réglé pour ton airfryer</div><div style="font-size: 14px; color: #56635A">Panier moyen</div></div>
+<div role="group" aria-label="État du saumon" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; background: #E7E0D0; border-radius: 16px">
+<button type="button" aria-pressed="{{onFresh}}" onClick="{{pickFresh}}" style="height: 44px; border-radius: 12px; border: none; background: {{bgFresh}}; box-shadow: {{shFresh}}; color: #16261B; font-family: -apple-system, 'SF Pro Text', Inter, sans-serif; font-size: 15px; font-weight: 600; cursor: pointer">Frais</button>
+<button type="button" aria-pressed="{{onFrozen}}" onClick="{{pickFrozen}}" style="height: 44px; border-radius: 12px; border: none; background: {{bgFrozen}}; box-shadow: {{shFrozen}}; color: #16261B; font-family: -apple-system, 'SF Pro Text', Inter, sans-serif; font-size: 15px; font-weight: 600; cursor: pointer">Surgelé</button>
 </div>
 </div>
-<div style="font-size: 13px; line-height: 1.45; color: #4A5B4E; text-align: center">Le minuteur reste visible sur l'écran verrouillé. On te demande la permission d'envoyer une notification ici, et seulement ici.</div>
+<div style="display: flex; flex-direction: column">
+<h2 style="margin: 0; font-family: Newsreader, ui-serif, Georgia, serif; font-weight: 500; letter-spacing: -0.015em; color: #16261B; font-size: 26px; line-height: 1.1; margin-bottom: 8px">Ingrédients</h2>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; font-size: 16px"><span>Pavés de saumon</span><span style="color: #56635A">2</span></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; font-size: 16px; border-top: 1px solid #E0D9C9"><span>Huile d'olive</span><span style="color: #56635A">2 c. à c.</span></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; font-size: 16px; border-top: 1px solid #E0D9C9"><span>Citron</span><span style="color: #56635A">1</span></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; font-size: 16px; border-top: 1px solid #E0D9C9"><span>Aneth ou persil</span><span style="color: #56635A"></span></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; font-size: 16px; border-top: 1px solid #E0D9C9"><span>Sel, poivre</span><span style="color: #56635A"></span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-family: Newsreader, ui-serif, Georgia, serif; font-weight: 500; letter-spacing: -0.015em; color: #16261B; font-size: 26px; line-height: 1.1">Préparation</h2>
+<div style="display: flex; gap: 16px"><div style="flex: none; width: 24px; font-family: Newsreader, ui-serif, Georgia, serif; font-size: 30px; line-height: 1; font-weight: 500; color: #2E5E3A">1</div><div style="display: flex; flex-direction: column; gap: 6px; padding-top: 3px"><div style="font-size: 16px; line-height: 1.5">Badigeonne le saumon d'huile et de citron.</div><div style="font-family: Newsreader, ui-serif, Georgia, serif; font-style: italic; font-size: 16px; line-height: 1.4; color: #56635A">Sèche-le bien avant, il dorera mieux.</div></div></div>
+<div style="display: flex; gap: 16px"><div style="flex: none; width: 24px; font-family: Newsreader, ui-serif, Georgia, serif; font-size: 30px; line-height: 1; font-weight: 500; color: #2E5E3A">2</div><div style="display: flex; flex-direction: column; gap: 6px; padding-top: 3px"><div style="font-size: 16px; line-height: 1.5">Saupoudre d'herbes, de sel et de poivre.</div></div></div>
+<div style="display: flex; gap: 16px"><div style="flex: none; width: 24px; font-family: Newsreader, ui-serif, Georgia, serif; font-size: 30px; line-height: 1; font-weight: 500; color: #2E5E3A">3</div><div style="display: flex; flex-direction: column; gap: 6px; padding-top: 3px"><div style="font-size: 16px; line-height: 1.5">Dans l'airfryer à 180 °C. Lance le minuteur juste en dessous.</div><div style="font-family: Newsreader, ui-serif, Georgia, serif; font-style: italic; font-size: 16px; line-height: 1.4; color: #56635A">Une seule couche dans le panier, sans chevaucher.</div></div></div>
+</div>
+<div style="background: #2E5E3A; border-radius: 30px; padding: 26px 24px 24px; display: flex; flex-direction: column; align-items: center; gap: 14px; color: #FBF8F1">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #D5DDC9">Minuteur</div>
+<div style="font-size: 76px; line-height: 1; font-weight: 500; letter-spacing: -0.03em; font-variant-numeric: tabular-nums">{{clock}}</div>
+<div style="font-size: 14px; line-height: 1.4; text-align: center; color: #D5DDC9">{{hint}}</div>
+<div style="width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 6px">
+<button type="button" onClick="{{toggleRun}}" style="height: 52px; border-radius: 26px; border: none; background: #F4EFE4; color: #16261B; font-family: -apple-system, 'SF Pro Text', Inter, sans-serif; font-size: 16px; font-weight: 600; cursor: pointer">{{runLabel}}</button>
+<button type="button" onClick="{{reset}}" style="height: 52px; border-radius: 26px; border: 1.5px solid #A9BDA5; background: #2E5E3A; color: #FBF8F1; font-family: -apple-system, 'SF Pro Text', Inter, sans-serif; font-size: 16px; font-weight: 600; cursor: pointer">Remettre à zéro</button>
+</div>
+</div>
+<div style="font-size: 13px; line-height: 1.45; color: #56635A; text-align: center">Le minuteur reste visible sur l'écran verrouillé. On te demande la permission d'envoyer une notification ici, et seulement ici.</div>
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1480}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1700}}'>
 class Component extends DCLogic {
 st() {
 var s = this.state || {};
@@ -84,19 +79,18 @@ var self = this;
 var s = this.st();
 var mm = Math.floor(s.left / 60);
 var ss = s.left % 60;
-var clock = (mm < 10 ? '0' : '') + mm + ':' + (ss < 10 ? '0' : '') + ss;
-var hint = s.left === 0 ? 'C\'est prêt. Attention, ça continue de cuire un peu après l\'arrêt.' : 'On te prévient dès que c\'est cuit.';
+var lift = '0 1px 3px rgba(22,38,27,0.16)';
 return {
-clock: clock,
-hint: hint,
-timeLabel: s.frozen ? '[TEMPS SURGELÉ À TESTER]' : '10 min',
+clock: (mm < 10 ? '0' : '') + mm + ':' + (ss < 10 ? '0' : '') + ss,
+hint: s.left === 0 ? 'C\'est prêt. Attention, ça continue de cuire un peu après l\'arrêt.' : 'On te prévient dès que c\'est cuit.',
+timeLabel: s.frozen ? '[À TESTER]' : '10 min',
 runLabel: s.run ? 'Pause' : 'Démarrer',
 onFresh: s.frozen ? 'false' : 'true',
 onFrozen: s.frozen ? 'true' : 'false',
-bgFresh: s.frozen ? '#FFFFFF' : '#2E5E3A',
-fgFresh: s.frozen ? '#1F3A27' : '#FFFFFF',
-bgFrozen: s.frozen ? '#2E5E3A' : '#FFFFFF',
-fgFrozen: s.frozen ? '#FFFFFF' : '#1F3A27',
+bgFresh: s.frozen ? 'transparent' : '#FBF8F1',
+bgFrozen: s.frozen ? '#FBF8F1' : 'transparent',
+shFresh: s.frozen ? 'none' : lift,
+shFrozen: s.frozen ? lift : 'none',
 pickFresh: function () { self.setState({ frozen: false }); },
 pickFrozen: function () { self.setState({ frozen: true }); },
 toggleRun: function () {

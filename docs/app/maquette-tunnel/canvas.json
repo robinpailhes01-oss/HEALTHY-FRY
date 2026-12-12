@@ -70,7 +70,7 @@
    "x": 470,
    "y": 1264,
    "w": 390,
-   "h": 1800,
+   "h": 2190,
    "title": "8 · Sa semaine",
    "is_interactive": true
   },
@@ -86,7 +86,7 @@
    "x": 1410,
    "y": 1264,
    "w": 390,
-   "h": 1120,
+   "h": 1330,
    "title": "10 · S'il ferme : version gratuite",
    "is_interactive": true
   },
@@ -94,7 +94,7 @@
    "x": 1880,
    "y": 1264,
    "w": 390,
-   "h": 1480,
+   "h": 1700,
    "title": "11 · Recette et mode cuisson",
    "is_interactive": true
   }

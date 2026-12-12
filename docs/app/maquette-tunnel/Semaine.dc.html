@@ -8,72 +8,85 @@
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap" rel="stylesheet">
 <style>
 body{margin:0}
-a{color:#2E5E3A}a:hover{color:#1F3A27}
+a{color:#2E5E3A}a:hover{color:#16261B}
 input[type=checkbox]{width:22px;height:22px;accent-color:#2E5E3A;flex:none;margin:0}
 </style>
 </helmet>
-<div style="width: 390px; height: 1800px; box-sizing: border-box; padding: 36px 24px 28px; background: #F4EFE4; font-family: Poppins, sans-serif; color: #1F3A27; display: flex; flex-direction: column; gap: 20px">
-<div style="display: flex; flex-direction: column; gap: 8px">
-<h1 style="margin: 0; font-size: 30px; line-height: 1.14; font-weight: 800; color: #2E5E3A">Ta semaine est prête</h1>
-<p style="margin: 0; font-size: 14px; line-height: 1.45; color: #3D4F42">7 dîners pour 2 personnes, réglés pour ton panier moyen. Un plat ne te dit rien ? Change-le.</p>
-</div>
+<div style="width: 390px; height: 2190px; box-sizing: border-box; background: #F4EFE4; font-family: -apple-system, 'SF Pro Text', Inter, sans-serif; color: #16261B; -webkit-font-smoothing: antialiased; padding: 56px 24px 28px; display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 10px">
-<sc-for list="{{days}}" as="d" hint-placeholder-count="7">
-<div style="display: flex; align-items: center; gap: 12px; padding: 10px; background: #FFFFFF; border-radius: 18px">
-<img src="{{d.img}}" alt="" style="width: 72px; height: 72px; border-radius: 14px; object-fit: cover; flex: none">
-<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
-<div style="font-size: 12px; font-weight: 700; color: #4A5B4E">{{d.day}}</div>
-<a href="Recette.dc.html" style="font-size: 15px; line-height: 1.25; font-weight: 700; color: #1F3A27; text-decoration: none">{{d.title}}</a>
-<div style="font-size: 12px; color: #4A5B4E">{{d.meta}}</div>
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #56635A">Ta semaine</div>
+<h1 style="margin: 0; font-family: Newsreader, ui-serif, Georgia, serif; font-weight: 500; letter-spacing: -0.015em; color: #16261B; font-size: 38px; line-height: 1.05">Sept dîners, tout est réglé.</h1>
+<p style="margin: 0; font-size: 15px; line-height: 1.45; color: #56635A">Pour 2 personnes, temps calés sur ton panier moyen. Un plat ne te dit rien ? Change-le.</p>
 </div>
-<button type="button" onClick="{{d.swap}}" aria-label="{{d.swapLabel}}" style="flex: none; width: 44px; height: 44px; border-radius: 22px; border: none; background: #E3EBDD; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8a6 6 0 0 1 10.5-3.2L16 6.5M16 3v3.5h-3.5M16 12a6 6 0 0 1-10.5 3.2L4 13.5M4 17v-3.5h3.5" stroke="#2E5E3A" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<img src="{{first.img}}" alt="" style="display: block; width: 100%; height: 240px; border-radius: 28px; object-fit: cover">
+<div style="display: flex; align-items: center; gap: 12px">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #56635A">Lundi · ce soir</div>
+<a href="Recette.dc.html" style="font-family: Newsreader, ui-serif, Georgia, serif; font-size: 25px; line-height: 1.12; font-weight: 500; letter-spacing: -0.01em; color: #16261B; text-decoration: none">{{first.title}}</a>
+<div style="font-size: 14px; color: #56635A">{{first.meta}}</div>
+</div>
+<button type="button" onClick="{{first.swap}}" aria-label="Changer le plat de lundi" style="flex: none; width: 44px; height: 44px; border-radius: 22px; border: 1px solid #D5DDC9; background: #FBF8F1; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8a6 6 0 0 1 10.5-3.2L16 6.5M16 3v3.5h-3.5M16 12a6 6 0 0 1-10.5 3.2L4 13.5M4 17v-3.5h3.5" stroke="#2E5E3A" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+</div>
+<div style="display: flex; flex-direction: column">
+<sc-for list="{{rest}}" as="d" hint-placeholder-count="6">
+<div style="display: flex; align-items: center; gap: 14px; padding: 12px 0; border-top: 1px solid #E0D9C9">
+<img src="{{d.img}}" alt="" style="width: 64px; height: 64px; border-radius: 18px; object-fit: cover; flex: none">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #56635A">{{d.day}}</div>
+<a href="Recette.dc.html" style="font-family: Newsreader, ui-serif, Georgia, serif; font-size: 19px; line-height: 1.15; font-weight: 500; color: #16261B; text-decoration: none">{{d.title}}</a>
+<div style="font-size: 13px; color: #56635A">{{d.meta}}</div>
+</div>
+<button type="button" onClick="{{d.swap}}" aria-label="{{d.swapLabel}}" style="flex: none; width: 44px; height: 44px; border-radius: 22px; border: 1px solid #D5DDC9; background: #FBF8F1; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8a6 6 0 0 1 10.5-3.2L16 6.5M16 3v3.5h-3.5M16 12a6 6 0 0 1-10.5 3.2L4 13.5M4 17v-3.5h3.5" stroke="#2E5E3A" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </div>
 </sc-for>
 </div>
-<div style="display: flex; flex-direction: column; gap: 6px; margin-top: 8px">
-<h2 style="margin: 0; font-size: 22px; line-height: 1.2; font-weight: 800; color: #2E5E3A">Ta liste de courses</h2>
-<p style="margin: 0; font-size: 14px; color: #3D4F42">Une seule liste pour les 7 dîners, rangée par rayon.</p>
+<div style="display: flex; flex-direction: column; gap: 8px; margin-top: 12px">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #56635A">Courses</div>
+<h2 style="margin: 0; font-family: Newsreader, ui-serif, Georgia, serif; font-weight: 500; letter-spacing: -0.015em; color: #16261B; font-size: 30px; line-height: 1.08">Une seule liste.</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.45; color: #56635A">Les sept dîners regroupés, rangés par rayon.</p>
 </div>
-<div style="background: #FFFFFF; border-radius: 18px; padding: 8px 16px 12px; display: flex; flex-direction: column">
-<div style="font-size: 12px; font-weight: 700; color: #4A5B4E; padding: 10px 0 2px">Boucherie et poisson</div>
-<label style="display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: 15px"><input type="checkbox">2 pavés de saumon</label>
-<label style="display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: 15px"><input type="checkbox">3 filets de poulet</label>
-<label style="display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: 15px"><input type="checkbox">1 filet mignon de porc</label>
-<label style="display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: 15px"><input type="checkbox">300 g de crevettes</label>
-<div style="font-size: 12px; font-weight: 700; color: #4A5B4E; padding: 14px 0 2px; border-top: 1px solid #EAE4D6; margin-top: 6px">Fruits et légumes</div>
-<label style="display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: 15px"><input type="checkbox">3 citrons</label>
-<label style="display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: 15px"><input type="checkbox">300 g de potimarron</label>
-<label style="display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: 15px"><input type="checkbox">1 tête d'ail, 1 oignon</label>
-<label style="display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: 15px"><input type="checkbox">Persil, thym, romarin</label>
-<div style="font-size: 12px; font-weight: 700; color: #4A5B4E; padding: 14px 0 2px; border-top: 1px solid #EAE4D6; margin-top: 6px">Crèmerie et épicerie</div>
-<label style="display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: 15px"><input type="checkbox">200 g de ricotta</label>
-<label style="display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: 15px"><input type="checkbox">Fromage râpé</label>
-<label style="display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: 15px"><input type="checkbox">Tortillas, feuilles de lasagnes</label>
-<label style="display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: 15px"><input type="checkbox">Miel, moutarde, paprika</label>
+<div style="background: #FBF8F1; border: 1px solid #E6DFD0; border-radius: 22px; padding: 12px 18px; display: flex; flex-direction: column">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #56635A; padding: 6px 0 6px">Boucherie et poisson</div>
+<label style="display: flex; align-items: center; gap: 14px; min-height: 48px; font-size: 16px"><input type="checkbox"><span style="flex: 1">Pavés de saumon</span><span style="font-size: 15px; color: #56635A">2</span></label>
+<label style="display: flex; align-items: center; gap: 14px; min-height: 48px; font-size: 16px; border-top: 1px solid #E6DFD0"><input type="checkbox"><span style="flex: 1">Filets de poulet</span><span style="font-size: 15px; color: #56635A">3</span></label>
+<label style="display: flex; align-items: center; gap: 14px; min-height: 48px; font-size: 16px; border-top: 1px solid #E6DFD0"><input type="checkbox"><span style="flex: 1">Filet mignon de porc</span><span style="font-size: 15px; color: #56635A">1</span></label>
+<label style="display: flex; align-items: center; gap: 14px; min-height: 48px; font-size: 16px; border-top: 1px solid #E6DFD0"><input type="checkbox"><span style="flex: 1">Crevettes</span><span style="font-size: 15px; color: #56635A">300 g</span></label>
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #56635A; padding: 22px 0 6px">Fruits et légumes</div>
+<label style="display: flex; align-items: center; gap: 14px; min-height: 48px; font-size: 16px"><input type="checkbox"><span style="flex: 1">Citrons</span><span style="font-size: 15px; color: #56635A">3</span></label>
+<label style="display: flex; align-items: center; gap: 14px; min-height: 48px; font-size: 16px; border-top: 1px solid #E6DFD0"><input type="checkbox"><span style="flex: 1">Potimarron</span><span style="font-size: 15px; color: #56635A">300 g</span></label>
+<label style="display: flex; align-items: center; gap: 14px; min-height: 48px; font-size: 16px; border-top: 1px solid #E6DFD0"><input type="checkbox"><span style="flex: 1">Ail et oignon</span><span style="font-size: 15px; color: #56635A">1 de chaque</span></label>
+<label style="display: flex; align-items: center; gap: 14px; min-height: 48px; font-size: 16px; border-top: 1px solid #E6DFD0"><input type="checkbox"><span style="flex: 1">Persil, thym, romarin</span><span style="font-size: 15px; color: #56635A"></span></label>
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #56635A; padding: 22px 0 6px">Crèmerie et épicerie</div>
+<label style="display: flex; align-items: center; gap: 14px; min-height: 48px; font-size: 16px"><input type="checkbox"><span style="flex: 1">Ricotta</span><span style="font-size: 15px; color: #56635A">200 g</span></label>
+<label style="display: flex; align-items: center; gap: 14px; min-height: 48px; font-size: 16px; border-top: 1px solid #E6DFD0"><input type="checkbox"><span style="flex: 1">Fromage râpé</span><span style="font-size: 15px; color: #56635A"></span></label>
+<label style="display: flex; align-items: center; gap: 14px; min-height: 48px; font-size: 16px; border-top: 1px solid #E6DFD0"><input type="checkbox"><span style="flex: 1">Tortillas, lasagnes fraîches</span><span style="font-size: 15px; color: #56635A"></span></label>
+<label style="display: flex; align-items: center; gap: 14px; min-height: 48px; font-size: 16px; border-top: 1px solid #E6DFD0"><input type="checkbox"><span style="flex: 1">Miel, moutarde, paprika</span><span style="font-size: 15px; color: #56635A"></span></label>
 </div>
 <div style="margin-top: auto; display: flex; flex-direction: column; gap: 10px; align-items: center">
-<a href="Offre.dc.html" style="display: flex; align-items: center; justify-content: center; width: 100%; height: 58px; border-radius: 18px; background: #2E5E3A; color: #FFFFFF; font-size: 17px; font-weight: 700; text-decoration: none">Garder ma semaine</a>
-<div style="font-size: 13px; color: #4A5B4E; text-align: center">Cette première semaine est offerte.</div>
+<a href="Offre.dc.html" style="display: flex; align-items: center; justify-content: center; height: 56px; border-radius: 28px; background: #2E5E3A; color: #FBF8F1; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; text-decoration: none; box-shadow: 0 10px 24px rgba(46,94,58,0.24); width: 100%">Garder ma semaine</a>
+<div style="font-size: 13px; color: #56635A">Cette première semaine est offerte.</div>
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1800}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":2190}}'>
 class Component extends DCLogic {
 renderVals() {
 var self = this;
 var names = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
 var all = [
-{ title: 'Pavé de saumon citron et herbes', meta: '180 °C · 10 min', img: '/_blob/6cbe85179ddc8880eb1722fe9f6a0113' },
-{ title: 'Mini tacos croustillants', meta: '180 °C · 8 à 10 min', img: '/_blob/187c25e59f44e21bd4f63bb29d31f460' },
-{ title: 'Filet de poulet citron et ail', meta: '180 °C · 15 min', img: '/_blob/afeaca632f37d3fe3ed7983683e8713f' },
-{ title: 'Crevettes ail et paprika', meta: '180 °C · 8 min', img: '/_blob/0822630839ac85df1351d0ecd098b0d8' },
-{ title: 'Lasagnes potimarron et ricotta', meta: '170 °C · 15 min', img: '/_blob/ad67161629a4464f85b7f41756f3aefc' },
-{ title: 'Filet mignon miel et romarin', meta: '180 °C · 20 min', img: '/_blob/4cbae7799507f784a04dbd0dd824f40b' },
-{ title: 'Mini rôtis de poulet miel et thym', meta: '190 °C · 22 à 25 min', img: '/_blob/2665123beaf43fd05a1b0d32d1527dbe' },
-{ title: 'Légumes rôtis miel et romarin', meta: '180 °C · 15 min', img: '/_blob/8a0ee6eab9a2bb9f0ce5eddc1475ca42' }
+{ title: 'Pavé de saumon, citron et herbes', meta: '180 °C · 10 min', img: '/_blob/f8a0ed74b3c1d73b4f56bbc343033f9e' },
+{ title: 'Mini tacos croustillants', meta: '180 °C · 8 à 10 min', img: '/_blob/2fb899a05ce293bcbd114177cd3bdbb7' },
+{ title: 'Filet de poulet, citron et ail', meta: '180 °C · 15 min', img: '/_blob/b2140fa445c193fd699d0802a449ef20' },
+{ title: 'Crevettes, ail et paprika', meta: '180 °C · 8 min', img: '/_blob/3ae386dbf58916e152b2b0652cfbf0a5' },
+{ title: 'Lasagnes potimarron et ricotta', meta: '170 °C · 15 min', img: '/_blob/bd948ed8ad098410d5a539b54205c2f1' },
+{ title: 'Filet mignon, miel et romarin', meta: '180 °C · 20 min', img: '/_blob/48af50c3c3f589d9e13d4b22febbf084' },
+{ title: 'Mini rôtis de poulet, miel et thym', meta: '190 °C · 22 à 25 min', img: '/_blob/6a4640d4138b599093e583f78d8b4576' },
+{ title: 'Légumes rôtis, miel et romarin', meta: '180 °C · 15 min', img: '/_blob/60bc439cc1baf664390ffc401fc68091' }
 ];
 var order = (this.state && this.state.order) || [0, 1, 2, 3, 4, 5, 6, 7];
 var days = names.map(function (day, i) {
@@ -90,7 +103,7 @@ self.setState({ order: next });
 }
 };
 });
-return { days: days };
+return { first: days[0], rest: days.slice(1) };
 }
 }
 </script>

@@ -8,30 +8,29 @@
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap" rel="stylesheet">
 <style>
 body{margin:0}
-a{color:#2E5E3A}a:hover{color:#1F3A27}
+a{color:#2E5E3A}a:hover{color:#16261B}
 </style>
 </helmet>
-<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 20px 24px 28px; background: #F4EFE4; font-family: Poppins, sans-serif; color: #1F3A27; display: flex; flex-direction: column; gap: 22px">
-<div style="display: flex; align-items: center; gap: 12px">
-<a href="Airfryer.dc.html" aria-label="Retour" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-left: -12px"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="#2E5E3A" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<div style="flex: 1; height: 8px; border-radius: 4px; background: #DDD5C3"><div style="width: 60%; height: 8px; border-radius: 4px; background: #2E5E3A"></div></div>
-<div style="font-size: 13px; font-weight: 600; color: #4A5B4E">3 sur 5</div>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F4EFE4; font-family: -apple-system, 'SF Pro Text', Inter, sans-serif; color: #16261B; -webkit-font-smoothing: antialiased; padding: 52px 24px 28px; display: flex; flex-direction: column; gap: 26px">
+<div style="display: flex; align-items: center; gap: 14px">
+<a href="Airfryer.dc.html" aria-label="Retour" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-left: -12px"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="#16261B" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<div style="flex: 1; display: flex; gap: 6px"><div style="flex: 1; height: 4px; border-radius: 2px; background: #2E5E3A"></div><div style="flex: 1; height: 4px; border-radius: 2px; background: #2E5E3A"></div><div style="flex: 1; height: 4px; border-radius: 2px; background: #2E5E3A"></div><div style="flex: 1; height: 4px; border-radius: 2px; background: #DDD6C6"></div><div style="flex: 1; height: 4px; border-radius: 2px; background: #DDD6C6"></div></div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px">
-<svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="4" width="28" height="32" rx="9" fill="#2E5E3A"/><rect x="11" y="17" width="18" height="13" rx="4" fill="#F4EFE4"/><circle cx="16" cy="11" r="1.8" fill="#F4EFE4"/><circle cx="24" cy="11" r="1.8" fill="#F4EFE4"/><path d="M16 22.5c1.2 2 6.8 2 8 0" stroke="#2E5E3A" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
-<h1 style="margin: 0; font-size: 27px; line-height: 1.18; font-weight: 800; color: #2E5E3A">Qu'est-ce qui t'aiderait le plus ?</h1>
-<p style="margin: 0; font-size: 14px; line-height: 1.45; color: #4A5B4E">On choisit tes plats en fonction.</p>
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #56635A">Question 3 sur 5</div>
+<h1 style="margin: 0; font-family: Newsreader, ui-serif, Georgia, serif; font-weight: 500; letter-spacing: -0.015em; color: #16261B; font-size: 34px; line-height: 1.08">Qu'est-ce qui t'aiderait le plus ?</h1>
+<p style="margin: 0; font-size: 15px; line-height: 1.45; color: #56635A">On choisit tes plats en fonction.</p>
 </div>
-<div style="display: flex; flex-direction: column; gap: 10px">
-<button type="button" aria-pressed="{{on1}}" onClick="{{pick1}}" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 58px; padding: 8px 16px; border-radius: 16px; border: 2px solid {{bd1}}; background: {{bg1}}; font-family: Poppins, sans-serif; text-align: left; cursor: pointer; color: #1F3A27"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 600">Manger plus sain</span></span><span aria-hidden="true" style="flex: none; width: 22px; height: 22px; border-radius: 11px; box-sizing: border-box; border: 2px solid {{dot1}}; background: {{fill1}}"></span></button>
-<button type="button" aria-pressed="{{on2}}" onClick="{{pick2}}" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 58px; padding: 8px 16px; border-radius: 16px; border: 2px solid {{bd2}}; background: {{bg2}}; font-family: Poppins, sans-serif; text-align: left; cursor: pointer; color: #1F3A27"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 600">Gagner du temps le soir</span></span><span aria-hidden="true" style="flex: none; width: 22px; height: 22px; border-radius: 11px; box-sizing: border-box; border: 2px solid {{dot2}}; background: {{fill2}}"></span></button>
-<button type="button" aria-pressed="{{on3}}" onClick="{{pick3}}" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 58px; padding: 8px 16px; border-radius: 16px; border: 2px solid {{bd3}}; background: {{bg3}}; font-family: Poppins, sans-serif; text-align: left; cursor: pointer; color: #1F3A27"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 600">Dépenser moins en courses</span></span><span aria-hidden="true" style="flex: none; width: 22px; height: 22px; border-radius: 11px; box-sizing: border-box; border: 2px solid {{dot3}}; background: {{fill3}}"></span></button>
-<button type="button" aria-pressed="{{on4}}" onClick="{{pick4}}" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 58px; padding: 8px 16px; border-radius: 16px; border: 2px solid {{bd4}}; background: {{bg4}}; font-family: Poppins, sans-serif; text-align: left; cursor: pointer; color: #1F3A27"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 600">Varier, sortir des frites</span></span><span aria-hidden="true" style="flex: none; width: 22px; height: 22px; border-radius: 11px; box-sizing: border-box; border: 2px solid {{dot4}}; background: {{fill4}}"></span></button>
+<div style="background: #FBF8F1; border: 1px solid #E6DFD0; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column">
+<button type="button" aria-pressed="{{on1}}" onClick="{{pick1}}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; padding: 10px 18px; border: none; background: {{bg1}}; font-family: -apple-system, 'SF Pro Text', Inter, sans-serif; text-align: left; cursor: pointer; color: #16261B"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 17px; font-weight: 500; letter-spacing: -0.01em">Manger plus sain</span></span><span style="display: flex; opacity: {{op1}}"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="flex: none"><circle cx="11" cy="11" r="11" fill="#2E5E3A"/><path d="M6.2 11.4l3.2 3.2 6.4-7" stroke="#FBF8F1" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+<button type="button" aria-pressed="{{on2}}" onClick="{{pick2}}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; padding: 10px 18px; border: none; border-top: 1px solid #E6DFD0; background: {{bg2}}; font-family: -apple-system, 'SF Pro Text', Inter, sans-serif; text-align: left; cursor: pointer; color: #16261B"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 17px; font-weight: 500; letter-spacing: -0.01em">Gagner du temps le soir</span></span><span style="display: flex; opacity: {{op2}}"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="flex: none"><circle cx="11" cy="11" r="11" fill="#2E5E3A"/><path d="M6.2 11.4l3.2 3.2 6.4-7" stroke="#FBF8F1" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+<button type="button" aria-pressed="{{on3}}" onClick="{{pick3}}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; padding: 10px 18px; border: none; border-top: 1px solid #E6DFD0; background: {{bg3}}; font-family: -apple-system, 'SF Pro Text', Inter, sans-serif; text-align: left; cursor: pointer; color: #16261B"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 17px; font-weight: 500; letter-spacing: -0.01em">Dépenser moins en courses</span></span><span style="display: flex; opacity: {{op3}}"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="flex: none"><circle cx="11" cy="11" r="11" fill="#2E5E3A"/><path d="M6.2 11.4l3.2 3.2 6.4-7" stroke="#FBF8F1" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+<button type="button" aria-pressed="{{on4}}" onClick="{{pick4}}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; padding: 10px 18px; border: none; border-top: 1px solid #E6DFD0; background: {{bg4}}; font-family: -apple-system, 'SF Pro Text', Inter, sans-serif; text-align: left; cursor: pointer; color: #16261B"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 17px; font-weight: 500; letter-spacing: -0.01em">Varier, sortir des frites</span></span><span style="display: flex; opacity: {{op4}}"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="flex: none"><circle cx="11" cy="11" r="11" fill="#2E5E3A"/><path d="M6.2 11.4l3.2 3.2 6.4-7" stroke="#FBF8F1" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
 </div>
-<a href="Gouts.dc.html" style="margin-top: auto; display: flex; align-items: center; justify-content: center; height: 58px; border-radius: 18px; background: #2E5E3A; color: #FFFFFF; font-size: 17px; font-weight: 700; text-decoration: none">Continuer</a>
+<a href="Gouts.dc.html" style="display: flex; align-items: center; justify-content: center; height: 56px; border-radius: 28px; background: #2E5E3A; color: #FBF8F1; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; text-decoration: none; box-shadow: 0 10px 24px rgba(46,94,58,0.24); margin-top: auto">Continuer</a>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
@@ -55,14 +54,19 @@ this.setState({ sel: sel });
 renderVals() {
 var v = {};
 var self = this;
+var chips = false;
 for (var i = 1; i <= 4; i++) {
 (function (k) {
 var on = self.cur().indexOf(k) >= 0;
 v['on' + k] = on ? 'true' : 'false';
-v['bg' + k] = on ? '#E3EBDD' : '#FFFFFF';
-v['bd' + k] = on ? '#2E5E3A' : '#FFFFFF';
-v['dot' + k] = on ? '#2E5E3A' : '#8A968C';
-v['fill' + k] = on ? '#2E5E3A' : '#FFFFFF';
+v['op' + k] = on ? '1' : '0';
+if (chips) {
+v['bg' + k] = on ? '#2E5E3A' : '#FBF8F1';
+v['fg' + k] = on ? '#FBF8F1' : '#16261B';
+v['bd' + k] = on ? '#2E5E3A' : '#E6DFD0';
+} else {
+v['bg' + k] = on ? '#EEF2E7' : '#FBF8F1';
+}
 v['pick' + k] = function () { self.toggle(k); };
 })(i);
 }
