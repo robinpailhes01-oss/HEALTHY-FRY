@@ -7,7 +7,7 @@
  "title": "Healthy Fry — tunnel de l'app (maquette)",
  "launch": {
   "view": "canvas",
-  "page": "directions"
+  "page": "nuit2"
  },
  "pages": [
   {
@@ -17,6 +17,10 @@
   {
    "id": "directions",
    "name": "3 directions"
+  },
+  {
+   "id": "nuit2",
+   "name": "A allégée + cadrans"
   }
  ],
  "boards": {
@@ -161,6 +165,33 @@
    "title": "C · Cadran — Offre",
    "is_interactive": true,
    "page": "directions"
+  },
+  "Nuit2Accueil.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "1 · Accueil",
+   "is_interactive": true,
+   "page": "nuit2"
+  },
+  "Nuit2Cuisson.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "2 · Cuisson (cadran)",
+   "is_interactive": true,
+   "page": "nuit2"
+  },
+  "Nuit2Offre.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "3 · Offre",
+   "is_interactive": true,
+   "page": "nuit2"
   }
  },
  "order": [
@@ -180,7 +211,10 @@
   "AfficheAccueil.dc.html",
   "AfficheOffre.dc.html",
   "CadranAccueil.dc.html",
-  "CadranOffre.dc.html"
+  "CadranOffre.dc.html",
+  "Nuit2Accueil.dc.html",
+  "Nuit2Cuisson.dc.html",
+  "Nuit2Offre.dc.html"
  ],
  "notes": {
   "t1": {
@@ -231,6 +265,23 @@
    "size": "l",
    "fill": "green",
    "page": "directions"
+  },
+  "n0": {
+   "x": 0,
+   "y": -300,
+   "text": "Nuit verte allégée : une chose par écran, le cadran en signature",
+   "kind": "title1",
+   "maxW": 1330,
+   "page": "nuit2"
+  },
+  "n1": {
+   "x": 1410,
+   "y": 0,
+   "w": 420,
+   "text": "Ce qui a été retiré par rapport à la A : la frise des 7 jours, les 3 blocs température / durée / panier, la ligne « Demain », l'assiette et la frise sur l'offre, un avantage sur quatre.\n\nCe qui vient des apps de cuisine : le cadran rond avec le temps au centre, les boutons −1 / +1 min, l'écran qui reste allumé.\n\nÀ essayer : sur l'écran Cuisson, le bouton lecture lance vraiment le compte à rebours.",
+   "size": "m",
+   "fill": "green",
+   "page": "nuit2"
   }
  },
  "designSystems": []

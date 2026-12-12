@@ -45,3 +45,24 @@ Recommandation : A pour l'app de tous les jours, en gardant le cadran de C pour 
 et le ton « affiche » de B pour les vidéos TikTok et les captures de l'App Store. Choix final : Robin.
 
 `outils/directions.py` régénère les six écrans des directions.
+
+## Direction retenue : A « Nuit verte » allégée, avec cadrans (12/12/2026)
+
+Retour de Robin sur les trois directions : « La A est bien mais trop d'info. Récupère les designs des apps de nourriture,
+les cadrans, etc. et fais à notre image ». Trois écrans dans `nuit-verte-allegee/`, page « A allégée + cadrans » du canvas.
+
+| Écran | Ce qu'il montre | Ce qui a été retiré |
+|---|---|---|
+| `Nuit2Accueil` | Le plat du soir, un arc de cadran autour de l'assiette, un seul bouton « Cuisiner ». | Frise des 7 jours, blocs température / durée / panier, ligne « Demain ». |
+| `Nuit2Cuisson` | Cadran rond, temps restant au centre, lecture / pause, −1 et +1 min. Le compte à rebours marche. | (nouvel écran) |
+| `Nuit2Offre` | Titre, demi-cadran des 3 jours d'essai, 3 avantages, 2 formules, un bouton. | Assiette, frise en 3 colonnes, numéros, 4e avantage, lien « Continuer en gratuit » (la croix le fait). |
+
+Codes repris des apps de cuisine (principes, pas la copie d'une app) : un cadran rond avec le temps au centre,
+une seule chose par écran, des réglages rapides « +1 min », l'écran qui reste allumé pendant la cuisson.
+Sources : guide Cooklang (https://platform.cooklang.org/help/android/using-the-app), fiche de Mela sur l'App Store,
+parcours de Crouton (https://lazyweb.com/canvas/flows/crouton/set-step-timer),
+article ScreensDesign (https://screensdesign.com/articles/recipe-cooking-mode-step-navigation-ux/),
+cadran « Thermal Dial Widget » sur 21st.dev (https://21st.dev/@abushaidislam7/components/thermal-dial-widget) pour la structure du cadran.
+
+`outils/nuit_verte_allegee.py` régénère ces trois écrans.
+
