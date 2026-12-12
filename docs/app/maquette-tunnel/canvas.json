@@ -6,9 +6,19 @@
  },
  "title": "Healthy Fry — tunnel de l'app (maquette)",
  "launch": {
-  "view": "canvas"
+  "view": "canvas",
+  "page": "directions"
  },
- "pages": [],
+ "pages": [
+  {
+   "id": "tunnel",
+   "name": "Tunnel complet (v2)"
+  },
+  {
+   "id": "directions",
+   "name": "3 directions"
+  }
+ ],
  "boards": {
   "Main.dc.html": {
    "x": 0,
@@ -97,6 +107,60 @@
    "h": 1700,
    "title": "11 · Recette et mode cuisson",
    "is_interactive": true
+  },
+  "NuitAccueil.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "A · Nuit verte — Accueil",
+   "is_interactive": true,
+   "page": "directions"
+  },
+  "NuitOffre.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "A · Nuit verte — Offre",
+   "is_interactive": true,
+   "page": "directions"
+  },
+  "AfficheAccueil.dc.html": {
+   "x": 1100,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "B · Affiche — Accueil",
+   "is_interactive": true,
+   "page": "directions"
+  },
+  "AfficheOffre.dc.html": {
+   "x": 1570,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "B · Affiche — Offre",
+   "is_interactive": true,
+   "page": "directions"
+  },
+  "CadranAccueil.dc.html": {
+   "x": 2200,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "C · Cadran — Accueil",
+   "is_interactive": true,
+   "page": "directions"
+  },
+  "CadranOffre.dc.html": {
+   "x": 2670,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "C · Cadran — Offre",
+   "is_interactive": true,
+   "page": "directions"
   }
  },
  "order": [
@@ -110,7 +174,13 @@
   "Semaine.dc.html",
   "Offre.dc.html",
   "Accueil.dc.html",
-  "Recette.dc.html"
+  "Recette.dc.html",
+  "NuitAccueil.dc.html",
+  "NuitOffre.dc.html",
+  "AfficheAccueil.dc.html",
+  "AfficheOffre.dc.html",
+  "CadranAccueil.dc.html",
+  "CadranOffre.dc.html"
  ],
  "notes": {
   "t1": {
@@ -126,6 +196,41 @@
    "text": "Sa semaine, l'offre, puis l'app",
    "kind": "title1",
    "maxW": 2270
+  },
+  "d0": {
+   "x": 0,
+   "y": -300,
+   "text": "Trois directions : même contenu, trois personnalités",
+   "kind": "title1",
+   "maxW": 3060,
+   "page": "directions"
+  },
+  "dA": {
+   "x": 0,
+   "y": 930,
+   "w": 860,
+   "text": "A · Nuit verte — le soir, à table. Fond vert nuit, grand titre en italique, l'assiette qui sort de l'écran. Calme et haut de gamme. Le risque : moins « énergie TikTok ».",
+   "size": "l",
+   "fill": "green",
+   "page": "directions"
+  },
+  "dB": {
+   "x": 1100,
+   "y": 930,
+   "w": 860,
+   "text": "B · Affiche — une affiche qu'on reconnaît en une seconde. Lettres géantes, blocs de couleur, pastilles collées. Le plus fort en capture d'écran et en vidéo. Le risque : plus bruyant au quotidien.",
+   "size": "l",
+   "fill": "green",
+   "page": "directions"
+  },
+  "dC": {
+   "x": 2200,
+   "y": 930,
+   "w": 860,
+   "text": "C · Cadran — l'app est un instrument de cuisine. Le cadran de l'airfryer devient la signature : température, durée, essai gratuit. Le plus « produit ». Le risque : plus technique, moins gourmand.",
+   "size": "l",
+   "fill": "green",
+   "page": "directions"
   }
  },
  "designSystems": []

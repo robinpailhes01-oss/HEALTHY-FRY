@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>B · Affiche — Offre</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#16261B}a:hover{color:#2E5E3A}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; box-sizing: border-box; background: #F4EFE4; font-family: 'Bricolage Grotesque', -apple-system, sans-serif; color: #16261B; -webkit-font-smoothing: antialiased; padding: 44px 20px 12px; display: flex; flex-direction: column">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<a href="AfficheAccueil.dc.html" aria-label="Fermer et continuer en gratuit" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-left: -10px"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 4.5l11 11M15.5 4.5l-11 11" stroke="#16261B" stroke-width="2" fill="none" stroke-linecap="round"/></svg></a>
+<a href="#restaurer" style="display: flex; align-items: center; height: 44px; font-family: Anton, 'Arial Narrow', sans-serif; font-size: 14px; letter-spacing: 0.08em; color: #16261B; text-decoration: none">RESTAURER</a>
+</div>
+<h1 style="margin: 0; font-family: Anton, 'Arial Narrow', sans-serif; font-weight: 400; font-size: 63px; line-height: 1.2; letter-spacing: -0.005em; text-transform: uppercase">7 dîners.<br>1 liste.<br><span style="color: #2E5E3A">Zéro stress.</span></h1>
+<div style="position: absolute; right: 12px; top: 92px; width: 100px; height: 100px; border-radius: 50px; background: #16261B; color: #F4EFE4; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(11deg)">
+<div style="font-family: Anton, 'Arial Narrow', sans-serif; font-size: 25px; line-height: 1; letter-spacing: 0.02em">3 JOURS</div>
+<div style="margin-top: 3px; font-family: Anton, 'Arial Narrow', sans-serif; font-size: 15px; letter-spacing: 0.1em">OFFERTS</div>
+</div>
+<div style="margin-top: 14px; display: flex; flex-direction: column">
+<div style="display: flex; align-items: center; gap: 12px; min-height: 29px; font-size: 15px; font-weight: 600; letter-spacing: -0.005em"><span style="flex: none; width: 10px; height: 10px; background: #2E5E3A"></span>Un nouveau menu chaque semaine</div>
+<div style="display: flex; align-items: center; gap: 12px; min-height: 29px; font-size: 15px; font-weight: 600; letter-spacing: -0.005em"><span style="flex: none; width: 10px; height: 10px; background: #2E5E3A"></span>« Changer ce plat » autant que tu veux</div>
+<div style="display: flex; align-items: center; gap: 12px; min-height: 29px; font-size: 15px; font-weight: 600; letter-spacing: -0.005em"><span style="flex: none; width: 10px; height: 10px; background: #2E5E3A"></span>Une seule liste de courses, déjà regroupée</div>
+<div style="display: flex; align-items: center; gap: 12px; min-height: 29px; font-size: 15px; font-weight: 600; letter-spacing: -0.005em"><span style="flex: none; width: 10px; height: 10px; background: #2E5E3A"></span>Tes recettes TikTok et Insta, depuis un lien</div>
+</div>
+<div style="margin-top: 14px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 2px solid #16261B; border-radius: 14px; overflow: hidden">
+<div style="padding: 9px 10px; background: #2E5E3A; color: #F4EFE4"><div style="font-family: Anton, 'Arial Narrow', sans-serif; font-size: 14px; letter-spacing: 0.05em">AUJOURD'HUI</div><div style="font-size: 12px; font-weight: 600; line-height: 1.25">Tout est ouvert,&nbsp;0&nbsp;€</div></div>
+<div style="padding: 9px 10px; border-left: 2px solid #16261B"><div style="font-family: Anton, 'Arial Narrow', sans-serif; font-size: 14px; letter-spacing: 0.05em">DANS 2 JOURS</div><div style="font-size: 12px; font-weight: 600; line-height: 1.25">On te prévient</div></div>
+<div style="padding: 9px 10px; border-left: 2px solid #16261B"><div style="font-family: Anton, 'Arial Narrow', sans-serif; font-size: 14px; letter-spacing: 0.05em">DANS 3 JOURS</div><div style="font-size: 12px; font-weight: 600; line-height: 1.25">Début de l'abonnement</div></div>
+</div>
+<div style="margin-top: 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<button type="button" aria-pressed="{{onYear}}" onClick="{{pickYear}}" style="position: relative; display: flex; flex-direction: column; align-items: flex-start; padding: 12px 14px 12px; border-radius: 14px; border: 2px solid {{y.bd}}; background: {{y.bg}}; color: {{y.fg}}; font-family: 'Bricolage Grotesque', -apple-system, sans-serif; text-align: left; cursor: pointer">
+<span style="display: flex; align-items: center; gap: 8px"><span style="font-family: Anton, 'Arial Narrow', sans-serif; font-size: 15px; letter-spacing: 0.08em">ANNUEL</span><span style="padding: 1px 7px; border-radius: 6px; background: {{y.bbg}}; color: {{y.bfg}}; font-family: Anton, 'Arial Narrow', sans-serif; font-size: 13px; letter-spacing: 0.04em">−68 %</span></span>
+<span style="margin-top: 2px; font-family: Anton, 'Arial Narrow', sans-serif; font-size: 44px; line-height: 1.12">29,99 €</span>
+<span style="font-size: 12px; font-weight: 600; line-height: 1.3; color: {{y.sub}}">par an<br>soit 2,50&nbsp;€ par mois</span>
+</button>
+<button type="button" aria-pressed="{{onMonth}}" onClick="{{pickMonth}}" style="display: flex; flex-direction: column; align-items: flex-start; padding: 12px 14px 12px; border-radius: 14px; border: 2px solid {{m.bd}}; background: {{m.bg}}; color: {{m.fg}}; font-family: 'Bricolage Grotesque', -apple-system, sans-serif; text-align: left; cursor: pointer">
+<span style="font-family: Anton, 'Arial Narrow', sans-serif; font-size: 15px; letter-spacing: 0.08em; line-height: 22px">MENSUEL</span>
+<span style="margin-top: 2px; font-family: Anton, 'Arial Narrow', sans-serif; font-size: 44px; line-height: 1.12">7,99 €</span>
+<span style="font-size: 12px; font-weight: 600; line-height: 1.3; color: {{m.sub}}">par mois<br>sans engagement</span>
+</button>
+</div>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 6px; align-items: center">
+<a href="AfficheAccueil.dc.html" style="display: flex; align-items: center; justify-content: center; width: 100%; height: 58px; border-radius: 14px; background: #16261B; color: #F4EFE4; font-family: Anton, 'Arial Narrow', sans-serif; font-size: 20px; letter-spacing: 0.05em; text-decoration: none">COMMENCER MES 3 JOURS GRATUITS</a>
+<div style="font-size: 12px; line-height: 1.4; text-align: center; color: #3F4D43">{{legal}}</div>
+<div style="display: flex; gap: 20px">
+<a href="#conditions" style="display: flex; align-items: center; height: 32px; font-size: 12px; color: #3F4D43">Conditions</a>
+<a href="#confidentialite" style="display: flex; align-items: center; height: 32px; font-size: 12px; color: #3F4D43">Confidentialité</a>
+<a href="AfficheAccueil.dc.html" style="display: flex; align-items: center; height: 32px; font-size: 12px; color: #3F4D43">Continuer en gratuit</a>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+var self = this;
+var year = ((this.state && this.state.plan) || 'year') === 'year';
+var on = { bg: '#2E5E3A', fg: '#F4EFE4', bd: '#2E5E3A', sub: '#DCE6D4', bbg: '#F4EFE4', bfg: '#16261B' };
+var off = { bg: 'transparent', fg: '#16261B', bd: '#16261B', sub: '#3F4D43', bbg: '#16261B', bfg: '#F4EFE4' };
+return {
+onYear: year ? 'true' : 'false',
+onMonth: year ? 'false' : 'true',
+y: year ? on : off,
+m: year ? off : on,
+pickYear: function () { self.setState({ plan: 'year' }); },
+pickMonth: function () { self.setState({ plan: 'month' }); },
+legal: year
+? '3 jours gratuits, puis 29,99 € par an. Tu annules quand tu veux dans les réglages de ton iPhone.'
+: '3 jours gratuits, puis 7,99 € par mois. Tu annules quand tu veux dans les réglages de ton iPhone.'
+};
+}
+}
+</script>
+</body>
+</html>
