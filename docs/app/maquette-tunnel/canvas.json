@@ -1,0 +1,132 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-12T14:29:45Z"
+ },
+ "title": "Healthy Fry — tunnel de l'app (maquette)",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "1 · La promesse",
+   "is_interactive": true
+  },
+  "Foyer.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "2 · Pour combien",
+   "is_interactive": true
+  },
+  "Airfryer.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "3 · Quel airfryer",
+   "is_interactive": true
+  },
+  "Objectif.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "4 · Objectif",
+   "is_interactive": true
+  },
+  "Gouts.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "5 · Ce que tu ne manges pas",
+   "is_interactive": true
+  },
+  "Source.dc.html": {
+   "x": 2350,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "6 · D'où tu viens",
+   "is_interactive": true
+  },
+  "Preparation.dc.html": {
+   "x": 0,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "7 · On prépare ta semaine",
+   "is_interactive": true
+  },
+  "Semaine.dc.html": {
+   "x": 470,
+   "y": 1264,
+   "w": 390,
+   "h": 1800,
+   "title": "8 · Sa semaine",
+   "is_interactive": true
+  },
+  "Offre.dc.html": {
+   "x": 940,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "9 · L'offre",
+   "is_interactive": true
+  },
+  "Accueil.dc.html": {
+   "x": 1410,
+   "y": 1264,
+   "w": 390,
+   "h": 1120,
+   "title": "10 · S'il ferme : version gratuite",
+   "is_interactive": true
+  },
+  "Recette.dc.html": {
+   "x": 1880,
+   "y": 1264,
+   "w": 390,
+   "h": 1480,
+   "title": "11 · Recette et mode cuisson",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Foyer.dc.html",
+  "Airfryer.dc.html",
+  "Objectif.dc.html",
+  "Gouts.dc.html",
+  "Source.dc.html",
+  "Preparation.dc.html",
+  "Semaine.dc.html",
+  "Offre.dc.html",
+  "Accueil.dc.html",
+  "Recette.dc.html"
+ ],
+ "notes": {
+  "t1": {
+   "x": 0,
+   "y": -300,
+   "text": "Questionnaire d'accueil",
+   "kind": "title1",
+   "maxW": 2740
+  },
+  "t2": {
+   "x": 0,
+   "y": 964,
+   "text": "Sa semaine, l'offre, puis l'app",
+   "kind": "title1",
+   "maxW": 2270
+  }
+ },
+ "designSystems": []
+}

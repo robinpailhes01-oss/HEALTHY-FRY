@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>D'où tu viens</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2E5E3A}a:hover{color:#1F3A27}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 20px 24px 28px; background: #F4EFE4; font-family: Poppins, sans-serif; color: #1F3A27; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; align-items: center; gap: 12px">
+<a href="Gouts.dc.html" aria-label="Retour" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-left: -12px"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="#2E5E3A" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<div style="flex: 1; height: 8px; border-radius: 4px; background: #DDD5C3"><div style="width: 100%; height: 8px; border-radius: 4px; background: #2E5E3A"></div></div>
+<div style="font-size: 13px; font-weight: 600; color: #4A5B4E">5 sur 5</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="4" width="28" height="32" rx="9" fill="#2E5E3A"/><rect x="11" y="17" width="18" height="13" rx="4" fill="#F4EFE4"/><circle cx="16" cy="11" r="1.8" fill="#F4EFE4"/><circle cx="24" cy="11" r="1.8" fill="#F4EFE4"/><path d="M16 22.5c1.2 2 6.8 2 8 0" stroke="#2E5E3A" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+<h1 style="margin: 0; font-size: 27px; line-height: 1.18; font-weight: 800; color: #2E5E3A">Comment tu nous as connus ?</h1>
+<p style="margin: 0; font-size: 14px; line-height: 1.45; color: #4A5B4E">Ça nous aide à savoir où te retrouver.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<button type="button" aria-pressed="{{on1}}" onClick="{{pick1}}" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 58px; padding: 8px 16px; border-radius: 16px; border: 2px solid {{bd1}}; background: {{bg1}}; font-family: Poppins, sans-serif; text-align: left; cursor: pointer; color: #1F3A27"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 600">TikTok</span></span><span aria-hidden="true" style="flex: none; width: 22px; height: 22px; border-radius: 11px; box-sizing: border-box; border: 2px solid {{dot1}}; background: {{fill1}}"></span></button>
+<button type="button" aria-pressed="{{on2}}" onClick="{{pick2}}" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 58px; padding: 8px 16px; border-radius: 16px; border: 2px solid {{bd2}}; background: {{bg2}}; font-family: Poppins, sans-serif; text-align: left; cursor: pointer; color: #1F3A27"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 600">Instagram</span></span><span aria-hidden="true" style="flex: none; width: 22px; height: 22px; border-radius: 11px; box-sizing: border-box; border: 2px solid {{dot2}}; background: {{fill2}}"></span></button>
+<button type="button" aria-pressed="{{on3}}" onClick="{{pick3}}" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 58px; padding: 8px 16px; border-radius: 16px; border: 2px solid {{bd3}}; background: {{bg3}}; font-family: Poppins, sans-serif; text-align: left; cursor: pointer; color: #1F3A27"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 600">Un proche m'en a parlé</span></span><span aria-hidden="true" style="flex: none; width: 22px; height: 22px; border-radius: 11px; box-sizing: border-box; border: 2px solid {{dot3}}; background: {{fill3}}"></span></button>
+<button type="button" aria-pressed="{{on4}}" onClick="{{pick4}}" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 58px; padding: 8px 16px; border-radius: 16px; border: 2px solid {{bd4}}; background: {{bg4}}; font-family: Poppins, sans-serif; text-align: left; cursor: pointer; color: #1F3A27"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 600">En cherchant sur l'App Store</span></span><span aria-hidden="true" style="flex: none; width: 22px; height: 22px; border-radius: 11px; box-sizing: border-box; border: 2px solid {{dot4}}; background: {{fill4}}"></span></button>
+<button type="button" aria-pressed="{{on5}}" onClick="{{pick5}}" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 58px; padding: 8px 16px; border-radius: 16px; border: 2px solid {{bd5}}; background: {{bg5}}; font-family: Poppins, sans-serif; text-align: left; cursor: pointer; color: #1F3A27"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 600">Autre</span></span><span aria-hidden="true" style="flex: none; width: 22px; height: 22px; border-radius: 11px; box-sizing: border-box; border: 2px solid {{dot5}}; background: {{fill5}}"></span></button>
+</div>
+<a href="Preparation.dc.html" style="margin-top: auto; display: flex; align-items: center; justify-content: center; height: 58px; border-radius: 18px; background: #2E5E3A; color: #FFFFFF; font-size: 17px; font-weight: 700; text-decoration: none">Continuer</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+cur() {
+return (this.state && this.state.sel) || [1];
+}
+toggle(i) {
+var multi = false;
+var last = 5;
+var sel = this.cur().slice();
+if (!multi) { sel = [i]; }
+else if (i === last) { sel = [last]; }
+else {
+sel = sel.filter(function (x) { return x !== last; });
+var at = sel.indexOf(i);
+if (at >= 0) { sel.splice(at, 1); } else { sel.push(i); }
+}
+this.setState({ sel: sel });
+}
+renderVals() {
+var v = {};
+var self = this;
+for (var i = 1; i <= 5; i++) {
+(function (k) {
+var on = self.cur().indexOf(k) >= 0;
+v['on' + k] = on ? 'true' : 'false';
+v['bg' + k] = on ? '#E3EBDD' : '#FFFFFF';
+v['bd' + k] = on ? '#2E5E3A' : '#FFFFFF';
+v['dot' + k] = on ? '#2E5E3A' : '#8A968C';
+v['fill' + k] = on ? '#2E5E3A' : '#FFFFFF';
+v['pick' + k] = function () { self.toggle(k); };
+})(i);
+}
+return v;
+}
+}
+</script>
+</body>
+</html>

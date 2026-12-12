@@ -9,16 +9,23 @@ _Mis à jour le 12/12/2026._
 | 1. Recherche des features qui rapportent | Fait → `docs/app/01-recherche-features.md` |
 | 2. Recherche Reddit / X / forums : tunnel, structure, parcours, design | Fait → `docs/app/02-recherche-communaute-tunnel.md` |
 | 3. Concept | Tranché le 12/12/2026 : un ensemble des familles gagnantes, ultra simple (`docs/decisions.md`) |
-| 4. Offre : gratuit ou bloqué, prix, durée de l'essai | En attente de Robin (recommandation au § 9 du document 02) |
-| 5. Installation des outils (Expo, Mobile App Design, puis RevenueCat) | En attente de Robin |
-| 6. Maquette du tunnel : écran d'offre d'abord, puis questionnaire, puis « ma semaine » | Pas commencé |
+| 4. Offre : gratuit ou bloqué, prix, durée de l'essai | Tranché le 12/12/2026 (`docs/decisions.md`) |
+| 5. Maquette cliquable du tunnel (11 écrans) | Fait, en attente des retours de Robin → https://claude.ai/artifact/KwMhUAYNLxBE5UTDiyf4Gd (copie dans `docs/app/maquette-tunnel/`) |
+| 6. Installation des outils (Expo, Mobile App Design, puis RevenueCat) | En attente de Robin |
 | 7. Construction de l'app | Pas commencé |
 
-Proposition de structure (document 02) : une promesse, trois écrans — Ma semaine / Recettes / Courses — et un mode cuisson
-réglé sur l'airfryer du client dans chaque recette.
+Choix faits dans la maquette, à confirmer par Robin :
+- Nom de la formule payante : « Healthy Fry+ » (provisoire).
+- L'essai de 3 jours s'applique aux deux formules.
+- Tailles d'airfryer proposées : moins de 4 L, 4 à 6 L, plus de 6 L, double tiroir.
+- Mascotte : un petit airfryer souriant.
+
+Travail de contenu révélé par la maquette (avant de construire) :
+- Environ la moitié des recettes salées les plus vues sont des bouchées d'apéro ou de fêtes : il manque des vrais dîners pour remplir des semaines.
+- Plusieurs recettes n'ont pas de quantités précises (« tortillas », « cuisses ou pilons ») : la liste de courses en a besoin.
+- Les temps « surgelé » et par taille d'airfryer n'existent pas encore : ils doivent être testés en cuisine, pas inventés.
 
 Questions ouvertes pour Robin :
-- Offre : recette + mode cuisson gratuits, semaine + courses + import payants (29,99 €/an, 7,99 €/mois, essai 3 jours) — OK ?
 - Le compte TikTok a-t-il repris les publications ? (point faible n°1 : sans audience active, pas de clients pour l'app)
 - Combien d'e-books vendus à ce jour, et à quel prix ?
 - Compte développeur Apple (99 $/an) : déjà ouvert ? Si oui, s'inscrire au programme petites entreprises (15 % au lieu de 30 %).
