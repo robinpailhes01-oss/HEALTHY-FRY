@@ -7,15 +7,21 @@ _Mis à jour le 12/12/2026._
 | Étape | État |
 |---|---|
 | 1. Recherche des features qui rapportent | Fait → `docs/app/01-recherche-features.md` |
-| 2. Choix du concept et de l'offre (prix, essai, gratuit ou non) | En attente de la décision de Robin |
-| 3. Installation des outils (plugins Expo et Mobile App Design) | En attente de Robin |
-| 4. Maquette du tunnel : questionnaire → offre → première semaine | Pas commencé |
-| 5. Construction de l'app | Pas commencé |
+| 2. Recherche Reddit / X / forums : tunnel, structure, parcours, design | Fait → `docs/app/02-recherche-communaute-tunnel.md` |
+| 3. Concept | Tranché le 12/12/2026 : un ensemble des familles gagnantes, ultra simple (`docs/decisions.md`) |
+| 4. Offre : gratuit ou bloqué, prix, durée de l'essai | En attente de Robin (recommandation au § 9 du document 02) |
+| 5. Installation des outils (Expo, Mobile App Design, puis RevenueCat) | En attente de Robin |
+| 6. Maquette du tunnel : écran d'offre d'abord, puis questionnaire, puis « ma semaine » | Pas commencé |
+| 7. Construction de l'app | Pas commencé |
+
+Proposition de structure (document 02) : une promesse, trois écrans — Ma semaine / Recettes / Courses — et un mode cuisson
+réglé sur l'airfryer du client dans chaque recette.
 
 Questions ouvertes pour Robin :
+- Offre : recette + mode cuisson gratuits, semaine + courses + import payants (29,99 €/an, 7,99 €/mois, essai 3 jours) — OK ?
+- Le compte TikTok a-t-il repris les publications ? (point faible n°1 : sans audience active, pas de clients pour l'app)
 - Combien d'e-books vendus à ce jour, et à quel prix ?
-- Le compte TikTok a-t-il repris les publications ?
-- Compte développeur Apple (99 $/an) : déjà ouvert ?
+- Compte développeur Apple (99 $/an) : déjà ouvert ? Si oui, s'inscrire au programme petites entreprises (15 % au lieu de 30 %).
 
 ## Contenu TikTok
 
