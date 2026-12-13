@@ -11,8 +11,8 @@ _Mis à jour le 13/12/2026._
 | 3. Concept | Tranché le 12/12/2026 : un ensemble des familles gagnantes, ultra simple (`docs/decisions.md`) |
 | 4. Offre : gratuit ou bloqué, prix, durée de l'essai | Tranché le 12/12/2026 (`docs/decisions.md`) |
 | 5. Maquette cliquable du tunnel | 13 écrans dans le style « Nuit verte » doré (13/12/2026) : page d'accueil animée, questionnaire de 6 questions avec la marque de l'airfryer, règle de progression, boutons à glisser, photos réalistes provisoires. Robin : « dans l'ensemble c'est vraiment cool ». → https://claude.ai/artifact/KwMhUAYNLxBE5UTDiyf4Gd#page-nuit3 (copie dans `docs/app/maquette-tunnel/nuit-verte-doree/`). Vérifié dans un navigateur local ; le glisser du bouton n'est pas encore vérifié dans le canvas en ligne. |
-| 6. Installation des outils (Expo, Mobile App Design, puis RevenueCat) | En attente de Robin |
-| 7. Construction de l'app | Pas commencé |
+| 6. Fiche App Store | Premier jet des textes fait le 13/12/2026 → `docs/app/04-fiche-app-store.md`. Rien n'est publié. |
+| 7. Construction de l'app | Go de Robin le 13/12/2026. Découpée en 5 sessions dans `QG-HEALTHY-FRY.md`. Les prompts des deux premières (banque de recettes, socle de l'app) sont prêts à coller. |
 
 Choix faits dans la maquette, à confirmer par Robin :
 - Nom de la formule payante : « Healthy Fry+ » (provisoire).
@@ -33,10 +33,14 @@ Travail de contenu révélé par la maquette (avant de construire) :
 
 Composants iOS à faire directement dans la vraie app (pas dans la maquette), par ordre d'intérêt : le minuteur sur l'écran verrouillé (Live Activity), la feuille qui monte du bas pour changer un plat, la barre d'onglets en verre du système, les vibrations, le widget « Ce soir ».
 
-Questions ouvertes pour Robin :
-- Le compte TikTok a-t-il repris les publications ? (point faible n°1 : sans audience active, pas de clients pour l'app)
+Ce qui attend Robin (détail dans `QG-HEALTHY-FRY.md`) :
+- Récupérer l'accès à son compte Apple (numéro de téléphone changé le 13/12/2026).
+- Donner une date de livraison visée et dire oui ou non aux 3 chiffres comme résultat attendu.
+- Import TikTok/Insta : dans la version 1 ou juste après.
+- Plafond de dépense pour la recherche de recettes sur Reddit et X.
+- Les marques d'airfryer que sa communauté cite.
+- Le compte TikTok (10 000 abonnés) a-t-il repris les publications ?
 - Combien d'e-books vendus à ce jour, et à quel prix ?
-- Compte développeur Apple : déjà ouvert ? Au nom de Robin ou de la société (la société demande un numéro D-U-N-S, gratuit, environ une semaine) ? Puis s'inscrire au programme petites entreprises (15 % au lieu de 30 %).
 
 ## Contenu TikTok
 
