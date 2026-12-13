@@ -42,27 +42,67 @@ Aucun paiement ne passe par Qonto ni par un lien de paiement. Qonto reçoit seul
 
 Une session = un chantier = une branche = une PR. Deux sessions ne touchent jamais les mêmes fichiers.
 
-| N° | Session | Chantier | Fichiers | Dépend de | État |
+| N° | Session | Chantier | Fichiers | Branche | État (13/12/2026, 10 h 15) |
 |---|---|---|---|---|---|
-| 1 | HF-RECETTES | Banque de recettes | `data/recettes/` | rien | Prompt prêt |
-| 2 | HF-APP-SOCLE | L'app sans paiement : tunnel, semaine, recette, cuisson | `app/` | rien (recettes actuelles pour commencer) | Prompt prêt |
-| 3 | HF-APP-ABONNEMENT | Abonnement, écran d'offre branché, produits chez Apple | `app/` | 2 + accès Apple + compte RevenueCat | À écrire |
-| 4 | HF-FICHE-STORE | Captures, icône, pages confidentialité et conditions | `docs/app/04-fiche-app-store.md`, `site/` | 2 | Premier jet des textes fait |
-| 5 | HF-SORTIE | Version TestFlight, envoi à Apple | `app/` | 3 + 4 | À écrire |
+| 1 | HF-RECETTES (« Banque de recettes Healthy Fry ») | Banque de recettes | `data/recettes/` | `claude/laughing-bardeen-cjiamw` | Premier rapport rendu à 9 h 38 : 51 nouveaux dîners pour 2 (13 poulet, 11 poisson, 11 végétarien, 8 porc, 8 bœuf), quantités et rayons, sources gardées (Marmiton 34, BBC Good Food 11, CuisineAZ 5, Skinnytaste 1), script de contrôle sans erreur, 56 pages sources relues. Vérifié par le QG : la branche ne touche que `data/recettes/`. Puis Robin a demandé dans cette session : Treg ouvert (plafond 1 $) et des recettes dont il n'a pas à vérifier les temps. **Deuxième passe en cours à 10 h 10** : tri de fiches testées et notées par beaucoup de cuisiniers (BBC Good Food, Skinnytaste, Well Plated). Pas de PR. |
+| 2 | HF-APP-SOCLE (« Healthy Fry app foundation ») | L'app sans paiement | `app/` | `claude/intelligent-ptolemy-4djozy` | **Rapport rendu à 10 h 08.** Tout le parcours marche dans l'aperçu navigateur (16 étapes), 13 comparaisons maquette/app, 77 tests. **Pas vu sur un vrai iPhone.** Vérifié par le QG : 113 fichiers, tous dans `app/` ; les 77 tests et le contrôle des types repassent sur une copie ; aucun paiement, aucune clé ; captures très proches de la maquette. Détail dans `app/ETAT.md` sur sa branche. Pas de PR. |
+| 3 | HF-APP-ABONNEMENT | Abonnement, offre branchée, produits chez Apple | `app/` | à créer | Attend 2 + accès Apple + compte RevenueCat |
+| 4 | HF-FICHE-STORE (« Fiche App Store Healthy Fry ») | Textes de la fiche, puis captures, icône, pages légales | `docs/app/04-fiche-app-store.md` | `claude/intelligent-archimedes-w88kn7` | Relecture rendue : prix retirés de la description, mot-clé en double corrigé, Jow ajouté aux concurrents. 3 choix attendent Robin. |
+| 5 | HF-SORTIE | Version TestFlight, envoi à Apple | `app/` | à créer | Attend 3 + 4 |
+
+Attention, collision : la session 4 a aussi modifié `docs/etat.md` sur sa branche, comme le QG sur la sienne. À la fusion, c'est la version du QG qui fait foi ; les sessions ne touchent plus à `docs/etat.md`.
 
 Ordre : 1 et 2 en parallèle. Puis 3. Puis 4. Puis 5.
+
+### Rapport de la session 2 (socle), lu le 13/12 à 10 h 15
+
+Écarts avec la maquette, à valider par Robin (recommandation du QG : oui aux cinq) :
+
+| Écart | Avis du QG |
+|---|---|
+| Lien « J'ai déjà un compte » retiré | Oui : il n'y a pas de compte en version 1 |
+| Aucune réponse cochée d'avance | Oui : sinon « Comment tu nous as connus » ne nous apprend rien |
+| Barre d'onglets de l'iPhone | Oui : c'était la règle du chantier |
+| Changer un plat ouvre une feuille | Oui : idem |
+| Nouvel onglet « Recettes » | Oui : les 72 recettes existent, autant les montrer |
+
+Ce que l'écran promet et que les données ne tiennent pas encore (à régler avant la sortie) :
+
+| Écrit à l'écran | Réalité | Qui peut le régler |
+|---|---|---|
+| « Pour 2 personnes » | Pas de quantités dans les 13 dîners actuels | La banque de la session 1 (quantités pour 2) |
+| « Cuissons réglées pour ton Ninja », « temps calés sur ton panier » | Un seul temps par recette | Personne sans tests en cuisine : changer la phrase, ou tester |
+| « On choisit tes plats en fonction » (objectif) | L'objectif ne change rien | Session app, quand la banque a les familles |
+| Plats écartés (allergies) | Tri par mots-clés | Relecture humaine avant la sortie |
+
+Limites : 13 dîners seulement (5 sans photo), le minuteur ne sonne pas si l'app est fermée, icône provisoire.
+
+### Suite prévue
+
+1. La session 1 finit sa deuxième passe et rend son rapport.
+2. Le QG vérifie, puis la session 2 branche la banque (`data/recettes/banque_diners.json`, en lecture seule).
+3. Robin teste sur son iPhone avec Expo Go.
+4. Session 3 (abonnement) quand l'accès Apple est revenu.
+
 
 ## 4. Ce qui attend Robin
 
 | Quoi | Pourquoi ça bloque |
 |---|---|
-| Récupérer l'accès au compte Apple (numéro de téléphone changé) | Sans lui : ni contrat de vente, ni abonnements, ni publication. Ne bloque pas les sessions 1 et 2. |
+| Récupérer l'accès au compte Apple développeur. Vérifié le 13/12 dans la boîte Gmail de Robin : compte individuel (au nom de Robin), inscrit le 08/03/2026, rattaché à son adresse Gmail personnelle ; ce n'est pas le compte Apple de son Mac. Son numéro de confiance est un ancien numéro. Demande de récupération envoyée à Apple par Robin le 13/12 : attente. | Sans lui : ni contrat de vente, ni abonnements, ni publication. Ne bloque pas les sessions 1 et 2. |
 | Date de livraison visée | La fiche projet n'est pas complète sans elle |
 | Oui ou non aux 3 chiffres comme résultat attendu | Idem |
 | Import TikTok/Insta : version 1, ou juste après ? | Recommandation : juste après. C'est la partie la plus longue et elle n'a pas d'écran dans la maquette. |
-| Plafond de dépense pour chercher des recettes sur Reddit et X (outil payant Treg) | La recherche gratuite sur le web démarre sans attendre |
+| ~~Plafond Treg~~ | Tranché le 13/12 dans la session 1 : 1 $ pour le chantier recettes |
 | Liste des marques d'airfryer que sa communauté cite | La liste actuelle est provisoire |
 | Contrat de vente Apple, banque et fiscalité | Seul Robin peut le signer |
+| Nom de l'app : « Airfryer » en un mot (marque de Philips au moins aux États-Unis, d'après la session 4) ou « Air Fryer » en deux mots | Recommandation du QG : deux mots, « Healthy Fry: Recette Air Fryer ». Changer de nom après la sortie coûte plus cher que de le choisir prudemment maintenant. |
+| Conditions d'utilisation : les siennes ou celles d'Apple par défaut | À vérifier dans le compte Apple une fois récupéré |
+| Tester le socle sur son iPhone (app gratuite Expo Go) | Rien n'a encore été vu sur un vrai téléphone : vibrations, onglets, feuille du bas, polices |
+| ~~Oui ou non aux 5 écarts du socle~~ | Tranché le 13/12 : oui aux cinq, transmis à la session 2 |
+| Les deux phrases « réglé pour ton Ninja » et « temps calés sur ton panier » : Robin dit oui au changement, « mais les modes si ». Sens de « les modes » à préciser. | Un temps prouvé par plusieurs sources reste un temps moyen, pas un temps par machine. Recommandation du QG : les remplacer tant qu'aucun test par marque n'existe |
+| Ouvrir un compte Expo | Nécessaire le jour où on veut une version installable (TestFlight) |
+| Choisir l'identifiant de l'app chez Apple | Demandé par la session 2 ; ne se change plus après la sortie |
 
 ## 5. Prompts de démarrage
 
