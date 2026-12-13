@@ -66,9 +66,15 @@ Ordre : 1 et 2 en parallèle. Puis 3. Puis 4. Puis 5.
 
 ## 5. Prompts de démarrage
 
+Les mêmes textes sont en fichiers séparés dans `docs/app/sessions/`.
+
 ### → À coller dans une nouvelle session « HF-RECETTES »
 
 ```
+Avant tout : le travail déjà fait n'est pas sur la branche par défaut du dépôt. Récupère-le dans ta branche de travail :
+git fetch origin claude/dazzling-galileo-d0xd7g && git merge --no-edit origin/claude/dazzling-galileo-d0xd7g
+Tu y trouveras docs/ (décisions, état, maquette) et QG-HEALTHY-FRY.md. Si la fusion échoue, arrête-toi et dis-le.
+
 Chantier : la banque de recettes de l'app Healthy Fry. Lis d'abord docs/etat.md, docs/decisions.md,
 QG-HEALTHY-FRY.md et data/recettes/RECETTES.md.
 
@@ -98,6 +104,10 @@ Récap attendu : ce qui est fait, combien de recettes, d'où elles viennent, ce 
 ### → À coller dans une nouvelle session « HF-APP-SOCLE »
 
 ```
+Avant tout : le travail déjà fait n'est pas sur la branche par défaut du dépôt. Récupère-le dans ta branche de travail :
+git fetch origin claude/dazzling-galileo-d0xd7g && git merge --no-edit origin/claude/dazzling-galileo-d0xd7g
+Tu y trouveras docs/ (décisions, état, maquette) et QG-HEALTHY-FRY.md. Si la fusion échoue, arrête-toi et dis-le.
+
 Chantier : le socle de l'app iPhone Healthy Fry, avec Expo. Lis d'abord docs/etat.md, docs/decisions.md,
 QG-HEALTHY-FRY.md et docs/app/maquette-tunnel/README.md.
 
