@@ -5,7 +5,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useSyncExternalStore } from 'react';
 
 import { creerMinuteur, type Minuteur } from '@/logique/minuteur';
-import { cocher, REPONSES_VIDES, type Question, type Reponses } from '@/logique/questionnaire';
+import { cocher, reponsesConnues, REPONSES_VIDES, type Question, type Reponses } from '@/logique/questionnaire';
 import { LES_DINERS } from '@/logique/recettes';
 import { creerSemaine, estFinie, remplacer, type Semaine } from '@/logique/semaine';
 
@@ -75,7 +75,7 @@ export async function relire(): Promise<void> {
   publier(
     {
       ...DEPART,
-      reponses: { ...REPONSES_VIDES, ...(garde.reponses ?? {}) },
+      reponses: reponsesConnues(garde.reponses),
       semaine: garde.semaine && Array.isArray(garde.semaine.plats) ? garde.semaine : null,
       tunnelFini: garde.tunnelFini === true,
       pret: true,

@@ -1,4 +1,4 @@
-# État du socle de l'app — 13 décembre 2026 (mis à jour après la décision sur les modes)
+# État du socle de l'app — 13 décembre 2026 (mis à jour : mode par marque, questionnaire à 5 questions)
 
 Session HF-APP-SOCLE. Ce fichier ne parle que du dossier `app/`. L'état du projet entier reste dans `docs/etat.md`.
 
@@ -6,16 +6,16 @@ Session HF-APP-SOCLE. Ce fichier ne parle que du dossier `app/`. L'état du proj
 
 | Critère | Résultat |
 |---|---|
-| L'app se lance, on va de l'accueil à la fin d'une cuisson sans erreur | Oui, dans l'aperçu navigateur : `npm run parcours`, 16 étapes, aucune erreur. **Pas encore vu sur un vrai iPhone.** |
-| Des captures de chaque écran sont comparées à la maquette | Oui : 13 images dans `captures/comparaison/`, plus 6 écrans annexes dans `captures/app/`. |
-| Les tests automatiques passent | Oui : 91 tests (`npm test`). Types, style et `expo-doctor` passent aussi. |
+| L'app se lance, on va de l'accueil à la fin d'une cuisson sans erreur | Oui, dans l'aperçu navigateur : `npm run parcours`, 15 étapes, aucune erreur. **Pas encore vu sur un vrai iPhone.** |
+| Des captures de chaque écran sont comparées à la maquette | Oui : 12 images dans `captures/comparaison/`, plus 6 écrans annexes dans `captures/app/`. |
+| Les tests automatiques passent | Oui : 94 tests (`npm test`). Types, style et `expo-doctor` passent aussi. |
 
 ## Ce qui marche
 
 | Écran | Ce qu'il fait |
 |---|---|
 | Accueil | Cadran qui se dessine, 3 plats qui se succèdent, bouton à glisser (un simple appui marche aussi). |
-| 6 questions | Une réponse est demandée avant de continuer. Retour possible. Réponses gardées. |
+| 5 questions | Foyer, marque de l'airfryer, objectif, ce qu'on ne mange pas, comment tu nous as connus. Une réponse est demandée avant de continuer. Retour possible. Réponses gardées. |
 | Préparation | Reprend les réponses, compose la semaine. |
 | Semaine | 7 dîners à partir d'aujourd'hui, sans les plats écartés, et la liste de courses par rayon. |
 | Changer un plat | Feuille qui monte du bas, avec les plats possibles. La liste de courses suit. |
@@ -35,6 +35,7 @@ Session HF-APP-SOCLE. Ce fichier ne parle que du dossier `app/`. L'état du proj
 | Barre d'onglets de l'iPhone au lieu de la barre flottante | Règle du chantier : composants du système quand ils existent. La barre flottante ne sert que dans l'aperçu navigateur. |
 | Changer un plat ouvre une feuille | Règle du chantier. La maquette échangeait le plat d'un coup. |
 | Ingrédients, étapes et courses viennent des vraies fiches | Les textes de la maquette étaient des exemples. Portions « — » quand la fiche ne le dit pas. Pas de quantités dans les courses. |
+| 5 questions au lieu de 6 : la question « taille du panier » est retirée | Décision transmise par le QG le 13/12/2026 : elle ne servait plus depuis qu'aucun temps ne change selon le panier. L'accueil dit « 5 questions », la règle et le compteur vont jusqu'à 5. Une ancienne réponse « panier » déjà gardée sur un téléphone est simplement ignorée. |
 | Mention « Version de test : ce bouton ne lance aucun paiement » | Pour que personne ne croie s'abonner. |
 | Offre : la ligne « Tes recettes TikTok et Insta, depuis un lien » est retirée | Décision transmise par le QG le 13/12/2026 : l'import sort après la version 1, l'offre ne promet que ce que l'app fait. |
 | « Cuissons réglées pour ton Ninja » et « temps calés sur ton panier » sont remplacées | Décision transmise par le QG le 13/12/2026 : aucun temps n'existe par machine. Voir « Le mode par marque » plus bas. |
@@ -62,14 +63,16 @@ Tous ont été lus le 13/12/2026 dans un mode d'emploi ou une page du fabricant.
 | Silvercrest | Sur ton Silvercrest : mode Air Fry | Mode d'emploi officiel du 6,7 L SHFD 2150 B3 (hébergeur de notices de Lidl) | Modèles à pictogrammes (8 L verre, 9-en-1, 2,5 L gril) : réglage manuel. Anciens modèles : pas vérifiés |
 | Une autre, Aucune idée | Mode cuisson à air chaud | Texte générique, aucune marque citée | |
 
-Marques « à compléter » : aucune. Trois points à trancher :
+Marques « à compléter » : aucune. Trois choix de cette session, validés par Robin d'après le QG (13/12/2026) :
 
 1. **Philips** : la source montre qu'il n'y a pas de mode à choisir (on règle la température et la durée). Plutôt que le
-   texte générique, l'app dit « pas de mode à choisir ». C'est un troisième cas, ajouté par cette session.
+   texte générique, l'app dit « pas de mode à choisir ».
 2. **Moulinex et Xiaomi** : ces marques n'ont pas de mode « air chaud » nommé. Le mode affiché, « Manuel », est celui où
    l'on règle soi-même température et temps.
 3. **Cosori** : « modèles récents = cas le plus courant » est un choix, pas un chiffre de ventes. Un client qui a un
-   ancien Cosori ne trouvera pas « Air Fry » sur sa machine.
+   ancien Cosori ne trouvera pas « Air Fry » sur sa machine. Accepté : le mode vaut pour le cas courant de la marque.
+
+Lecture confirmée : l'app dit au client quel mode choisir, le client ne le saisit pas lui-même.
 
 Les phrases qui ont remplacé les promesses :
 
@@ -80,10 +83,7 @@ Les phrases qui ont remplacé les promesses :
 | Marque inconnue, « Une autre », « Aucune idée » | Cuissons réglées pour ton airfryer | Le bon mode pour ton airfryer |
 | Marque sans mode (Philips) | | La bonne température, le bon temps |
 | Question « ton airfryer » | On règle les cuissons sur ta machine. | Pour te dire quel mode choisir sur ta machine. |
-| Question « taille du panier » | Un grand panier ne cuit pas comme un petit. On cale les temps sur le tien. | Pour mieux connaître ta machine. |
-| Réponse « Je ne sais pas » (panier) | On part sur un réglage moyen | Ce n’est pas grave |
-
-Les trois dernières lignes n'étaient pas dans la consigne : elles promettaient la même chose, je les ai alignées.
+| Question « taille du panier » | Un grand panier ne cuit pas comme un petit. On cale les temps sur le tien. | Question retirée |
 
 ## Ce que l'écran dit et que les données ne tiennent pas encore
 
@@ -93,7 +93,6 @@ Les trois dernières lignes n'étaient pas dans la consigne : elles promettaient
 |---|---|
 | « Pour 2 personnes » | Les quantités ne changent pas selon le foyer : les fiches n'ont pas de quantités par personne. |
 | Le mode affiché (« Sur ton Cosori : mode Air Fry ») | Il vaut pour le cas le plus courant de la marque, pas pour chaque modèle : l'app ne connaît pas le modèle. Certains modèles n'ont pas ce mode (voir le tableau). |
-| La question sur la taille du panier | La réponse est gardée mais ne sert plus à rien. À garder pour plus tard, ou à retirer. |
 | « On choisit tes plats en fonction » (objectif) | L'objectif est gardé, mais ne change pas encore le choix des plats. |
 | Plats écartés (allergies, régimes) | Tri automatique par mots-clés, large exprès. À faire relire par un humain. |
 
@@ -110,7 +109,7 @@ Les trois dernières lignes n'étaient pas dans la consigne : elles promettaient
 1. Tester sur son iPhone (app gratuite « Expo Go », puis `npm start` sur un ordinateur du même wifi).
 2. Un compte Expo et l'accès au compte Apple Developer, le jour où on veut une version installable (TestFlight).
 3. Choisir l'identifiant de l'app chez Apple.
-4. Dire oui ou non aux écarts ci-dessus (pas de réponse précochée, lien « compte » retiré, 3 onglets, liste des dîners provisoire).
+4. La liste des dîners reste provisoire, en attendant la banque de recettes. Les autres écarts sont validés (transmis par le QG le 13/12/2026).
 
 ## Chantiers suivants, hors de ce socle
 

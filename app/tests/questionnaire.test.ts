@@ -1,13 +1,16 @@
 import {
-  aRepondu, choix, cocher, lignesPreparation, NB_QUESTIONS, phraseSemaine, QUESTIONS, REPONSES_VIDES, type Reponses,
+  aRepondu, choix, cocher, lignesPreparation, NB_QUESTIONS, phraseSemaine, QUESTIONS, reponsesConnues, REPONSES_VIDES,
+  type Reponses,
 } from '@/logique/questionnaire';
 
 const q = (cle: string) => QUESTIONS.find((x) => x.cle === cle)!;
 
 describe('le questionnaire', () => {
-  it('a 6 questions, dans l’ordre de la maquette', () => {
-    expect(NB_QUESTIONS).toBe(6);
-    expect(QUESTIONS.map((x) => x.cle)).toEqual(['foyer', 'marque', 'panier', 'objectif', 'exclus', 'source']);
+  it('a 5 questions, dans l’ordre de la maquette, sans la taille du panier', () => {
+    expect(NB_QUESTIONS).toBe(5);
+    expect(QUESTIONS.map((x) => x.cle)).toEqual(['foyer', 'marque', 'objectif', 'exclus', 'source']);
+    expect(JSON.stringify(QUESTIONS)).not.toMatch(/panier/i);
+    expect(Object.keys(REPONSES_VIDES).sort()).toEqual(['exclus', 'foyer', 'marque', 'objectif', 'source']);
   });
 
   it('n’a aucune option en double', () => {
@@ -45,7 +48,7 @@ describe('le questionnaire', () => {
 });
 
 describe('les phrases qui reprennent les réponses', () => {
-  const r: Reponses = { ...REPONSES_VIDES, foyer: 'deux', marque: 'ninja', panier: 'grand', objectif: 'temps' };
+  const r: Reponses = { ...REPONSES_VIDES, foyer: 'deux', marque: 'ninja', objectif: 'temps' };
 
   it('reprend le foyer et l’objectif', () => {
     const lignes = lignesPreparation(r);
@@ -66,21 +69,23 @@ describe('les phrases qui reprennent les réponses', () => {
   });
 
   it('ne promet plus de temps réglé par machine ni par panier', () => {
-    const paniers = QUESTIONS.find((x) => x.cle === 'panier')!.options.map((o) => o.cle);
     const marques = QUESTIONS.find((x) => x.cle === 'marque')!.options.map((o) => o.cle);
-    // Les textes des questions : plus de « on règle », « on cale ».
-    const aides = QUESTIONS.flatMap((x) => [x.aide, ...x.options.map((o) => o.detail ?? '')]);
-    for (const texte of aides) expect(texte).not.toMatch(/r[èé]gl|cal[eé]s?\b/i);
-    // Les phrases qui reprennent les réponses : rien sur le panier, rien de « réglé ».
-    for (const marque of marques) {
-      for (const panier of paniers) {
-        const rep = { ...r, marque, panier };
-        for (const texte of [...lignesPreparation(rep), phraseSemaine(rep)]) {
-          expect(texte).not.toMatch(/r[èé]gl|cal[eé]s?\b|panier/i);
-        }
-      }
+    const ecrits = QUESTIONS.flatMap((x) => [x.titre, x.aide, ...x.options.flatMap((o) => [o.libelle, o.detail ?? ''])]);
+    for (const marque of marques) ecrits.push(...lignesPreparation({ ...r, marque }), phraseSemaine({ ...r, marque }));
+    for (const texte of ecrits) expect(texte).not.toMatch(/r[èé]gl|cal[eé]s?\b|panier/i);
+  });
+});
+
+describe('des réponses relues sur le téléphone', () => {
+  it('laisse de côté une ancienne réponse « panier » et garde le reste', () => {
+    const anciennes = { foyer: 'deux', marque: 'ninja', panier: 'grand', objectif: 'temps', exclus: ['porc'], source: 'tiktok' };
+    expect(reponsesConnues(anciennes)).toEqual({ foyer: 'deux', marque: 'ninja', objectif: 'temps', exclus: ['porc'], source: 'tiktok' });
+  });
+
+  it('repart de réponses vides quand ce qui est gardé est absent ou abîmé', () => {
+    for (const abime of [null, undefined, 'texte', 12, [], { foyer: 3, exclus: 'porc', marque: null }]) {
+      expect(reponsesConnues(abime)).toEqual(REPONSES_VIDES);
     }
-    // La taille du panier ne change aucune phrase.
-    expect(phraseSemaine({ ...r, panier: 'petit' })).toBe(phraseSemaine({ ...r, panier: 'double' }));
+    expect(reponsesConnues({ exclus: ['porc', 4, null, 'gluten'] }).exclus).toEqual(['porc', 'gluten']);
   });
 });

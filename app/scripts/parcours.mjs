@@ -80,7 +80,6 @@ try {
   const reponses = [
     ['02-foyer', '2 personnes'],
     ['03-marque', 'Ninja'],
-    ['04-panier', 'Panier moyen'],
     ['05-objectif', 'Gagner du temps le soir'],
     ['06-gouts', null],
     ['07-source', 'TikTok'],
@@ -91,8 +90,9 @@ try {
     assert.match(page.url(), /\/questions\/1$/);
   });
   for (const [i, [nom, choix]] of reponses.entries()) {
-    await etape(`Question ${i + 1} sur 6`, async () => {
-      await visible(texte(`${i + 1}`), `le compteur ${i + 1}/6`);
+    await etape(`Question ${i + 1} sur ${reponses.length}`, async () => {
+      await visible(texte(`${i + 1}`), `le compteur ${i + 1}/${reponses.length}`);
+      assert.equal(await page.getByText(/panier/i).filter({ visible: true }).count(), 0, 'plus de question sur le panier');
       const continuer = page.getByTestId('continuer').last();
       if (choix) {
         assert.equal(await continuer.getAttribute('aria-disabled'), 'true', 'Continuer doit attendre une réponse');

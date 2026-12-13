@@ -1,4 +1,5 @@
-// Les 6 questions du départ. Les listes viennent de la maquette validée par Robin.
+// Les 5 questions du départ. Les listes viennent de la maquette validée par Robin.
+// La question « taille du panier » a été retirée le 13/12/2026 : aucun temps ne change selon le panier.
 // La liste des marques est provisoire (voir docs/decisions.md du 13/12/2026).
 
 import { promesseMode } from './modes';
@@ -6,7 +7,7 @@ import { promesseMode } from './modes';
 export type Option = { cle: string; libelle: string; detail?: string };
 
 export type Question = {
-  cle: 'foyer' | 'marque' | 'panier' | 'objectif' | 'exclus' | 'source';
+  cle: 'foyer' | 'marque' | 'objectif' | 'exclus' | 'source';
   titre: string;
   aide: string;
   options: Option[];
@@ -43,19 +44,6 @@ export const QUESTIONS: Question[] = [
       { cle: 'silvercrest', libelle: 'Silvercrest', detail: 'Lidl' },
       { cle: 'autre', libelle: 'Une autre' },
       { cle: 'inconnue', libelle: 'Aucune idée' },
-    ],
-  },
-  {
-    cle: 'panier',
-    titre: 'Et la taille\ndu panier ?',
-    aide: 'Pour mieux connaître ta machine.',
-    forme: 'liste',
-    options: [
-      { cle: 'petit', libelle: 'Petit panier', detail: 'Moins de 4 litres' },
-      { cle: 'moyen', libelle: 'Panier moyen', detail: 'De 4 à 6 litres' },
-      { cle: 'grand', libelle: 'Grand panier', detail: 'Plus de 6 litres' },
-      { cle: 'double', libelle: 'Double tiroir', detail: 'Deux paniers côte à côte' },
-      { cle: 'inconnu', libelle: 'Je ne sais pas', detail: 'Ce n’est pas grave' },
     ],
   },
   {
@@ -108,7 +96,6 @@ export const NB_QUESTIONS = QUESTIONS.length;
 export type Reponses = {
   foyer: string | null;
   marque: string | null;
-  panier: string | null;
   objectif: string | null;
   /** Vide = « Je mange de tout ». */
   exclus: string[];
@@ -118,7 +105,6 @@ export type Reponses = {
 export const REPONSES_VIDES: Reponses = {
   foyer: null,
   marque: null,
-  panier: null,
   objectif: null,
   exclus: [],
   source: null,
@@ -137,6 +123,22 @@ export function cocher(q: Question, r: Reponses, cle: string): Reponses {
   if (cle === q.aucun) return { ...r, exclus: [] };
   const deja = r.exclus.includes(cle);
   return { ...r, exclus: deja ? r.exclus.filter((x) => x !== cle) : [...r.exclus, cle] };
+}
+
+/**
+ * Remet en forme des réponses relues sur le téléphone : on ne garde que les questions qui existent encore
+ * (une ancienne réponse « panier » est laissée de côté) et que des valeurs du bon type.
+ */
+export function reponsesConnues(garde: unknown): Reponses {
+  const g = (garde && typeof garde === 'object' ? garde : {}) as Record<string, unknown>;
+  const texte = (v: unknown) => (typeof v === 'string' ? v : null);
+  return {
+    foyer: texte(g.foyer),
+    marque: texte(g.marque),
+    objectif: texte(g.objectif),
+    exclus: Array.isArray(g.exclus) ? g.exclus.filter((x): x is string => typeof x === 'string') : [],
+    source: texte(g.source),
+  };
 }
 
 export function aRepondu(q: Question, r: Reponses): boolean {
@@ -173,7 +175,7 @@ export function lignesPreparation(r: Reponses): string[] {
 
 /**
  * La phrase sous le titre de la semaine.
- * Aucun temps n'est réglé par marque ni par panier : on ne promet que le mode, la température et le temps de la fiche.
+ * Aucun temps n'est réglé par marque : on ne promet que le mode, la température et le temps de la fiche.
  */
 export function phraseSemaine(r: Reponses): string {
   const mode = promesseMode(r.marque);

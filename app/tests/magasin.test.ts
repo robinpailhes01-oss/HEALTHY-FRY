@@ -61,6 +61,23 @@ describe('ce que le téléphone retient', () => {
     expect(await AsyncStorage.getAllKeys()).toEqual([CLE_STOCKAGE]);
   });
 
+  it('relit sans rien casser des réponses gardées avant le retrait de la question « panier »', async () => {
+    const ancien = {
+      reponses: { foyer: 'deux', marque: 'ninja', panier: 'grand', objectif: 'temps', exclus: ['porc'], source: 'tiktok' },
+      semaine: { debut: '2026-12-13', plats: Array(7).fill('mini-tacos-croustillants') },
+      tunnelFini: true,
+    };
+    await AsyncStorage.setItem(CLE_STOCKAGE, JSON.stringify(ancien));
+    await relire();
+    const e = lireEtat();
+    expect(e.tunnelFini).toBe(true);
+    expect(e.semaine).toEqual(ancien.semaine);
+    expect(e.reponses).toEqual({ foyer: 'deux', marque: 'ninja', objectif: 'temps', exclus: ['porc'], source: 'tiktok' });
+    // À la prochaine écriture, l'ancienne réponse n'est plus gardée.
+    repondre(q('foyer'), 'solo');
+    expect(JSON.stringify(await garde())).not.toContain('panier');
+  });
+
   it('repart de zéro si ce qui est gardé est abîmé', async () => {
     await AsyncStorage.setItem(CLE_STOCKAGE, '{pas du json');
     await relire();

@@ -1,6 +1,6 @@
 # Healthy Fry — l'app iPhone (socle)
 
-L'app fait tout le parcours de la maquette « nuit verte dorée » : accueil animé, 6 questions, préparation,
+L'app fait tout le parcours de la maquette « nuit verte dorée » : accueil animé, 5 questions, préparation,
 semaine, offre, « ce soir », recette, cuisson avec minuteur. **Sans paiement et sans compte.**
 Elle est faite avec Expo (l'outil qui fabrique une app iPhone à partir d'un seul code).
 
