@@ -25,7 +25,11 @@ button{-webkit-tap-highlight-color:transparent}
 .plate{animation:nvPlate 1s cubic-bezier(.2,.9,.25,1) both}
 .chev path{animation:nvChev 1.4s ease-in-out infinite}
 .chev path:nth-child(2){animation-delay:.18s}
-.chev path:nth-child(3){animation-delay:.36s}"""
+.chev path:nth-child(3){animation-delay:.36s}
+@keyframes nvNudge{0%,55%,100%{transform:none}28%{transform:translateX(10px)}}
+@keyframes nvShim{from{background-position:130% 0}to{background-position:-130% 0}}
+.knob{animation:nvNudge 2.8s cubic-bezier(.4,0,.2,1) 1.6s infinite}
+.shim{background:linear-gradient(100deg,#14281B 40%,#86A38C 50%,#14281B 60%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:nvShim 3.2s linear infinite}"""
 REDUCED = "@media (prefers-reduced-motion: reduce){*{animation:none !important}}"
 
 HEAD = """<!doctype html>
@@ -65,6 +69,9 @@ def tok(s):
 
 
 def page(name, title, h, body, js="renderVals() {\nreturn {};\n}", css=""):
+    if "data-slide" in body:
+        assert js.count("renderVals() {") == 1, name
+        js = js.strip().replace("renderVals() {", "nvVals() {") + "\n" + SLIDE_JS
     s = (HEAD.replace("@TITLE@", title).replace("@FONTS@", FONTS)
          .replace("@CSS@", BASE_CSS + ("\n" + css.strip() if css else "") + "\n" + REDUCED)
          .replace("@BODY@", body.strip()).replace("@JS@", js.strip()).replace("@H@", str(h)))
@@ -98,8 +105,76 @@ CTA_STYLE = "display: flex; align-items: center; height: 60px; box-sizing: borde
 
 def cta(label, href, extra="", delay=None, chev=True):
     d = (' class="up"', "animation-delay: %ss; " % delay) if delay is not None else ("", "")
-    return ('<a href="%s"%s style="%s%s; %s"><span style="flex: none; width: 46px; height: 46px; border-radius: 23px; background: @GOLD@; display: flex; align-items: center; justify-content: center">%s</span><span style="flex: 1; text-align: center">%s</span>%s</a>'
-            % (href, d[0], d[1], CTA_STYLE, extra, ARROW, label, CHEV if chev else '<span style="flex: none; width: 34px"></span>'))
+    if not chev:
+        return ('<a href="%s"%s style="%s%s; %s"><span style="flex: none; width: 46px; height: 46px; border-radius: 23px; background: @GOLD@; display: flex; align-items: center; justify-content: center">%s</span><span style="flex: 1; text-align: center">%s</span><span style="flex: none; width: 34px"></span></a>'
+                % (href, d[0], d[1], CTA_STYLE, extra, ARROW, label))
+    # Bouton à glisser : le rond doré se tire vers la droite ; un simple appui marche aussi.
+    return ('<a href="%s"%s data-slide draggable="false" onPointerDown="{{sDown}}" onPointerMove="{{sMove}}" onPointerUp="{{sUp}}" onPointerCancel="{{sUp}}" onClick="{{sClick}}" style="%sposition: relative; %s; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; %s">'
+            '<span data-fill style="position: absolute; left: 7px; top: 7px; width: 46px; height: 46px; border-radius: 23px; background: rgba(244,162,89,0.42); pointer-events: none"></span>'
+            '<span data-knob class="knob" style="position: relative; flex: none; width: 46px; height: 46px; border-radius: 23px; background: @GOLD@; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 14px rgba(244,162,89,0.5); pointer-events: none">%s</span>'
+            '<span data-label class="shim" style="flex: 1; text-align: center; pointer-events: none">%s</span>'
+            '<span data-chev style="flex: none; display: flex; pointer-events: none">%s</span></a>'
+            % (href, d[0], d[1], CTA_STYLE, extra, ARROW, label, CHEV))
+
+
+SLIDE_JS = """slideDown(e) {
+var el = e.currentTarget;
+var box = el.getBoundingClientRect();
+this.sl = { x: e.clientX, k: (box.width / el.offsetWidth) || 1, max: el.offsetWidth - 60, dx: 0, moved: false, on: true };
+this.slBlock = false;
+this.slDone = false;
+try { el.setPointerCapture(e.pointerId); } catch (err) {}
+}
+slideMove(e) {
+var s = this.sl;
+if (!s || !s.on) { return; }
+var dx = Math.max(0, Math.min(s.max, (e.clientX - s.x) / s.k));
+s.dx = dx;
+if (dx > 6) { s.moved = true; }
+this.slidePaint(e.currentTarget, dx, s.max, false);
+}
+slideUp(e) {
+var s = this.sl;
+if (!s || !s.on) { return; }
+s.on = false;
+var el = e.currentTarget;
+var self = this;
+var ok = s.dx >= s.max * 0.8;
+this.slBlock = s.moved && !ok;
+this.slidePaint(el, ok ? s.max : 0, s.max, true);
+if (ok) {
+setTimeout(function () { if (!self.slDone) { el.click(); } }, 260);
+setTimeout(function () { self.slidePaint(el, 0, s.max, true); }, 1400);
+}
+}
+slideClick(e) {
+if (this.slBlock) { this.slBlock = false; e.preventDefault(); e.stopPropagation(); return; }
+this.slDone = true;
+}
+slidePaint(el, dx, max, ease) {
+var k = el.querySelector('[data-knob]');
+var f = el.querySelector('[data-fill]');
+var l = el.querySelector('[data-label]');
+var c = el.querySelector('[data-chev]');
+if (!k || !f || !l || !c) { return; }
+var t = ease ? 'transform .28s cubic-bezier(.2,.8,.2,1), width .28s cubic-bezier(.2,.8,.2,1), opacity .28s ease' : 'none';
+var fade = String(Math.max(0, 1 - (dx / max) * 1.6));
+k.style.animation = dx > 0 ? 'none' : '';
+k.style.transition = t; f.style.transition = t; l.style.transition = t; c.style.transition = t;
+k.style.transform = 'translateX(' + dx + 'px)';
+f.style.width = (46 + dx) + 'px';
+l.style.opacity = fade;
+c.style.opacity = fade;
+}
+renderVals() {
+var v = this.nvVals();
+var self = this;
+v.sDown = function (e) { self.slideDown(e); };
+v.sMove = function (e) { self.slideMove(e); };
+v.sUp = function (e) { self.slideUp(e); };
+v.sClick = function (e) { self.slideClick(e); };
+return v;
+}"""
 
 
 ROOT = "position: relative; width: 390px; height: @H@px; overflow: hidden; box-sizing: border-box; font-family: @SANS@; color: #F4EFE4; -webkit-font-smoothing: antialiased"
@@ -149,7 +224,7 @@ def bienvenue():
 <h1 style="position: absolute; left: 24px; right: 24px; top: 486px; margin: 0; font-family: @SERIF@; font-style: italic; font-weight: 400; font-size: 37px; line-height: 1.02; letter-spacing: -0.025em"><span class="up" style="display: block; animation-delay: 1.45s">Ta semaine airfryer,</span><span class="up" style="display: block; animation-delay: 1.58s">décidée en</span><span class="up" style="display: block; animation-delay: 1.71s">deux minutes.</span></h1>
 <p class="up" style="position: absolute; left: 24px; right: 60px; top: 608px; margin: 0; font-size: 15px; line-height: 1.4; color: @MUTED@; animation-delay: 1.95s">Le menu, la liste de courses, la cuisson sans se rater.</p>
 @CTA@
-<div class="in" style="position: absolute; left: 0; right: 0; top: 742px; text-align: center; font-size: 13px; color: @MUTED@; animation-delay: 2.5s">5 questions · sans créer de compte</div>
+<div class="in" style="position: absolute; left: 0; right: 0; top: 742px; text-align: center; font-size: 13px; color: @MUTED@; animation-delay: 2.5s">6 questions · sans créer de compte</div>
 <a class="in" href="NvAccueil.dc.html" style="position: absolute; left: 95px; width: 200px; top: 766px; height: 44px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 500; animation-delay: 2.5s">J'ai déjà un compte</a>
 </div>
 """
@@ -216,8 +291,35 @@ return v;
 CHECK_INK = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" style="opacity: {{op%d}}"><path d="M3 7.5l2.6 2.6L11 4.4" stroke="#14281B" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
 
-def question(name, idx, title, sub, opts, prev, nxt, dflt, multi=False, chips=False):
-    bars = "".join('<span style="width: 30px; height: 5px; border-radius: 3px; background: %s"></span>' % (GOLD if i < idx else "rgba(244,239,228,0.18)") for i in range(5))
+NQ = 6
+
+
+def ruler(idx):
+    """Règle graduée : le cadran de l'app, déplié en ligne. Le doré avance d'une question à l'autre."""
+    x0, span, y = 4.0, 218.0, 28
+    xs = lambda i: x0 + span * i / NQ
+    t = []
+    for i in range(NQ * 5 + 1):
+        x = x0 + span * i / (NQ * 5)
+        major = i % 5 == 0
+        done = i <= idx * 5
+        t.append('<path d="M%.1f %dV21" stroke="%s" stroke-opacity="%s" stroke-width="%s" stroke-linecap="round"/>'
+                 % (x, 11 if major else 16, GOLD if (done and major) else "#F4EFE4", "1" if (done and major) else ("0.6" if major else "0.26"), "1.8" if major else "1.2"))
+    p0, p1 = 100.0 * (idx - 1) / NQ, 100.0 * idx / NQ
+    svg = ('<svg role="img" aria-label="Question %d sur %d" width="226" height="44" viewBox="0 0 226 44" style="flex: none; overflow: visible">%s'
+           '<path d="M%.1f %dH%.1f" stroke="#F4EFE4" stroke-opacity="0.16" stroke-width="3" stroke-linecap="round"/>'
+           '<path class="prog" d="M%.1f %dH%.1f" pathLength="100" stroke="%s" stroke-width="3" stroke-linecap="round" fill="none" style="stroke-dasharray: %.2f 100"/>'
+           '<g class="pknob" style="transform: translateX(%.1fpx)"><circle cx="0" cy="%d" r="10" fill="%s" fill-opacity="0.24"/><circle cx="0" cy="%d" r="5.5" fill="%s"/></g></svg>'
+           % (idx, NQ, "".join(t), x0, y, x0 + span, x0, y, x0 + span, GOLD, p1, xs(idx), y, GOLD, y, GOLD))
+    css = ("@keyframes nvProg{from{stroke-dasharray:%.2f 100}to{stroke-dasharray:%.2f 100}}\n"
+           "@keyframes nvKnob{from{transform:translateX(%.1fpx)}to{transform:translateX(%.1fpx)}}\n"
+           ".prog{animation:nvProg .9s cubic-bezier(.3,.7,.2,1) .25s both}\n"
+           ".pknob{animation:nvKnob .9s cubic-bezier(.3,.7,.2,1) .25s both}" % (p0, p1, xs(idx - 1), xs(idx)))
+    return svg, css
+
+
+def question(name, idx, title, sub, opts, prev, nxt, dflt, multi=False, chips=False, grid=False):
+    bars, css = ruler(idx)
     rows = []
     for i, o in enumerate(opts, 1):
         label, small = o if isinstance(o, tuple) else (o, None)
@@ -226,15 +328,16 @@ def question(name, idx, title, sub, opts, prev, nxt, dflt, multi=False, chips=Fa
             rows.append('<button type="button" class="up" aria-pressed="{{on%d}}" onClick="{{pick%d}}" style="animation-delay: %.2fs; height: 52px; padding: 0 22px; border-radius: 26px; border: 1.5px solid {{bd%d}}; background: {{bg%d}}; color: {{fg%d}}; font-family: @SANS@; font-size: 16px; font-weight: 500; cursor: pointer">%s</button>' % (i, i, delay, i, i, i, label))
         else:
             sm = '<span style="font-size: 13px; color: @MUTED@">%s</span>' % small if small else ""
-            rows.append('<button type="button" class="up" aria-pressed="{{on%d}}" onClick="{{pick%d}}" style="animation-delay: %.2fs; display: flex; align-items: center; justify-content: space-between; min-height: %dpx; padding: 0 18px 0 22px; border-radius: 24px; border: 1.5px solid {{bd%d}}; background: {{bg%d}}; color: #F4EFE4; font-family: @SANS@; text-align: left; cursor: pointer"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 17px; font-weight: 500">%s</span>%s</span><span style="flex: none; width: 26px; height: 26px; border-radius: 13px; box-sizing: border-box; border: 1.5px solid {{dbd%d}}; background: {{dot%d}}; display: flex; align-items: center; justify-content: center">%s</span></button>'
-                        % (i, i, delay, 66 if small else 62, i, i, label, sm, i, i, CHECK_INK % i))
-    wrap = "display: flex; flex-wrap: wrap; gap: 10px" if chips else "display: flex; flex-direction: column; gap: 10px"
+            geo = ("min-height: 66px; padding: 0 12px 0 16px; border-radius: 22px", "16px; font-weight: 600") if grid else ("min-height: %dpx; padding: 0 18px 0 22px; border-radius: 24px" % (66 if small else 62), "17px; font-weight: 500")
+            rows.append('<button type="button" class="up" aria-pressed="{{on%d}}" onClick="{{pick%d}}" style="animation-delay: %.2fs; display: flex; align-items: center; justify-content: space-between; gap: 6px; %s; border: 1.5px solid {{bd%d}}; background: {{bg%d}}; color: #F4EFE4; font-family: @SANS@; text-align: left; cursor: pointer"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: %s">%s</span>%s</span><span style="flex: none; width: 26px; height: 26px; border-radius: 13px; box-sizing: border-box; border: 1.5px solid {{dbd%d}}; background: {{dot%d}}; display: flex; align-items: center; justify-content: center">%s</span></button>'
+                        % (i, i, delay, geo[0], i, i, geo[1], label, sm, i, i, CHECK_INK % i))
+    wrap = "display: flex; flex-wrap: wrap; gap: 10px" if chips else ("display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px" if grid else "display: flex; flex-direction: column; gap: 10px")
     body = """
 <div style="@ROOT@; background: radial-gradient(80%% 34%% at 86%% 4%%, #24482F 0%%, #14281B 100%%); padding: 46px 24px 34px; display: flex; flex-direction: column">
 <div style="display: flex; align-items: center; justify-content: space-between">
 <a href="%s" aria-label="Retour" style="display: flex; align-items: center; width: 44px; height: 44px; margin-left: -4px">%s</a>
-<div role="img" aria-label="Question %d sur 5" style="display: flex; gap: 6px">%s</div>
-<div style="width: 44px; text-align: right; font-size: 13px; color: @MUTED@; font-variant-numeric: tabular-nums">%d/5</div>
+%s
+<div style="width: 40px; text-align: right; font-size: 13px; font-weight: 500; color: @MUTED@; font-variant-numeric: tabular-nums"><span style="color: #F4EFE4">%d</span>/%d</div>
 </div>
 <h1 class="up" style="margin: 26px 0 0; font-family: @SERIF@; font-style: italic; font-weight: 400; font-size: 39px; line-height: 1.02; letter-spacing: -0.025em">%s</h1>
 <p class="up" style="margin: 12px 0 0; font-size: 15px; line-height: 1.4; color: @MUTED@; animation-delay: .1s">%s</p>
@@ -243,10 +346,10 @@ def question(name, idx, title, sub, opts, prev, nxt, dflt, multi=False, chips=Fa
 </div>
 <div style="margin-top: auto">%s</div>
 </div>
-""" % (prev, BACK, idx, bars, idx, title, sub, wrap, "\n".join(rows), cta("Continuer", nxt, chev=False))
+""" % (prev, BACK, bars, idx, NQ, title, sub, wrap, "\n".join(rows), cta("Continuer", nxt, chev=False))
     body = body.replace("@ROOT@", ROOT).replace("@H@", "844")
     js = Q_JS % {"dflt": dflt, "multi": "true" if multi else "false", "n": len(opts), "chips": "true" if chips else "false"}
-    page(name, title.replace("<br>", " "), 844, body, js)
+    page(name, title.replace("<br>", " "), 844, body, js, css=css)
 
 
 # ================================================================ 7. Préparation
@@ -262,7 +365,7 @@ def preparation():
         d = "M%.1f %.1fA%d %d 0 0 1 %.1f %.1f" % (x0, y0, r, r, x1, y1)
         segs.append('<path d="%s" stroke="#F4EFE4" stroke-opacity="0.14" stroke-width="26" fill="none" stroke-linecap="round"/>' % d)
         segs.append('<path class="seg" d="%s" stroke="%s" stroke-width="26" fill="none" stroke-linecap="round" style="animation-delay: %.2fs"/>' % (d, GOLD, 0.5 + 0.42 * i))
-    lines = ["7 dîners pour 2 personnes", "Temps réglés pour un panier moyen", "Des plats rapides pour tes soirs", "Ta liste de courses, regroupée"]
+    lines = ["7 dîners pour 2 personnes", "Cuissons réglées pour ton Ninja", "Des plats rapides pour tes soirs", "Ta liste de courses, regroupée"]
     li = "\n".join('<div class="up" style="animation-delay: %.2fs; display: flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 500"><span style="flex: none; width: 24px; height: 24px; border-radius: 12px; background: @GOLD@; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7.5l2.6 2.6L11 4.4" stroke="#14281B" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>%s</div>' % (0.9 + 0.75 * i, t) for i, t in enumerate(lines))
     body = """
 <div style="@ROOT@; background: radial-gradient(70%% 34%% at 50%% 30%%, #2B5539 0%%, #14281B 100%%); padding: 96px 24px 34px; display: flex; flex-direction: column">
@@ -610,15 +713,19 @@ minus: function () { var c = now(); set(Math.max(0, c.left - 60), c.total, c.lef
 H_TALL = json.load(open(os.path.join(HERE, "tall5.json"))) if os.path.exists(os.path.join(HERE, "tall5.json")) else {}
 bienvenue()
 question("NvFoyer", 1, "Tu cuisines<br>pour combien ?", "Pour ajuster les quantités et ta liste de courses.",
-         ["Juste moi", "2 personnes", "3 à 4 personnes", "5 et plus"], "NvBienvenue.dc.html", "NvAirfryer.dc.html", 2)
-question("NvAirfryer", 2, "C'est quoi,<br>ton airfryer ?", "Chaque modèle cuit différemment. On règle les temps sur le tien.",
+         ["Juste moi", "2 personnes", "3 à 4 personnes", "5 et plus"], "NvBienvenue.dc.html", "NvMarque.dc.html", 2)
+# Liste de marques provisoire (à valider par Robin). Le nom en texte, jamais le logo.
+question("NvMarque", 2, "C'est quoi,<br>ton airfryer ?", "On règle les cuissons sur ta machine.",
+         ["Ninja", "Philips", "Moulinex", "Cosori", "Xiaomi", ("Silvercrest", "Lidl"), "Une autre", "Aucune idée"],
+         "NvFoyer.dc.html", "NvAirfryer.dc.html", 1, grid=True)
+question("NvAirfryer", 3, "Et la taille<br>du panier ?", "Un grand panier ne cuit pas comme un petit. On cale les temps sur le tien.",
          [("Petit panier", "Moins de 4 litres"), ("Panier moyen", "De 4 à 6 litres"), ("Grand panier", "Plus de 6 litres"), ("Double tiroir", "Deux paniers côte à côte"), ("Je ne sais pas", "On part sur un réglage moyen")],
-         "NvFoyer.dc.html", "NvObjectif.dc.html", 2)
-question("NvObjectif", 3, "Qu'est-ce qui t'aiderait le plus ?", "On choisit tes plats en fonction.",
+         "NvMarque.dc.html", "NvObjectif.dc.html", 2)
+question("NvObjectif", 4, "Qu'est-ce qui t'aiderait le plus ?", "On choisit tes plats en fonction.",
          ["Manger plus sain", "Gagner du temps le soir", "Dépenser moins en courses", "Varier, sortir des frites"], "NvAirfryer.dc.html", "NvGouts.dc.html", 2)
-question("NvGouts", 4, "Des choses que tu ne manges pas ?", "Plusieurs choix possibles. On les écarte de ta semaine.",
+question("NvGouts", 5, "Des choses que tu ne manges pas ?", "Plusieurs choix possibles. On les écarte de ta semaine.",
          ["Viande", "Porc", "Poisson", "Fruits de mer", "Lactose", "Gluten", "Fruits à coque", "Je mange de tout"], "NvObjectif.dc.html", "NvSource.dc.html", 8, multi=True, chips=True)
-question("NvSource", 5, "Comment tu nous as connus ?", "Ça nous aide à savoir où te retrouver.",
+question("NvSource", 6, "Comment tu nous as connus ?", "Ça nous aide à savoir où te retrouver.",
          ["TikTok", "Instagram", "Un proche m'en a parlé", "En cherchant sur l'App Store", "Autre"], "NvGouts.dc.html", "NvPreparation.dc.html", 1)
 preparation()
 semaine(H_TALL.get("NvSemaine", 1700))

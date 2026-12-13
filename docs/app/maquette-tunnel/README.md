@@ -78,13 +78,13 @@ Copie des écrans : `nuit-verte-doree/`. Outil qui les fabrique : `outils/nuit_v
 | N° | Écran | Fichier | Ce qu'il a de particulier |
 |---|---|---|---|
 | 1 | Bienvenue | `NvBienvenue` | Animé : le cadran se dessine, trois plats se succèdent, le titre puis le bouton arrivent |
-| 2 à 6 | Questionnaire | `NvFoyer`, `NvAirfryer`, `NvObjectif`, `NvGouts`, `NvSource` | Barre de progression en 5 segments, une question par écran |
-| 7 | Préparation | `NvPreparation` | Jauge en 7 segments qui se remplit, quatre lignes cochées une à une |
-| 8 | Sa semaine | `NvSemaine` | Carte du soir avec la photo, six jours en liste, liste de courses par rayon |
-| 9 | Offre | `NvOffre` | Demi-cadran de l'essai de 3 jours |
-| 10 | Accueil | `NvAccueil` | « Ce soir », une assiette, un bouton, barre d'onglets flottante |
-| 11 | Recette | `NvRecette` | Pastilles sur la photo, trois tuiles de chiffres, frais / surgelé |
-| 12 | Cuisson | `NvCuisson` | Cadran minuteur qui tourne vraiment, −1 / +1 min |
+| 2 à 7 | Questionnaire | `NvFoyer`, `NvMarque`, `NvAirfryer`, `NvObjectif`, `NvGouts`, `NvSource` | Règle de progression graduée, une question par écran ; la marque de l'airfryer en tuiles |
+| 8 | Préparation | `NvPreparation` | Jauge en 7 segments qui se remplit, quatre lignes cochées une à une |
+| 9 | Sa semaine | `NvSemaine` | Carte du soir avec la photo, six jours en liste, liste de courses par rayon |
+| 10 | Offre | `NvOffre` | Demi-cadran de l'essai de 3 jours |
+| 11 | Accueil | `NvAccueil` | « Ce soir », une assiette, un bouton, barre d'onglets flottante |
+| 12 | Recette | `NvRecette` | Pastilles sur la photo, trois tuiles de chiffres, frais / surgelé |
+| 13 | Cuisson | `NvCuisson` | Cadran minuteur qui tourne vraiment, −1 / +1 min |
 
 ### Les couleurs
 
@@ -126,3 +126,14 @@ marquante par écran : l'arrivée de la page de bienvenue, le remplissage de la 
 - Page de bienvenue et préparation regardées à 0,7 s, 2 s, 4 s et 9 s : l'enchaînement est le bon.
 - Le minuteur (même code que la version du 12/12, testé alors : lancer, pause, ±1 min, fin, relance).
 - Pas vérifié : le rendu dans le canvas en ligne.
+
+### Deuxième passe du 13/12/2026
+
+| Élément | Ce qui change |
+|---|---|
+| Barre de progression | Une règle graduée : le cadran de l'app, déplié en ligne. Le trait doré et son curseur avancent d'une question à l'autre. |
+| Boutons à chevrons | Ils se glissent : le rond doré se tire vers la droite, lâché avant 80 % il revient. Un simple appui marche aussi (accessibilité). Reflet qui passe sur le texte, petit à-coup du rond pour montrer le geste. Les boutons « Continuer » du questionnaire restent de simples boutons. |
+| Marque de l'airfryer | Nouvel écran `NvMarque`, 8 tuiles sur deux colonnes. Liste provisoire. Noms en texte, pas de logos (les logos appartiennent aux marques). |
+
+Vérifié en simulant la souris dans un navigateur local (`drag5.js`) : appui simple, glisser à moitié puis lâcher (retour, pas de
+navigation), glisser jusqu'au bout (une seule navigation). Pas vérifié : le même geste dans le canvas en ligne et au doigt.

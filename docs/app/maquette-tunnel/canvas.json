@@ -127,7 +127,7 @@
       "h": 844,
       "is_interactive": true,
       "page": "nuit3",
-      "title": "10 · Accueil : ce soir",
+      "title": "11 · Accueil : ce soir",
       "w": 390,
       "x": 1410,
       "y": 1264
@@ -136,9 +136,9 @@
       "h": 844,
       "is_interactive": true,
       "page": "nuit3",
-      "title": "3 · Quel airfryer",
+      "title": "4 · Taille du panier",
       "w": 390,
-      "x": 940,
+      "x": 1410,
       "y": 0
     },
     "NvBienvenue.dc.html": {
@@ -154,7 +154,7 @@
       "h": 844,
       "is_interactive": true,
       "page": "nuit3",
-      "title": "12 · Cuisson (minuteur)",
+      "title": "13 · Cuisson (minuteur)",
       "w": 390,
       "x": 2350,
       "y": 1264
@@ -172,25 +172,34 @@
       "h": 844,
       "is_interactive": true,
       "page": "nuit3",
-      "title": "5 · Ce que tu ne manges pas",
+      "title": "6 · Ce que tu ne manges pas",
       "w": 390,
-      "x": 1880,
+      "x": 2350,
+      "y": 0
+    },
+    "NvMarque.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "nuit3",
+      "title": "3 · Marque de l'airfryer",
+      "w": 390,
+      "x": 940,
       "y": 0
     },
     "NvObjectif.dc.html": {
       "h": 844,
       "is_interactive": true,
       "page": "nuit3",
-      "title": "4 · Objectif",
+      "title": "5 · Objectif",
       "w": 390,
-      "x": 1410,
+      "x": 1880,
       "y": 0
     },
     "NvOffre.dc.html": {
       "h": 844,
       "is_interactive": true,
       "page": "nuit3",
-      "title": "9 · L'offre",
+      "title": "10 · L'offre",
       "w": 390,
       "x": 940,
       "y": 1264
@@ -199,7 +208,7 @@
       "h": 844,
       "is_interactive": true,
       "page": "nuit3",
-      "title": "7 · On prépare ta semaine",
+      "title": "8 · On prépare ta semaine",
       "w": 390,
       "x": 0,
       "y": 1264
@@ -208,7 +217,7 @@
       "h": 1366,
       "is_interactive": true,
       "page": "nuit3",
-      "title": "11 · Recette",
+      "title": "12 · Recette",
       "w": 390,
       "x": 1880,
       "y": 1264
@@ -217,7 +226,7 @@
       "h": 1660,
       "is_interactive": true,
       "page": "nuit3",
-      "title": "8 · Sa semaine",
+      "title": "9 · Sa semaine",
       "w": 390,
       "x": 470,
       "y": 1264
@@ -226,9 +235,9 @@
       "h": 844,
       "is_interactive": true,
       "page": "nuit3",
-      "title": "6 · D'où tu viens",
+      "title": "7 · D'où tu viens",
       "w": 390,
-      "x": 2350,
+      "x": 2820,
       "y": 0
     },
     "Objectif.dc.html": {
@@ -328,7 +337,7 @@
     },
     "m1": {
       "kind": "title1",
-      "maxW": 2740,
+      "maxW": 3210,
       "page": "nuit3",
       "text": "Bienvenue et questionnaire",
       "w": 240,
@@ -349,9 +358,9 @@
       "page": "nuit3",
       "size": 24,
       "w": 440,
-      "x": 2820,
+      "x": 3290,
       "y": 0,
-      "text": "Ce qui a changé\n\nTroisième couleur : le doré (#F4A259), la couleur d'une croûte bien dorée. Il sert uniquement à ce qui se touche ou avance : flèche des boutons, choix cochés, arc des cadrans, lecture.\n\nComposants repris de tes références : bouton pilule avec flèche ronde et chevrons, pastilles sur la photo avec un trait, jauge en segments, barre d'onglets flottante, tuiles de chiffres.\n\nPhotos : générées pour la maquette, toutes dans le même décor. Pour la vraie app, il faudra tes vrais plats.\n\nAnimations : ouvre l'écran 1 en lecture pour voir l'arrivée progressive, puis l'écran 7."
+      "text": "Nouveau (13/12, 2e passe)\n\nBarre de progression : une règle graduée, le cadran de l'app déplié en ligne. Le doré avance d'une question à l'autre.\n\nBouton à glisser : sur les boutons avec chevrons, le rond doré se tire vers la droite (un simple appui marche aussi). À essayer en lecture sur l'écran 12.\n\nÉcran 3 : la marque de l'airfryer. Liste provisoire, à corriger avec les marques que ta communauté cite le plus.\n\nRappel\n\nDoré (#F4A259) : validé. Réservé à ce qui se touche ou avance.\n\nPhotos : générées pour la maquette. Pour la vraie app, il faudra tes vrais plats.\n\nAnimations : ouvre l'écran 1 en lecture, puis l'écran 8."
     },
     "n0": {
       "kind": "title1",
@@ -411,6 +420,7 @@
     "Nuit2Offre.dc.html",
     "NvBienvenue.dc.html",
     "NvFoyer.dc.html",
+    "NvMarque.dc.html",
     "NvAirfryer.dc.html",
     "NvObjectif.dc.html",
     "NvGouts.dc.html",

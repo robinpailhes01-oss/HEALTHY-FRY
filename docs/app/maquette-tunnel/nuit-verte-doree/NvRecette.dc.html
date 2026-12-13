@@ -25,6 +25,10 @@ button{-webkit-tap-highlight-color:transparent}
 .chev path{animation:nvChev 1.4s ease-in-out infinite}
 .chev path:nth-child(2){animation-delay:.18s}
 .chev path:nth-child(3){animation-delay:.36s}
+@keyframes nvNudge{0%,55%,100%{transform:none}28%{transform:translateX(10px)}}
+@keyframes nvShim{from{background-position:130% 0}to{background-position:-130% 0}}
+.knob{animation:nvNudge 2.8s cubic-bezier(.4,0,.2,1) 1.6s infinite}
+.shim{background:linear-gradient(100deg,#14281B 40%,#86A38C 50%,#14281B 60%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:nvShim 3.2s linear infinite}
 @media (prefers-reduced-motion: reduce){*{animation:none !important}}
 </style>
 </helmet>
@@ -58,12 +62,12 @@ button{-webkit-tap-highlight-color:transparent}
 <div style="display: flex; gap: 16px; align-items: baseline"><span style="flex: none; width: 22px; font-family: Newsreader, ui-serif, Georgia, serif; font-style: italic; font-size: 26px; color: #F4A259">2</span><span style="font-size: 17px; line-height: 1.4">Saupoudre d'herbes, de sel et de poivre.</span></div>
 <div style="display: flex; gap: 16px; align-items: baseline"><span style="flex: none; width: 22px; font-family: Newsreader, ui-serif, Georgia, serif; font-style: italic; font-size: 26px; color: #F4A259">3</span><span style="font-size: 17px; line-height: 1.4">Dans l'airfryer à 180 °C, pendant 10 min.</span></div>
 </div>
-<div style="margin-top: 36px"><a href="NvCuisson.dc.html" style="display: flex; align-items: center; height: 60px; box-sizing: border-box; border-radius: 30px; background: #F4EFE4; color: #14281B; padding: 0 18px 0 7px; text-decoration: none; font-family: -apple-system, 'SF Pro Text', Inter, sans-serif; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; box-shadow: 0 14px 30px rgba(0,0,0,0.28); "><span style="flex: none; width: 46px; height: 46px; border-radius: 23px; background: #F4A259; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11h13M12 5.5l5.5 5.5-5.5 5.5" stroke="#14281B" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="flex: 1; text-align: center">Lancer la cuisson</span><svg class="chev" width="34" height="14" viewBox="0 0 34 14" aria-hidden="true" style="flex: none"><path d="M3 2l5 5-5 5" stroke="#14281B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 2l5 5-5 5" stroke="#14281B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 2l5 5-5 5" stroke="#14281B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+<div style="margin-top: 36px"><a href="NvCuisson.dc.html" data-slide draggable="false" onPointerDown="{{sDown}}" onPointerMove="{{sMove}}" onPointerUp="{{sUp}}" onPointerCancel="{{sUp}}" onClick="{{sClick}}" style="position: relative; display: flex; align-items: center; height: 60px; box-sizing: border-box; border-radius: 30px; background: #F4EFE4; color: #14281B; padding: 0 18px 0 7px; text-decoration: none; font-family: -apple-system, 'SF Pro Text', Inter, sans-serif; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; box-shadow: 0 14px 30px rgba(0,0,0,0.28); touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; "><span data-fill style="position: absolute; left: 7px; top: 7px; width: 46px; height: 46px; border-radius: 23px; background: rgba(244,162,89,0.42); pointer-events: none"></span><span data-knob class="knob" style="position: relative; flex: none; width: 46px; height: 46px; border-radius: 23px; background: #F4A259; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 14px rgba(244,162,89,0.5); pointer-events: none"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11h13M12 5.5l5.5 5.5-5.5 5.5" stroke="#14281B" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-label class="shim" style="flex: 1; text-align: center; pointer-events: none">Lancer la cuisson</span><span data-chev style="flex: none; display: flex; pointer-events: none"><svg class="chev" width="34" height="14" viewBox="0 0 34 14" aria-hidden="true" style="flex: none"><path d="M3 2l5 5-5 5" stroke="#14281B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 2l5 5-5 5" stroke="#14281B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 2l5 5-5 5" stroke="#14281B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1366}}'>
 class Component extends DCLogic {
-renderVals() {
+nvVals() {
 var self = this;
 var frozen = !!(this.state && this.state.frozen);
 return {
@@ -77,6 +81,64 @@ fgFrozen: frozen ? '#14281B' : '#F4EFE4',
 pickFresh: function () { self.setState({ frozen: false }); },
 pickFrozen: function () { self.setState({ frozen: true }); }
 };
+}
+slideDown(e) {
+var el = e.currentTarget;
+var box = el.getBoundingClientRect();
+this.sl = { x: e.clientX, k: (box.width / el.offsetWidth) || 1, max: el.offsetWidth - 60, dx: 0, moved: false, on: true };
+this.slBlock = false;
+this.slDone = false;
+try { el.setPointerCapture(e.pointerId); } catch (err) {}
+}
+slideMove(e) {
+var s = this.sl;
+if (!s || !s.on) { return; }
+var dx = Math.max(0, Math.min(s.max, (e.clientX - s.x) / s.k));
+s.dx = dx;
+if (dx > 6) { s.moved = true; }
+this.slidePaint(e.currentTarget, dx, s.max, false);
+}
+slideUp(e) {
+var s = this.sl;
+if (!s || !s.on) { return; }
+s.on = false;
+var el = e.currentTarget;
+var self = this;
+var ok = s.dx >= s.max * 0.8;
+this.slBlock = s.moved && !ok;
+this.slidePaint(el, ok ? s.max : 0, s.max, true);
+if (ok) {
+setTimeout(function () { if (!self.slDone) { el.click(); } }, 260);
+setTimeout(function () { self.slidePaint(el, 0, s.max, true); }, 1400);
+}
+}
+slideClick(e) {
+if (this.slBlock) { this.slBlock = false; e.preventDefault(); e.stopPropagation(); return; }
+this.slDone = true;
+}
+slidePaint(el, dx, max, ease) {
+var k = el.querySelector('[data-knob]');
+var f = el.querySelector('[data-fill]');
+var l = el.querySelector('[data-label]');
+var c = el.querySelector('[data-chev]');
+if (!k || !f || !l || !c) { return; }
+var t = ease ? 'transform .28s cubic-bezier(.2,.8,.2,1), width .28s cubic-bezier(.2,.8,.2,1), opacity .28s ease' : 'none';
+var fade = String(Math.max(0, 1 - (dx / max) * 1.6));
+k.style.animation = dx > 0 ? 'none' : '';
+k.style.transition = t; f.style.transition = t; l.style.transition = t; c.style.transition = t;
+k.style.transform = 'translateX(' + dx + 'px)';
+f.style.width = (46 + dx) + 'px';
+l.style.opacity = fade;
+c.style.opacity = fade;
+}
+renderVals() {
+var v = this.nvVals();
+var self = this;
+v.sDown = function (e) { self.slideDown(e); };
+v.sMove = function (e) { self.slideMove(e); };
+v.sUp = function (e) { self.slideUp(e); };
+v.sClick = function (e) { self.slideClick(e); };
+return v;
 }
 }
 </script>

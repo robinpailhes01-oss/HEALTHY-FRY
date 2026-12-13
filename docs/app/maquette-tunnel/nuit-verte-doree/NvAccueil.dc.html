@@ -25,6 +25,10 @@ button{-webkit-tap-highlight-color:transparent}
 .chev path{animation:nvChev 1.4s ease-in-out infinite}
 .chev path:nth-child(2){animation-delay:.18s}
 .chev path:nth-child(3){animation-delay:.36s}
+@keyframes nvNudge{0%,55%,100%{transform:none}28%{transform:translateX(10px)}}
+@keyframes nvShim{from{background-position:130% 0}to{background-position:-130% 0}}
+.knob{animation:nvNudge 2.8s cubic-bezier(.4,0,.2,1) 1.6s infinite}
+.shim{background:linear-gradient(100deg,#14281B 40%,#86A38C 50%,#14281B 60%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:nvShim 3.2s linear infinite}
 @media (prefers-reduced-motion: reduce){*{animation:none !important}}
 </style>
 </helmet>
@@ -35,7 +39,7 @@ button{-webkit-tap-highlight-color:transparent}
 <svg width="390" height="844" viewBox="0 0 390 844" aria-hidden="true" style="position: absolute; left: 0; top: 0; pointer-events: none"><path d="M183.0 525.5L172.6 538.9" stroke="#F4EFE4" stroke-opacity="0.75" stroke-width="1.8" stroke-linecap="round"/><path d="M172.1 525.6L165.6 533.2" stroke="#F4EFE4" stroke-opacity="0.28" stroke-width="1.3" stroke-linecap="round"/><path d="M165.7 519.8L158.9 527.1" stroke="#F4EFE4" stroke-opacity="0.28" stroke-width="1.3" stroke-linecap="round"/><path d="M159.6 513.8L152.4 520.8" stroke="#F4EFE4" stroke-opacity="0.28" stroke-width="1.3" stroke-linecap="round"/><path d="M153.8 507.5L146.3 514.1" stroke="#F4EFE4" stroke-opacity="0.28" stroke-width="1.3" stroke-linecap="round"/><path d="M148.3 501.0L140.5 507.2" stroke="#F4EFE4" stroke-opacity="0.28" stroke-width="1.3" stroke-linecap="round"/><path d="M148.8 490.0L135.1 500.0" stroke="#F4EFE4" stroke-opacity="0.75" stroke-width="1.8" stroke-linecap="round"/><path d="M138.3 487.1L129.9 492.6" stroke="#F4EFE4" stroke-opacity="0.28" stroke-width="1.3" stroke-linecap="round"/><path d="M133.7 479.8L125.1 484.9" stroke="#F4EFE4" stroke-opacity="0.28" stroke-width="1.3" stroke-linecap="round"/><path d="M129.5 472.4L120.7 477.1" stroke="#F4EFE4" stroke-opacity="0.28" stroke-width="1.3" stroke-linecap="round"/><path d="M125.7 464.7L116.7 469.0" stroke="#F4EFE4" stroke-opacity="0.28" stroke-width="1.3" stroke-linecap="round"/><path d="M122.2 456.9L113.0 460.8" stroke="#F4EFE4" stroke-opacity="0.28" stroke-width="1.3" stroke-linecap="round"/><path d="M125.7 446.5L109.7 452.4" stroke="#F4EFE4" stroke-opacity="0.75" stroke-width="1.8" stroke-linecap="round"/><path d="M116.4 440.8L106.8 443.8" stroke="#F4EFE4" stroke-opacity="0.28" stroke-width="1.3" stroke-linecap="round"/><path d="M114.0 432.6L104.3 435.1" stroke="#F4EFE4" stroke-opacity="0.28" stroke-width="1.3" stroke-linecap="round"/><path d="M112.0 424.3L102.2 426.3" stroke="#F4EFE4" stroke-opacity="0.28" stroke-width="1.3" stroke-linecap="round"/><path d="M110.4 415.8L100.6 417.5" stroke="#F4EFE4" stroke-opacity="0.28" stroke-width="1.3" stroke-linecap="round"/><path d="M109.2 407.4L99.3 408.5" stroke="#F4EFE4" stroke-opacity="0.28" stroke-width="1.3" stroke-linecap="round"/><path d="M115.4 398.3L98.5 399.5" stroke="#F4EFE4" stroke-opacity="0.75" stroke-width="1.8" stroke-linecap="round"/><path d="M108.0 390.3L98.1 390.5" stroke="#F4EFE4" stroke-opacity="0.28" stroke-width="1.3" stroke-linecap="round"/><path d="M108.0 381.7L98.1 381.5" stroke="#F4EFE4" stroke-opacity="0.28" stroke-width="1.3" stroke-linecap="round"/><path d="M108.4 373.2L98.5 372.5" stroke="#F4EFE4" stroke-opacity="0.28" stroke-width="1.3" stroke-linecap="round"/><path d="M109.2 364.6L99.3 363.5" stroke="#F4EFE4" stroke-opacity="0.28" stroke-width="1.3" stroke-linecap="round"/><path d="M110.4 356.2L100.6 354.5" stroke="#F4EFE4" stroke-opacity="0.28" stroke-width="1.3" stroke-linecap="round"/><path d="M118.9 349.2L102.2 345.7" stroke="#F4EFE4" stroke-opacity="0.75" stroke-width="1.8" stroke-linecap="round"/><path d="M114.0 339.4L104.3 336.9" stroke="#F4EFE4" stroke-opacity="0.28" stroke-width="1.3" stroke-linecap="round"/><path d="M116.4 331.2L106.8 328.2" stroke="#F4EFE4" stroke-opacity="0.28" stroke-width="1.3" stroke-linecap="round"/><path d="M119.1 323.1L109.7 319.6" stroke="#F4EFE4" stroke-opacity="0.28" stroke-width="1.3" stroke-linecap="round"/><path d="M122.2 315.1L113.0 311.2" stroke="#F4EFE4" stroke-opacity="0.28" stroke-width="1.3" stroke-linecap="round"/><path d="M125.7 307.3L116.7 303.0" stroke="#F4EFE4" stroke-opacity="0.28" stroke-width="1.3" stroke-linecap="round"/><path d="M135.7 302.9L120.7 294.9" stroke="#F4EFE4" stroke-opacity="0.75" stroke-width="1.8" stroke-linecap="round"/><path d="M133.7 292.2L125.1 287.1" stroke="#F4EFE4" stroke-opacity="0.28" stroke-width="1.3" stroke-linecap="round"/><path d="M138.3 284.9L129.9 279.4" stroke="#F4EFE4" stroke-opacity="0.28" stroke-width="1.3" stroke-linecap="round"/><path d="M143.1 277.8L135.1 272.0" stroke="#F4EFE4" stroke-opacity="0.28" stroke-width="1.3" stroke-linecap="round"/><path d="M148.3 271.0L140.5 264.8" stroke="#F4EFE4" stroke-opacity="0.28" stroke-width="1.3" stroke-linecap="round"/><path d="M153.8 264.5L146.3 257.9" stroke="#F4EFE4" stroke-opacity="0.28" stroke-width="1.3" stroke-linecap="round"/><path d="M164.7 263.0L152.4 251.2" stroke="#F4EFE4" stroke-opacity="0.75" stroke-width="1.8" stroke-linecap="round"/><path d="M165.7 252.2L158.9 244.9" stroke="#F4EFE4" stroke-opacity="0.28" stroke-width="1.3" stroke-linecap="round"/><path d="M172.1 246.4L165.6 238.8" stroke="#F4EFE4" stroke-opacity="0.28" stroke-width="1.3" stroke-linecap="round"/><path d="M178.7 241.0L172.6 233.1" stroke="#F4EFE4" stroke-opacity="0.28" stroke-width="1.3" stroke-linecap="round"/><path d="M185.6 235.9L179.8 227.7" stroke="#F4EFE4" stroke-opacity="0.28" stroke-width="1.3" stroke-linecap="round"/><path d="M192.7 231.1L187.3 222.7" stroke="#F4EFE4" stroke-opacity="0.28" stroke-width="1.3" stroke-linecap="round"/><path d="M203.5 232.7L195.0 218.0" stroke="#F4EFE4" stroke-opacity="0.75" stroke-width="1.8" stroke-linecap="round"/><path d="M207.5 222.5L202.9 213.7" stroke="#F4EFE4" stroke-opacity="0.28" stroke-width="1.3" stroke-linecap="round"/><path d="M215.2 218.8L211.0 209.7" stroke="#F4EFE4" stroke-opacity="0.28" stroke-width="1.3" stroke-linecap="round"/><path d="M223.1 215.4L219.3 206.1" stroke="#F4EFE4" stroke-opacity="0.28" stroke-width="1.3" stroke-linecap="round"/><path d="M231.1 212.4L227.8 202.9" stroke="#F4EFE4" stroke-opacity="0.28" stroke-width="1.3" stroke-linecap="round"/><path d="M239.2 209.7L236.4 200.2" stroke="#F4EFE4" stroke-opacity="0.28" stroke-width="1.3" stroke-linecap="round"/><path d="M249.2 214.3L245.1 197.8" stroke="#F4EFE4" stroke-opacity="0.75" stroke-width="1.8" stroke-linecap="round"/><path d="M192.3 513.7A162 162 0 0 1 252.8 228.8" stroke="#F4EFE4" stroke-opacity="0.18" stroke-width="4" fill="none" stroke-linecap="round"/><path class="draw" pathLength="100" d="M192.3 513.7A162 162 0 0 1 157.7 295.4" stroke="#F4A259" stroke-width="4" fill="none" stroke-linecap="round" style="animation-delay: .5s"/><circle class="in" cx="157.7" cy="295.4" r="7" fill="#14281B" stroke="#F4A259" stroke-width="3.5" style="animation-delay: 1.6s"/><text class="in" x="102" y="268" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="22" fill="#F4EFE4" style="animation-delay: 1.6s">180°</text></svg>
 <div class="up" style="position: absolute; left: 24px; right: 24px; top: 582px; font-family: Newsreader, ui-serif, Georgia, serif; font-size: 29px; line-height: 1.06; letter-spacing: -0.015em; animation-delay: .5s">Pavé de saumon,<br>citron et herbes</div>
 <div class="up" style="position: absolute; left: 24px; top: 652px; font-size: 15px; color: #A9BDA5; animation-delay: .6s">180 °C · 10 min</div>
-<a href="NvRecette.dc.html" class="up" style="animation-delay: 0.7s; display: flex; align-items: center; height: 60px; box-sizing: border-box; border-radius: 30px; background: #F4EFE4; color: #14281B; padding: 0 18px 0 7px; text-decoration: none; font-family: -apple-system, 'SF Pro Text', Inter, sans-serif; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; box-shadow: 0 14px 30px rgba(0,0,0,0.28); position: absolute; left: 24px; top: 686px; width: 342px"><span style="flex: none; width: 46px; height: 46px; border-radius: 23px; background: #F4A259; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11h13M12 5.5l5.5 5.5-5.5 5.5" stroke="#14281B" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="flex: 1; text-align: center">Cuisiner</span><svg class="chev" width="34" height="14" viewBox="0 0 34 14" aria-hidden="true" style="flex: none"><path d="M3 2l5 5-5 5" stroke="#14281B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 2l5 5-5 5" stroke="#14281B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 2l5 5-5 5" stroke="#14281B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a href="NvRecette.dc.html" class="up" data-slide draggable="false" onPointerDown="{{sDown}}" onPointerMove="{{sMove}}" onPointerUp="{{sUp}}" onPointerCancel="{{sUp}}" onClick="{{sClick}}" style="animation-delay: 0.7s; position: relative; display: flex; align-items: center; height: 60px; box-sizing: border-box; border-radius: 30px; background: #F4EFE4; color: #14281B; padding: 0 18px 0 7px; text-decoration: none; font-family: -apple-system, 'SF Pro Text', Inter, sans-serif; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; box-shadow: 0 14px 30px rgba(0,0,0,0.28); touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; position: absolute; left: 24px; top: 686px; width: 342px"><span data-fill style="position: absolute; left: 7px; top: 7px; width: 46px; height: 46px; border-radius: 23px; background: rgba(244,162,89,0.42); pointer-events: none"></span><span data-knob class="knob" style="position: relative; flex: none; width: 46px; height: 46px; border-radius: 23px; background: #F4A259; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 14px rgba(244,162,89,0.5); pointer-events: none"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11h13M12 5.5l5.5 5.5-5.5 5.5" stroke="#14281B" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-label class="shim" style="flex: 1; text-align: center; pointer-events: none">Cuisiner</span><span data-chev style="flex: none; display: flex; pointer-events: none"><svg class="chev" width="34" height="14" viewBox="0 0 34 14" aria-hidden="true" style="flex: none"><path d="M3 2l5 5-5 5" stroke="#14281B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 2l5 5-5 5" stroke="#14281B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 2l5 5-5 5" stroke="#14281B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
 <nav aria-label="Navigation" style="position: absolute; left: 24px; right: 24px; bottom: 16px; height: 64px; border-radius: 32px; background: rgba(244,239,228,0.08); border: 1px solid rgba(244,239,228,0.16); box-sizing: border-box; padding: 6px; display: flex; align-items: center; gap: 4px; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px)">
 <a href="NvAccueil.dc.html" aria-current="page" style="flex: 1; height: 50px; border-radius: 25px; background: #F4EFE4; color: #14281B; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 15px; font-weight: 600; text-decoration: none"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="flex: none"><rect x="3" y="4.5" width="16" height="14" rx="3.5" stroke="#14281B" stroke-width="1.8" fill="none"/><path d="M3 9h16M7.5 2.5v4M14.5 2.5v4" stroke="#14281B" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>Ma semaine</a>
 <a href="#recettes" aria-label="Recettes" style="width: 72px; height: 50px; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 22 22" aria-hidden="true" style="flex: none"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H18v13H6.5A2.5 2.5 0 0 0 4 17.5v-13zM4 17.5A2.5 2.5 0 0 0 6.5 20H18v-5" stroke="#F4EFE4" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -45,8 +49,66 @@ button{-webkit-tap-highlight-color:transparent}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
-renderVals() {
+nvVals() {
 return {};
+}
+slideDown(e) {
+var el = e.currentTarget;
+var box = el.getBoundingClientRect();
+this.sl = { x: e.clientX, k: (box.width / el.offsetWidth) || 1, max: el.offsetWidth - 60, dx: 0, moved: false, on: true };
+this.slBlock = false;
+this.slDone = false;
+try { el.setPointerCapture(e.pointerId); } catch (err) {}
+}
+slideMove(e) {
+var s = this.sl;
+if (!s || !s.on) { return; }
+var dx = Math.max(0, Math.min(s.max, (e.clientX - s.x) / s.k));
+s.dx = dx;
+if (dx > 6) { s.moved = true; }
+this.slidePaint(e.currentTarget, dx, s.max, false);
+}
+slideUp(e) {
+var s = this.sl;
+if (!s || !s.on) { return; }
+s.on = false;
+var el = e.currentTarget;
+var self = this;
+var ok = s.dx >= s.max * 0.8;
+this.slBlock = s.moved && !ok;
+this.slidePaint(el, ok ? s.max : 0, s.max, true);
+if (ok) {
+setTimeout(function () { if (!self.slDone) { el.click(); } }, 260);
+setTimeout(function () { self.slidePaint(el, 0, s.max, true); }, 1400);
+}
+}
+slideClick(e) {
+if (this.slBlock) { this.slBlock = false; e.preventDefault(); e.stopPropagation(); return; }
+this.slDone = true;
+}
+slidePaint(el, dx, max, ease) {
+var k = el.querySelector('[data-knob]');
+var f = el.querySelector('[data-fill]');
+var l = el.querySelector('[data-label]');
+var c = el.querySelector('[data-chev]');
+if (!k || !f || !l || !c) { return; }
+var t = ease ? 'transform .28s cubic-bezier(.2,.8,.2,1), width .28s cubic-bezier(.2,.8,.2,1), opacity .28s ease' : 'none';
+var fade = String(Math.max(0, 1 - (dx / max) * 1.6));
+k.style.animation = dx > 0 ? 'none' : '';
+k.style.transition = t; f.style.transition = t; l.style.transition = t; c.style.transition = t;
+k.style.transform = 'translateX(' + dx + 'px)';
+f.style.width = (46 + dx) + 'px';
+l.style.opacity = fade;
+c.style.opacity = fade;
+}
+renderVals() {
+var v = this.nvVals();
+var self = this;
+v.sDown = function (e) { self.slideDown(e); };
+v.sMove = function (e) { self.slideMove(e); };
+v.sUp = function (e) { self.slideUp(e); };
+v.sClick = function (e) { self.slideClick(e); };
+return v;
 }
 }
 </script>
