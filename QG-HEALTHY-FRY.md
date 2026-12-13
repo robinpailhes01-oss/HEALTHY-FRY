@@ -56,13 +56,14 @@ Ordre : 1 et 2 en parallèle. Puis 3. Puis 4. Puis 5.
 
 | Quoi | Pourquoi ça bloque |
 |---|---|
-| Récupérer l'accès au compte Apple (numéro de téléphone changé) | Sans lui : ni contrat de vente, ni abonnements, ni publication. Ne bloque pas les sessions 1 et 2. |
+| Récupérer l'accès au compte Apple développeur. Vérifié le 13/12 dans la boîte Gmail de Robin : compte individuel (au nom de Robin), inscrit le 08/03/2026, rattaché à son adresse Gmail personnelle ; ce n'est pas le compte Apple de son Mac. Son numéro de confiance est un ancien numéro. | Sans lui : ni contrat de vente, ni abonnements, ni publication. Ne bloque pas les sessions 1 et 2. |
 | Date de livraison visée | La fiche projet n'est pas complète sans elle |
 | Oui ou non aux 3 chiffres comme résultat attendu | Idem |
 | Import TikTok/Insta : version 1, ou juste après ? | Recommandation : juste après. C'est la partie la plus longue et elle n'a pas d'écran dans la maquette. |
 | Plafond de dépense pour chercher des recettes sur Reddit et X (outil payant Treg) | La recherche gratuite sur le web démarre sans attendre |
 | Liste des marques d'airfryer que sa communauté cite | La liste actuelle est provisoire |
 | Contrat de vente Apple, banque et fiscalité | Seul Robin peut le signer |
+| Dire ce qu'est « AirFry AI » | Une app de ce nom a été envoyée à Apple depuis ce compte le 11/03/2026 et refusée le 16/03/2026. Si c'est une première version de ce projet, son code et le motif du refus changent le chantier 2. |
 
 ## 5. Prompts de démarrage
 
