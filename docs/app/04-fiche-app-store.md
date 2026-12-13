@@ -1,6 +1,6 @@
 # Fiche App Store — premier jet relu (13/12/2026)
 
-Statut : **brouillon, rien n'est publié.** Relu et vérifié le 13/12/2026 : les corrections sont listées dans « Relecture » plus bas. Tout ce qui est en citation (trait à gauche) est du texte prêt à coller. Le reste est du commentaire.
+Statut : **brouillon, rien n'est publié.** Relu et vérifié le 13/12/2026, puis mis à jour avec les trois choix de Robin du même jour (nom en deux mots, import après la version 1, conditions d'Apple) : tout est listé dans « Relecture » plus bas. Tout ce qui est en citation (trait à gauche) est du texte prêt à coller. Le reste est du commentaire.
 Demande de Robin : « commence aussi à travailler les fiches App Store ».
 
 ## L'idée
@@ -33,11 +33,11 @@ Aucune app nommée « Healthy Fry » n'est sortie dans cette recherche. Ce n'est
 
 | Champ | Limite | Texte | Mesuré |
 |---|---|---|---|
-| Nom | 30 | > Healthy Fry - Recette Airfryer | 30 |
+| Nom | 30 | > Healthy Fry: Recette Air Fryer | 30 |
 | Sous-titre | 30 | > Menu de la semaine et courses | 29 |
-| Mots-clés | 100 | > air,fryer,friteuse,sans,huile,diner,repas,rapide,facile,liste,minuteur,cuisson,sain,poulet,soir,idee | 100 |
+| Mots-clés | 100 | > friteuse,sans,huile,diner,repas,rapide,facile,liste,minuteur,cuisson,sain,poulet,soir,idee,planning | 99 |
 | Texte promotionnel | 170 | voir ci-dessous | 159 |
-| Description | 4 000 | voir ci-dessous | 1427 |
+| Description | 4 000 | voir ci-dessous | 1417 |
 
 Texte promotionnel :
 
@@ -59,14 +59,13 @@ Description (les trois premières lignes sont les seules visibles avant « plus 
 > CE QUE HEALTHY FRY+ AJOUTE
 > • Ta semaine de dîners, refaite chaque dimanche pour ton foyer, sans ce que tu ne manges pas
 > • La liste de courses de la semaine, regroupée et rangée par rayon
-> • Tes recettes TikTok et Instagram, importées depuis un lien
 > • Un plat ne te dit rien ? Tu le changes d'un geste
 >
 > COMBIEN ÇA COÛTE
 > 3 jours d'essai gratuit, puis un abonnement à l'année ou au mois. Le prix s'affiche avant que tu valides : c'est celui qui est prélevé, rien de plus. Tu annules quand tu veux dans les réglages de ton iPhone, et les recettes restent gratuites.
 >
 > L'abonnement se renouvelle automatiquement, sauf si tu l'annules au moins 24 heures avant la fin de la période en cours. Le paiement est débité sur ton compte Apple à la confirmation de l'achat.
-> Conditions d'utilisation : [lien à créer]
+> Conditions d'utilisation : https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 > Confidentialité : [lien à créer]
 
 ## Les captures d'écran
@@ -80,17 +79,16 @@ La capture est la publicité ; la légende dit ce que l'image ne peut pas dire.
 | 3 | Liste de courses | > Une seule liste, rangée par rayon. | 6 |
 | 4 | Cuisson (cadran) | > 180 °C, 10 minutes. Le cadran veille. | 7 |
 | 5 | Recette | > La recette reste gratuite. | 4 |
-| 6 | Import d'un lien | > Colle un lien. La recette arrive. | 6 |
 
-Les captures se feront sur la vraie app, pas sur la maquette. La capture 6 n'a pas encore d'écran : **l'import d'un lien n'existe pas dans la maquette**, il faut le dessiner ou le retirer de la fiche.
+Les captures se feront sur la vraie app, pas sur la maquette. Cinq captures : celle de l'import d'un lien est retirée, l'import sort après la version 1.
 
 ## Variantes
 
 | Champ | Variante | Mesuré | Pourquoi |
 |---|---|---|---|
-| Nom | > Healthy Fry : menus airfryer | 28 | Plus fidèle à la promesse (les menus), mais « recette airfryer » est ce que les gens tapent. |
+| Nom | > Healthy Fry: menus air fryer | 28 | Plus fidèle à la promesse (les menus), mais « recette airfryer » est ce que les gens tapent. |
 | Sous-titre | > Le menu de ta semaine en 2 min | 30 | La promesse la plus forte. À n'utiliser qu'après avoir chronométré le questionnaire sur la vraie app. |
-| Sous-titre | > Ta semaine airfryer, décidée | 28 | Sans chiffre, plus de ton, moins de mots cherchés. |
+| Sous-titre | > Ta semaine air fryer, décidée | 29 | Sans chiffre, plus de ton, moins de mots cherchés. |
 
 ## À fournir avant de publier
 
@@ -98,7 +96,7 @@ Les captures se feront sur la vraie app, pas sur la maquette. La capture 6 n'a p
 |---|---|
 | Catégorie | Proposition : Cuisine et boissons |
 | Page « Confidentialité » en ligne (obligatoire, dans la fiche et dans l'app) | À créer |
-| Lien « Conditions d'utilisation » (obligatoire avec un abonnement, dans la fiche et dans l'app) | À créer. Piste à vérifier dans le compte Apple : des développeurs disent qu'on peut mettre le lien vers les conditions standard d'Apple au lieu d'écrire les siennes. Pas confirmé sur une page officielle. |
+| Lien « Conditions d'utilisation » (obligatoire avec un abonnement, dans la fiche et dans l'app) | Celles d'Apple par défaut, choix de Robin du 13/12/2026 : pas de page à écrire. À vérifier dans App Store Connect quand Robin aura récupéré son compte : que l'option existe bien, et que le lien écrit dans la description est le bon. |
 | Adresse de contact pour l'assistance | À donner par Robin |
 | Icône de l'app | À dessiner |
 | Déclaration des données collectées (Apple pose la question) | À remplir quand l'app existe |
@@ -112,7 +110,6 @@ Chaque ligne est une promesse écrite plus haut. Si elle n'est pas tenue, on ret
 | « Sept dîners pour ta semaine » | Pas assez de vrais dîners dans la banque de recettes |
 | « Les quantités pour ta tablée » | Plusieurs recettes sans quantités précises |
 | « Refaite chaque dimanche » | À construire |
-| « Importées depuis un lien » | À construire, pas d'écran |
 | « Pavé de saumon en 10 minutes », filet mignon, lasagnes | Recettes présentes dans `data/recettes/recettes.json` |
 | Prix et essai | Décidés (voir `docs/decisions.md`). Les montants ne sont plus écrits dans la description : ils s'affichent sur l'écran d'offre de l'app. |
 
@@ -130,22 +127,22 @@ Chaque fait de la fiche a été revérifié. Ce qui a changé, et pourquoi :
 | Limites de caractères | Nom 30, sous-titre 30, texte promotionnel 170, description 4 000, mots-clés 100 : confirmées sur les pages d'Apple. | Compteurs remesurés. |
 | Captures | Apple montre la première à la troisième capture dans les résultats de recherche, 10 au maximum, et elles doivent montrer l'app en train de servir. | L'ordre actuel est le bon : les trois premières portent la promesse payante. |
 
-Deux risques ouverts, à trancher par Robin :
+### Choix de Robin du 13/12/2026 (transmis par le QG, notés dans `docs/decisions.md`)
 
-| Risque | Détail |
+| Choix | Ce qui a changé dans la fiche |
 |---|---|
-| Le mot « Airfryer » dans le nom | « Airfryer » en un mot est une marque déposée par Philips, au moins aux États-Unis (son état actuel n'est pas clair, et le dépôt en Europe n'a pas été retrouvé). Apple demande de ne pas charger le nom de marques déposées. Les concurrents l'utilisent tous dans leur nom sans être retirés. Le plus sûr serait « Air Fryer » en deux mots, mais le nom dépasse alors 30 caractères. Variante qui tient : « Healthy Fry: Recette Air Fryer » (30). |
-| « TikTok et Instagram » dans la description | Toléré quand c'est la description d'une vraie fonction (d'autres apps d'import le font). À ne garder que si l'import existe le jour de la sortie. |
+| Nom en deux mots : « Healthy Fry: Recette Air Fryer ». « Airfryer » en un mot est une marque déposée par Philips, au moins aux États-Unis. | Nom remplacé (30 caractères). « air » et « fryer » retirés des mots-clés, puisqu'ils sont maintenant dans le nom ; « planning » prend la place. Les deux variantes qui contenaient « airfryer » passent en deux mots. |
+| L'import TikTok/Insta sort après la version 1. La fiche ne promet que ce que la version 1 fait. | Ligne retirée de la description, capture 6 retirée, promesse retirée du tableau « Ce qui doit être vrai ». Les mots-clés n'en parlaient pas. |
+| Conditions d'utilisation : celles d'Apple par défaut. | Le lien vers les conditions standard d'Apple est écrit dans la description. À vérifier dans App Store Connect. |
 
-### Si l'import d'un lien sort après la version 1
+Ce qui reste à surveiller :
 
-C'est la recommandation du QG, pas encore tranchée. Dans ce cas, trois retraits et la fiche reste vraie :
-
-| Où | À retirer |
+| Point | Détail |
 |---|---|
-| Description, « Ce que Healthy Fry+ ajoute » | La ligne « Tes recettes TikTok et Instagram, importées depuis un lien » |
-| Captures | La capture 6. Il en reste 5, c'est suffisant. |
-| Écran d'offre de l'app | La ligne « Tes recettes TikTok et Insta, depuis un lien » |
+| Recherche « airfryer » en un mot | Le mot n'est plus ni dans le nom ni dans les mots-clés. On ne sait pas si Apple fait le lien entre « air fryer » et « airfryer » : à regarder après la sortie, en tapant les deux dans l'App Store. |
+| « airfryer » dans la description | Le mot reste écrit en un mot dans la description, comme un nom commun et comme dans l'app. La description ne sert pas au classement dans la recherche. À passer en deux mots seulement si Robin le veut partout. |
+| Écran d'offre de l'app | Il affiche encore « Tes recettes TikTok et Insta, depuis un lien ». Ce n'est pas dans ce fichier : à transmettre à la session de l'app. |
+| Quand l'import existera | Remettre la ligne « Tes recettes TikTok et Instagram, importées depuis un lien » dans la description et la capture « Colle un lien. La recette arrive. » |
 
 Sources de la relecture : recherche publique de l'App Store France (13/12/2026) ; pages d'Apple « App Review Guidelines » (règles 2.3.3, 2.3.7, 3.1.2), « Product page », « Search » et « Subscriptions ».
 
@@ -153,6 +150,6 @@ Sources de la relecture : recherche publique de l'App Store France (13/12/2026) 
 
 - Lecteur visé : quelqu'un qui a déjà un airfryer et qui cherche quoi en faire le soir (il connaît le problème, pas encore l'app).
 - Ton : tutoiement, phrases courtes, comme dans l'app.
-- Mots-clés : pas de nom de marque d'airfryer ni de réseau social, Apple les refuse dans ce champ. Les mots du nom et du sous-titre ne sont pas répétés, ils comptent déjà. Pas d'accent (« diner », « idee ») : une lettre accentuée peut compter double dans la limite. « soir » et « idee » sont choisis au jugé, sans chiffre de recherche.
+- Mots-clés : pas de nom de marque d'airfryer ni de réseau social, Apple les refuse dans ce champ. Les mots du nom et du sous-titre ne sont pas répétés, ils comptent déjà : « air » et « fryer » sont sortis des mots-clés depuis qu'ils sont dans le nom. Pas d'accent (« diner », « idee ») : une lettre accentuée peut compter double dans la limite. « soir », « idee » et « planning » sont choisis au jugé, sans chiffre de recherche.
 - Aucun chiffre d'audience ni nombre de recettes dans les textes : à ajouter quand ils seront exacts le jour de la sortie.
 - Compteurs mesurés par script, pas estimés.
