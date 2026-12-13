@@ -11,7 +11,7 @@ Résultat attendu (mesurable) : PROPOSITION À CONFIRMER — l'app est sur l'App
   10 % de ceux qui voient l'offre paient.
 Date de livraison : À DONNER PAR ROBIN
 Prix : sans objet (projet interne)
-Inclus (version 1) : accueil animé, questionnaire (6 questions), semaine de 7 dîners, liste de courses,
+Inclus (version 1) : accueil animé, questionnaire (5 questions depuis le 13/12), semaine de 7 dîners, liste de courses,
   recette, mode cuisson avec minuteur, abonnement (29,99 €/an, 7,99 €/mois, essai 3 jours), iPhone seulement.
 Pas inclus (version 1) : Android, iPad, compte utilisateur, minuteur sur écran verrouillé, widget.
   À TRANCHER : l'import TikTok/Insta (voir plus bas).
@@ -195,4 +195,8 @@ Vérifié par le QG : 2 commits (0c76af1, 91c0f26), tout dans `app/`, 91 tests r
 | Une autre / Aucune idée | cuisson à air chaud | Texte générique |
 
 Tranché le 13/12 (Robin suit les recommandations, transmis à la session 2) : cas Philips « pas de mode à choisir », « Manuel » pour Moulinex et Xiaomi, mode valable pour le cas courant de la marque (l'app ne connaît pas le modèle), question « taille du panier » retirée (5 questions), l'app affiche le mode.
+
+### Rapport de la session 2 sur les 5 questions, lu le 13/12 à 14 h 25
+
+Vérifié par le QG : commit 96480cb, tout dans `app/`, 94 tests repassent sur une copie. Parcours de 15 étapes sans erreur. Une ancienne réponse « panier » gardée sur un téléphone est ignorée sans rien casser. La maquette (`docs/app/maquette-tunnel/`) garde ses 6 questions : elle reste une référence d'étape, l'app fait foi. La fiche App Store ne parle pas du nombre de questions. Toujours pas vu sur un vrai iPhone.
 
