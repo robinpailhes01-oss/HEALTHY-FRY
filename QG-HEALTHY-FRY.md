@@ -44,8 +44,8 @@ Une session = un chantier = une branche = une PR. Deux sessions ne touchent jama
 
 | N° | Session | Chantier | Fichiers | Dépend de | État |
 |---|---|---|---|---|---|
-| 1 | HF-RECETTES | Banque de recettes | `data/recettes/` | rien | Prompt prêt |
-| 2 | HF-APP-SOCLE | L'app sans paiement : tunnel, semaine, recette, cuisson | `app/` | rien (recettes actuelles pour commencer) | Prompt prêt |
+| 1 | HF-RECETTES | Banque de recettes | `data/recettes/` | rien | Lancée par Robin le 13/12/2026, rapport attendu |
+| 2 | HF-APP-SOCLE | L'app sans paiement : tunnel, semaine, recette, cuisson | `app/` | rien (recettes actuelles pour commencer) | Lancée par Robin le 13/12/2026, rapport attendu |
 | 3 | HF-APP-ABONNEMENT | Abonnement, écran d'offre branché, produits chez Apple | `app/` | 2 + accès Apple + compte RevenueCat | À écrire |
 | 4 | HF-FICHE-STORE | Captures, icône, pages confidentialité et conditions | `docs/app/04-fiche-app-store.md`, `site/` | 2 | Premier jet des textes fait |
 | 5 | HF-SORTIE | Version TestFlight, envoi à Apple | `app/` | 3 + 4 | À écrire |
