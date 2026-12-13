@@ -66,3 +66,63 @@ cadran « Thermal Dial Widget » sur 21st.dev (https://21st.dev/@abushaidislam7/
 
 `outils/nuit_verte_allegee.py` régénère ces trois écrans.
 
+## Tunnel complet en « Nuit verte dorée » (13/12/2026)
+
+Demande de Robin : appliquer le style aux 11 écrans, ajouter parfois des composants dans le style de ses références
+Dribbble, une troisième couleur, des photos réalistes et une vraie page d'accueil animée.
+
+Sur le canvas : page « Tunnel — Nuit verte dorée » → https://claude.ai/artifact/KwMhUAYNLxBE5UTDiyf4Gd#page-nuit3
+Copie des écrans : `nuit-verte-doree/`. Outil qui les fabrique : `outils/nuit_verte_doree.py`
+(il lit `outils/blobs5.json`, l'adresse de chaque photo sur le canvas, et `outils/tall5.json`, la hauteur des deux écrans longs).
+
+| N° | Écran | Fichier | Ce qu'il a de particulier |
+|---|---|---|---|
+| 1 | Bienvenue | `NvBienvenue` | Animé : le cadran se dessine, trois plats se succèdent, le titre puis le bouton arrivent |
+| 2 à 6 | Questionnaire | `NvFoyer`, `NvAirfryer`, `NvObjectif`, `NvGouts`, `NvSource` | Barre de progression en 5 segments, une question par écran |
+| 7 | Préparation | `NvPreparation` | Jauge en 7 segments qui se remplit, quatre lignes cochées une à une |
+| 8 | Sa semaine | `NvSemaine` | Carte du soir avec la photo, six jours en liste, liste de courses par rayon |
+| 9 | Offre | `NvOffre` | Demi-cadran de l'essai de 3 jours |
+| 10 | Accueil | `NvAccueil` | « Ce soir », une assiette, un bouton, barre d'onglets flottante |
+| 11 | Recette | `NvRecette` | Pastilles sur la photo, trois tuiles de chiffres, frais / surgelé |
+| 12 | Cuisson | `NvCuisson` | Cadran minuteur qui tourne vraiment, −1 / +1 min |
+
+### Les couleurs
+
+| Rôle | Couleur | Où |
+|---|---|---|
+| Fond | Vert nuit `#14281B`, halo `#2B5539` | Partout |
+| Texte et boutons | Crème `#F4EFE4`, texte secondaire `#A9BDA5` | Partout |
+| Accent | Doré `#F4A259` | Seulement ce qui se touche ou avance : flèche des boutons, choix cochés, arc des cadrans, lecture, numéros d'étape |
+
+Le doré est une proposition (à confirmer par Robin). Règle : jamais en grande surface, sinon il perd son rôle de signal.
+
+### Composants repris des références de Robin (l'idée, pas le dessin)
+
+| Composant | Référence | Où |
+|---|---|---|
+| Bouton pilule crème, flèche ronde dorée à gauche, chevrons à droite | Nourish | Tous les boutons principaux |
+| Pastilles sur la photo, reliées par un trait et un point | Nixtio (AI Scan) | Bienvenue, Recette |
+| Jauge en gros segments | Nixtio (AI Scan) | Préparation |
+| Barre d'onglets flottante, onglet actif en pilule | Nourish | Accueil |
+| Trois tuiles de chiffres | Nixtio (Nutrition Scanner) | Recette |
+
+### Les photos
+
+8 photos générées (kie.ai, seedream 5 pro), toutes avec la même consigne de décor : vue de dessus, assiette crème mate,
+fond vert nuit, lumière de fenêtre. Recadrées en rond, 760 px. Fichiers et consignes dans `nuit-verte-doree/photos/`.
+Coût : 14 crédits la photo, 112 au total (environ 0,56 $).
+
+**Provisoire.** Une photo générée montre un plat plausible, pas le vrai plat de Robin. Dans l'app, chaque photo devra
+être soit prise par Robin, soit générée puis vérifiée contre la vraie recette.
+
+### Les animations
+
+Toutes en CSS, coupées si le téléphone demande moins d'animations (réglage d'accessibilité). Une seule séquence
+marquante par écran : l'arrivée de la page de bienvenue, le remplissage de la jauge, le tracé de l'arc des cadrans.
+
+### Ce qui a été vérifié
+
+- Dans un navigateur local, les 12 écrans : rien ne déborde, aucune zone vide inattendue, polices chargées.
+- Page de bienvenue et préparation regardées à 0,7 s, 2 s, 4 s et 9 s : l'enchaînement est le bon.
+- Le minuteur (même code que la version du 12/12, testé alors : lancer, pause, ±1 min, fin, relance).
+- Pas vérifié : le rendu dans le canvas en ligne.

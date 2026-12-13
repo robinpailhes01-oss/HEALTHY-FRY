@@ -1,288 +1,444 @@
 {
- "v": 3,
- "createdOnFiles": {
-  "v": 1,
-  "at": "2026-12-12T14:29:45Z"
- },
- "title": "Healthy Fry — tunnel de l'app (maquette)",
- "launch": {
-  "view": "canvas",
-  "page": "nuit2"
- },
- "pages": [
-  {
-   "id": "tunnel",
-   "name": "Tunnel complet (v2)"
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Accueil.dc.html": {
+      "h": 1330,
+      "is_interactive": true,
+      "title": "10 · S'il ferme : version gratuite",
+      "w": 390,
+      "x": 1410,
+      "y": 1264
+    },
+    "AfficheAccueil.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "directions",
+      "title": "B · Affiche — Accueil",
+      "w": 390,
+      "x": 1100,
+      "y": 0
+    },
+    "AfficheOffre.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "directions",
+      "title": "B · Affiche — Offre",
+      "w": 390,
+      "x": 1570,
+      "y": 0
+    },
+    "Airfryer.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "3 · Quel airfryer",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "CadranAccueil.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "directions",
+      "title": "C · Cadran — Accueil",
+      "w": 390,
+      "x": 2200,
+      "y": 0
+    },
+    "CadranOffre.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "directions",
+      "title": "C · Cadran — Offre",
+      "w": 390,
+      "x": 2670,
+      "y": 0
+    },
+    "Foyer.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "2 · Pour combien",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "Gouts.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "5 · Ce que tu ne manges pas",
+      "w": 390,
+      "x": 1880,
+      "y": 0
+    },
+    "Main.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "1 · La promesse",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "Nuit2Accueil.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "nuit2",
+      "title": "1 · Accueil",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "Nuit2Cuisson.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "nuit2",
+      "title": "2 · Cuisson (cadran)",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "Nuit2Offre.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "nuit2",
+      "title": "3 · Offre",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "NuitAccueil.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "directions",
+      "title": "A · Nuit verte — Accueil",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "NuitOffre.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "directions",
+      "title": "A · Nuit verte — Offre",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "NvAccueil.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "nuit3",
+      "title": "10 · Accueil : ce soir",
+      "w": 390,
+      "x": 1410,
+      "y": 1264
+    },
+    "NvAirfryer.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "nuit3",
+      "title": "3 · Quel airfryer",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "NvBienvenue.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "nuit3",
+      "title": "1 · Bienvenue (animée)",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "NvCuisson.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "nuit3",
+      "title": "12 · Cuisson (minuteur)",
+      "w": 390,
+      "x": 2350,
+      "y": 1264
+    },
+    "NvFoyer.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "nuit3",
+      "title": "2 · Pour combien",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "NvGouts.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "nuit3",
+      "title": "5 · Ce que tu ne manges pas",
+      "w": 390,
+      "x": 1880,
+      "y": 0
+    },
+    "NvObjectif.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "nuit3",
+      "title": "4 · Objectif",
+      "w": 390,
+      "x": 1410,
+      "y": 0
+    },
+    "NvOffre.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "nuit3",
+      "title": "9 · L'offre",
+      "w": 390,
+      "x": 940,
+      "y": 1264
+    },
+    "NvPreparation.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "nuit3",
+      "title": "7 · On prépare ta semaine",
+      "w": 390,
+      "x": 0,
+      "y": 1264
+    },
+    "NvRecette.dc.html": {
+      "h": 1366,
+      "is_interactive": true,
+      "page": "nuit3",
+      "title": "11 · Recette",
+      "w": 390,
+      "x": 1880,
+      "y": 1264
+    },
+    "NvSemaine.dc.html": {
+      "h": 1660,
+      "is_interactive": true,
+      "page": "nuit3",
+      "title": "8 · Sa semaine",
+      "w": 390,
+      "x": 470,
+      "y": 1264
+    },
+    "NvSource.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "nuit3",
+      "title": "6 · D'où tu viens",
+      "w": 390,
+      "x": 2350,
+      "y": 0
+    },
+    "Objectif.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "4 · Objectif",
+      "w": 390,
+      "x": 1410,
+      "y": 0
+    },
+    "Offre.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "9 · L'offre",
+      "w": 390,
+      "x": 940,
+      "y": 1264
+    },
+    "Preparation.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "7 · On prépare ta semaine",
+      "w": 390,
+      "x": 0,
+      "y": 1264
+    },
+    "Recette.dc.html": {
+      "h": 1700,
+      "is_interactive": true,
+      "title": "11 · Recette et mode cuisson",
+      "w": 390,
+      "x": 1880,
+      "y": 1264
+    },
+    "Semaine.dc.html": {
+      "h": 2190,
+      "is_interactive": true,
+      "title": "8 · Sa semaine",
+      "w": 390,
+      "x": 470,
+      "y": 1264
+    },
+    "Source.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "6 · D'où tu viens",
+      "w": 390,
+      "x": 2350,
+      "y": 0
+    }
   },
-  {
-   "id": "directions",
-   "name": "3 directions"
+  "createdOnFiles": {
+    "at": "2026-12-12T14:29:45Z",
+    "v": 1
   },
-  {
-   "id": "nuit2",
-   "name": "A allégée + cadrans"
-  }
- ],
- "boards": {
-  "Main.dc.html": {
-   "x": 0,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "1 · La promesse",
-   "is_interactive": true
+  "designSystems": [],
+  "launch": {
+    "page": "nuit3",
+    "view": "canvas"
   },
-  "Foyer.dc.html": {
-   "x": 470,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "2 · Pour combien",
-   "is_interactive": true
+  "notes": {
+    "d0": {
+      "kind": "title1",
+      "maxW": 3060,
+      "page": "directions",
+      "text": "Trois directions : même contenu, trois personnalités",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "dA": {
+      "fill": "green",
+      "page": "directions",
+      "size": 40,
+      "text": "A · Nuit verte — le soir, à table. Fond vert nuit, grand titre en italique, l'assiette qui sort de l'écran. Calme et haut de gamme. Le risque : moins « énergie TikTok ».",
+      "w": 860,
+      "x": 0,
+      "y": 930
+    },
+    "dB": {
+      "fill": "green",
+      "page": "directions",
+      "size": 40,
+      "text": "B · Affiche — une affiche qu'on reconnaît en une seconde. Lettres géantes, blocs de couleur, pastilles collées. Le plus fort en capture d'écran et en vidéo. Le risque : plus bruyant au quotidien.",
+      "w": 860,
+      "x": 1100,
+      "y": 930
+    },
+    "dC": {
+      "fill": "green",
+      "page": "directions",
+      "size": 40,
+      "text": "C · Cadran — l'app est un instrument de cuisine. Le cadran de l'airfryer devient la signature : température, durée, essai gratuit. Le plus « produit ». Le risque : plus technique, moins gourmand.",
+      "w": 860,
+      "x": 2200,
+      "y": 930
+    },
+    "m1": {
+      "kind": "title1",
+      "maxW": 2740,
+      "page": "nuit3",
+      "text": "Bienvenue et questionnaire",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "m2": {
+      "kind": "title1",
+      "maxW": 2740,
+      "page": "nuit3",
+      "text": "Sa semaine, l'offre, puis l'app",
+      "w": 240,
+      "x": 0,
+      "y": 964
+    },
+    "m3": {
+      "fill": "green",
+      "page": "nuit3",
+      "size": 24,
+      "w": 440,
+      "x": 2820,
+      "y": 0,
+      "text": "Ce qui a changé\n\nTroisième couleur : le doré (#F4A259), la couleur d'une croûte bien dorée. Il sert uniquement à ce qui se touche ou avance : flèche des boutons, choix cochés, arc des cadrans, lecture.\n\nComposants repris de tes références : bouton pilule avec flèche ronde et chevrons, pastilles sur la photo avec un trait, jauge en segments, barre d'onglets flottante, tuiles de chiffres.\n\nPhotos : générées pour la maquette, toutes dans le même décor. Pour la vraie app, il faudra tes vrais plats.\n\nAnimations : ouvre l'écran 1 en lecture pour voir l'arrivée progressive, puis l'écran 7."
+    },
+    "n0": {
+      "kind": "title1",
+      "maxW": 1330,
+      "page": "nuit2",
+      "text": "Nuit verte allégée : une chose par écran, le cadran en signature",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "n1": {
+      "fill": "green",
+      "page": "nuit2",
+      "size": 24,
+      "text": "Ce qui a été retiré par rapport à la A : la frise des 7 jours, les 3 blocs température / durée / panier, la ligne « Demain », l'assiette et la frise sur l'offre, un avantage sur quatre.\n\nCe qui vient des apps de cuisine : le cadran rond avec le temps au centre, les boutons −1 / +1 min, l'écran qui reste allumé.\n\nÀ essayer : sur l'écran Cuisson, le bouton lecture lance vraiment le compte à rebours.",
+      "w": 420,
+      "x": 1410,
+      "y": 0
+    },
+    "t1": {
+      "kind": "title1",
+      "maxW": 2740,
+      "text": "Questionnaire d'accueil",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "t2": {
+      "kind": "title1",
+      "maxW": 2270,
+      "text": "Sa semaine, l'offre, puis l'app",
+      "w": 240,
+      "x": 0,
+      "y": 964
+    }
   },
-  "Airfryer.dc.html": {
-   "x": 940,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "3 · Quel airfryer",
-   "is_interactive": true
-  },
-  "Objectif.dc.html": {
-   "x": 1410,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "4 · Objectif",
-   "is_interactive": true
-  },
-  "Gouts.dc.html": {
-   "x": 1880,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "5 · Ce que tu ne manges pas",
-   "is_interactive": true
-  },
-  "Source.dc.html": {
-   "x": 2350,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "6 · D'où tu viens",
-   "is_interactive": true
-  },
-  "Preparation.dc.html": {
-   "x": 0,
-   "y": 1264,
-   "w": 390,
-   "h": 844,
-   "title": "7 · On prépare ta semaine",
-   "is_interactive": true
-  },
-  "Semaine.dc.html": {
-   "x": 470,
-   "y": 1264,
-   "w": 390,
-   "h": 2190,
-   "title": "8 · Sa semaine",
-   "is_interactive": true
-  },
-  "Offre.dc.html": {
-   "x": 940,
-   "y": 1264,
-   "w": 390,
-   "h": 844,
-   "title": "9 · L'offre",
-   "is_interactive": true
-  },
-  "Accueil.dc.html": {
-   "x": 1410,
-   "y": 1264,
-   "w": 390,
-   "h": 1330,
-   "title": "10 · S'il ferme : version gratuite",
-   "is_interactive": true
-  },
-  "Recette.dc.html": {
-   "x": 1880,
-   "y": 1264,
-   "w": 390,
-   "h": 1700,
-   "title": "11 · Recette et mode cuisson",
-   "is_interactive": true
-  },
-  "NuitAccueil.dc.html": {
-   "x": 0,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "A · Nuit verte — Accueil",
-   "is_interactive": true,
-   "page": "directions"
-  },
-  "NuitOffre.dc.html": {
-   "x": 470,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "A · Nuit verte — Offre",
-   "is_interactive": true,
-   "page": "directions"
-  },
-  "AfficheAccueil.dc.html": {
-   "x": 1100,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "B · Affiche — Accueil",
-   "is_interactive": true,
-   "page": "directions"
-  },
-  "AfficheOffre.dc.html": {
-   "x": 1570,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "B · Affiche — Offre",
-   "is_interactive": true,
-   "page": "directions"
-  },
-  "CadranAccueil.dc.html": {
-   "x": 2200,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "C · Cadran — Accueil",
-   "is_interactive": true,
-   "page": "directions"
-  },
-  "CadranOffre.dc.html": {
-   "x": 2670,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "C · Cadran — Offre",
-   "is_interactive": true,
-   "page": "directions"
-  },
-  "Nuit2Accueil.dc.html": {
-   "x": 0,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "1 · Accueil",
-   "is_interactive": true,
-   "page": "nuit2"
-  },
-  "Nuit2Cuisson.dc.html": {
-   "x": 470,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "2 · Cuisson (cadran)",
-   "is_interactive": true,
-   "page": "nuit2"
-  },
-  "Nuit2Offre.dc.html": {
-   "x": 940,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "3 · Offre",
-   "is_interactive": true,
-   "page": "nuit2"
-  }
- },
- "order": [
-  "Main.dc.html",
-  "Foyer.dc.html",
-  "Airfryer.dc.html",
-  "Objectif.dc.html",
-  "Gouts.dc.html",
-  "Source.dc.html",
-  "Preparation.dc.html",
-  "Semaine.dc.html",
-  "Offre.dc.html",
-  "Accueil.dc.html",
-  "Recette.dc.html",
-  "NuitAccueil.dc.html",
-  "NuitOffre.dc.html",
-  "AfficheAccueil.dc.html",
-  "AfficheOffre.dc.html",
-  "CadranAccueil.dc.html",
-  "CadranOffre.dc.html",
-  "Nuit2Accueil.dc.html",
-  "Nuit2Cuisson.dc.html",
-  "Nuit2Offre.dc.html"
- ],
- "notes": {
-  "t1": {
-   "x": 0,
-   "y": -300,
-   "text": "Questionnaire d'accueil",
-   "kind": "title1",
-   "maxW": 2740
-  },
-  "t2": {
-   "x": 0,
-   "y": 964,
-   "text": "Sa semaine, l'offre, puis l'app",
-   "kind": "title1",
-   "maxW": 2270
-  },
-  "d0": {
-   "x": 0,
-   "y": -300,
-   "text": "Trois directions : même contenu, trois personnalités",
-   "kind": "title1",
-   "maxW": 3060,
-   "page": "directions"
-  },
-  "dA": {
-   "x": 0,
-   "y": 930,
-   "w": 860,
-   "text": "A · Nuit verte — le soir, à table. Fond vert nuit, grand titre en italique, l'assiette qui sort de l'écran. Calme et haut de gamme. Le risque : moins « énergie TikTok ».",
-   "size": "l",
-   "fill": "green",
-   "page": "directions"
-  },
-  "dB": {
-   "x": 1100,
-   "y": 930,
-   "w": 860,
-   "text": "B · Affiche — une affiche qu'on reconnaît en une seconde. Lettres géantes, blocs de couleur, pastilles collées. Le plus fort en capture d'écran et en vidéo. Le risque : plus bruyant au quotidien.",
-   "size": "l",
-   "fill": "green",
-   "page": "directions"
-  },
-  "dC": {
-   "x": 2200,
-   "y": 930,
-   "w": 860,
-   "text": "C · Cadran — l'app est un instrument de cuisine. Le cadran de l'airfryer devient la signature : température, durée, essai gratuit. Le plus « produit ». Le risque : plus technique, moins gourmand.",
-   "size": "l",
-   "fill": "green",
-   "page": "directions"
-  },
-  "n0": {
-   "x": 0,
-   "y": -300,
-   "text": "Nuit verte allégée : une chose par écran, le cadran en signature",
-   "kind": "title1",
-   "maxW": 1330,
-   "page": "nuit2"
-  },
-  "n1": {
-   "x": 1410,
-   "y": 0,
-   "w": 420,
-   "text": "Ce qui a été retiré par rapport à la A : la frise des 7 jours, les 3 blocs température / durée / panier, la ligne « Demain », l'assiette et la frise sur l'offre, un avantage sur quatre.\n\nCe qui vient des apps de cuisine : le cadran rond avec le temps au centre, les boutons −1 / +1 min, l'écran qui reste allumé.\n\nÀ essayer : sur l'écran Cuisson, le bouton lecture lance vraiment le compte à rebours.",
-   "size": "m",
-   "fill": "green",
-   "page": "nuit2"
-  }
- },
- "designSystems": []
+  "order": [
+    "Main.dc.html",
+    "Foyer.dc.html",
+    "Airfryer.dc.html",
+    "Objectif.dc.html",
+    "Gouts.dc.html",
+    "Source.dc.html",
+    "Preparation.dc.html",
+    "Semaine.dc.html",
+    "Offre.dc.html",
+    "Accueil.dc.html",
+    "Recette.dc.html",
+    "NuitAccueil.dc.html",
+    "NuitOffre.dc.html",
+    "AfficheAccueil.dc.html",
+    "AfficheOffre.dc.html",
+    "CadranAccueil.dc.html",
+    "CadranOffre.dc.html",
+    "Nuit2Accueil.dc.html",
+    "Nuit2Cuisson.dc.html",
+    "Nuit2Offre.dc.html",
+    "NvBienvenue.dc.html",
+    "NvFoyer.dc.html",
+    "NvAirfryer.dc.html",
+    "NvObjectif.dc.html",
+    "NvGouts.dc.html",
+    "NvSource.dc.html",
+    "NvPreparation.dc.html",
+    "NvSemaine.dc.html",
+    "NvOffre.dc.html",
+    "NvAccueil.dc.html",
+    "NvRecette.dc.html",
+    "NvCuisson.dc.html"
+  ],
+  "pages": [
+    {
+      "id": "tunnel",
+      "name": "Tunnel complet (v2)"
+    },
+    {
+      "id": "directions",
+      "name": "3 directions"
+    },
+    {
+      "id": "nuit2",
+      "name": "A allégée + cadrans"
+    },
+    {
+      "id": "nuit3",
+      "name": "Tunnel — Nuit verte dorée"
+    }
+  ],
+  "title": "Healthy Fry — tunnel de l'app (maquette)"
 }

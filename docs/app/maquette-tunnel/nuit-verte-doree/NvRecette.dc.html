@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Recette</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#F4EFE4}a:hover{color:#FFFFFF}
+button{-webkit-tap-highlight-color:transparent}
+@keyframes nvUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes nvIn{from{opacity:0}to{opacity:1}}
+@keyframes nvChev{0%,100%{opacity:.22}50%{opacity:1}}
+@keyframes nvDraw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes nvPlate{from{opacity:0;transform:scale(.6) rotate(-35deg)}to{opacity:1;transform:none}}
+.up{animation:nvUp .7s cubic-bezier(.2,.8,.2,1) both}
+.in{animation:nvIn .8s ease both}
+.draw{stroke-dasharray:100;animation:nvDraw 1.4s cubic-bezier(.3,.7,.2,1) both}
+.plate{animation:nvPlate 1s cubic-bezier(.2,.9,.25,1) both}
+.chev path{animation:nvChev 1.4s ease-in-out infinite}
+.chev path:nth-child(2){animation-delay:.18s}
+.chev path:nth-child(3){animation-delay:.36s}
+@media (prefers-reduced-motion: reduce){*{animation:none !important}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 1366px; overflow: hidden; box-sizing: border-box; font-family: -apple-system, 'SF Pro Text', Inter, sans-serif; color: #F4EFE4; -webkit-font-smoothing: antialiased; background: radial-gradient(80% 22% at 50% 17%, #2B5539 0%, #14281B 100%); padding: 46px 24px 30px; display: flex; flex-direction: column">
+<a href="NvAccueil.dc.html" aria-label="Retour" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 22px; background: rgba(244,239,228,0.07); border: 1px solid rgba(244,239,228,0.16); box-sizing: border-box"><svg width="11" height="19" viewBox="0 0 11 19" aria-hidden="true"><path d="M9.5 1.5l-8 8 8 8" stroke="#F4EFE4" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<div style="position: relative; margin: 6px auto 0; width: 342px; height: 300px">
+<img class="plate" src="/_blob/e7e5ef3b3f3134f5937ecd9f4a09087e" alt="Pavé de saumon, citron et herbes" style="position: absolute; left: 31px; top: 10px; width: 280px; height: 280px; border-radius: 50%; box-shadow: 0 30px 44px rgba(0,0,0,0.5)">
+<svg class="in" width="342" height="300" viewBox="0 0 342 300" aria-hidden="true" style="position: absolute; left: 0; top: 0; animation-delay: .9s"><path d="M70 44V118" stroke="#F4EFE4" stroke-opacity="0.75" stroke-width="1"/><circle cx="70" cy="120" r="4" fill="#F4EFE4"/><path d="M278 100V176" stroke="#F4EFE4" stroke-opacity="0.75" stroke-width="1"/><circle cx="278" cy="178" r="4" fill="#F4EFE4"/></svg>
+<div class="in" style="position: absolute; height: 34px; padding: 0 14px; border-radius: 17px; background: rgba(20,40,27,0.62); border: 1px solid rgba(244,239,228,0.3); box-sizing: border-box; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-size: 13px; font-weight: 600; display: flex; align-items: center; left: 34px; top: 10px; animation-delay: .9s">180 °C</div>
+<div class="in" style="position: absolute; height: 34px; padding: 0 14px; border-radius: 17px; background: rgba(20,40,27,0.62); border: 1px solid rgba(244,239,228,0.3); box-sizing: border-box; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-size: 13px; font-weight: 600; display: flex; align-items: center; left: 240px; top: 66px; animation-delay: 1.05s">{{timeLabel}}</div>
+</div>
+<h1 class="up" style="margin: 14px 0 0; font-family: Newsreader, ui-serif, Georgia, serif; font-style: italic; font-weight: 400; font-size: 38px; line-height: 1.02; letter-spacing: -0.025em; animation-delay: .2s">Pavé de saumon,<br>citron et herbes</h1>
+<div style="margin-top: 22px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<div style="background: rgba(244,239,228,0.07); border: 1px solid rgba(244,239,228,0.16); box-sizing: border-box; border-radius: 22px; padding: 14px 8px 12px; text-align: center"><div style="display: flex; justify-content: center"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="6.5" r="3.2" stroke="#F4A259" stroke-width="1.8" fill="none"/><path d="M3.5 17a6.5 6.5 0 0 1 13 0" stroke="#F4A259" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div><div style="margin-top: 8px; font-family: Newsreader, ui-serif, Georgia, serif; font-size: 24px; line-height: 1.05; letter-spacing: -0.02em">2</div><div style="margin-top: 2px; font-size: 12px; color: #A9BDA5">portions</div></div>
+<div style="background: rgba(244,239,228,0.07); border: 1px solid rgba(244,239,228,0.16); box-sizing: border-box; border-radius: 22px; padding: 14px 8px 12px; text-align: center"><div style="display: flex; justify-content: center"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5c.6 3.2 4.5 4.6 4.5 8.8a4.5 4.5 0 0 1-9 0c0-1.7.8-2.8 1.8-3.8.3 1.4 1 2 1.7 2.2C8.600 7.200 9 4.700 10 2.500z" stroke="#F4A259" stroke-width="1.8" fill="none" stroke-linejoin="round"/></svg></div><div style="margin-top: 8px; font-family: Newsreader, ui-serif, Georgia, serif; font-size: 24px; line-height: 1.05; letter-spacing: -0.02em">180 °C</div><div style="margin-top: 2px; font-size: 12px; color: #A9BDA5">chaleur</div></div>
+<div style="background: rgba(244,239,228,0.07); border: 1px solid rgba(244,239,228,0.16); box-sizing: border-box; border-radius: 22px; padding: 14px 8px 12px; text-align: center"><div style="display: flex; justify-content: center"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10.5" r="6.8" stroke="#F4A259" stroke-width="1.8" fill="none"/><path d="M10 6.5v4l2.6 1.6M8 1.8h4" stroke="#F4A259" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div><div style="margin-top: 8px; font-family: Newsreader, ui-serif, Georgia, serif; font-size: 24px; line-height: 1.05; letter-spacing: -0.02em">{{timeLabel}}</div><div style="margin-top: 2px; font-size: 12px; color: #A9BDA5">cuisson</div></div>
+</div>
+<div role="group" aria-label="État du produit" style="margin-top: 14px; display: flex; gap: 4px; padding: 4px; border-radius: 24px; background: rgba(244,239,228,0.07); border: 1px solid rgba(244,239,228,0.16); box-sizing: border-box">
+<button type="button" aria-pressed="{{onFresh}}" onClick="{{pickFresh}}" style="flex: 1; height: 40px; border-radius: 20px; border: 0; font-family: -apple-system, 'SF Pro Text', Inter, sans-serif; font-size: 15px; font-weight: 600; cursor: pointer; background: {{bgFresh}}; color: {{fgFresh}}">Frais</button>
+<button type="button" aria-pressed="{{onFrozen}}" onClick="{{pickFrozen}}" style="flex: 1; height: 40px; border-radius: 20px; border: 0; font-family: -apple-system, 'SF Pro Text', Inter, sans-serif; font-size: 15px; font-weight: 600; cursor: pointer; background: {{bgFrozen}}; color: {{fgFrozen}}">Surgelé</button>
+</div>
+<h2 style="margin: 36px 0 6px; font-family: Newsreader, ui-serif, Georgia, serif; font-style: italic; font-weight: 400; font-size: 28px; letter-spacing: -0.02em">Ingrédients</h2>
+<div style="display: flex; align-items: center; justify-content: space-between; min-height: 46px; border-bottom: 1px solid rgba(244,239,228,0.1); font-size: 16px"><span>Pavés de saumon</span><span style="color: #A9BDA5">2</span></div>
+<div style="display: flex; align-items: center; justify-content: space-between; min-height: 46px; border-bottom: 1px solid rgba(244,239,228,0.1); font-size: 16px"><span>Huile d'olive</span><span style="color: #A9BDA5">2 c. à c.</span></div>
+<div style="display: flex; align-items: center; justify-content: space-between; min-height: 46px; border-bottom: 1px solid rgba(244,239,228,0.1); font-size: 16px"><span>Citron</span><span style="color: #A9BDA5">1</span></div>
+<div style="display: flex; align-items: center; justify-content: space-between; min-height: 46px; border-bottom: 1px solid rgba(244,239,228,0.1); font-size: 16px"><span>Aneth ou persil</span><span style="color: #A9BDA5"></span></div>
+<div style="display: flex; align-items: center; justify-content: space-between; min-height: 46px; border-bottom: 1px solid rgba(244,239,228,0.1); font-size: 16px"><span>Sel, poivre</span><span style="color: #A9BDA5"></span></div>
+<h2 style="margin: 36px 0 14px; font-family: Newsreader, ui-serif, Georgia, serif; font-style: italic; font-weight: 400; font-size: 28px; letter-spacing: -0.02em">Préparation</h2>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; gap: 16px; align-items: baseline"><span style="flex: none; width: 22px; font-family: Newsreader, ui-serif, Georgia, serif; font-style: italic; font-size: 26px; color: #F4A259">1</span><span style="font-size: 17px; line-height: 1.4">Badigeonne le saumon d'huile et de citron.</span></div>
+<div style="display: flex; gap: 16px; align-items: baseline"><span style="flex: none; width: 22px; font-family: Newsreader, ui-serif, Georgia, serif; font-style: italic; font-size: 26px; color: #F4A259">2</span><span style="font-size: 17px; line-height: 1.4">Saupoudre d'herbes, de sel et de poivre.</span></div>
+<div style="display: flex; gap: 16px; align-items: baseline"><span style="flex: none; width: 22px; font-family: Newsreader, ui-serif, Georgia, serif; font-style: italic; font-size: 26px; color: #F4A259">3</span><span style="font-size: 17px; line-height: 1.4">Dans l'airfryer à 180 °C, pendant 10 min.</span></div>
+</div>
+<div style="margin-top: 36px"><a href="NvCuisson.dc.html" style="display: flex; align-items: center; height: 60px; box-sizing: border-box; border-radius: 30px; background: #F4EFE4; color: #14281B; padding: 0 18px 0 7px; text-decoration: none; font-family: -apple-system, 'SF Pro Text', Inter, sans-serif; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; box-shadow: 0 14px 30px rgba(0,0,0,0.28); "><span style="flex: none; width: 46px; height: 46px; border-radius: 23px; background: #F4A259; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11h13M12 5.5l5.5 5.5-5.5 5.5" stroke="#14281B" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="flex: 1; text-align: center">Lancer la cuisson</span><svg class="chev" width="34" height="14" viewBox="0 0 34 14" aria-hidden="true" style="flex: none"><path d="M3 2l5 5-5 5" stroke="#14281B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 2l5 5-5 5" stroke="#14281B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 2l5 5-5 5" stroke="#14281B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1366}}'>
+class Component extends DCLogic {
+renderVals() {
+var self = this;
+var frozen = !!(this.state && this.state.frozen);
+return {
+timeLabel: frozen ? 'à tester' : '10 min',
+onFresh: frozen ? 'false' : 'true',
+onFrozen: frozen ? 'true' : 'false',
+bgFresh: frozen ? 'transparent' : '#F4EFE4',
+fgFresh: frozen ? '#F4EFE4' : '#14281B',
+bgFrozen: frozen ? '#F4EFE4' : 'transparent',
+fgFrozen: frozen ? '#14281B' : '#F4EFE4',
+pickFresh: function () { self.setState({ frozen: false }); },
+pickFrozen: function () { self.setState({ frozen: true }); }
+};
+}
+}
+</script>
+</body>
+</html>
