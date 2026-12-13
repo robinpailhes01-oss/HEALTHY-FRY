@@ -96,7 +96,7 @@ Limites : 13 dîners seulement (5 sans photo), le minuteur ne sonne pas si l'app
 | ~~Plafond Treg~~ | Tranché le 13/12 dans la session 1 : 1 $ pour le chantier recettes |
 | Liste des marques d'airfryer que sa communauté cite | La liste actuelle est provisoire |
 | Contrat de vente Apple, banque et fiscalité | Seul Robin peut le signer |
-| Nom de l'app : « Airfryer » en un mot (marque de Philips au moins aux États-Unis, d'après la session 4) ou « Air Fryer » en deux mots | Recommandation du QG : deux mots, « Healthy Fry: Recette Air Fryer ». Changer de nom après la sortie coûte plus cher que de le choisir prudemment maintenant. |
+| ~~Nom de l'app~~ (tranché le 13/12 : « Healthy Fry: Recette Air Fryer », fiche mise à jour) : « Airfryer » en un mot (marque de Philips au moins aux États-Unis, d'après la session 4) ou « Air Fryer » en deux mots | Recommandation du QG : deux mots, « Healthy Fry: Recette Air Fryer ». Changer de nom après la sortie coûte plus cher que de le choisir prudemment maintenant. |
 | Conditions d'utilisation : les siennes ou celles d'Apple par défaut | À vérifier dans le compte Apple une fois récupéré |
 | Tester le socle sur son iPhone (app gratuite Expo Go) | Rien n'a encore été vu sur un vrai téléphone : vibrations, onglets, feuille du bas, polices |
 | ~~Oui ou non aux 5 écarts du socle~~ | Tranché le 13/12 : oui aux cinq, transmis à la session 2 |
@@ -175,3 +175,7 @@ Fini quand : 1) l'app se lance et on va de l'accueil à la fin d'une cuisson san
 Récap attendu : ce qui marche, ce qui diffère de la maquette et pourquoi, ce qui attend Robin
 (compte Expo, test sur son iPhone).
 ```
+
+### À transmettre à la session 2 avec la consigne sur les phrases
+
+- L'écran d'offre affiche encore « Tes recettes TikTok et Insta, depuis un lien ». L'import sort après la version 1 : la ligne doit partir (relevé par la session 4).
