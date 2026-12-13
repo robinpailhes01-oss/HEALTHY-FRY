@@ -2,6 +2,8 @@
 
 72 recettes uniques (56 complètes, 16 avec ingrédients seulement). Fichier : `recettes.json`.
 
+> Les dîners trouvés sur le web pour l'app (51 recettes, quantités pour 2 personnes) sont dans `banque_diners.json`. Le détail est dans `BANQUE.md`. Le type de repas et la famille des 72 recettes ci-dessous sont dans `classement_existant.json`.
+
 ## Complètes (prêtes à passer en vidéo)
 
 | # | Recette | Type | Cuisson | Vues max du carrousel |

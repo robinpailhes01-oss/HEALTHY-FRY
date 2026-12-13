@@ -1,0 +1,5632 @@
+[
+ {
+  "id": "cuisses-de-poulet-roties-butternut-patate-douce",
+  "titre": "Cuisses de poulet rôties, butternut & patate douce",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "poulet",
+  "portions": "2 personnes",
+  "ingredients": [
+   "2 cuisses de poulet",
+   "1/2 courge butternut",
+   "2 carottes",
+   "1 patate douce",
+   "1/2 oignon",
+   "1 c. à s. d'herbes de Provence",
+   "1/2 c. à s. d'huile d'olive",
+   "Sel, poivre"
+  ],
+  "ingredients_detail": [
+   {
+    "nom": "cuisses de poulet",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Boucherie et volaille"
+   },
+   {
+    "nom": "courge butternut",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "carottes",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "patate douce",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "oignon",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "herbes de Provence",
+    "quantite": 1,
+    "unite": "c. à s.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": 0.5,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments",
+    "placard": true
+   }
+  ],
+  "etapes": [
+   "Épluche la butternut, les carottes et la patate douce, puis coupe tout en petits dés. Émince l'oignon.",
+   "Mets les légumes dans un plat qui rentre dans ton airfryer. Ajoute l'huile, les herbes de Provence, du sel et du poivre, puis mélange.",
+   "Fais deux creux dans les légumes et poses-y les cuisses. Passe un peu d'huile sur la peau.",
+   "Airfryer 200°C — 30 min.",
+   "Remue les légumes, retourne les cuisses et remets 5 min à 200°C. Sers bien chaud."
+  ],
+  "temperature": "200°C",
+  "temps_cuisson": "30 min + 5 min",
+  "temps_preparation": "20 min",
+  "accompagnement": null,
+  "materiel": "Un plat à gratin qui rentre dans le panier",
+  "note_cuisson": null,
+  "adaptation": "Quantités de la source (4 personnes) divisées par 2.",
+  "priorite_test": "normale",
+  "sources": [
+   {
+    "url": "https://www.marmiton.org/recettes/recette_cuisses-de-poulet-et-petits-legumes-au-airfryer_538204.aspx",
+    "site": "Marmiton",
+    "titre": "Cuisses de poulet et petits légumes au Airfryer",
+    "portions": 4,
+    "temperature": "200°C",
+    "temps_cuisson": "30 min + 5 min",
+    "consulte_le": "2026-12-13"
+   }
+  ],
+  "testee": false,
+  "complete": true,
+  "vues_max": null
+ },
+ {
+  "id": "poulet-basquaise",
+  "titre": "Poulet basquaise",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "poulet",
+  "portions": "2 personnes",
+  "ingredients": [
+   "2 filets de poulet",
+   "1 oignon",
+   "1/2 poivron rouge",
+   "1/2 poivron vert",
+   "300 g de tomates concassées (en conserve)",
+   "2 gousses d'ail (petites)",
+   "75 ml de vin blanc sec",
+   "1/2 c. à c. de paprika fumé",
+   "1/4 c. à c. de piment d'Espelette",
+   "1 bouquet garni",
+   "1 c. à s. d'huile d'olive",
+   "Sel, poivre"
+  ],
+  "ingredients_detail": [
+   {
+    "nom": "filets de poulet",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Boucherie et volaille"
+   },
+   {
+    "nom": "oignon",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "poivron rouge",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "poivron vert",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "tomates concassées",
+    "quantite": 300,
+    "unite": "g",
+    "rayon": "Épicerie salée",
+    "precision": "en conserve"
+   },
+   {
+    "nom": "gousses d'ail",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes",
+    "precision": "petites"
+   },
+   {
+    "nom": "vin blanc sec",
+    "quantite": 75,
+    "unite": "ml",
+    "rayon": "Boissons"
+   },
+   {
+    "nom": "paprika fumé",
+    "quantite": 0.5,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "piment d'Espelette",
+    "quantite": 0.25,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "bouquet garni",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments",
+    "placard": true
+   }
+  ],
+  "etapes": [
+   "Coupe les poivrons en lamelles, émince l'oignon et l'ail. Coupe le poulet en cubes de même taille.",
+   "Dans un saladier, mélange le poulet avec le paprika et le piment. Ajoute les légumes, les tomates, le vin blanc et l'huile. Sale légèrement.",
+   "Verse le tout dans un plat avec couvercle qui rentre dans l'airfryer et glisse le bouquet garni dedans.",
+   "Airfryer 180°C — 20 min, couvercle fermé.",
+   "Enlève le bouquet garni, mélange, goûte la sauce et rectifie. Remets 20 min à 180°C.",
+   "Sers avec du riz ou du boulgour."
+  ],
+  "temperature": "180°C",
+  "temps_cuisson": "20 min + 20 min",
+  "temps_preparation": "20 min",
+  "accompagnement": "Riz ou boulgour",
+  "materiel": "Un plat avec couvercle qui rentre dans le panier",
+  "note_cuisson": null,
+  "adaptation": "Quantités de la source (4 personnes) divisées par 2. L'ail (3 gousses pour 4) est arrondi à 2 petites gousses.",
+  "priorite_test": "normale",
+  "sources": [
+   {
+    "url": "https://www.marmiton.org/recettes/recette_poulet-basquaise-au-airfryer_538208.aspx",
+    "site": "Marmiton",
+    "titre": "Poulet basquaise au Airfryer",
+    "portions": 4,
+    "temperature": "180°C",
+    "temps_cuisson": "20 min + 20 min",
+    "consulte_le": "2026-12-13"
+   }
+  ],
+  "testee": false,
+  "complete": true,
+  "vues_max": null
+ },
+ {
+  "id": "poulet-au-curry-vert-lait-de-coco",
+  "titre": "Poulet au curry vert & lait de coco",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "poulet",
+  "portions": "2 personnes",
+  "ingredients": [
+   "2 filets de poulet",
+   "1/2 oignon rouge",
+   "1 gousse d'ail",
+   "1 c. à s. de pâte de curry vert",
+   "200 ml de lait de coco",
+   "1/2 c. à s. d'huile de coco",
+   "1/2 c. à s. de sauce soja",
+   "1/2 bouquet de coriandre fraîche (petit)",
+   "Poivre"
+  ],
+  "ingredients_detail": [
+   {
+    "nom": "filets de poulet",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Boucherie et volaille"
+   },
+   {
+    "nom": "oignon rouge",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "gousse d'ail",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "pâte de curry vert",
+    "quantite": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "lait de coco",
+    "quantite": 200,
+    "unite": "ml",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "huile de coco",
+    "quantite": 0.5,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "sauce soja",
+    "quantite": 0.5,
+    "unite": "c. à s.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "bouquet de coriandre fraîche",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes",
+    "precision": "petit"
+   },
+   {
+    "nom": "poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments",
+    "placard": true
+   }
+  ],
+  "etapes": [
+   "Émince l'oignon, écrase l'ail, cisèle la coriandre. Coupe le poulet en gros morceaux et mélange-le avec la sauce soja, l'huile de coco et un peu de poivre.",
+   "Mets le poulet, l'ail et l'oignon dans un plat qui rentre dans l'airfryer. Airfryer 180°C — 5 min.",
+   "Ajoute la pâte de curry et la moitié du lait de coco, mélange. Airfryer 180°C — 15 min.",
+   "Verse le reste du lait de coco, mélange. Airfryer 180°C — 15 min. Si le poulet n'est pas cuit à cœur, ajoute 5 min.",
+   "Parsème de coriandre et sers avec du riz."
+  ],
+  "temperature": "180°C",
+  "temps_cuisson": "5 min + 15 min + 15 min",
+  "temps_preparation": "15 min",
+  "accompagnement": "Riz",
+  "materiel": "Un plat creux qui rentre dans le panier",
+  "note_cuisson": null,
+  "adaptation": "Quantités de la source (4 personnes) divisées par 2.",
+  "priorite_test": "normale",
+  "sources": [
+   {
+    "url": "https://www.marmiton.org/recettes/recette_filet-de-poulet-au-curry-au-airfryer_538446.aspx",
+    "site": "Marmiton",
+    "titre": "Filet de poulet au curry au Airfryer",
+    "portions": 4,
+    "temperature": "180°C",
+    "temps_cuisson": "5 min + 15 min + 15 min",
+    "consulte_le": "2026-12-13"
+   }
+  ],
+  "testee": false,
+  "complete": true,
+  "vues_max": null
+ },
+ {
+  "id": "brochettes-de-poulet-marine-aux-poivrons",
+  "titre": "Brochettes de poulet mariné aux poivrons",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "poulet",
+  "portions": "2 personnes",
+  "ingredients": [
+   "250 g de blancs de poulet",
+   "1/2 poivron rouge",
+   "1/2 poivron vert",
+   "1/2 oignon rouge",
+   "1 c. à s. d'huile d'olive",
+   "1 c. à s. de sauce soja",
+   "1/2 c. à s. de miel",
+   "1/2 c. à c. de paprika",
+   "1/2 c. à c. de curry",
+   "1/2 c. à c. d'ail semoule",
+   "Sel, poivre"
+  ],
+  "ingredients_detail": [
+   {
+    "nom": "blancs de poulet",
+    "quantite": 250,
+    "unite": "g",
+    "rayon": "Boucherie et volaille"
+   },
+   {
+    "nom": "poivron rouge",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "poivron vert",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "oignon rouge",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "sauce soja",
+    "quantite": 1,
+    "unite": "c. à s.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "miel",
+    "quantite": 0.5,
+    "unite": "c. à s.",
+    "rayon": "Épicerie sucrée"
+   },
+   {
+    "nom": "paprika",
+    "quantite": 0.5,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "curry",
+    "quantite": 0.5,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "ail semoule",
+    "quantite": 0.5,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments",
+    "placard": true
+   }
+  ],
+  "etapes": [
+   "Coupe le poulet, les poivrons et l'oignon en morceaux de la même taille.",
+   "Mélange l'huile, la sauce soja, le miel, le paprika, le curry, l'ail, du sel et du poivre. Enrobe le poulet et laisse mariner au moins 30 min au frais.",
+   "Enfile poulet, poivron et oignon sur des piques, en alternant.",
+   "Airfryer 180°C — 12 min, en retournant les brochettes à mi-cuisson."
+  ],
+  "temperature": "180°C",
+  "temps_cuisson": "12 min",
+  "temps_preparation": "20 min + 30 min de marinade",
+  "accompagnement": "Riz ou salade",
+  "materiel": "Des piques à brochette assez courtes pour le panier",
+  "note_cuisson": null,
+  "adaptation": "Quantités de la source (4 personnes) divisées par 2.",
+  "priorite_test": "normale",
+  "sources": [
+   {
+    "url": "https://www.marmiton.org/recettes/recette_brochettes-de-poulet-au-airfryer_537901.aspx",
+    "site": "Marmiton",
+    "titre": "Brochettes de poulet au Airfryer",
+    "portions": 4,
+    "temperature": "180°C",
+    "temps_cuisson": "12 min",
+    "consulte_le": "2026-12-13"
+   }
+  ],
+  "testee": false,
+  "complete": true,
+  "vues_max": null
+ },
+ {
+  "id": "poivrons-farcis-au-poulet-parmesan",
+  "titre": "Poivrons farcis au poulet & parmesan",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "poulet",
+  "portions": "2 personnes",
+  "ingredients": [
+   "250 g de filets de poulet",
+   "1 poivron rouge",
+   "1 poivron jaune",
+   "2 tomates séchées",
+   "1/2 oignon",
+   "1 gousse d'ail (petite)",
+   "2 c. à s. de fromage frais",
+   "2 c. à s. de parmesan râpé",
+   "2 c. à s. de chapelure",
+   "1/2 c. à s. d'huile d'olive",
+   "1/2 c. à s. d'herbes de Provence",
+   "Sel, poivre"
+  ],
+  "ingredients_detail": [
+   {
+    "nom": "filets de poulet",
+    "quantite": 250,
+    "unite": "g",
+    "rayon": "Boucherie et volaille"
+   },
+   {
+    "nom": "poivron rouge",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "poivron jaune",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "tomates séchées",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "oignon",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "gousse d'ail",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes",
+    "precision": "petite"
+   },
+   {
+    "nom": "fromage frais",
+    "quantite": 2,
+    "unite": "c. à s.",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "parmesan râpé",
+    "quantite": 2,
+    "unite": "c. à s.",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "chapelure",
+    "quantite": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": 0.5,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "herbes de Provence",
+    "quantite": 0.5,
+    "unite": "c. à s.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments",
+    "placard": true
+   }
+  ],
+  "etapes": [
+   "Hache le poulet au couteau. Coupe les tomates séchées en petits morceaux, cisèle l'oignon, hache l'ail. Coupe les poivrons en deux dans la longueur et vide-les.",
+   "Dans une poêle, fais dorer l'oignon dans l'huile. Ajoute l'ail, les tomates séchées, le poulet et les herbes. Laisse 5 min sur le feu, sans trop cuire.",
+   "Hors du feu, ajoute le fromage frais et mélange. Remplis les 4 moitiés de poivron, puis couvre de chapelure et de parmesan.",
+   "Airfryer 180°C — 12 min. Les poivrons doivent être grillés et fondants."
+  ],
+  "temperature": "180°C",
+  "temps_cuisson": "12 min",
+  "temps_preparation": "25 min",
+  "accompagnement": "Salade verte ou riz",
+  "materiel": null,
+  "note_cuisson": "La farce passe d'abord 5 min à la poêle (hors airfryer).",
+  "adaptation": "Quantités de la source (4 personnes) divisées par 2. L'ail (1 gousse pour 4) devient 1 petite gousse.",
+  "priorite_test": "normale",
+  "sources": [
+   {
+    "url": "https://www.marmiton.org/recettes/recette_poivrons-farcis-au-poulet-au-airfryer_537429.aspx",
+    "site": "Marmiton",
+    "titre": "Poivrons farcis au poulet au Airfryer",
+    "portions": 4,
+    "temperature": "180°C",
+    "temps_cuisson": "12 min",
+    "consulte_le": "2026-12-13"
+   }
+  ],
+  "testee": false,
+  "complete": true,
+  "vues_max": null
+ },
+ {
+  "id": "poulet-croustillant-a-la-coreenne",
+  "titre": "Poulet croustillant à la coréenne",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "poulet",
+  "portions": "2 personnes",
+  "ingredients": [
+   "250 g d'hauts de cuisse de poulet (désossés)",
+   "1 c. à s. de fécule de maïs",
+   "1/2 c. à s. d'huile végétale",
+   "1/2 c. à s. de sauce soja",
+   "1/2 c. à s. de ketchup",
+   "1/2 c. à c. d'huile de sésame",
+   "1 c. à c. d'ail haché",
+   "1/2 c. à c. de gingembre haché",
+   "1/2 c. à s. de gochujang (pâte de piment coréenne)",
+   "1 oignon nouveau",
+   "1 c. à c. de graines de sésame",
+   "Sel, poivre"
+  ],
+  "ingredients_detail": [
+   {
+    "nom": "hauts de cuisse de poulet",
+    "quantite": 250,
+    "unite": "g",
+    "rayon": "Boucherie et volaille",
+    "precision": "désossés"
+   },
+   {
+    "nom": "fécule de maïs",
+    "quantite": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie sucrée"
+   },
+   {
+    "nom": "huile végétale",
+    "quantite": 0.5,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "sauce soja",
+    "quantite": 0.5,
+    "unite": "c. à s.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "ketchup",
+    "quantite": 0.5,
+    "unite": "c. à s.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "huile de sésame",
+    "quantite": 0.5,
+    "unite": "c. à c.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "ail haché",
+    "quantite": 1,
+    "unite": "c. à c.",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "gingembre haché",
+    "quantite": 0.5,
+    "unite": "c. à c.",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "gochujang",
+    "quantite": 0.5,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée",
+    "precision": "pâte de piment coréenne"
+   },
+   {
+    "nom": "oignon nouveau",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "graines de sésame",
+    "quantite": 1,
+    "unite": "c. à c.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments",
+    "placard": true
+   }
+  ],
+  "etapes": [
+   "Coupe le poulet en petits morceaux, sale, poivre, puis enrobe-les de fécule.",
+   "Pose les morceaux en une seule couche dans le panier et passe un peu d'huile dessus.",
+   "Airfryer 200°C — 13 min, en secouant le panier à mi-cuisson. Si ton panier est petit, cuis en deux fois.",
+   "Pendant ce temps, dans une petite casserole, mélange sauce soja, ketchup, huile de sésame, ail, gingembre, gochujang et 1,5 c. à s. d'eau. Porte à ébullition et laisse 1 min.",
+   "Enrobe le poulet cuit de sauce. Parsème de sésame et d'oignon nouveau émincé. Sers avec du riz."
+  ],
+  "temperature": "200°C",
+  "temps_cuisson": "13 min",
+  "temps_preparation": "15 min",
+  "accompagnement": "Riz vapeur",
+  "materiel": null,
+  "note_cuisson": null,
+  "adaptation": "Quantités de la source (4 personnes) divisées par 2. L'oignon nouveau est arrondi à 1, le sésame à 1 c. à c.",
+  "priorite_test": "normale",
+  "sources": [
+   {
+    "url": "https://www.marmiton.org/recettes/recette_poulet-frit-a-la-coreenne-au-airfryer_538224.aspx",
+    "site": "Marmiton",
+    "titre": "Poulet frit à la coréenne au Airfryer",
+    "portions": 4,
+    "temperature": "200°C",
+    "temps_cuisson": "13 min",
+    "consulte_le": "2026-12-13"
+   }
+  ],
+  "testee": false,
+  "complete": true,
+  "vues_max": null
+ },
+ {
+  "id": "escalopes-de-dinde-panees-au-paprika",
+  "titre": "Escalopes de dinde panées au paprika",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "poulet",
+  "portions": "2 personnes",
+  "ingredients": [
+   "2 escalopes de dinde",
+   "50 g de chapelure",
+   "4 c. à s. de farine",
+   "1 œuf",
+   "Paprika, ail semoule",
+   "Huile neutre pour le panier",
+   "Sel, poivre"
+  ],
+  "ingredients_detail": [
+   {
+    "nom": "escalopes de dinde",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Boucherie et volaille"
+   },
+   {
+    "nom": "chapelure",
+    "quantite": 50,
+    "unite": "g",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "farine",
+    "quantite": 4,
+    "unite": "c. à s.",
+    "rayon": "Épicerie sucrée"
+   },
+   {
+    "nom": "œuf",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "paprika, ail semoule",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments",
+    "placard": true
+   },
+   {
+    "nom": "huile neutre pour le panier",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épicerie salée",
+    "placard": true
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments",
+    "placard": true
+   }
+  ],
+  "etapes": [
+   "Prépare trois assiettes : la farine, l'œuf battu, puis la chapelure mélangée avec le paprika, l'ail, du sel et du poivre.",
+   "Passe chaque escalope dans la farine, dans l'œuf, puis dans la chapelure.",
+   "Huile légèrement le panier au pinceau et pose les escalopes dedans.",
+   "Airfryer 200°C — 5 min. Retourne les escalopes et remets 5 min."
+  ],
+  "temperature": "200°C",
+  "temps_cuisson": "5 min + 5 min",
+  "temps_preparation": "20 min",
+  "accompagnement": "Salade verte ou légumes rôtis",
+  "materiel": null,
+  "note_cuisson": "La source ne chiffre ni le paprika ni l'ail semoule.",
+  "adaptation": "Quantités de la source (4 personnes) divisées par 2.",
+  "priorite_test": "normale",
+  "sources": [
+   {
+    "url": "https://www.marmiton.org/recettes/recette_escalopes-de-dinde-panees-au-airfryer_536782.aspx",
+    "site": "Marmiton",
+    "titre": "Escalopes de dinde panées au Airfryer",
+    "portions": 4,
+    "temperature": "200°C",
+    "temps_cuisson": "5 min + 5 min",
+    "consulte_le": "2026-12-13"
+   }
+  ],
+  "testee": false,
+  "complete": true,
+  "vues_max": null
+ },
+ {
+  "id": "boulettes-de-dinde-carottes-roties-pois-chiches",
+  "titre": "Boulettes de dinde, carottes rôties & pois chiches",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "poulet",
+  "portions": "2 personnes",
+  "ingredients": [
+   "400 g de dinde hachée",
+   "1 gousse d'ail",
+   "1 c. à s. de chapelure",
+   "1/2 c. à c. de thym séché",
+   "1 c. à s. d'huile d'olive",
+   "300 g de carottes nouvelles",
+   "240 g de pois chiches en conserve (poids égoutté)",
+   "150 g de yaourt à la grecque",
+   "Sel, poivre"
+  ],
+  "ingredients_detail": [
+   {
+    "nom": "dinde hachée",
+    "quantite": 400,
+    "unite": "g",
+    "rayon": "Boucherie et volaille"
+   },
+   {
+    "nom": "gousse d'ail",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "chapelure",
+    "quantite": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "thym séché",
+    "quantite": 0.5,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "carottes nouvelles",
+    "quantite": 300,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "pois chiches en conserve",
+    "quantite": 240,
+    "unite": "g",
+    "rayon": "Épicerie salée",
+    "precision": "poids égoutté"
+   },
+   {
+    "nom": "yaourt à la grecque",
+    "quantite": 150,
+    "unite": "g",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments",
+    "placard": true
+   }
+  ],
+  "etapes": [
+   "Mélange la dinde, la chapelure, l'ail haché, le thym, l'huile, du sel et du poivre. Forme 8 boulettes de même taille.",
+   "Coupe les carottes en biais, en morceaux de 3 cm. Rince et sèche les pois chiches. Passe un peu d'huile et de sel sur les deux.",
+   "Range boulettes, carottes et pois chiches dans le panier, chacun dans son coin.",
+   "Airfryer 180°C — 16 min, en secouant une fois à mi-cuisson.",
+   "Sale le yaourt, étale-le au fond des assiettes et pose le reste dessus."
+  ],
+  "temperature": "180°C",
+  "temps_cuisson": "16 min",
+  "temps_preparation": "13 min",
+  "accompagnement": null,
+  "materiel": null,
+  "note_cuisson": "La source utilise un panier avec séparateur. Sans séparateur, pose simplement les trois préparations côte à côte.",
+  "adaptation": "Quantités de la source, déjà prévues pour 2 personnes.",
+  "priorite_test": "normale",
+  "sources": [
+   {
+    "url": "https://www.marmiton.org/recettes/recette_boulettes-de-dinde-aux-carottes-au-airfryer_538108.aspx",
+    "site": "Marmiton",
+    "titre": "Boulettes de dinde, carottes et pois chiches au Airfryer",
+    "portions": 2,
+    "temperature": "180°C",
+    "temps_cuisson": "16 min",
+    "consulte_le": "2026-12-13"
+   }
+  ],
+  "testee": false,
+  "complete": true,
+  "vues_max": null
+ },
+ {
+  "id": "aiguillettes-de-poulet-champignons-carottes-au-cumin",
+  "titre": "Aiguillettes de poulet, champignons & carottes au cumin",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "poulet",
+  "portions": "2 personnes",
+  "ingredients": [
+   "250 g d'aiguillettes de poulet",
+   "150 g de champignons de Paris",
+   "1 carotte",
+   "1/2 c. à c. de cumin en poudre",
+   "1 c. à s. d'huile d'olive",
+   "Sel, poivre"
+  ],
+  "ingredients_detail": [
+   {
+    "nom": "aiguillettes de poulet",
+    "quantite": 250,
+    "unite": "g",
+    "rayon": "Boucherie et volaille"
+   },
+   {
+    "nom": "champignons de Paris",
+    "quantite": 150,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "carotte",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "cumin en poudre",
+    "quantite": 0.5,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments",
+    "placard": true
+   }
+  ],
+  "etapes": [
+   "Coupe les champignons en tranches fines et la carotte en rondelles fines. Mélange-les avec la moitié de l'huile et le cumin.",
+   "Étale les légumes dans le panier. Airfryer 180°C — 10 min, puis remue.",
+   "Passe le reste d'huile sur les aiguillettes, sale, poivre, et pose-les sur les légumes.",
+   "Airfryer 180°C — 6 min. Retourne les aiguillettes et remets 6 min.",
+   "Vérifie que le poulet est cuit à cœur et sers chaud."
+  ],
+  "temperature": "180°C",
+  "temps_cuisson": "10 min + 6 min + 6 min",
+  "temps_preparation": "10 min",
+  "accompagnement": "Riz ou semoule",
+  "materiel": null,
+  "note_cuisson": null,
+  "adaptation": "Quantités de la source (4 personnes) divisées par 2.",
+  "priorite_test": "normale",
+  "sources": [
+   {
+    "url": "https://www.marmiton.org/recettes/recette_aiguillettes-de-poulet-au-airfryer_537887.aspx",
+    "site": "Marmiton",
+    "titre": "Aiguillettes de poulet aux légumes au Airfryer",
+    "portions": 4,
+    "temperature": "180°C",
+    "temps_cuisson": "10 min + 6 min + 6 min",
+    "consulte_le": "2026-12-13"
+   }
+  ],
+  "testee": false,
+  "complete": true,
+  "vues_max": null
+ },
+ {
+  "id": "poulet-parmigiana",
+  "titre": "Poulet parmigiana",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "poulet",
+  "portions": "2 personnes",
+  "ingredients": [
+   "1 gros blanc de poulet",
+   "20 g de farine",
+   "1 œuf",
+   "25 g de chapelure panko",
+   "12 g de parmesan râpé",
+   "4 c. à s. de sauce tomate (2 à 4 selon ton goût)",
+   "1/2 boule de mozzarella (environ 60 g)",
+   "150 g de spaghettis cuits (100 à 200 g, pour servir)",
+   "Quelques feuilles de basilic",
+   "Sel, poivre"
+  ],
+  "ingredients_detail": [
+   {
+    "nom": "gros blanc de poulet",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Boucherie et volaille"
+   },
+   {
+    "nom": "farine",
+    "quantite": 20,
+    "unite": "g",
+    "rayon": "Épicerie sucrée"
+   },
+   {
+    "nom": "œuf",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "chapelure panko",
+    "quantite": 25,
+    "unite": "g",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "parmesan râpé",
+    "quantite": 12,
+    "unite": "g",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "sauce tomate",
+    "quantite": 4,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée",
+    "precision": "2 à 4 selon ton goût"
+   },
+   {
+    "nom": "boule de mozzarella",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Crèmerie et œufs",
+    "precision": "environ 60 g"
+   },
+   {
+    "nom": "spaghettis cuits",
+    "quantite": 150,
+    "unite": "g",
+    "rayon": "Épicerie salée",
+    "precision": "100 à 200 g, pour servir"
+   },
+   {
+    "nom": "quelques feuilles de basilic",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Fruits et légumes",
+    "placard": true
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments",
+    "placard": true
+   }
+  ],
+  "etapes": [
+   "Coupe le blanc en deux dans l'épaisseur. Couvre de papier cuisson et aplatis au rouleau pour avoir deux escalopes de même épaisseur.",
+   "Prépare trois assiettes : la farine, l'œuf battu, puis le panko mélangé au parmesan. Passe le poulet dans les trois, dans cet ordre.",
+   "Airfryer 180°C — 15 min, jusqu'à ce que ce soit doré.",
+   "Étale 1 à 2 c. à s. de sauce tomate sur chaque escalope et pose une tranche de mozzarella dessus.",
+   "Remets 5 à 10 min à 180°C : la mozzarella doit dorer et le poulet être cuit à cœur.",
+   "Sers avec les spaghettis, un peu de sauce tomate, du poivre et le basilic."
+  ],
+  "temperature": "180°C",
+  "temps_cuisson": "15 min + 5 à 10 min",
+  "temps_preparation": "20 min",
+  "accompagnement": "Spaghettis (comptés dans les ingrédients)",
+  "materiel": null,
+  "note_cuisson": null,
+  "adaptation": "Quantités de la source (4 personnes) divisées par 2. L'œuf reste entier (1 pour 4 dans la source).",
+  "priorite_test": "normale",
+  "sources": [
+   {
+    "url": "https://www.bbcgoodfood.com/recipes/air-fryer-chicken-parmigiana",
+    "site": "BBC Good Food",
+    "titre": "Air fryer chicken parmigiana",
+    "portions": 4,
+    "temperature": "180°C",
+    "temps_cuisson": "15 min + 5 à 10 min",
+    "consulte_le": "2026-12-13"
+   }
+  ],
+  "testee": false,
+  "complete": true,
+  "vues_max": null
+ },
+ {
+  "id": "gyros-de-poulet-frites-tzatziki",
+  "titre": "Gyros de poulet, frites & tzatziki",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "poulet",
+  "portions": "2 personnes",
+  "ingredients": [
+   "3 hauts de cuisse de poulet (désossés, sans peau)",
+   "150 g de frites à cuire au four",
+   "2 pains pita ou galettes de pain (non chiffré dans la source)",
+   "1 tomate",
+   "1 oignon rouge (petit)",
+   "205 g de yaourt à la grecque (125 g pour la marinade, 80 g pour le tzatziki)",
+   "1/2 citron (zeste et jus)",
+   "1,5 c. à s. d'huile d'olive",
+   "2 gousses d'ail (dont 1 très petite pour le tzatziki)",
+   "1 c. à c. de coriandre moulue",
+   "1 c. à c. de cumin moulu",
+   "1 c. à c. de paprika fumé",
+   "1,5 c. à c. d'herbes séchées (mélange type herbes de Provence)",
+   "1/4 concombre",
+   "8 feuilles de menthe",
+   "Sel, poivre"
+  ],
+  "ingredients_detail": [
+   {
+    "nom": "hauts de cuisse de poulet",
+    "quantite": 3,
+    "unite": "pièce",
+    "rayon": "Boucherie et volaille",
+    "precision": "désossés, sans peau"
+   },
+   {
+    "nom": "frites à cuire au four",
+    "quantite": 150,
+    "unite": "g",
+    "rayon": "Surgelés"
+   },
+   {
+    "nom": "pains pita ou galettes de pain",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Boulangerie",
+    "precision": "non chiffré dans la source"
+   },
+   {
+    "nom": "tomate",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "oignon rouge",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes",
+    "precision": "petit"
+   },
+   {
+    "nom": "yaourt à la grecque",
+    "quantite": 205,
+    "unite": "g",
+    "rayon": "Crèmerie et œufs",
+    "precision": "125 g pour la marinade, 80 g pour le tzatziki"
+   },
+   {
+    "nom": "citron",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes",
+    "precision": "zeste et jus"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": 1.5,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "gousses d'ail",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes",
+    "precision": "dont 1 très petite pour le tzatziki"
+   },
+   {
+    "nom": "coriandre moulue",
+    "quantite": 1,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "cumin moulu",
+    "quantite": 1,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "paprika fumé",
+    "quantite": 1,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "herbes séchées",
+    "quantite": 1.5,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments",
+    "precision": "mélange type herbes de Provence"
+   },
+   {
+    "nom": "concombre",
+    "quantite": 0.25,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "feuilles de menthe",
+    "quantite": 8,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments",
+    "placard": true
+   }
+  ],
+  "etapes": [
+   "Marinade : mélange 125 g de yaourt, le zeste et le jus du demi-citron, l'huile, 1 gousse d'ail râpée, les épices, les herbes, du sel et du poivre. Coupe le poulet en bouchées, enrobe-le et laisse au moins 20 min.",
+   "Tzatziki : mélange 80 g de yaourt, le concombre coupé très fin, la petite gousse d'ail râpée et la menthe ciselée.",
+   "Cuis les frites comme indiqué sur le paquet : autour de 200°C — 15 à 20 min, en secouant toutes les 5 min. Mets-les de côté.",
+   "Cuis le poulet : airfryer 180°C — 20 à 25 min, en retournant à mi-cuisson. Laisse reposer 5 min.",
+   "Pendant ce temps, réchauffe les frites 5 min à 200°C.",
+   "Garnis chaque pain : tzatziki, tomate en tranches, oignon émincé, poulet et frites. Roule et sers."
+  ],
+  "temperature": "200°C puis 180°C",
+  "temps_cuisson": "15 à 20 min + 20 à 25 min + 5 min",
+  "temps_preparation": "15 min + 20 min de marinade",
+  "accompagnement": null,
+  "materiel": null,
+  "note_cuisson": "Avec un airfryer double tiroir, frites et poulet cuisent en même temps. Le temps des frites dépend du paquet.",
+  "adaptation": "Quantités de la source, déjà prévues pour 2 personnes.",
+  "priorite_test": "normale",
+  "sources": [
+   {
+    "url": "https://www.bbcgoodfood.com/recipes/air-fryer-gyros",
+    "site": "BBC Good Food",
+    "titre": "Air fryer gyros",
+    "portions": 2,
+    "temperature": "200°C puis 180°C",
+    "temps_cuisson": "15 à 20 min + 20 à 25 min + 5 min",
+    "consulte_le": "2026-12-13"
+   }
+  ],
+  "testee": false,
+  "complete": true,
+  "vues_max": null
+ },
+ {
+  "id": "poulet-a-la-grecque-courgette-pois-chiches-feta",
+  "titre": "Poulet à la grecque, courgette, pois chiches & feta",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "poulet",
+  "portions": "2 personnes",
+  "ingredients": [
+   "340 g de blancs de poulet (12 oz dans la source)",
+   "1 courgette (moyenne, environ 225 g)",
+   "75 g de tomates cerises (½ tasse)",
+   "1/2 oignon rouge (petit)",
+   "80 g de pois chiches en conserve (½ tasse, égouttés)",
+   "35 g d'olives kalamata dénoyautées (¼ tasse)",
+   "3 c. à s. de feta émiettée",
+   "2 c. à c. d'huile d'olive",
+   "2,5 c. à s. de jus de citron",
+   "1/2 c. à c. d'origan séché",
+   "3/4 c. à c. de moutarde de Dijon",
+   "1 c. à s. d'aneth frais ciselé",
+   "3/4 c. à c. de sel"
+  ],
+  "ingredients_detail": [
+   {
+    "nom": "blancs de poulet",
+    "quantite": 340,
+    "unite": "g",
+    "rayon": "Boucherie et volaille",
+    "precision": "12 oz dans la source"
+   },
+   {
+    "nom": "courgette",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes",
+    "precision": "moyenne, environ 225 g"
+   },
+   {
+    "nom": "tomates cerises",
+    "quantite": 75,
+    "unite": "g",
+    "rayon": "Fruits et légumes",
+    "precision": "½ tasse"
+   },
+   {
+    "nom": "oignon rouge",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes",
+    "precision": "petit"
+   },
+   {
+    "nom": "pois chiches en conserve",
+    "quantite": 80,
+    "unite": "g",
+    "rayon": "Épicerie salée",
+    "precision": "½ tasse, égouttés"
+   },
+   {
+    "nom": "olives kalamata dénoyautées",
+    "quantite": 35,
+    "unite": "g",
+    "rayon": "Épicerie salée",
+    "precision": "¼ tasse"
+   },
+   {
+    "nom": "feta émiettée",
+    "quantite": 3,
+    "unite": "c. à s.",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": 2,
+    "unite": "c. à c.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "jus de citron",
+    "quantite": 2.5,
+    "unite": "c. à s.",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "origan séché",
+    "quantite": 0.5,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "moutarde de Dijon",
+    "quantite": 0.75,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "aneth frais ciselé",
+    "quantite": 1,
+    "unite": "c. à s.",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "sel",
+    "quantite": 0.75,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   }
+  ],
+  "etapes": [
+   "Dans un saladier, fouette l'huile, le jus de citron, l'origan, la moutarde et le sel.",
+   "Coupe le poulet en cubes de 2 à 3 cm, la courgette en demi-rondelles fines, les tomates en deux, l'oignon en quartiers. Ajoute-les dans le saladier avec les pois chiches et les olives, puis mélange.",
+   "Étale le tout en une seule couche dans le panier (en deux fois s'il est petit).",
+   "Airfryer 200°C — environ 10 min, en secouant 2 ou 3 fois. Le poulet doit être doré et les légumes tendres.",
+   "Ajoute la feta et l'aneth, et sers tout de suite."
+  ],
+  "temperature": "200°C",
+  "temps_cuisson": "10 min",
+  "temps_preparation": "10 min",
+  "accompagnement": null,
+  "materiel": null,
+  "note_cuisson": "La source indique 400°F, soit environ 200°C. Les mesures américaines (onces, tasses) sont converties en grammes : valeurs approchées.",
+  "adaptation": "Quantités de la source, déjà prévues pour 2 personnes.",
+  "priorite_test": "normale",
+  "sources": [
+   {
+    "url": "https://www.skinnytaste.com/air-fryer-greek-chicken/",
+    "site": "Skinnytaste",
+    "titre": "Air Fryer Greek Chicken",
+    "portions": 2,
+    "temperature": "400°F",
+    "temps_cuisson": "10 min",
+    "consulte_le": "2026-12-13"
+   }
+  ],
+  "testee": false,
+  "complete": true,
+  "vues_max": null
+ },
+ {
+  "id": "blancs-de-poulet-rotis-fenouil-pois-chiches",
+  "titre": "Blancs de poulet rôtis, fenouil & pois chiches",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "poulet",
+  "portions": "2 personnes",
+  "ingredients": [
+   "2 blancs de poulet",
+   "1 bulbe de fenouil",
+   "400 g de pois chiches en conserve",
+   "2 c. à s. d'huile d'olive",
+   "1 c. à c. de paprika",
+   "1 c. à c. de cumin",
+   "Sel, poivre"
+  ],
+  "ingredients_detail": [
+   {
+    "nom": "blancs de poulet",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Boucherie et volaille"
+   },
+   {
+    "nom": "bulbe de fenouil",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "pois chiches en conserve",
+    "quantite": 400,
+    "unite": "g",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "paprika",
+    "quantite": 1,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "cumin",
+    "quantite": 1,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments",
+    "placard": true
+   }
+  ],
+  "etapes": [
+   "Préchauffe l'airfryer à 200°C. Coupe le fenouil en tranches fines et rince les pois chiches.",
+   "Mélange l'huile, le paprika, le cumin, du sel et du poivre. Badigeonne les blancs de poulet avec ce mélange.",
+   "Étale le fenouil et les pois chiches au fond du panier, puis pose le poulet dessus.",
+   "Airfryer 200°C — 20 à 25 min, jusqu'à ce que le poulet soit doré et cuit à cœur."
+  ],
+  "temperature": "200°C",
+  "temps_cuisson": "20 à 25 min",
+  "temps_preparation": "5 min",
+  "accompagnement": null,
+  "materiel": null,
+  "note_cuisson": "Fiche source très courte (série « minceur » de CuisineAZ) : à tester en priorité.",
+  "adaptation": "Quantités de la source, déjà prévues pour 2 personnes.",
+  "priorite_test": "haute",
+  "sources": [
+   {
+    "url": "https://www.cuisineaz.com/recettes/blancs-de-poulet-rotis-au-fenouil-et-pois-chiches-minceur-au-airfryer-117376.aspx",
+    "site": "CuisineAZ",
+    "titre": "Blancs de poulet rôtis au fenouil et pois chiches minceur au Airfryer",
+    "portions": 2,
+    "temperature": "200°C",
+    "temps_cuisson": "20 à 25 min",
+    "consulte_le": "2026-12-13"
+   }
+  ],
+  "testee": false,
+  "complete": true,
+  "vues_max": null
+ },
+ {
+  "id": "cabillaud-roti-au-paprika-haricots-verts",
+  "titre": "Cabillaud rôti au paprika & haricots verts",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "poisson",
+  "portions": "2 personnes",
+  "ingredients": [
+   "2 filets de cabillaud",
+   "200 g de haricots verts",
+   "1 c. à s. d'huile d'olive",
+   "1 c. à c. de paprika",
+   "Sel, poivre"
+  ],
+  "ingredients_detail": [
+   {
+    "nom": "filets de cabillaud",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Poissonnerie"
+   },
+   {
+    "nom": "haricots verts",
+    "quantite": 200,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "paprika",
+    "quantite": 1,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments",
+    "placard": true
+   }
+  ],
+  "etapes": [
+   "Préchauffe l'airfryer à 200°C. Équeute les haricots verts.",
+   "Mélange l'huile, le paprika, du sel et du poivre, puis badigeonne le cabillaud.",
+   "Étale les haricots verts dans le panier et pose les filets dessus.",
+   "Airfryer 200°C — 10 à 12 min. Le poisson est prêt quand il est doré et qu'il s'effeuille."
+  ],
+  "temperature": "200°C",
+  "temps_cuisson": "10 à 12 min",
+  "temps_preparation": "5 min",
+  "accompagnement": "Riz ou pommes de terre vapeur",
+  "materiel": null,
+  "note_cuisson": "Deux sources, deux réglages : CuisineAZ donne 200°C pendant 10 à 12 min ; Marmiton donne 180°C pendant 15 min, puis on retourne le poisson, pour des dos de cabillaud seuls. À départager en cuisine.",
+  "adaptation": "Quantités de la source, déjà prévues pour 2 personnes.",
+  "priorite_test": "haute",
+  "sources": [
+   {
+    "url": "https://www.cuisineaz.com/recettes/cabillaud-roti-aux-haricots-verts-minceur-au-airfryer-117375.aspx",
+    "site": "CuisineAZ",
+    "titre": "Cabillaud rôti aux haricots verts minceur au Airfryer",
+    "portions": 2,
+    "temperature": "200°C",
+    "temps_cuisson": "10 à 12 min",
+    "consulte_le": "2026-12-13"
+   },
+   {
+    "url": "https://www.marmiton.org/recettes/recette_dos-de-cabillaud-au-airfryer_536735.aspx",
+    "site": "Marmiton",
+    "titre": "Dos de cabillaud au Airfryer",
+    "portions": 4,
+    "temperature": "180°C",
+    "temps_cuisson": "15 min",
+    "consulte_le": "2026-12-13"
+   }
+  ],
+  "testee": false,
+  "complete": true,
+  "vues_max": null
+ },
+ {
+  "id": "fish-and-chips",
+  "titre": "Fish and chips",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "poisson",
+  "portions": "2 personnes",
+  "ingredients": [
+   "2 filets de poisson blanc (cabillaud ou églefin)",
+   "3 pommes de terre (moyennes)",
+   "60 g de fécule de maïs",
+   "1 c. à c. de paprika fumé",
+   "1/2 c. à c. d'herbes séchées (mélange type herbes de Provence)",
+   "6 c. à s. d'huile végétale (2 pour les frites, 4 pour le poisson)",
+   "1 c. à c. de sel",
+   "1/4 c. à c. de poivre"
+  ],
+  "ingredients_detail": [
+   {
+    "nom": "filets de poisson blanc",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Poissonnerie",
+    "precision": "cabillaud ou églefin"
+   },
+   {
+    "nom": "pommes de terre",
+    "quantite": 3,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes",
+    "precision": "moyennes"
+   },
+   {
+    "nom": "fécule de maïs",
+    "quantite": 60,
+    "unite": "g",
+    "rayon": "Épicerie sucrée"
+   },
+   {
+    "nom": "paprika fumé",
+    "quantite": 1,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "herbes séchées",
+    "quantite": 0.5,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments",
+    "precision": "mélange type herbes de Provence"
+   },
+   {
+    "nom": "huile végétale",
+    "quantite": 6,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée",
+    "precision": "2 pour les frites, 4 pour le poisson"
+   },
+   {
+    "nom": "sel",
+    "quantite": 1,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "poivre",
+    "quantite": 0.25,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   }
+  ],
+  "etapes": [
+   "Dans une grande assiette, mélange la fécule, le paprika, les herbes, le sel et le poivre. Passe les filets dedans, des deux côtés.",
+   "Coupe les pommes de terre en frites de 1 cm d'épaisseur, avec ou sans la peau. Mélange-les avec 2 c. à s. d'huile, du sel et du poivre.",
+   "Airfryer 200°C — 18 à 22 min pour les frites, en secouant à mi-cuisson. Garde-les au chaud.",
+   "Verse 4 c. à s. d'huile dans une assiette et roule les filets farinés dedans.",
+   "Airfryer 200°C — 8 à 10 min pour le poisson, selon l'épaisseur, en le retournant doucement à mi-cuisson.",
+   "Sers avec les frites, et une sauce tartare si tu veux."
+  ],
+  "temperature": "200°C",
+  "temps_cuisson": "18 à 22 min + 8 à 10 min",
+  "temps_preparation": "10 min",
+  "accompagnement": null,
+  "materiel": null,
+  "note_cuisson": "Deux sources : BBC Good Food cuit tout à 200°C (frites 18 à 22 min, poisson 8 à 10 min). Marmiton précuit les frites 4 min à l'eau puis 20 min à 180°C, et cuit un poisson pané à la chapelure 15 min, avec une phrase qui cite à la fois 200°C et 180°C. La version retenue est celle de BBC Good Food.",
+  "adaptation": "Quantités de la source, déjà prévues pour 2 personnes.",
+  "priorite_test": "normale",
+  "sources": [
+   {
+    "url": "https://www.bbcgoodfood.com/recipes/air-fryer-fish-chips",
+    "site": "BBC Good Food",
+    "titre": "Air-fryer fish & chips",
+    "portions": 2,
+    "temperature": "200°C",
+    "temps_cuisson": "18 à 22 min + 8 à 10 min",
+    "consulte_le": "2026-12-13"
+   },
+   {
+    "url": "https://www.marmiton.org/recettes/recette_fish-and-chips-au-airfryer_536760.aspx",
+    "site": "Marmiton",
+    "titre": "Fish and chips au Airfryer",
+    "portions": 4,
+    "temperature": "180°C et 200°C",
+    "temps_cuisson": "20 min + 15 min",
+    "consulte_le": "2026-12-13"
+   }
+  ],
+  "testee": false,
+  "complete": true,
+  "vues_max": null
+ },
+ {
+  "id": "saumon-teriyaki-caramelise",
+  "titre": "Saumon teriyaki caramélisé",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "poisson",
+  "portions": "2 personnes",
+  "ingredients": [
+   "2 pavés de saumon frais",
+   "1 c. à s. de miel liquide",
+   "2 c. à s. de sauce soja",
+   "1 c. à s. de vinaigre de riz",
+   "1 gousse d'ail",
+   "1 c. à c. de gingembre en poudre",
+   "Graines de sésame"
+  ],
+  "ingredients_detail": [
+   {
+    "nom": "pavés de saumon frais",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Poissonnerie"
+   },
+   {
+    "nom": "miel liquide",
+    "quantite": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie sucrée"
+   },
+   {
+    "nom": "sauce soja",
+    "quantite": 2,
+    "unite": "c. à s.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "vinaigre de riz",
+    "quantite": 1,
+    "unite": "c. à s.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "gousse d'ail",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "gingembre en poudre",
+    "quantite": 1,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "graines de sésame",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épicerie salée",
+    "placard": true
+   }
+  ],
+  "etapes": [
+   "Mélange la sauce soja, le miel, le vinaigre de riz, l'ail haché et le gingembre.",
+   "Enrobe les pavés de cette marinade et laisse au moins 30 min au frais.",
+   "Pose les pavés dans le panier. Airfryer 180°C — 12 min.",
+   "Parsème de graines de sésame au moment de servir."
+  ],
+  "temperature": "180°C",
+  "temps_cuisson": "12 min",
+  "temps_preparation": "5 min + 30 min de marinade",
+  "accompagnement": "Riz et légumes verts",
+  "materiel": null,
+  "note_cuisson": null,
+  "adaptation": "Quantités de la source (4 personnes) divisées par 2.",
+  "priorite_test": "normale",
+  "sources": [
+   {
+    "url": "https://www.marmiton.org/recettes/recette_saumon-teriyaki-tendre-et-caramelise-au-airfryer_538063.aspx",
+    "site": "Marmiton",
+    "titre": "Saumon teriyaki caramélisé au Airfryer",
+    "portions": 4,
+    "temperature": "180°C",
+    "temps_cuisson": "12 min",
+    "consulte_le": "2026-12-13"
+   }
+  ],
+  "testee": false,
+  "complete": true,
+  "vues_max": null
+ },
+ {
+  "id": "filets-de-maquereau-brocoli-roti-a-l-ail",
+  "titre": "Filets de maquereau & brocoli rôti à l'ail",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "poisson",
+  "portions": "2 personnes",
+  "ingredients": [
+   "2 filets de maquereau",
+   "1/2 brocoli",
+   "2 c. à s. d'huile d'olive",
+   "1 gousse d'ail (petite)",
+   "1/2 bouquet de persil (petit)",
+   "1/4 citron vert",
+   "Sel, poivre"
+  ],
+  "ingredients_detail": [
+   {
+    "nom": "filets de maquereau",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Poissonnerie"
+   },
+   {
+    "nom": "brocoli",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "gousse d'ail",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes",
+    "precision": "petite"
+   },
+   {
+    "nom": "bouquet de persil",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes",
+    "precision": "petit"
+   },
+   {
+    "nom": "citron vert",
+    "quantite": 0.25,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments",
+    "placard": true
+   }
+  ],
+  "etapes": [
+   "Détaille le brocoli en petites têtes. Mélange-les avec l'ail pressé, la moitié de l'huile et un peu de sel.",
+   "Airfryer 190°C — 10 min pour le brocoli. S'il n'est pas tendre, ajoute 5 min. Mets-le de côté.",
+   "Huile les filets de maquereau au pinceau, sale légèrement, poivre. Pose-les dans le panier sans les superposer.",
+   "Airfryer 180°C — 10 min. Les filets doivent être croustillants mais pas secs.",
+   "Parsème de persil haché et sers avec le brocoli et un quartier de citron vert."
+  ],
+  "temperature": "190°C puis 180°C",
+  "temps_cuisson": "10 min + 10 min",
+  "temps_preparation": "8 min",
+  "accompagnement": "Riz ou pommes de terre",
+  "materiel": null,
+  "note_cuisson": null,
+  "adaptation": "Quantités de la source (4 personnes) divisées par 2. L'ail (1 gousse pour 4) devient 1 petite gousse.",
+  "priorite_test": "normale",
+  "sources": [
+   {
+    "url": "https://www.marmiton.org/recettes/recette_filets-de-maquereau-au-airfryer_537885.aspx",
+    "site": "Marmiton",
+    "titre": "Filets de maquereau et brocoli au Airfryer",
+    "portions": 4,
+    "temperature": "190°C puis 180°C",
+    "temps_cuisson": "10 min + 10 min",
+    "consulte_le": "2026-12-13"
+   }
+  ],
+  "testee": false,
+  "complete": true,
+  "vues_max": null
+ },
+ {
+  "id": "daurade-grillee-citron-thym",
+  "titre": "Daurade grillée citron & thym",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "poisson",
+  "portions": "2 personnes",
+  "ingredients": [
+   "2 daurades (vidées et écaillées)",
+   "1 citron non traité",
+   "2 brins de thym",
+   "2 gousses d'ail (petites)",
+   "2 c. à s. d'huile d'olive",
+   "Sel, poivre"
+  ],
+  "ingredients_detail": [
+   {
+    "nom": "daurades",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Poissonnerie",
+    "precision": "vidées et écaillées"
+   },
+   {
+    "nom": "citron non traité",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "brins de thym",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "gousses d'ail",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes",
+    "precision": "petites"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments",
+    "placard": true
+   }
+  ],
+  "etapes": [
+   "Rince les daurades. Hache l'ail et coupe le citron en tranches fines.",
+   "Glisse dans le ventre de chaque poisson de l'ail, un peu de thym et une ou deux tranches de citron. Entaille la peau et glisses-y d'autres tranches.",
+   "Pose les daurades dans le panier sans les superposer (une à la fois si besoin). Arrose d'huile, ajoute du thym, du sel et du poivre.",
+   "Airfryer 200°C — 15 min.",
+   "Vérifie la cuisson à la pointe du couteau. Si les poissons sont gros, ajoute 5 min."
+  ],
+  "temperature": "200°C",
+  "temps_cuisson": "15 min",
+  "temps_preparation": "10 min",
+  "accompagnement": "Pommes de terre vapeur ou légumes rôtis",
+  "materiel": null,
+  "note_cuisson": null,
+  "adaptation": "Quantités de la source (4 personnes) divisées par 2. L'ail (3 gousses pour 4) est arrondi à 2 petites gousses.",
+  "priorite_test": "normale",
+  "sources": [
+   {
+    "url": "https://www.marmiton.org/recettes/recette_daurade-grillee-au-airfryer_536992.aspx",
+    "site": "Marmiton",
+    "titre": "Daurade grillée au Airfryer",
+    "portions": 4,
+    "temperature": "200°C",
+    "temps_cuisson": "15 min",
+    "consulte_le": "2026-12-13"
+   }
+  ],
+  "testee": false,
+  "complete": true,
+  "vues_max": null
+ },
+ {
+  "id": "gnocchis-aux-crevettes-pesto-de-courgette",
+  "titre": "Gnocchis aux crevettes & pesto de courgette",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "poisson",
+  "portions": "2 personnes",
+  "ingredients": [
+   "330 g de gnocchis",
+   "270 g de crevettes roses",
+   "130 g de courgette",
+   "20 g de parmesan râpé",
+   "2 c. à s. d'huile d'olive",
+   "3 branches de basilic frais",
+   "15 g d'amandes",
+   "Sel, poivre"
+  ],
+  "ingredients_detail": [
+   {
+    "nom": "gnocchis",
+    "quantite": 330,
+    "unite": "g",
+    "rayon": "Rayon frais"
+   },
+   {
+    "nom": "crevettes roses",
+    "quantite": 270,
+    "unite": "g",
+    "rayon": "Poissonnerie"
+   },
+   {
+    "nom": "courgette",
+    "quantite": 130,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "parmesan râpé",
+    "quantite": 20,
+    "unite": "g",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "branches de basilic frais",
+    "quantite": 3,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "amandes",
+    "quantite": 15,
+    "unite": "g",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments",
+    "placard": true
+   }
+  ],
+  "etapes": [
+   "Coupe la courgette en tranches de 1 cm. Passe un peu d'huile sur la courgette, les crevettes et les gnocchis, puis sale.",
+   "Range les trois dans le panier, chacun dans son coin.",
+   "Airfryer 180°C — 12 min, en secouant le panier à mi-cuisson.",
+   "Mixe la courgette grillée avec le parmesan, le reste d'huile, le basilic et les amandes : c'est ton pesto.",
+   "Mélange les gnocchis avec le pesto et les crevettes, et sers."
+  ],
+  "temperature": "180°C",
+  "temps_cuisson": "12 min",
+  "temps_preparation": "10 min",
+  "accompagnement": null,
+  "materiel": null,
+  "note_cuisson": "La source utilise un panier avec séparateur. Sans séparateur, pose les trois préparations côte à côte.",
+  "adaptation": "Quantités de la source (3 personnes) ramenées à 2, puis arrondies.",
+  "priorite_test": "normale",
+  "sources": [
+   {
+    "url": "https://www.marmiton.org/recettes/recette_gnocchis-aux-crevettes-au-airfryer_538236.aspx",
+    "site": "Marmiton",
+    "titre": "Gnocchis aux crevettes au Airfryer",
+    "portions": 3,
+    "temperature": "180°C",
+    "temps_cuisson": "12 min",
+    "consulte_le": "2026-12-13"
+   }
+  ],
+  "testee": false,
+  "complete": true,
+  "vues_max": null
+ },
+ {
+  "id": "saumon-a-la-toscane-epinards-tomates-sechees",
+  "titre": "Saumon à la toscane, épinards & tomates séchées",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "poisson",
+  "portions": "2 personnes",
+  "ingredients": [
+   "2 pavés de saumon",
+   "50 g de tomates séchées",
+   "200 g de pousses d'épinards",
+   "1 gousse d'ail",
+   "100 ml de crème liquide",
+   "10 g de parmesan râpé",
+   "1/2 c. à c. d'huile d'olive",
+   "Sel, poivre"
+  ],
+  "ingredients_detail": [
+   {
+    "nom": "pavés de saumon",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Poissonnerie"
+   },
+   {
+    "nom": "tomates séchées",
+    "quantite": 50,
+    "unite": "g",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "pousses d'épinards",
+    "quantite": 200,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "gousse d'ail",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "crème liquide",
+    "quantite": 100,
+    "unite": "ml",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "parmesan râpé",
+    "quantite": 10,
+    "unite": "g",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": 0.5,
+    "unite": "c. à c.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments",
+    "placard": true
+   }
+  ],
+  "etapes": [
+   "Retire les arêtes du saumon et huile la peau au pinceau. Pose les pavés côté peau dans la cuve.",
+   "Airfryer 180°C — 6 min. Retourne les pavés, remets 3 min, puis sors-les.",
+   "Verse la crème dans la cuve avec l'ail émincé et les tomates séchées en lamelles. Airfryer 180°C — 4 min, puis mélange.",
+   "Ajoute les épinards et le parmesan, sale un peu, poivre, mélange. Airfryer 180°C — 2 min.",
+   "Repose le saumon sur les épinards et remets 2 min à 180°C. Sers bien chaud."
+  ],
+  "temperature": "180°C",
+  "temps_cuisson": "6 min + 3 min + 4 min + 2 min + 2 min",
+  "temps_preparation": "15 min",
+  "accompagnement": "Riz ou pâtes",
+  "materiel": "Une cuve sans trous, ou un plat qui rentre dans le panier (la crème cuit dedans)",
+  "note_cuisson": null,
+  "adaptation": "Quantités de la source (4 personnes) divisées par 2.",
+  "priorite_test": "normale",
+  "sources": [
+   {
+    "url": "https://www.marmiton.org/recettes/recette_saumon-a-la-toscane-au-airfryer_537425.aspx",
+    "site": "Marmiton",
+    "titre": "Saumon à la Toscane au Airfryer",
+    "portions": 4,
+    "temperature": "180°C",
+    "temps_cuisson": "6 min + 3 min + 4 min + 2 min + 2 min",
+    "consulte_le": "2026-12-13"
+   }
+  ],
+  "testee": false,
+  "complete": true,
+  "vues_max": null
+ },
+ {
+  "id": "tacos-de-poisson-epice-chou-rouge-avocat",
+  "titre": "Tacos de poisson épicé, chou rouge & avocat",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "poisson",
+  "portions": "2 personnes",
+  "ingredients": [
+   "300 g de poisson blanc ferme (merlu ou lieu)",
+   "4 petites tortillas (maïs ou blé)",
+   "1/4 c. à c. de piment en poudre",
+   "1/4 c. à c. de cumin moulu",
+   "1/4 c. à c. de coriandre moulue",
+   "1/2 c. à c. de paprika fumé",
+   "1/4 c. à c. d'origan séché",
+   "1/8 chou rouge (un huitième, soit un petit morceau)",
+   "1/2 carotte",
+   "1 citron vert (en trois fois : chou, avocat, salsa)",
+   "1 avocat mûr (petit)",
+   "1 tomate (grosse et mûre)",
+   "1/4 concombre (petit)",
+   "1/4 bouquet de coriandre fraîche (petit)",
+   "Sauce pimentée pour servir",
+   "1/4 c. à c. de sel",
+   "Poivre"
+  ],
+  "ingredients_detail": [
+   {
+    "nom": "poisson blanc ferme",
+    "quantite": 300,
+    "unite": "g",
+    "rayon": "Poissonnerie",
+    "precision": "merlu ou lieu"
+   },
+   {
+    "nom": "petites tortillas",
+    "quantite": 4,
+    "unite": "pièce",
+    "rayon": "Boulangerie",
+    "precision": "maïs ou blé"
+   },
+   {
+    "nom": "piment en poudre",
+    "quantite": 0.25,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "cumin moulu",
+    "quantite": 0.25,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "coriandre moulue",
+    "quantite": 0.25,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "paprika fumé",
+    "quantite": 0.5,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "origan séché",
+    "quantite": 0.25,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "chou rouge",
+    "quantite": 0.125,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes",
+    "precision": "un huitième, soit un petit morceau"
+   },
+   {
+    "nom": "carotte",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "citron vert",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes",
+    "precision": "en trois fois : chou, avocat, salsa"
+   },
+   {
+    "nom": "avocat mûr",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes",
+    "precision": "petit"
+   },
+   {
+    "nom": "tomate",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes",
+    "precision": "grosse et mûre"
+   },
+   {
+    "nom": "concombre",
+    "quantite": 0.25,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes",
+    "precision": "petit"
+   },
+   {
+    "nom": "bouquet de coriandre fraîche",
+    "quantite": 0.25,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes",
+    "precision": "petit"
+   },
+   {
+    "nom": "sauce pimentée pour servir",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments",
+    "placard": true
+   },
+   {
+    "nom": "sel",
+    "quantite": 0.25,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments",
+    "placard": true
+   }
+  ],
+  "etapes": [
+   "Coupe le poisson en bouchées. Mélange-le avec les épices, l'origan, le sel et un peu de poivre.",
+   "Chou : émince le chou rouge très fin, râpe la carotte, ajoute le jus d'un demi-citron vert et froisse le tout avec les mains.",
+   "Avocat : écrase-le avec un filet de citron vert, du sel et du poivre.",
+   "Salsa : mélange la tomate et le concombre en petits dés, la coriandre ciselée, un filet de citron vert, du sel et du poivre.",
+   "Airfryer 180°C — 8 à 10 min pour le poisson, juste cuit. Réchauffe les tortillas comme indiqué sur le paquet.",
+   "Garnis les tortillas : poisson, chou, avocat, salsa et un trait de sauce pimentée."
+  ],
+  "temperature": "180°C",
+  "temps_cuisson": "8 à 10 min",
+  "temps_preparation": "20 min",
+  "accompagnement": null,
+  "materiel": null,
+  "note_cuisson": null,
+  "adaptation": "Quantités de la source (4 personnes) divisées par 2.",
+  "priorite_test": "normale",
+  "sources": [
+   {
+    "url": "https://www.bbcgoodfood.com/recipes/air-fryer-fish-tacos",
+    "site": "BBC Good Food",
+    "titre": "Air-fryer fish tacos",
+    "portions": 4,
+    "temperature": "180°C",
+    "temps_cuisson": "8 à 10 min",
+    "consulte_le": "2026-12-13"
+   }
+  ],
+  "testee": false,
+  "complete": true,
+  "vues_max": null
+ },
+ {
+  "id": "crevettes-au-curry-rouge-lait-de-coco",
+  "titre": "Crevettes au curry rouge & lait de coco",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "poisson",
+  "portions": "2 personnes",
+  "ingredients": [
+   "250 g de crevettes (décortiquées)",
+   "200 ml de lait de coco (une demi-boîte)",
+   "1 c. à s. de pâte de curry rouge",
+   "1/2 oignon",
+   "1 gousse d'ail",
+   "Coriandre fraîche",
+   "Sel, poivre"
+  ],
+  "ingredients_detail": [
+   {
+    "nom": "crevettes",
+    "quantite": 250,
+    "unite": "g",
+    "rayon": "Poissonnerie",
+    "precision": "décortiquées"
+   },
+   {
+    "nom": "lait de coco",
+    "quantite": 200,
+    "unite": "ml",
+    "rayon": "Épicerie salée",
+    "precision": "une demi-boîte"
+   },
+   {
+    "nom": "pâte de curry rouge",
+    "quantite": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "oignon",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "gousse d'ail",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "coriandre fraîche",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Fruits et légumes",
+    "placard": true
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments",
+    "placard": true
+   }
+  ],
+  "etapes": [
+   "Préchauffe l'airfryer à 180°C. Émince l'oignon et hache l'ail.",
+   "Mélange le lait de coco, la pâte de curry, l'oignon, l'ail, du sel et du poivre. Ajoute les crevettes et enrobe-les bien.",
+   "Verse le tout dans un plat creux qui rentre dans l'airfryer.",
+   "Airfryer 180°C — 15 min.",
+   "Ajoute la coriandre fraîche et sers avec du riz."
+  ],
+  "temperature": "180°C",
+  "temps_cuisson": "15 min",
+  "temps_preparation": "5 min",
+  "accompagnement": "Riz",
+  "materiel": "Un plat creux qui rentre dans le panier (la sauce est liquide)",
+  "note_cuisson": "La source dit de verser dans le panier : avec une sauce liquide, il faut un plat ou une cuve sans trous. La source écrit « 1 boîte » de lait de coco pour 4 : on compte une boîte de 400 ml. Fiche source très courte : à tester en priorité.",
+  "adaptation": "Quantités de la source (4 personnes) divisées par 2.",
+  "priorite_test": "haute",
+  "sources": [
+   {
+    "url": "https://www.cuisineaz.com/recettes/crevettes-au-curry-et-lait-de-coco-au-airfryer-122040.aspx",
+    "site": "CuisineAZ",
+    "titre": "Crevettes au curry et lait de coco au airfryer",
+    "portions": 4,
+    "temperature": "180°C",
+    "temps_cuisson": "15 min",
+    "consulte_le": "2026-12-13"
+   }
+  ],
+  "testee": false,
+  "complete": true,
+  "vues_max": null
+ },
+ {
+  "id": "sardines-grillees-legumes-du-soleil",
+  "titre": "Sardines grillées & légumes du soleil",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "poisson",
+  "portions": "2 personnes",
+  "ingredients": [
+   "4 sardines fraîches",
+   "1 courgette",
+   "1 poivron rouge",
+   "1 oignon rouge",
+   "2 gousses d'ail",
+   "2 c. à s. d'huile d'olive",
+   "Sel, poivre"
+  ],
+  "ingredients_detail": [
+   {
+    "nom": "sardines fraîches",
+    "quantite": 4,
+    "unite": "pièce",
+    "rayon": "Poissonnerie"
+   },
+   {
+    "nom": "courgette",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "poivron rouge",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "oignon rouge",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "gousses d'ail",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments",
+    "placard": true
+   }
+  ],
+  "etapes": [
+   "Préchauffe l'airfryer à 200°C. Coupe la courgette en rondelles, le poivron en lanières et l'oignon en quartiers. Hache l'ail.",
+   "Mélange les légumes avec l'huile, l'ail, du sel et du poivre.",
+   "Airfryer 200°C — 10 min pour les légumes.",
+   "Pendant ce temps, nettoie les sardines et retire les arêtes.",
+   "Pose les sardines sur les légumes et remets 5 min à 200°C."
+  ],
+  "temperature": "200°C",
+  "temps_cuisson": "10 min + 5 min",
+  "temps_preparation": "10 min",
+  "accompagnement": "Pain ou riz",
+  "materiel": null,
+  "note_cuisson": "Fiche source très courte (série « minceur » de CuisineAZ) : à tester en priorité.",
+  "adaptation": "Quantités de la source, déjà prévues pour 2 personnes.",
+  "priorite_test": "haute",
+  "sources": [
+   {
+    "url": "https://www.cuisineaz.com/recettes/sardines-aux-legumes-minceur-au-airfryer-120655.aspx",
+    "site": "CuisineAZ",
+    "titre": "Sardines aux légumes minceur au Airfryer",
+    "portions": 2,
+    "temperature": "200°C",
+    "temps_cuisson": "10 min + 5 min",
+    "consulte_le": "2026-12-13"
+   }
+  ],
+  "testee": false,
+  "complete": true,
+  "vues_max": null
+ },
+ {
+  "id": "gratin-de-pates-au-thon-mozzarella",
+  "titre": "Gratin de pâtes au thon & mozzarella",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "poisson",
+  "portions": "2 personnes",
+  "ingredients": [
+   "150 g de pâtes (poids cru, à cuire avant)",
+   "1 boîte de thon à l'huile d'olive (145 à 165 g, égoutté)",
+   "400 g de tomates concassées (1 boîte)",
+   "50 g de mozzarella râpée",
+   "1 oignon (petit)",
+   "2 gousses d'ail",
+   "1 c. à s. d'huile d'olive",
+   "2 c. à s. de persil haché",
+   "1/2 c. à c. de piment en flocons (facultatif)",
+   "Sel, poivre"
+  ],
+  "ingredients_detail": [
+   {
+    "nom": "pâtes",
+    "quantite": 150,
+    "unite": "g",
+    "rayon": "Épicerie salée",
+    "precision": "poids cru, à cuire avant"
+   },
+   {
+    "nom": "boîte de thon à l'huile d'olive",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Épicerie salée",
+    "precision": "145 à 165 g, égoutté"
+   },
+   {
+    "nom": "tomates concassées",
+    "quantite": 400,
+    "unite": "g",
+    "rayon": "Épicerie salée",
+    "precision": "1 boîte"
+   },
+   {
+    "nom": "mozzarella râpée",
+    "quantite": 50,
+    "unite": "g",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "oignon",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes",
+    "precision": "petit"
+   },
+   {
+    "nom": "gousses d'ail",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "persil haché",
+    "quantite": 2,
+    "unite": "c. à s.",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "piment en flocons",
+    "quantite": 0.5,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments",
+    "precision": "facultatif"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments",
+    "placard": true
+   }
+  ],
+  "etapes": [
+   "Cuis les pâtes à l'eau comme indiqué sur le paquet. Préchauffe l'airfryer à 190°C.",
+   "Dans un plat qui supporte la chaleur, mets l'huile, l'oignon et l'ail hachés fin. Airfryer 190°C — 3 min.",
+   "Ajoute les tomates, le piment si tu en veux, du sel et du poivre. Airfryer 190°C — 5 min.",
+   "Baisse à 170°C. Ajoute les pâtes cuites, le thon, presque toute la mozzarella et le persil. Mélange et couvre du reste de mozzarella.",
+   "Airfryer 170°C — 5 min pour dorer. Couvre d'aluminium et remets 5 min, jusqu'à ce que ça bouillonne.",
+   "Sers avec une salade."
+  ],
+  "temperature": "190°C puis 170°C",
+  "temps_cuisson": "3 min + 5 min + 5 min + 5 min",
+  "temps_preparation": "10 min",
+  "accompagnement": "Salade verte",
+  "materiel": "Un plat qui supporte la chaleur et rentre dans le panier, du papier aluminium",
+  "note_cuisson": "Les pâtes cuisent à l'eau avant (hors airfryer).",
+  "adaptation": "Quantités de la source, déjà prévues pour 2 personnes.",
+  "priorite_test": "normale",
+  "sources": [
+   {
+    "url": "https://www.bbcgoodfood.com/recipes/air-fryer-tuna-pasta-bake",
+    "site": "BBC Good Food",
+    "titre": "Air fryer tuna pasta bake",
+    "portions": 2,
+    "temperature": "190°C puis 170°C",
+    "temps_cuisson": "3 min + 5 min + 5 min + 5 min",
+    "consulte_le": "2026-12-13"
+   }
+  ],
+  "testee": false,
+  "complete": true,
+  "vues_max": null
+ },
+ {
+  "id": "falafels-maison",
+  "titre": "Falafels maison",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "végétarien",
+  "portions": "2 personnes",
+  "ingredients": [
+   "100 g de pois chiches secs (à faire tremper la veille)",
+   "1/4 bouquet de persil",
+   "1/2 oignon",
+   "1 gousse d'ail (petite)",
+   "1/2 c. à c. de coriandre moulue",
+   "1/2 c. à c. de cumin en poudre",
+   "1/4 c. à c. de piment en poudre",
+   "1/4 c. à c. de bicarbonate",
+   "1/2 c. à c. de sel",
+   "1/2 c. à s. d'huile d'olive"
+  ],
+  "ingredients_detail": [
+   {
+    "nom": "pois chiches secs",
+    "quantite": 100,
+    "unite": "g",
+    "rayon": "Épicerie salée",
+    "precision": "à faire tremper la veille"
+   },
+   {
+    "nom": "bouquet de persil",
+    "quantite": 0.25,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "oignon",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "gousse d'ail",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes",
+    "precision": "petite"
+   },
+   {
+    "nom": "coriandre moulue",
+    "quantite": 0.5,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "cumin en poudre",
+    "quantite": 0.5,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "piment en poudre",
+    "quantite": 0.25,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "bicarbonate",
+    "quantite": 0.25,
+    "unite": "c. à c.",
+    "rayon": "Épicerie sucrée"
+   },
+   {
+    "nom": "sel",
+    "quantite": 0.5,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": 0.5,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   }
+  ],
+  "etapes": [
+   "La veille, mets les pois chiches secs à tremper dans beaucoup d'eau.",
+   "Le jour même, égoutte-les et sèche-les dans un torchon propre.",
+   "Mixe les pois chiches avec l'oignon, l'ail, les feuilles de persil, les épices, le sel, le bicarbonate et l'huile. Racle les bords : tu dois obtenir une pâte.",
+   "Laisse reposer 1 h au frais, puis forme des boulettes.",
+   "Airfryer 180°C — 18 min."
+  ],
+  "temperature": "180°C",
+  "temps_cuisson": "18 min",
+  "temps_preparation": "15 min + trempage la veille + 1 h de repos",
+  "accompagnement": "Pains pita, crudités et sauce au yaourt",
+  "materiel": null,
+  "note_cuisson": "Deux sources, deux réglages : Marmiton donne 180°C pendant 18 min (pois chiches secs trempés). BBC Good Food donne 200°C pendant 10 à 15 min, mais pour une recette différente (pois chiches en boîte, avec un œuf, falafels aplatis). La version retenue est celle de Marmiton.",
+  "adaptation": "Quantités de la source (4 personnes) divisées par 2. L'ail (1 gousse pour 4) devient 1 petite gousse.",
+  "priorite_test": "normale",
+  "sources": [
+   {
+    "url": "https://www.marmiton.org/recettes/recette_falafels-au-airfryer_537793.aspx",
+    "site": "Marmiton",
+    "titre": "Falafels au Airfryer",
+    "portions": 4,
+    "temperature": "180°C",
+    "temps_cuisson": "18 min",
+    "consulte_le": "2026-12-13"
+   },
+   {
+    "url": "https://www.bbcgoodfood.com/recipes/air-fryer-falafel",
+    "site": "BBC Good Food",
+    "titre": "Air fryer falafel",
+    "portions": 8,
+    "temperature": "200°C",
+    "temps_cuisson": "10 à 15 min",
+    "consulte_le": "2026-12-13"
+   }
+  ],
+  "testee": false,
+  "complete": true,
+  "vues_max": null
+ },
+ {
+  "id": "aubergines-facon-parmigiana",
+  "titre": "Aubergines façon parmigiana",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "végétarien",
+  "portions": "2 personnes",
+  "ingredients": [
+   "2 aubergines",
+   "100 ml de sauce tomate",
+   "50 g de mozzarella",
+   "40 g de parmesan râpé",
+   "2 c. à s. d'huile d'olive",
+   "2 c. à s. de chapelure",
+   "1 gousse d'ail",
+   "1 tige de basilic",
+   "Sel, poivre"
+  ],
+  "ingredients_detail": [
+   {
+    "nom": "aubergines",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "sauce tomate",
+    "quantite": 100,
+    "unite": "ml",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "mozzarella",
+    "quantite": 50,
+    "unite": "g",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "parmesan râpé",
+    "quantite": 40,
+    "unite": "g",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "chapelure",
+    "quantite": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "gousse d'ail",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "tige de basilic",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments",
+    "placard": true
+   }
+  ],
+  "etapes": [
+   "Coupe les aubergines en deux dans la longueur. Quadrille profondément la chair sans percer la peau, puis badigeonne d'huile.",
+   "Pose-les face coupée vers le bas dans le panier. Airfryer 210°C — 15 min.",
+   "Retourne-les et remets 8 min. Fais-le en deux fois si elles se chevauchent.",
+   "Détache la chair à la cuillère en la laissant dans la peau. Ajoute la mozzarella en dés, l'ail émincé, la sauce tomate, du sel et du poivre, et mélange.",
+   "Couvre de parmesan et de chapelure. Airfryer 200°C — 3 min pour gratiner.",
+   "Ajoute le basilic et sers avec du pain grillé et une salade."
+  ],
+  "temperature": "210°C puis 200°C",
+  "temps_cuisson": "15 min + 8 min + 3 min",
+  "temps_preparation": "15 min",
+  "accompagnement": "Pain grillé et salade",
+  "materiel": null,
+  "note_cuisson": null,
+  "adaptation": "Quantités de la source (4 personnes) divisées par 2.",
+  "priorite_test": "normale",
+  "sources": [
+   {
+    "url": "https://www.marmiton.org/recettes/recette_aubergines-parmigiana-express-au-airfryer_537433.aspx",
+    "site": "Marmiton",
+    "titre": "Aubergines parmigiana express au Airfryer",
+    "portions": 4,
+    "temperature": "210°C puis 200°C",
+    "temps_cuisson": "15 min + 8 min + 3 min",
+    "consulte_le": "2026-12-13"
+   }
+  ],
+  "testee": false,
+  "complete": true,
+  "vues_max": null
+ },
+ {
+  "id": "moussaka-vegetarienne-a-la-feta",
+  "titre": "Moussaka végétarienne à la feta",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "végétarien",
+  "portions": "2 personnes",
+  "ingredients": [
+   "1 aubergine",
+   "1 courgette",
+   "1 poivron rouge",
+   "1 oignon",
+   "200 g de tomates concassées (une demi-boîte)",
+   "200 g de feta",
+   "1/2 yaourt à la grecque (un demi-pot)",
+   "2 tranches de mozzarella",
+   "1 gousse d'ail",
+   "1/2 c. à s. d'huile d'olive",
+   "2 c. à s. de gros sel (pour faire dégorger l'aubergine)",
+   "Poivre"
+  ],
+  "ingredients_detail": [
+   {
+    "nom": "aubergine",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "courgette",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "poivron rouge",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "oignon",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "tomates concassées",
+    "quantite": 200,
+    "unite": "g",
+    "rayon": "Épicerie salée",
+    "precision": "une demi-boîte"
+   },
+   {
+    "nom": "feta",
+    "quantite": 200,
+    "unite": "g",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "yaourt à la grecque",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Crèmerie et œufs",
+    "precision": "un demi-pot"
+   },
+   {
+    "nom": "tranches de mozzarella",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "gousse d'ail",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": 0.5,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "gros sel",
+    "quantite": 2,
+    "unite": "c. à s.",
+    "rayon": "Épices et condiments",
+    "precision": "pour faire dégorger l'aubergine"
+   },
+   {
+    "nom": "poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments",
+    "placard": true
+   }
+  ],
+  "etapes": [
+   "Coupe l'aubergine en tranches épaisses dans la longueur. Saupoudre-les de sel et laisse dégorger 30 min, puis essuie-les.",
+   "Coupe la courgette en tranches épaisses et le poivron en lamelles. Fais-les revenir à la poêle avec un peu d'huile, jusqu'à ce qu'ils soient tendres.",
+   "Dans une autre poêle, fais dorer l'oignon en rondelles avec l'ail écrasé. Ajoute les tomates et laisse 10 min à feu doux.",
+   "Dans un plat qui rentre dans l'airfryer, alterne aubergine, courgette, poivron et tomates. Couvre de yaourt et de feta émiettée. Recommence jusqu'à la fin des ingrédients.",
+   "Termine par la mozzarella. Airfryer 180°C — 20 min."
+  ],
+  "temperature": "180°C",
+  "temps_cuisson": "20 min",
+  "temps_preparation": "30 min + 30 min pour faire dégorger",
+  "accompagnement": null,
+  "materiel": "Un plat à gratin qui rentre dans le panier",
+  "note_cuisson": "Les légumes passent d'abord à la poêle (hors airfryer). La source ne précise pas si l'aubergine est précuite : à vérifier au test.",
+  "adaptation": "Quantités de la source (4 personnes) divisées par 2.",
+  "priorite_test": "normale",
+  "sources": [
+   {
+    "url": "https://www.marmiton.org/recettes/recette_moussaka-vegetarienne-savoureuse-et-legere-au-airfryer_538065.aspx",
+    "site": "Marmiton",
+    "titre": "Moussaka végétarienne savoureuse et légère au Airfryer",
+    "portions": 4,
+    "temperature": "180°C",
+    "temps_cuisson": "20 min",
+    "consulte_le": "2026-12-13"
+   }
+  ],
+  "testee": false,
+  "complete": true,
+  "vues_max": null
+ },
+ {
+  "id": "gnocchis-croustillants-au-parmesan-sauce-tomate",
+  "titre": "Gnocchis croustillants au parmesan & sauce tomate",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "végétarien",
+  "portions": "2 personnes",
+  "ingredients": [
+   "250 g de gnocchis frais",
+   "25 g de parmesan râpé (plus un peu pour servir)",
+   "2 c. à s. d'huile d'olive",
+   "1/4 c. à c. de paprika",
+   "200 g de tomates concassées (une demi-boîte)",
+   "1/2 oignon",
+   "1 gousse d'ail (petite)",
+   "1/2 c. à c. d'herbes de Provence",
+   "1/2 c. à c. de sucre",
+   "Quelques feuilles de basilic",
+   "Sel, poivre"
+  ],
+  "ingredients_detail": [
+   {
+    "nom": "gnocchis frais",
+    "quantite": 250,
+    "unite": "g",
+    "rayon": "Rayon frais"
+   },
+   {
+    "nom": "parmesan râpé",
+    "quantite": 25,
+    "unite": "g",
+    "rayon": "Crèmerie et œufs",
+    "precision": "plus un peu pour servir"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "paprika",
+    "quantite": 0.25,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "tomates concassées",
+    "quantite": 200,
+    "unite": "g",
+    "rayon": "Épicerie salée",
+    "precision": "une demi-boîte"
+   },
+   {
+    "nom": "oignon",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "gousse d'ail",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes",
+    "precision": "petite"
+   },
+   {
+    "nom": "herbes de Provence",
+    "quantite": 0.5,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "sucre",
+    "quantite": 0.5,
+    "unite": "c. à c.",
+    "rayon": "Épicerie sucrée"
+   },
+   {
+    "nom": "quelques feuilles de basilic",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Fruits et légumes",
+    "placard": true
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments",
+    "placard": true
+   }
+  ],
+  "etapes": [
+   "Mélange les gnocchis avec 1 c. à s. d'huile, le parmesan, le paprika, du sel et du poivre.",
+   "Dans un bol, mélange les tomates, l'oignon haché fin, l'ail, 1 c. à s. d'huile, les herbes, le sucre, du sel et du poivre.",
+   "Airfryer double tiroir : gnocchis d'un côté 200°C — 15 min, sauce de l'autre 190°C — 12 min, pour finir en même temps.",
+   "Verse la sauce dans les assiettes, pose les gnocchis dessus, puis ajoute un peu de parmesan et du basilic."
+  ],
+  "temperature": "200°C et 190°C",
+  "temps_cuisson": "15 min + 12 min",
+  "temps_preparation": "10 min",
+  "accompagnement": null,
+  "materiel": "Un airfryer double tiroir, ou un plat creux pour la sauce",
+  "note_cuisson": "Recette pensée pour un airfryer double tiroir. Avec un seul panier : cuis la sauce dans un plat (190°C — 12 min), garde-la au chaud, puis cuis les gnocchis (200°C — 15 min).",
+  "adaptation": "Quantités de la source (4 personnes) divisées par 2. L'ail (1 gousse pour 4) devient 1 petite gousse.",
+  "priorite_test": "normale",
+  "sources": [
+   {
+    "url": "https://www.marmiton.org/recettes/recette_gnocchis-rotis-au-parmesan-et-sauce-tomate-au-airfryer_538227.aspx",
+    "site": "Marmiton",
+    "titre": "Gnocchis rôtis au parmesan et sauce tomate au Airfryer",
+    "portions": 4,
+    "temperature": "200°C et 190°C",
+    "temps_cuisson": "15 min + 12 min",
+    "consulte_le": "2026-12-13"
+   }
+  ],
+  "testee": false,
+  "complete": true,
+  "vues_max": null
+ },
+ {
+  "id": "chakchouka-aux-ufs",
+  "titre": "Chakchouka aux œufs",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "végétarien",
+  "portions": "2 personnes",
+  "ingredients": [
+   "2 poivrons rouges",
+   "2 tomates",
+   "1 oignon",
+   "2 gousses d'ail",
+   "2 œufs",
+   "1 c. à s. d'huile d'olive",
+   "Sel, poivre"
+  ],
+  "ingredients_detail": [
+   {
+    "nom": "poivrons rouges",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "tomates",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "oignon",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "gousses d'ail",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "œufs",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments",
+    "placard": true
+   }
+  ],
+  "etapes": [
+   "Coupe les poivrons en fines lamelles et les tomates en morceaux. Hache l'oignon et l'ail.",
+   "Mélange les tomates, l'oignon, l'ail, l'huile, du sel et du poivre. Verse dans un plat qui rentre dans l'airfryer.",
+   "Airfryer 180°C — 10 min, en remuant à mi-cuisson.",
+   "Ajoute les poivrons et remets 5 à 7 min, jusqu'à ce que les légumes soient tendres.",
+   "Creuse deux puits et casse un œuf dans chacun. Remets 3 à 5 min : le blanc doit être pris, le jaune encore coulant.",
+   "Sers avec du pain."
+  ],
+  "temperature": "180°C",
+  "temps_cuisson": "10 min + 5 à 7 min + 3 à 5 min",
+  "temps_preparation": "10 min",
+  "accompagnement": "Pain",
+  "materiel": "Un plat creux qui rentre dans le panier",
+  "note_cuisson": "La source annonce 4 personnes mais ne compte que 2 œufs : on garde ses quantités telles quelles pour 2. La liste des ingrédients cite de l'huile de colza, les étapes de l'huile d'olive.",
+  "adaptation": "Quantités de la source gardées telles quelles (2 œufs, donc 2 assiettes).",
+  "priorite_test": "normale",
+  "sources": [
+   {
+    "url": "https://www.marmiton.org/recettes/recette_chakchouka-inratable-au-airfryer_538064.aspx",
+    "site": "Marmiton",
+    "titre": "Chakchouka inratable au Airfryer",
+    "portions": 4,
+    "temperature": "180°C",
+    "temps_cuisson": "10 min + 5 à 7 min + 3 à 5 min",
+    "consulte_le": "2026-12-13"
+   }
+  ],
+  "testee": false,
+  "complete": true,
+  "vues_max": null
+ },
+ {
+  "id": "fajitas-aux-legumes-grilles-haricots-rouges",
+  "titre": "Fajitas aux légumes grillés & haricots rouges",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "végétarien",
+  "portions": "2 personnes",
+  "ingredients": [
+   "4 petites tortillas",
+   "1/2 poivron rouge",
+   "1/2 poivron jaune",
+   "1/2 courgette",
+   "1/2 oignon rouge",
+   "100 g de haricots rouges en conserve",
+   "50 g de maïs en conserve",
+   "1 c. à s. d'huile d'olive",
+   "1/2 c. à c. de paprika",
+   "1/2 c. à c. de cumin en poudre",
+   "1 c. à s. de jus de citron vert",
+   "1/2 yaourt nature (un demi-pot)",
+   "1/2 c. à s. de jus de citron",
+   "1 gousse d'ail (petite)",
+   "Coriandre fraîche",
+   "Sel, poivre"
+  ],
+  "ingredients_detail": [
+   {
+    "nom": "petites tortillas",
+    "quantite": 4,
+    "unite": "pièce",
+    "rayon": "Boulangerie"
+   },
+   {
+    "nom": "poivron rouge",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "poivron jaune",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "courgette",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "oignon rouge",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "haricots rouges en conserve",
+    "quantite": 100,
+    "unite": "g",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "maïs en conserve",
+    "quantite": 50,
+    "unite": "g",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "paprika",
+    "quantite": 0.5,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "cumin en poudre",
+    "quantite": 0.5,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "jus de citron vert",
+    "quantite": 1,
+    "unite": "c. à s.",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "yaourt nature",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Crèmerie et œufs",
+    "precision": "un demi-pot"
+   },
+   {
+    "nom": "jus de citron",
+    "quantite": 0.5,
+    "unite": "c. à s.",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "gousse d'ail",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes",
+    "precision": "petite"
+   },
+   {
+    "nom": "coriandre fraîche",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Fruits et légumes",
+    "placard": true
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments",
+    "placard": true
+   }
+  ],
+  "etapes": [
+   "Coupe les poivrons en fines lanières, la courgette en bâtonnets, et émince l'oignon.",
+   "Mélange les légumes avec l'huile, le paprika, le cumin, le jus de citron vert, du sel et du poivre.",
+   "Étale-les dans le panier. Airfryer 180°C — 15 min, en remuant à mi-cuisson.",
+   "Rince les haricots rouges et le maïs, puis mélange-les aux légumes cuits.",
+   "Sauce : mélange le yaourt, le jus de citron, l'ail pressé, du sel et du poivre.",
+   "Réchauffe les tortillas dans le panier, environ 5 min à 180°C. Garnis-les de légumes, de sauce et de coriandre."
+  ],
+  "temperature": "180°C",
+  "temps_cuisson": "15 min + 5 min",
+  "temps_preparation": "15 min",
+  "accompagnement": null,
+  "materiel": null,
+  "note_cuisson": null,
+  "adaptation": "Quantités de la source (4 personnes) divisées par 2. L'ail (1 gousse pour 4) devient 1 petite gousse.",
+  "priorite_test": "normale",
+  "sources": [
+   {
+    "url": "https://www.marmiton.org/recettes/recette_fajitas-legeres-aux-legumes-au-airfryer_538030.aspx",
+    "site": "Marmiton",
+    "titre": "Fajitas légères aux légumes au Airfryer",
+    "portions": 4,
+    "temperature": "180°C",
+    "temps_cuisson": "15 min + 5 min",
+    "consulte_le": "2026-12-13"
+   }
+  ],
+  "testee": false,
+  "complete": true,
+  "vues_max": null
+ },
+ {
+  "id": "quiche-sans-pate-courgette-feta",
+  "titre": "Quiche sans pâte courgette & feta",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "végétarien",
+  "portions": "2 personnes",
+  "ingredients": [
+   "1 courgette",
+   "100 ml de lait",
+   "50 g de farine",
+   "50 g de feta",
+   "2 œufs (petits)",
+   "Muscade",
+   "Beurre pour le moule",
+   "Sel, poivre"
+  ],
+  "ingredients_detail": [
+   {
+    "nom": "courgette",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "lait",
+    "quantite": 100,
+    "unite": "ml",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "farine",
+    "quantite": 50,
+    "unite": "g",
+    "rayon": "Épicerie sucrée"
+   },
+   {
+    "nom": "feta",
+    "quantite": 50,
+    "unite": "g",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "œufs",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Crèmerie et œufs",
+    "precision": "petits"
+   },
+   {
+    "nom": "muscade",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments",
+    "placard": true
+   },
+   {
+    "nom": "beurre pour le moule",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Crèmerie et œufs",
+    "placard": true
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments",
+    "placard": true
+   }
+  ],
+  "etapes": [
+   "Coupe la courgette en petits dés.",
+   "Dans un saladier, mélange la courgette, les œufs, le lait et la farine. Sale, poivre et ajoute un peu de muscade.",
+   "Verse dans un petit moule légèrement beurré et répartis la feta en morceaux dessus.",
+   "Airfryer 170°C — 20 min."
+  ],
+  "temperature": "170°C",
+  "temps_cuisson": "20 min",
+  "temps_preparation": "5 min",
+  "accompagnement": "Salade verte",
+  "materiel": "Un petit moule qui rentre dans le panier",
+  "note_cuisson": "Le temps de la source vaut pour une quiche de 4 parts : avec la moitié des quantités et un moule plus petit, surveille la cuisson.",
+  "adaptation": "Quantités de la source (4 personnes) divisées par 2. Les œufs (3 pour 4) sont arrondis à 2 petits.",
+  "priorite_test": "normale",
+  "sources": [
+   {
+    "url": "https://www.marmiton.org/recettes/recette_quiche-sans-pate-courgette-et-feta-au-airfryer_537352.aspx",
+    "site": "Marmiton",
+    "titre": "Quiche sans pâte courgette et feta au Airfryer",
+    "portions": 4,
+    "temperature": "170°C",
+    "temps_cuisson": "20 min",
+    "consulte_le": "2026-12-13"
+   }
+  ],
+  "testee": false,
+  "complete": true,
+  "vues_max": null
+ },
+ {
+  "id": "curry-de-patate-douce-pois-chiches",
+  "titre": "Curry de patate douce & pois chiches",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "végétarien",
+  "portions": "2 personnes",
+  "ingredients": [
+   "200 g de patate douce (environ 1 moyenne)",
+   "1/2 oignon",
+   "1 morceau de gingembre frais (environ 2 cm)",
+   "1 gousse d'ail",
+   "1,5 c. à s. de pâte de curry (1 à 1,5 selon ton goût)",
+   "200 g de pois chiches en conserve (une demi-boîte, égouttés)",
+   "200 g de tomates concassées (une demi-boîte)",
+   "1/2 c. à c. d'huile végétale",
+   "Coriandre fraîche",
+   "Sel, poivre"
+  ],
+  "ingredients_detail": [
+   {
+    "nom": "patate douce",
+    "quantite": 200,
+    "unite": "g",
+    "rayon": "Fruits et légumes",
+    "precision": "environ 1 moyenne"
+   },
+   {
+    "nom": "oignon",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "morceau de gingembre frais",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes",
+    "precision": "environ 2 cm"
+   },
+   {
+    "nom": "gousse d'ail",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "pâte de curry",
+    "quantite": 1.5,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée",
+    "precision": "1 à 1,5 selon ton goût"
+   },
+   {
+    "nom": "pois chiches en conserve",
+    "quantite": 200,
+    "unite": "g",
+    "rayon": "Épicerie salée",
+    "precision": "une demi-boîte, égouttés"
+   },
+   {
+    "nom": "tomates concassées",
+    "quantite": 200,
+    "unite": "g",
+    "rayon": "Épicerie salée",
+    "precision": "une demi-boîte"
+   },
+   {
+    "nom": "huile végétale",
+    "quantite": 0.5,
+    "unite": "c. à c.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "coriandre fraîche",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Fruits et légumes",
+    "placard": true
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments",
+    "placard": true
+   }
+  ],
+  "etapes": [
+   "Préchauffe l'airfryer à 200°C. Coupe la patate douce en morceaux et enrobe-la d'huile. Airfryer 200°C — 15 min : elle doit être presque tendre.",
+   "Ajoute l'oignon haché et remets 5 min.",
+   "Verse le tout dans un plat qui supporte la chaleur. Ajoute le gingembre râpé et l'ail écrasé. Airfryer 200°C — 2 min.",
+   "Ajoute la pâte de curry et les pois chiches. Remets 4 à 5 min, jusqu'à ce que ça grésille.",
+   "Ajoute les tomates et remets 8 à 12 min : les légumes doivent être tendres et la sauce épaissie. Si c'est trop épais, ajoute un peu d'eau.",
+   "Sers avec du riz et de la coriandre."
+  ],
+  "temperature": "200°C",
+  "temps_cuisson": "15 min + 5 min + 2 min + 4 à 5 min + 8 à 12 min",
+  "temps_preparation": "10 min",
+  "accompagnement": "Riz",
+  "materiel": "Un plat qui supporte la chaleur et rentre dans le panier",
+  "note_cuisson": null,
+  "adaptation": "Quantités de la source (4 personnes) divisées par 2.",
+  "priorite_test": "normale",
+  "sources": [
+   {
+    "url": "https://www.bbcgoodfood.com/recipes/air-fryer-veggie-curry",
+    "site": "BBC Good Food",
+    "titre": "Air fryer veggie curry",
+    "portions": 4,
+    "temperature": "200°C",
+    "temps_cuisson": "15 min + 5 min + 2 min + 4 à 5 min + 8 à 12 min",
+    "consulte_le": "2026-12-13"
+   }
+  ],
+  "testee": false,
+  "complete": true,
+  "vues_max": null
+ },
+ {
+  "id": "patates-douces-roties-yaourt-au-tahini-ail-confit",
+  "titre": "Patates douces rôties, yaourt au tahini & ail confit",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "végétarien",
+  "portions": "2 personnes",
+  "ingredients": [
+   "2 patates douces",
+   "1 tête d'ail (petite)",
+   "150 g de yaourt à la grecque",
+   "3 c. à s. de tahini (purée de sésame)",
+   "1 citron (zeste et jus)",
+   "1 c. à s. de sirop d'érable",
+   "1 c. à s. d'huile d'olive (plus 2 c. à c.)",
+   "5 g de feuilles de curry fraîches (facultatif, difficiles à trouver)",
+   "Coriandre fraîche",
+   "Piment en flocons",
+   "Sel, poivre"
+  ],
+  "ingredients_detail": [
+   {
+    "nom": "patates douces",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "tête d'ail",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes",
+    "precision": "petite"
+   },
+   {
+    "nom": "yaourt à la grecque",
+    "quantite": 150,
+    "unite": "g",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "tahini",
+    "quantite": 3,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée",
+    "precision": "purée de sésame"
+   },
+   {
+    "nom": "citron",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes",
+    "precision": "zeste et jus"
+   },
+   {
+    "nom": "sirop d'érable",
+    "quantite": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie sucrée"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée",
+    "precision": "plus 2 c. à c."
+   },
+   {
+    "nom": "feuilles de curry fraîches",
+    "quantite": 5,
+    "unite": "g",
+    "rayon": "Fruits et légumes",
+    "precision": "facultatif, difficiles à trouver"
+   },
+   {
+    "nom": "coriandre fraîche",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Fruits et légumes",
+    "placard": true
+   },
+   {
+    "nom": "piment en flocons",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments",
+    "placard": true
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments",
+    "placard": true
+   }
+  ],
+  "etapes": [
+   "Préchauffe l'airfryer à 200°C. Pique les patates douces au couteau, frotte-les avec 1 c. à s. d'huile, sale et poivre.",
+   "Verse 1 c. à c. d'huile sur la tête d'ail, sale, poivre, et emballe-la dans de l'aluminium.",
+   "Airfryer 200°C — 35 min, patates douces et ail ensemble. Sors l'ail, puis remets les patates douces 15 min : un couteau doit s'enfoncer sans résistance.",
+   "Mélange le yaourt, le tahini, le zeste et le jus du citron, le sirop d'érable, du sel et du poivre. Presse les gousses d'ail tiédies dedans.",
+   "Si tu as des feuilles de curry : enrobe-les de 1 c. à c. d'huile et d'une pincée de sel, pose une petite assiette retournée dessus dans le panier, et cuis 5 à 6 min à 200°C.",
+   "Ouvre les patates douces, aère la chair à la fourchette, puis ajoute la sauce, la coriandre, le piment et les feuilles de curry."
+  ],
+  "temperature": "200°C",
+  "temps_cuisson": "35 min + 15 min + 5 à 6 min",
+  "temps_preparation": "10 min",
+  "accompagnement": "Salade verte",
+  "materiel": null,
+  "note_cuisson": null,
+  "adaptation": "Quantités de la source, déjà prévues pour 2 personnes.",
+  "priorite_test": "normale",
+  "sources": [
+   {
+    "url": "https://www.bbcgoodfood.com/recipes/air-fryer-sweet-potato-jackets-with-tahini-yogurt",
+    "site": "BBC Good Food",
+    "titre": "Air fryer baked sweet potatoes",
+    "portions": 2,
+    "temperature": "200°C",
+    "temps_cuisson": "35 min + 15 min + 5 à 6 min",
+    "consulte_le": "2026-12-13"
+   }
+  ],
+  "testee": false,
+  "complete": true,
+  "vues_max": null
+ },
+ {
+  "id": "cocotte-de-saucisses-vegetales-haricots-blancs",
+  "titre": "Cocotte de saucisses végétales & haricots blancs",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "végétarien",
+  "portions": "2 personnes",
+  "ingredients": [
+   "4 saucisses végétales (4 à 6)",
+   "1 oignon rouge",
+   "400 g de tomates concassées (1 boîte)",
+   "3 poivrons rouges grillés en bocal",
+   "400 g de haricots blancs en conserve (1 boîte)",
+   "1 c. à s. d'huile végétale",
+   "1 c. à c. de vinaigre de vin rouge",
+   "1 trait de sauce Worcestershire (en version végétarienne)",
+   "1 c. à c. d'herbes séchées",
+   "Sel, poivre"
+  ],
+  "ingredients_detail": [
+   {
+    "nom": "saucisses végétales",
+    "quantite": 4,
+    "unite": "pièce",
+    "rayon": "Rayon frais",
+    "precision": "4 à 6"
+   },
+   {
+    "nom": "oignon rouge",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "tomates concassées",
+    "quantite": 400,
+    "unite": "g",
+    "rayon": "Épicerie salée",
+    "precision": "1 boîte"
+   },
+   {
+    "nom": "poivrons rouges grillés en bocal",
+    "quantite": 3,
+    "unite": "pièce",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "haricots blancs en conserve",
+    "quantite": 400,
+    "unite": "g",
+    "rayon": "Épicerie salée",
+    "precision": "1 boîte"
+   },
+   {
+    "nom": "huile végétale",
+    "quantite": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "vinaigre de vin rouge",
+    "quantite": 1,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "trait de sauce Worcestershire",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Épices et condiments",
+    "precision": "en version végétarienne"
+   },
+   {
+    "nom": "herbes séchées",
+    "quantite": 1,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments",
+    "placard": true
+   }
+  ],
+  "etapes": [
+   "Préchauffe l'airfryer à 180°C. Cuis les saucisses 5 min.",
+   "Enrobe l'oignon haché d'huile, ajoute-le dans le panier et remets 5 min.",
+   "Mets tous les ingrédients dans un plat qui supporte la chaleur : saucisses, oignon, tomates, poivrons en lamelles, haricots, vinaigre, sauce Worcestershire et herbes. Sale et poivre.",
+   "Airfryer 180°C — 20 min : les saucisses doivent être cuites et la sauce un peu épaissie."
+  ],
+  "temperature": "180°C",
+  "temps_cuisson": "5 min + 5 min + 20 min",
+  "temps_preparation": "5 min",
+  "accompagnement": "Pain",
+  "materiel": "Un plat qui supporte la chaleur et rentre dans le panier",
+  "note_cuisson": "La source ne dit pas d'égoutter les haricots : à vérifier au test.",
+  "adaptation": "Quantités de la source, déjà prévues pour 2 personnes.",
+  "priorite_test": "normale",
+  "sources": [
+   {
+    "url": "https://www.bbcgoodfood.com/recipes/air-fryer-veggie-sausage-casserole",
+    "site": "BBC Good Food",
+    "titre": "Air fryer veggie sausage casserole",
+    "portions": 2,
+    "temperature": "180°C",
+    "temps_cuisson": "5 min + 5 min + 20 min",
+    "consulte_le": "2026-12-13"
+   }
+  ],
+  "testee": false,
+  "complete": true,
+  "vues_max": null
+ },
+ {
+  "id": "bricks-ricotta-epinards",
+  "titre": "Bricks ricotta & épinards",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "végétarien",
+  "portions": "2 personnes",
+  "ingredients": [
+   "6 feuilles de brick",
+   "200 g de ricotta",
+   "150 g d'épinards frais",
+   "1 oignon",
+   "1 gousse d'ail",
+   "1 c. à s. d'huile d'olive",
+   "Sel, poivre"
+  ],
+  "ingredients_detail": [
+   {
+    "nom": "feuilles de brick",
+    "quantite": 6,
+    "unite": "pièce",
+    "rayon": "Rayon frais"
+   },
+   {
+    "nom": "ricotta",
+    "quantite": 200,
+    "unite": "g",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "épinards frais",
+    "quantite": 150,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "oignon",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "gousse d'ail",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments",
+    "placard": true
+   }
+  ],
+  "etapes": [
+   "Préchauffe l'airfryer à 180°C. Hache l'oignon et l'ail, puis fais-les revenir à la poêle dans l'huile.",
+   "Ajoute les épinards et laisse-les tomber jusqu'à ce qu'ils soient tendres.",
+   "Mélange-les avec la ricotta. Sale et poivre.",
+   "Coupe les feuilles de brick en deux. Pose une cuillère à soupe de farce sur chaque moitié et plie en triangle.",
+   "Badigeonne légèrement d'huile. Airfryer 180°C — 10 min, jusqu'à ce que ce soit doré."
+  ],
+  "temperature": "180°C",
+  "temps_cuisson": "10 min",
+  "temps_preparation": "15 min",
+  "accompagnement": "Salade verte",
+  "materiel": null,
+  "note_cuisson": "Les épinards passent d'abord à la poêle (hors airfryer). Fiche source très courte (série « minceur » de CuisineAZ) : à tester en priorité.",
+  "adaptation": "Quantités de la source, déjà prévues pour 2 personnes.",
+  "priorite_test": "haute",
+  "sources": [
+   {
+    "url": "https://www.cuisineaz.com/recettes/bricks-legeres-a-la-ricotta-et-aux-epinards-au-airfryer-117372.aspx",
+    "site": "CuisineAZ",
+    "titre": "Bricks légères à la ricotta et aux épinards au Airfryer",
+    "portions": 2,
+    "temperature": "180°C",
+    "temps_cuisson": "10 min",
+    "consulte_le": "2026-12-13"
+   }
+  ],
+  "testee": false,
+  "complete": true,
+  "vues_max": null
+ },
+ {
+  "id": "cotes-de-porc-a-la-moutarde-grenailles-au-paprika-fume",
+  "titre": "Côtes de porc à la moutarde & grenailles au paprika fumé",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "porc",
+  "portions": "2 personnes",
+  "ingredients": [
+   "2 côtes de porc",
+   "400 g de pommes de terre grenaille",
+   "1 c. à s. de moutarde de Dijon",
+   "1 c. à s. de paprika fumé",
+   "2 c. à c. d'herbes de Provence",
+   "1 c. à s. d'huile d'olive",
+   "Sel, poivre"
+  ],
+  "ingredients_detail": [
+   {
+    "nom": "côtes de porc",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Boucherie et volaille"
+   },
+   {
+    "nom": "pommes de terre grenaille",
+    "quantite": 400,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "moutarde de Dijon",
+    "quantite": 1,
+    "unite": "c. à s.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "paprika fumé",
+    "quantite": 1,
+    "unite": "c. à s.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "herbes de Provence",
+    "quantite": 2,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments",
+    "placard": true
+   }
+  ],
+  "etapes": [
+   "Lave et sèche les grenailles, coupe-les en trois. Mélange-les avec le paprika fumé, l'huile, du sel et du poivre.",
+   "Airfryer 200°C — 20 min pour les pommes de terre, en secouant le panier à mi-cuisson.",
+   "Pose les côtes de porc par-dessus. Badigeonne-les de moutarde et saupoudre d'herbes de Provence. Airfryer 200°C — 10 min.",
+   "Retourne les côtes, ajoute un filet d'huile et quelques herbes. Remets 10 min à 200°C.",
+   "Vérifie la cuisson du porc. Si besoin, ajoute 5 min à 200°C."
+  ],
+  "temperature": "200°C",
+  "temps_cuisson": "20 min + 10 min + 10 min",
+  "temps_preparation": "15 min",
+  "accompagnement": null,
+  "materiel": null,
+  "note_cuisson": "Deux sources, deux réglages pour les côtes : Marmiton donne 200°C pendant 10 min + 10 min (côtes posées sur les pommes de terre). BBC Good Food donne 190°C pendant 5 min + 5 à 8 min pour des côtes seules, avec 75°C à cœur. À départager en cuisine selon l'épaisseur.",
+  "adaptation": "Quantités de la source (4 personnes) divisées par 2.",
+  "priorite_test": "haute",
+  "sources": [
+   {
+    "url": "https://www.marmiton.org/recettes/recette_cote-de-porc-au-airfryer_537781.aspx",
+    "site": "Marmiton",
+    "titre": "Côte de porc au Airfryer",
+    "portions": 4,
+    "temperature": "200°C",
+    "temps_cuisson": "20 min + 10 min + 10 min",
+    "consulte_le": "2026-12-13"
+   },
+   {
+    "url": "https://www.bbcgoodfood.com/recipes/air-fryer-pork-chops",
+    "site": "BBC Good Food",
+    "titre": "Air fryer pork chops",
+    "portions": 4,
+    "temperature": "190°C",
+    "temps_cuisson": "5 min + 5 à 8 min",
+    "consulte_le": "2026-12-13"
+   }
+  ],
+  "testee": false,
+  "complete": true,
+  "vues_max": null
+ },
+ {
+  "id": "cotelettes-de-porc-laquees-miel-soja",
+  "titre": "Côtelettes de porc laquées miel & soja",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "porc",
+  "portions": "2 personnes",
+  "ingredients": [
+   "2 côtes de porc (ou côtelettes)",
+   "1 gousse d'ail",
+   "1 c. à s. de miel",
+   "1 c. à s. de sauce soja",
+   "1/2 c. à s. de mirin",
+   "1,5 c. à s. d'huile d'olive",
+   "1/2 c. à s. d'herbes de Provence",
+   "1/2 c. à c. de paprika fumé",
+   "Poivre"
+  ],
+  "ingredients_detail": [
+   {
+    "nom": "côtes de porc",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Boucherie et volaille",
+    "precision": "ou côtelettes"
+   },
+   {
+    "nom": "gousse d'ail",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "miel",
+    "quantite": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie sucrée"
+   },
+   {
+    "nom": "sauce soja",
+    "quantite": 1,
+    "unite": "c. à s.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "mirin",
+    "quantite": 0.5,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": 1.5,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "herbes de Provence",
+    "quantite": 0.5,
+    "unite": "c. à s.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "paprika fumé",
+    "quantite": 0.5,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments",
+    "placard": true
+   }
+  ],
+  "etapes": [
+   "Presse l'ail et mélange-le avec la sauce soja, le miel, les herbes, l'huile, le paprika, le mirin et un peu de poivre.",
+   "Mets les côtelettes dans une boîte fermée avec la marinade, secoue, et laisse une nuit au frais.",
+   "Égoutte les côtelettes, pose-les dans le panier et badigeonne le dessus de marinade. Airfryer 190°C — 10 min.",
+   "Retourne-les, badigeonne encore. Remets 5 min à 190°C, puis laisse reposer 1 min sans ouvrir.",
+   "Sers avec du riz ou une purée."
+  ],
+  "temperature": "190°C",
+  "temps_cuisson": "10 min + 5 min",
+  "temps_preparation": "12 min + une nuit de marinade",
+  "accompagnement": "Riz ou purée",
+  "materiel": null,
+  "note_cuisson": "La source utilise le mode « Roast » de l'airfryer.",
+  "adaptation": "Quantités de la source (4 personnes) divisées par 2.",
+  "priorite_test": "normale",
+  "sources": [
+   {
+    "url": "https://www.marmiton.org/recettes/recette_cotelettes-de-porc-laquees-au-airfryer_538014.aspx",
+    "site": "Marmiton",
+    "titre": "Côtelettes de porc laquées au Airfryer",
+    "portions": 4,
+    "temperature": "190°C",
+    "temps_cuisson": "10 min + 5 min",
+    "consulte_le": "2026-12-13"
+   }
+  ],
+  "testee": false,
+  "complete": true,
+  "vues_max": null
+ },
+ {
+  "id": "travers-de-porc-laques-soja-miel-gingembre",
+  "titre": "Travers de porc laqués soja, miel & gingembre",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "porc",
+  "portions": "2 personnes",
+  "ingredients": [
+   "500 g de travers de porc",
+   "2 c. à s. de sauce soja",
+   "1 c. à s. de miel",
+   "1/2 c. à s. de ketchup",
+   "1/2 c. à s. d'huile de sésame",
+   "1 gousse d'ail",
+   "1/2 c. à c. de gingembre",
+   "Sel, poivre"
+  ],
+  "ingredients_detail": [
+   {
+    "nom": "travers de porc",
+    "quantite": 500,
+    "unite": "g",
+    "rayon": "Boucherie et volaille"
+   },
+   {
+    "nom": "sauce soja",
+    "quantite": 2,
+    "unite": "c. à s.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "miel",
+    "quantite": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie sucrée"
+   },
+   {
+    "nom": "ketchup",
+    "quantite": 0.5,
+    "unite": "c. à s.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "huile de sésame",
+    "quantite": 0.5,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "gousse d'ail",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "gingembre",
+    "quantite": 0.5,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments",
+    "placard": true
+   }
+  ],
+  "etapes": [
+   "Mélange la sauce soja, le miel, le ketchup, le gingembre, l'ail haché et l'huile de sésame. Goûte, puis ajuste en sel et poivre.",
+   "Enrobe les travers de marinade et laisse au moins 1 h au frais.",
+   "Pose les travers en une seule couche dans le panier.",
+   "Airfryer 180°C — 25 min, en les retournant à mi-cuisson."
+  ],
+  "temperature": "180°C",
+  "temps_cuisson": "25 min",
+  "temps_preparation": "10 min + 1 h de marinade",
+  "accompagnement": "Riz ou pommes de terre rôties",
+  "materiel": null,
+  "note_cuisson": "Les deux sources concordent : 180°C pendant 25 min. La seconde (ribs miel et thym) conseille de badigeonner à mi-cuisson et de laisser reposer 5 min sous aluminium.",
+  "adaptation": "Quantités de la source (4 personnes) divisées par 2.",
+  "priorite_test": "normale",
+  "sources": [
+   {
+    "url": "https://www.marmiton.org/recettes/recette_travers-de-porc-au-airfryer_537790.aspx",
+    "site": "Marmiton",
+    "titre": "Travers de porc au Airfryer",
+    "portions": 4,
+    "temperature": "180°C",
+    "temps_cuisson": "25 min",
+    "consulte_le": "2026-12-13"
+   },
+   {
+    "url": "https://www.marmiton.org/recettes/recette_ribs-de-porc-laques-au-miel-et-au-thym-au-airfryer_537312.aspx",
+    "site": "Marmiton",
+    "titre": "Ribs de porc laqués au miel et au thym au Airfryer",
+    "portions": null,
+    "temperature": "180°C",
+    "temps_cuisson": "25 min",
+    "consulte_le": "2026-12-13"
+   }
+  ],
+  "testee": false,
+  "complete": true,
+  "vues_max": null
+ },
+ {
+  "id": "rougail-saucisse-express",
+  "titre": "Rougail saucisse express",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "porc",
+  "portions": "2 personnes",
+  "ingredients": [
+   "2 saucisses fumées",
+   "2 tomates",
+   "1/2 oignon",
+   "1 gousse d'ail",
+   "1 c. à s. d'huile d'olive",
+   "1/2 c. à c. de curcuma",
+   "1/2 c. à c. de piment",
+   "Sel, poivre"
+  ],
+  "ingredients_detail": [
+   {
+    "nom": "saucisses fumées",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Boucherie et volaille"
+   },
+   {
+    "nom": "tomates",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "oignon",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "gousse d'ail",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "curcuma",
+    "quantite": 0.5,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "piment",
+    "quantite": 0.5,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments",
+    "placard": true
+   }
+  ],
+  "etapes": [
+   "Coupe les saucisses en rondelles, émince l'oignon, écrase l'ail et coupe les tomates en petits dés.",
+   "Mélange les saucisses, l'oignon, l'ail et l'huile. Mets le tout dans un plat qui rentre dans l'airfryer.",
+   "Airfryer 180°C — 8 min, jusqu'à ce que ça colore un peu.",
+   "Ajoute les tomates, le curcuma, le piment, du sel et du poivre, puis mélange.",
+   "Remets 12 min à 180°C, en remuant à mi-cuisson. Sers avec du riz."
+  ],
+  "temperature": "180°C",
+  "temps_cuisson": "8 min + 12 min",
+  "temps_preparation": "15 min",
+  "accompagnement": "Riz",
+  "materiel": "Un plat creux qui rentre dans le panier (les tomates rendent du jus)",
+  "note_cuisson": "La source écrit « 2 huile d'olive » sans unité : on compte des cuillères à soupe.",
+  "adaptation": "Quantités de la source (4 personnes) divisées par 2.",
+  "priorite_test": "normale",
+  "sources": [
+   {
+    "url": "https://www.marmiton.org/recettes/recette_rougail-saucisse-rapide-au-airfryer_538454.aspx",
+    "site": "Marmiton",
+    "titre": "Rougail saucisse rapide au Airfryer",
+    "portions": 4,
+    "temperature": "180°C",
+    "temps_cuisson": "8 min + 12 min",
+    "consulte_le": "2026-12-13"
+   }
+  ],
+  "testee": false,
+  "complete": true,
+  "vues_max": null
+ },
+ {
+  "id": "saucisses-lentilles-vertes-aux-carottes",
+  "titre": "Saucisses & lentilles vertes aux carottes",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "porc",
+  "portions": "2 personnes",
+  "ingredients": [
+   "2 saucisses",
+   "125 g de lentilles vertes",
+   "1 carotte",
+   "1/2 oignon",
+   "1 gousse d'ail",
+   "250 ml de bouillon de légumes",
+   "1/2 c. à s. de concentré de tomates",
+   "1/2 c. à c. de thym",
+   "1/2 c. à c. de paprika",
+   "1/2 c. à s. d'huile d'olive",
+   "Sel, poivre"
+  ],
+  "ingredients_detail": [
+   {
+    "nom": "saucisses",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Boucherie et volaille"
+   },
+   {
+    "nom": "lentilles vertes",
+    "quantite": 125,
+    "unite": "g",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "carotte",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "oignon",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "gousse d'ail",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "bouillon de légumes",
+    "quantite": 250,
+    "unite": "ml",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "concentré de tomates",
+    "quantite": 0.5,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "thym",
+    "quantite": 0.5,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "paprika",
+    "quantite": 0.5,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": 0.5,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments",
+    "placard": true
+   }
+  ],
+  "etapes": [
+   "Cuis les lentilles à l'eau bouillante, 20 à 25 min.",
+   "Huile légèrement les saucisses. Airfryer 180°C — 12 à 15 min, en les retournant à mi-cuisson.",
+   "Pendant ce temps, fais revenir à la poêle l'oignon émincé et l'ail haché, 3 à 4 min. Ajoute la carotte en dés et laisse 5 min.",
+   "Ajoute le concentré de tomates, le thym, le paprika, du sel et du poivre. Laisse 2 min.",
+   "Ajoute les lentilles cuites et le bouillon. Laisse mijoter environ 10 min.",
+   "Sers les lentilles avec les saucisses dessus, entières ou en rondelles."
+  ],
+  "temperature": "180°C",
+  "temps_cuisson": "12 à 15 min",
+  "temps_preparation": "15 min",
+  "accompagnement": null,
+  "materiel": null,
+  "note_cuisson": "Seules les saucisses cuisent à l'airfryer. Les lentilles se font à la casserole et à la poêle.",
+  "adaptation": "Quantités de la source (4 personnes) divisées par 2.",
+  "priorite_test": "normale",
+  "sources": [
+   {
+    "url": "https://www.marmiton.org/recettes/recette_saucisses-aux-lentilles-au-airfryer_538460.aspx",
+    "site": "Marmiton",
+    "titre": "Saucisses aux lentilles au Airfryer",
+    "portions": 4,
+    "temperature": "180°C",
+    "temps_cuisson": "12 à 15 min",
+    "consulte_le": "2026-12-13"
+   }
+  ],
+  "testee": false,
+  "complete": true,
+  "vues_max": null
+ },
+ {
+  "id": "endives-au-jambon-gratinees",
+  "titre": "Endives au jambon gratinées",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "porc",
+  "portions": "2 personnes",
+  "ingredients": [
+   "2 endives",
+   "2 tranches de jambon blanc (sans couenne)",
+   "50 g de gruyère râpé",
+   "100 g de crème fraîche épaisse",
+   "Sel, poivre"
+  ],
+  "ingredients_detail": [
+   {
+    "nom": "endives",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "tranches de jambon blanc",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Charcuterie",
+    "precision": "sans couenne"
+   },
+   {
+    "nom": "gruyère râpé",
+    "quantite": 50,
+    "unite": "g",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "crème fraîche épaisse",
+    "quantite": 100,
+    "unite": "g",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments",
+    "placard": true
+   }
+  ],
+  "etapes": [
+   "Lave et sèche les endives, coupe le pied.",
+   "Pose chaque endive sur une tranche de jambon, ajoute un peu de gruyère, du sel et du poivre, et roule bien serré.",
+   "Mets les rouleaux dans un plat qui rentre dans l'airfryer. Couvre de crème, puis du reste de gruyère. Poivre.",
+   "Airfryer 180°C — 15 min : le dessus doit être bien doré."
+  ],
+  "temperature": "180°C",
+  "temps_cuisson": "15 min",
+  "temps_preparation": "5 min",
+  "accompagnement": "Salade verte",
+  "materiel": "Un plat à gratin qui rentre dans le panier",
+  "note_cuisson": "Les endives vont crues dans le plat : vérifie au test qu'elles sont tendres en 15 min.",
+  "adaptation": "Quantités de la source (4 personnes) divisées par 2.",
+  "priorite_test": "normale",
+  "sources": [
+   {
+    "url": "https://www.marmiton.org/recettes/recette_endives-au-jambon-express-au-airfryer_538010.aspx",
+    "site": "Marmiton",
+    "titre": "Endives au jambon express au Airfryer",
+    "portions": 4,
+    "temperature": "180°C",
+    "temps_cuisson": "15 min",
+    "consulte_le": "2026-12-13"
+   }
+  ],
+  "testee": false,
+  "complete": true,
+  "vues_max": null
+ },
+ {
+  "id": "croziflette",
+  "titre": "Croziflette",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "porc",
+  "portions": "2 personnes",
+  "ingredients": [
+   "125 g de crozets",
+   "1/2 reblochon",
+   "100 g de lardons fumés",
+   "Sel, poivre"
+  ],
+  "ingredients_detail": [
+   {
+    "nom": "crozets",
+    "quantite": 125,
+    "unite": "g",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "reblochon",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "lardons fumés",
+    "quantite": 100,
+    "unite": "g",
+    "rayon": "Charcuterie"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments",
+    "placard": true
+   }
+  ],
+  "etapes": [
+   "Cuis les crozets à l'eau bouillante salée, le temps indiqué sur le paquet. Égoutte-les.",
+   "Coupe le reblochon en tranches.",
+   "Dans un plat à gratin qui rentre dans l'airfryer, alterne une couche de crozets, une de lardons, une de reblochon. Recommence jusqu'à la fin.",
+   "Airfryer 180°C — environ 15 min."
+  ],
+  "temperature": "180°C",
+  "temps_cuisson": "15 min",
+  "temps_preparation": "10 min",
+  "accompagnement": "Salade verte",
+  "materiel": "Un plat à gratin qui rentre dans le panier",
+  "note_cuisson": "Les crozets cuisent à l'eau avant (hors airfryer).",
+  "adaptation": "Quantités de la source (4 personnes) divisées par 2.",
+  "priorite_test": "normale",
+  "sources": [
+   {
+    "url": "https://www.marmiton.org/recettes/recette_croziflette-au-airfryer_538196.aspx",
+    "site": "Marmiton",
+    "titre": "Croziflette au Airfryer",
+    "portions": 4,
+    "temperature": "180°C",
+    "temps_cuisson": "15 min",
+    "consulte_le": "2026-12-13"
+   }
+  ],
+  "testee": false,
+  "complete": true,
+  "vues_max": null
+ },
+ {
+  "id": "saucisses-a-la-harissa-butternut-chou-kale",
+  "titre": "Saucisses à la harissa, butternut & chou kale",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "porc",
+  "portions": "2 personnes",
+  "ingredients": [
+   "4 saucisses (4 à 6)",
+   "1 courge butternut (petite)",
+   "1 poivron rouge",
+   "1 oignon rouge",
+   "4 gousses d'ail",
+   "100 g de chou kale (ou autre feuille vert foncé)",
+   "2 c. à s. de harissa (2 à 3 selon ton goût)",
+   "1 citron (le jus)",
+   "1,5 c. à s. d'huile de colza",
+   "Yaourt nature pour servir",
+   "Sel, poivre"
+  ],
+  "ingredients_detail": [
+   {
+    "nom": "saucisses",
+    "quantite": 4,
+    "unite": "pièce",
+    "rayon": "Boucherie et volaille",
+    "precision": "4 à 6"
+   },
+   {
+    "nom": "courge butternut",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes",
+    "precision": "petite"
+   },
+   {
+    "nom": "poivron rouge",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "oignon rouge",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "gousses d'ail",
+    "quantite": 4,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "chou kale",
+    "quantite": 100,
+    "unite": "g",
+    "rayon": "Fruits et légumes",
+    "precision": "ou autre feuille vert foncé"
+   },
+   {
+    "nom": "harissa",
+    "quantite": 2,
+    "unite": "c. à s.",
+    "rayon": "Épices et condiments",
+    "precision": "2 à 3 selon ton goût"
+   },
+   {
+    "nom": "citron",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes",
+    "precision": "le jus"
+   },
+   {
+    "nom": "huile de colza",
+    "quantite": 1.5,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "yaourt nature pour servir",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Crèmerie et œufs",
+    "placard": true
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments",
+    "placard": true
+   }
+  ],
+  "etapes": [
+   "Préchauffe l'airfryer à 180°C. Coupe la butternut en morceaux, sans l'éplucher. Mélange-la avec 1 c. à s. d'huile, du sel et du poivre.",
+   "Airfryer 180°C — 15 min pour la butternut.",
+   "Dans le même saladier, mélange le reste d'huile, le poivron en morceaux, l'oignon coupé en 8 et les gousses d'ail un peu écrasées. Ajoute dans le panier, secoue, et remets 5 min.",
+   "Mélange les saucisses avec la harissa et le jus de citron. Ajoute-les dans le panier, mélange tout, et remets 15 min.",
+   "Ajoute le chou émincé et remets 5 min. Sers avec du yaourt nature si tu veux."
+  ],
+  "temperature": "180°C",
+  "temps_cuisson": "15 min + 5 min + 15 min + 5 min",
+  "temps_preparation": "15 min",
+  "accompagnement": null,
+  "materiel": null,
+  "note_cuisson": null,
+  "adaptation": "Quantités de la source, déjà prévues pour 2 personnes.",
+  "priorite_test": "normale",
+  "sources": [
+   {
+    "url": "https://www.bbcgoodfood.com/recipes/air-fryer-harissa-sausage-veg-traybake",
+    "site": "BBC Good Food",
+    "titre": "Air fryer harissa sausage & veg traybake",
+    "portions": 2,
+    "temperature": "180°C",
+    "temps_cuisson": "15 min + 5 min + 15 min + 5 min",
+    "consulte_le": "2026-12-13"
+   }
+  ],
+  "testee": false,
+  "complete": true,
+  "vues_max": null
+ },
+ {
+  "id": "bavette-pommes-de-terre-au-paprika-fume",
+  "titre": "Bavette & pommes de terre au paprika fumé",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "bœuf",
+  "portions": "2 personnes",
+  "ingredients": [
+   "2 tranches de bavette (150 g chacune)",
+   "400 g de pommes de terre",
+   "1 gousse d'ail",
+   "1/2 c. à s. de paprika fumé",
+   "1/2 c. à s. de thym séché",
+   "1 c. à s. d'huile d'olive",
+   "Sel, poivre"
+  ],
+  "ingredients_detail": [
+   {
+    "nom": "tranches de bavette",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Boucherie et volaille",
+    "precision": "150 g chacune"
+   },
+   {
+    "nom": "pommes de terre",
+    "quantite": 400,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "gousse d'ail",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "paprika fumé",
+    "quantite": 0.5,
+    "unite": "c. à s.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "thym séché",
+    "quantite": 0.5,
+    "unite": "c. à s.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments",
+    "placard": true
+   }
+  ],
+  "etapes": [
+   "Lave les pommes de terre et coupe-les avec la peau en quartiers d'environ 3 cm.",
+   "Dans un saladier, mélange l'ail pressé, l'huile, le paprika fumé, le thym et un peu de sel. Enrobe les pommes de terre.",
+   "Étale-les en une seule couche dans le panier. Airfryer 200°C — 8 min. Si elles ne sont pas dorées et fondantes, prolonge. Garde-les au chaud et essuie le panier.",
+   "Pose la bavette sans superposer, sale légèrement. Airfryer 180°C — 6 min.",
+   "Retourne la viande, poivre, et remets 4 min (plus si tu la veux bien cuite).",
+   "Sers la bavette avec les pommes de terre."
+  ],
+  "temperature": "200°C puis 180°C",
+  "temps_cuisson": "8 min + 6 min + 4 min",
+  "temps_preparation": "10 min",
+  "accompagnement": null,
+  "materiel": null,
+  "note_cuisson": "La source donne 8 min à 200°C pour des quartiers de pommes de terre crus de 3 cm : ça paraît court, à vérifier en priorité au test.",
+  "adaptation": "Quantités de la source (4 personnes) divisées par 2.",
+  "priorite_test": "haute",
+  "sources": [
+   {
+    "url": "https://www.marmiton.org/recettes/recette_bavette-et-pommes-de-terre-au-airfryer_538060.aspx",
+    "site": "Marmiton",
+    "titre": "Bavette et pommes de terre au Airfryer",
+    "portions": 4,
+    "temperature": "200°C puis 180°C",
+    "temps_cuisson": "8 min + 6 min + 4 min",
+    "consulte_le": "2026-12-13"
+   }
+  ],
+  "testee": false,
+  "complete": true,
+  "vues_max": null
+ },
+ {
+  "id": "hachis-parmentier-gratine",
+  "titre": "Hachis parmentier gratiné",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "bœuf",
+  "portions": "2 personnes",
+  "ingredients": [
+   "400 g de pommes de terre à purée",
+   "250 g de bœuf haché",
+   "1/2 oignon blanc",
+   "1 gousse d'ail",
+   "1/2 carotte",
+   "15 g de beurre doux",
+   "50 g d'emmental râpé",
+   "25 g de chapelure",
+   "1/2 c. à s. d'huile d'olive",
+   "Muscade râpée",
+   "Sel, poivre"
+  ],
+  "ingredients_detail": [
+   {
+    "nom": "pommes de terre à purée",
+    "quantite": 400,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "bœuf haché",
+    "quantite": 250,
+    "unite": "g",
+    "rayon": "Boucherie et volaille"
+   },
+   {
+    "nom": "oignon blanc",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "gousse d'ail",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "carotte",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "beurre doux",
+    "quantite": 15,
+    "unite": "g",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "emmental râpé",
+    "quantite": 50,
+    "unite": "g",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "chapelure",
+    "quantite": 25,
+    "unite": "g",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": 0.5,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "muscade râpée",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments",
+    "placard": true
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments",
+    "placard": true
+   }
+  ],
+  "etapes": [
+   "Épluche les pommes de terre et cuis-les à l'eau bouillante salée, environ 25 min. Écrase-les en purée avec le beurre, la muscade, du sel et du poivre.",
+   "Émince l'oignon, la carotte et l'ail. Mets l'oignon et l'ail dans un petit plat avec l'huile. Airfryer 180°C — 3 min.",
+   "Ajoute la carotte et la viande émiettée, mélange. Airfryer 180°C — 3 min. Sale un peu, poivre.",
+   "Beurre un plat à gratin qui rentre dans l'airfryer. Étale la viande au fond, couvre de purée, puis d'emmental et de chapelure.",
+   "Airfryer 180°C — 12 min. Prolonge de quelques minutes si le dessus n'est pas assez gratiné.",
+   "Sers avec une salade verte."
+  ],
+  "temperature": "180°C",
+  "temps_cuisson": "3 min + 3 min + 12 min",
+  "temps_preparation": "10 min + 25 min pour la purée",
+  "accompagnement": "Salade verte",
+  "materiel": "Un plat à gratin qui rentre dans le panier",
+  "note_cuisson": "Les pommes de terre cuisent à l'eau avant (hors airfryer).",
+  "adaptation": "Quantités de la source (4 personnes) divisées par 2.",
+  "priorite_test": "normale",
+  "sources": [
+   {
+    "url": "https://www.marmiton.org/recettes/recette_hachis-parmentier-facile-au-airfryer_538175.aspx",
+    "site": "Marmiton",
+    "titre": "Hachis parmentier facile au Airfryer",
+    "portions": 4,
+    "temperature": "180°C",
+    "temps_cuisson": "3 min + 3 min + 12 min",
+    "consulte_le": "2026-12-13"
+   }
+  ],
+  "testee": false,
+  "complete": true,
+  "vues_max": null
+ },
+ {
+  "id": "keftas-aux-epices-salade-de-poivrons-grilles",
+  "titre": "Keftas aux épices & salade de poivrons grillés",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "bœuf",
+  "portions": "2 personnes",
+  "ingredients": [
+   "300 g de viande hachée (bœuf)",
+   "1/2 oignon",
+   "2 gousses d'ail (dont 1 petite pour la salade)",
+   "1 c. à c. de cumin en poudre",
+   "1/2 c. à c. de paprika",
+   "1/2 c. à c. de cannelle",
+   "2 c. à c. de persil haché",
+   "2 c. à c. de coriandre hachée",
+   "1 poivron rouge",
+   "1 poivron jaune",
+   "1 c. à s. d'huile d'olive",
+   "1/2 citron",
+   "2 pains pita (non chiffré dans la source)",
+   "Sel, poivre"
+  ],
+  "ingredients_detail": [
+   {
+    "nom": "viande hachée",
+    "quantite": 300,
+    "unite": "g",
+    "rayon": "Boucherie et volaille",
+    "precision": "bœuf"
+   },
+   {
+    "nom": "oignon",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "gousses d'ail",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes",
+    "precision": "dont 1 petite pour la salade"
+   },
+   {
+    "nom": "cumin en poudre",
+    "quantite": 1,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "paprika",
+    "quantite": 0.5,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "cannelle",
+    "quantite": 0.5,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "persil haché",
+    "quantite": 2,
+    "unite": "c. à c.",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "coriandre hachée",
+    "quantite": 2,
+    "unite": "c. à c.",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "poivron rouge",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "poivron jaune",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "citron",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "pains pita",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Boulangerie",
+    "precision": "non chiffré dans la source"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments",
+    "placard": true
+   }
+  ],
+  "etapes": [
+   "Pose les poivrons entiers dans le panier. Airfryer 200°C — 20 min, en les retournant à mi-cuisson.",
+   "Mélange la viande avec 1 gousse d'ail hachée, l'oignon haché, les épices, les herbes, du sel et du poivre. Forme des petits boudins de la taille d'un doigt.",
+   "Laisse tiédir les poivrons, enlève la peau et coupe-les en lanières.",
+   "Huile légèrement le panier et pose les keftas. Airfryer 190°C — 10 min : dorées dehors, cuites dedans.",
+   "Mélange les poivrons avec l'huile, le jus du demi-citron, la petite gousse d'ail, du sel et du poivre.",
+   "Sers les keftas avec la salade de poivrons et le pain pita."
+  ],
+  "temperature": "200°C puis 190°C",
+  "temps_cuisson": "20 min + 10 min",
+  "temps_preparation": "20 min",
+  "accompagnement": "Sauce au yaourt et à la menthe",
+  "materiel": null,
+  "note_cuisson": "La source annonce 4 personnes avec 300 g de viande : on garde ses quantités telles quelles pour 2 (150 g de viande par personne). La source écrit « viande hachée » sans préciser : bœuf, agneau ou mélange.",
+  "adaptation": "Quantités de la source gardées telles quelles.",
+  "priorite_test": "normale",
+  "sources": [
+   {
+    "url": "https://www.marmiton.org/recettes/recette_kefta-aux-epices-et-sa-salade-de-poivrons-au-airfryer_538867.aspx",
+    "site": "Marmiton",
+    "titre": "Kefta aux épices et sa salade de poivrons grillés au Airfryer",
+    "portions": 4,
+    "temperature": "200°C puis 190°C",
+    "temps_cuisson": "20 min + 10 min",
+    "consulte_le": "2026-12-13"
+   }
+  ],
+  "testee": false,
+  "complete": true,
+  "vues_max": null
+ },
+ {
+  "id": "chili-con-carne",
+  "titre": "Chili con carne",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "bœuf",
+  "portions": "2 personnes",
+  "ingredients": [
+   "250 g de bœuf haché",
+   "200 g de haricots rouges en conserve",
+   "150 g de tomates concassées",
+   "1/2 poivron rouge",
+   "1 oignon rouge",
+   "1 gousse d'ail",
+   "150 ml de bouillon de bœuf",
+   "25 g de concentré de tomates",
+   "1 c. à c. de cumin en poudre",
+   "1/2 c. à c. de piment en poudre",
+   "1/2 c. à s. d'huile d'olive",
+   "Sel, poivre"
+  ],
+  "ingredients_detail": [
+   {
+    "nom": "bœuf haché",
+    "quantite": 250,
+    "unite": "g",
+    "rayon": "Boucherie et volaille"
+   },
+   {
+    "nom": "haricots rouges en conserve",
+    "quantite": 200,
+    "unite": "g",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "tomates concassées",
+    "quantite": 150,
+    "unite": "g",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "poivron rouge",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "oignon rouge",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "gousse d'ail",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "bouillon de bœuf",
+    "quantite": 150,
+    "unite": "ml",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "concentré de tomates",
+    "quantite": 25,
+    "unite": "g",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "cumin en poudre",
+    "quantite": 1,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "piment en poudre",
+    "quantite": 0.5,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": 0.5,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments",
+    "placard": true
+   }
+  ],
+  "etapes": [
+   "Égoutte les haricots rouges. Émince l'oignon, presse l'ail, coupe le poivron en petites lamelles.",
+   "Dans un plat creux qui rentre dans l'airfryer, mélange l'oignon, l'ail et l'huile. Airfryer 180°C — 5 min.",
+   "Ajoute le poivron et la viande bien émiettée. Airfryer 180°C — 5 min.",
+   "Ajoute les épices, du sel et du poivre, puis les haricots, le bouillon, le concentré et les tomates. Mélange. Airfryer 160°C — 25 min.",
+   "Goûte, rectifie, et remets 10 min à 160°C. Sers avec du riz."
+  ],
+  "temperature": "180°C puis 160°C",
+  "temps_cuisson": "5 min + 5 min + 25 min + 10 min",
+  "temps_preparation": "15 min",
+  "accompagnement": "Riz",
+  "materiel": "Un plat creux ou une cuve sans trous (le chili est liquide)",
+  "note_cuisson": null,
+  "adaptation": "Quantités de la source (4 personnes) divisées par 2.",
+  "priorite_test": "normale",
+  "sources": [
+   {
+    "url": "https://www.marmiton.org/recettes/recette_chili-con-carne-au-airfryer_538197.aspx",
+    "site": "Marmiton",
+    "titre": "Chili con carne au Airfryer",
+    "portions": 4,
+    "temperature": "180°C puis 160°C",
+    "temps_cuisson": "5 min + 5 min + 25 min + 10 min",
+    "consulte_le": "2026-12-13"
+   }
+  ],
+  "testee": false,
+  "complete": true,
+  "vues_max": null
+ },
+ {
+  "id": "courgettes-farcies-au-b-uf",
+  "titre": "Courgettes farcies au bœuf",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "bœuf",
+  "portions": "2 personnes",
+  "ingredients": [
+   "1 courgette",
+   "150 g de bœuf haché",
+   "1 gousse d'ail",
+   "50 g de chapelure",
+   "50 ml de vin blanc sec",
+   "1/2 c. à s. d'herbes de Provence",
+   "1/2 c. à c. de cumin en poudre",
+   "1 c. à s. d'huile d'olive",
+   "Sel, poivre"
+  ],
+  "ingredients_detail": [
+   {
+    "nom": "courgette",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "bœuf haché",
+    "quantite": 150,
+    "unite": "g",
+    "rayon": "Boucherie et volaille"
+   },
+   {
+    "nom": "gousse d'ail",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "chapelure",
+    "quantite": 50,
+    "unite": "g",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "vin blanc sec",
+    "quantite": 50,
+    "unite": "ml",
+    "rayon": "Boissons"
+   },
+   {
+    "nom": "herbes de Provence",
+    "quantite": 0.5,
+    "unite": "c. à s.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "cumin en poudre",
+    "quantite": 0.5,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments",
+    "placard": true
+   }
+  ],
+  "etapes": [
+   "Coupe la courgette en deux, puis chaque moitié en deux dans la longueur. Creuse à la cuillère en laissant environ 0,5 cm de chair.",
+   "Hache la chair retirée et mélange-la avec la viande, l'ail émincé, le cumin et les herbes.",
+   "Mets cette farce dans un petit plat. Airfryer 180°C — 5 min. Verse aussitôt le vin blanc en grattant le fond, sale et poivre.",
+   "Mets un peu de chapelure au fond des courgettes, garnis de farce, puis couvre de chapelure.",
+   "Airfryer 180°C — 15 min, dans le panier propre. Vérifie la cuisson et ajoute 5 min si besoin."
+  ],
+  "temperature": "180°C",
+  "temps_cuisson": "5 min + 15 min",
+  "temps_preparation": "35 min",
+  "accompagnement": "Riz ou salade",
+  "materiel": "Un petit plat qui rentre dans le panier",
+  "note_cuisson": "L'huile est dans la liste de la source, mais aucune étape ne dit quand l'utiliser.",
+  "adaptation": "Quantités de la source (4 personnes) divisées par 2.",
+  "priorite_test": "normale",
+  "sources": [
+   {
+    "url": "https://www.marmiton.org/recettes/recette_courgettes-farcies-au-airfryer_537784.aspx",
+    "site": "Marmiton",
+    "titre": "Courgettes farcies au Airfryer",
+    "portions": 4,
+    "temperature": "180°C",
+    "temps_cuisson": "5 min + 15 min",
+    "consulte_le": "2026-12-13"
+   }
+  ],
+  "testee": false,
+  "complete": true,
+  "vues_max": null
+ },
+ {
+  "id": "b-uf-croustillant-au-piment",
+  "titre": "Bœuf croustillant au piment",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "bœuf",
+  "portions": "2 personnes",
+  "ingredients": [
+   "250 g de steak fin (coupé en lanières)",
+   "2 c. à s. de fécule de maïs",
+   "2 c. à s. d'huile végétale (plus un filet)",
+   "2 gousses d'ail",
+   "1 morceau de gingembre frais (de la taille d'un pouce)",
+   "1 piment rouge",
+   "1 poivron rouge",
+   "4 oignons nouveaux",
+   "4 c. à s. de vinaigre de riz (ou de vin blanc)",
+   "5 c. à c. de sauce soja (1 c. à s. pour la sauce, 2 c. à c. pour la marinade)",
+   "2 c. à s. de sauce chili douce",
+   "2 c. à s. de ketchup",
+   "1/2 c. à c. de cinq-épices chinois",
+   "1 c. à c. d'huile de sésame",
+   "1 c. à c. de sucre en poudre"
+  ],
+  "ingredients_detail": [
+   {
+    "nom": "steak fin",
+    "quantite": 250,
+    "unite": "g",
+    "rayon": "Boucherie et volaille",
+    "precision": "coupé en lanières"
+   },
+   {
+    "nom": "fécule de maïs",
+    "quantite": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie sucrée"
+   },
+   {
+    "nom": "huile végétale",
+    "quantite": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée",
+    "precision": "plus un filet"
+   },
+   {
+    "nom": "gousses d'ail",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "morceau de gingembre frais",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes",
+    "precision": "de la taille d'un pouce"
+   },
+   {
+    "nom": "piment rouge",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "poivron rouge",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "oignons nouveaux",
+    "quantite": 4,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "vinaigre de riz",
+    "quantite": 4,
+    "unite": "c. à s.",
+    "rayon": "Épices et condiments",
+    "precision": "ou de vin blanc"
+   },
+   {
+    "nom": "sauce soja",
+    "quantite": 5,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments",
+    "precision": "1 c. à s. pour la sauce, 2 c. à c. pour la marinade"
+   },
+   {
+    "nom": "sauce chili douce",
+    "quantite": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "ketchup",
+    "quantite": 2,
+    "unite": "c. à s.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "cinq-épices chinois",
+    "quantite": 0.5,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "huile de sésame",
+    "quantite": 1,
+    "unite": "c. à c.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "sucre en poudre",
+    "quantite": 1,
+    "unite": "c. à c.",
+    "rayon": "Épicerie sucrée"
+   }
+  ],
+  "etapes": [
+   "Marinade : mélange le cinq-épices, 2 c. à c. de sauce soja, l'huile de sésame et le sucre. Enrobe les lanières de bœuf. Tu peux les laisser au frais jusqu'à 24 h.",
+   "Saupoudre la fécule sur la viande et mélange. Sépare les lanières, étale-les et verse un filet d'huile dessus. Préchauffe l'airfryer à 220°C.",
+   "Airfryer 220°C — 6 min. Retourne et remets 4 à 6 min, jusqu'à ce que ce soit croustillant.",
+   "Pendant ce temps, dans un wok ou une poêle très chaude, fais sauter 2 à 3 min dans 2 c. à s. d'huile l'ail écrasé, le gingembre en bâtonnets, le piment émincé, le poivron en morceaux et le blanc des oignons nouveaux.",
+   "Ajoute le vinaigre, 1 c. à s. de sauce soja, la sauce chili douce et le ketchup. Laisse bouillonner 1 min.",
+   "Ajoute le bœuf, enrobe-le de sauce 1 min, et sers avec le vert des oignons nouveaux."
+  ],
+  "temperature": "220°C",
+  "temps_cuisson": "6 min + 4 à 6 min",
+  "temps_preparation": "15 min",
+  "accompagnement": "Riz ou nouilles",
+  "materiel": null,
+  "note_cuisson": "La sauce se fait au wok ou à la poêle (hors airfryer). Tous les airfryers ne montent pas à 220°C.",
+  "adaptation": "Quantités de la source, déjà prévues pour 2 personnes.",
+  "priorite_test": "normale",
+  "sources": [
+   {
+    "url": "https://www.bbcgoodfood.com/recipes/air-fryer-crispy-chilli-beef",
+    "site": "BBC Good Food",
+    "titre": "Air fryer crispy chilli beef",
+    "portions": 2,
+    "temperature": "220°C",
+    "temps_cuisson": "6 min + 4 à 6 min",
+    "consulte_le": "2026-12-13"
+   }
+  ],
+  "testee": false,
+  "complete": true,
+  "vues_max": null
+ },
+ {
+  "id": "entrecote-grillee",
+  "titre": "Entrecôte grillée",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "bœuf",
+  "portions": "2 personnes",
+  "ingredients": [
+   "2 entrecôtes (environ 225 g chacune, 2 cm d'épaisseur)",
+   "1 c. à c. d'huile",
+   "Sel, poivre"
+  ],
+  "ingredients_detail": [
+   {
+    "nom": "entrecôtes",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Boucherie et volaille",
+    "precision": "environ 225 g chacune, 2 cm d'épaisseur"
+   },
+   {
+    "nom": "huile",
+    "quantite": 1,
+    "unite": "c. à c.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments",
+    "placard": true
+   }
+  ],
+  "etapes": [
+   "Sèche la viande avec du papier absorbant. Badigeonne-la d'huile, sale et poivre généreusement.",
+   "Préchauffe l'airfryer 2 min à 200°C. Pose les entrecôtes dans le panier. Airfryer 200°C — 6 min.",
+   "Retourne et remets 2 min : la viande est saignante. Ajoute 2 min pour à point, et encore 2 min pour bien cuit.",
+   "Laisse reposer 3 à 4 min dans une assiette avant de servir."
+  ],
+  "temperature": "200°C",
+  "temps_cuisson": "6 min + 2 min",
+  "temps_preparation": "2 min",
+  "accompagnement": "Frites ou salade verte",
+  "materiel": null,
+  "note_cuisson": "Temps donnés pour une entrecôte de 2 cm d'épaisseur.",
+  "adaptation": "Quantités de la source, déjà prévues pour 2 personnes.",
+  "priorite_test": "normale",
+  "sources": [
+   {
+    "url": "https://www.bbcgoodfood.com/recipes/air-fryer-steak",
+    "site": "BBC Good Food",
+    "titre": "Air fryer steak",
+    "portions": 2,
+    "temperature": "200°C",
+    "temps_cuisson": "6 min + 2 min",
+    "consulte_le": "2026-12-13"
+   }
+  ],
+  "testee": false,
+  "complete": true,
+  "vues_max": null
+ },
+ {
+  "id": "tomates-farcies",
+  "titre": "Tomates farcies",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "bœuf",
+  "portions": "2 personnes",
+  "ingredients": [
+   "2 tomates (grosses)",
+   "125 g de viande hachée (bœuf, ou mélange porc et bœuf)",
+   "1/2 oignon",
+   "1 gousse d'ail",
+   "1 œuf (petit)",
+   "1,5 c. à s. de chapelure",
+   "1 c. à s. de persil haché",
+   "1,5 c. à s. de crème fraîche",
+   "1/2 c. à c. d'herbes de Provence",
+   "Sel, poivre"
+  ],
+  "ingredients_detail": [
+   {
+    "nom": "tomates",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes",
+    "precision": "grosses"
+   },
+   {
+    "nom": "viande hachée",
+    "quantite": 125,
+    "unite": "g",
+    "rayon": "Boucherie et volaille",
+    "precision": "bœuf, ou mélange porc et bœuf"
+   },
+   {
+    "nom": "oignon",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "gousse d'ail",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "œuf",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Crèmerie et œufs",
+    "precision": "petit"
+   },
+   {
+    "nom": "chapelure",
+    "quantite": 1.5,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "persil haché",
+    "quantite": 1,
+    "unite": "c. à s.",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "crème fraîche",
+    "quantite": 1.5,
+    "unite": "c. à s.",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "herbes de Provence",
+    "quantite": 0.5,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments",
+    "placard": true
+   }
+  ],
+  "etapes": [
+   "Coupe un chapeau sur chaque tomate, à environ 2 cm du haut, et garde-le. Vide les tomates à la petite cuillère sans percer la peau.",
+   "Hache fin l'oignon et l'ail. Mélange-les à la main avec la viande, l'œuf battu, la chapelure, le persil, la crème, les herbes, du sel et du poivre.",
+   "Remplis les tomates en tassant un peu, ajoute une pincée de chapelure et remets les chapeaux.",
+   "Préchauffe l'airfryer environ 3 min à 190°C. Pose les tomates dans le panier, un peu espacées.",
+   "Airfryer 190°C — 20 min, puis baisse à 180°C et laisse 6 min."
+  ],
+  "temperature": "190°C puis 180°C",
+  "temps_cuisson": "20 min + 6 min",
+  "temps_preparation": "25 min",
+  "accompagnement": "Riz",
+  "materiel": null,
+  "note_cuisson": "La source écrit « viande hachée » sans préciser laquelle.",
+  "adaptation": "Quantités de la source (4 personnes) divisées par 2. L'œuf (1 pour 4) reste entier : prends-le petit.",
+  "priorite_test": "normale",
+  "sources": [
+   {
+    "url": "https://www.marmiton.org/recettes/recette_tomates-farcies-au-airfryer-livoo_539096.aspx",
+    "site": "Marmiton",
+    "titre": "Tomates farcies",
+    "portions": 4,
+    "temperature": "190°C puis 180°C",
+    "temps_cuisson": "20 min + 6 min",
+    "consulte_le": "2026-12-13"
+   }
+  ],
+  "testee": false,
+  "complete": true,
+  "vues_max": null
+ }
+]
