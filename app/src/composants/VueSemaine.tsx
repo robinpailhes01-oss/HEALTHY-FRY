@@ -1,0 +1,139 @@
+import { router } from 'expo-router';
+import { Pressable, View } from 'react-native';
+
+import { useEtat } from '@/etat/magasin';
+import { touche } from '@/etat/vibrations';
+import { listeDeCourses, phraseRayon } from '@/logique/courses';
+import { phraseSemaine } from '@/logique/questionnaire';
+import { recette, resume, type Recette } from '@/logique/recettes';
+import { NB_JOURS, nomDuJour, numeroDuJour } from '@/logique/semaine';
+import { creme, DORE, DOUX, sans, SERIF, VERRE } from '@/theme';
+
+import { Apparition } from './Apparition';
+import { Assiette } from './Assiette';
+import { Echange } from './Icones';
+import { Etiquette, Texte, Titre } from './Texte';
+
+const ouvrir = (r: Recette) => router.push({ pathname: '/recette/[id]', params: { id: r.id } });
+const changer = (jour: number) => {
+  touche();
+  router.push({ pathname: '/changer', params: { jour: String(jour) } });
+};
+
+/** La semaine : la carte du soir, les six autres jours, puis la liste de courses par rayon. */
+export function VueSemaine() {
+  const semaine = useEtat((e) => e.semaine);
+  const reponses = useEtat((e) => e.reponses);
+
+  const plats = (semaine?.plats ?? []).map((id) => recette(id));
+  if (!semaine || plats.length < NB_JOURS || plats.some((p) => !p)) {
+    return (
+      <View>
+        <Etiquette>Ta semaine</Etiquette>
+        <Titre taille={42} interligne={1.02} style={{ marginTop: 8 }} accessibilityRole="header">
+          {'Pas encore\nde semaine.'}
+        </Titre>
+        <Texte style={{ marginTop: 12, fontSize: 15, lineHeight: 21, color: DOUX }}>
+          Aucun de nos dîners ne correspond à tes choix pour l’instant. De nouvelles recettes arrivent.
+        </Texte>
+      </View>
+    );
+  }
+
+  const jours = plats as Recette[];
+  const aujourdhui = Math.min(NB_JOURS - 1, Math.max(0, numeroDuJour(semaine, new Date())));
+  const soir = jours[aujourdhui];
+  const autres = jours.map((plat, i) => ({ plat, i })).filter((x) => x.i !== aujourdhui);
+  const rayons = listeDeCourses(jours);
+
+  return (
+    <View>
+      <Etiquette>Ta semaine</Etiquette>
+      <Apparition style={{ marginTop: 8 }}>
+        <Titre taille={42} interligne={1.02} style={{ letterSpacing: -1.26 }} accessibilityRole="header">
+          {'Sept dîners,\ntout est réglé.'}
+        </Titre>
+      </Apparition>
+      <Apparition delai={0.1} style={{ marginTop: 12 }}>
+        <Texte style={{ fontSize: 15, lineHeight: 21, color: DOUX }}>{phraseSemaine(reponses)}</Texte>
+      </Apparition>
+
+      <View style={[VERRE, { marginTop: 26, height: 224, borderRadius: 34, overflow: 'hidden' }]}>
+        <Texte style={[{ position: 'absolute', left: 20, top: 18, fontSize: 12, letterSpacing: 1.2, textTransform: 'uppercase', color: DORE }, sans('700')]}>
+          {nomDuJour(semaine, aujourdhui)} · ce soir
+        </Texte>
+        <Apparition genre="assiette" delai={0.2} style={{ position: 'absolute', right: -88, top: 7 }}>
+          <Assiette recette={soir} taille={210} ombre="0 24px 34px rgba(0,0,0,0.45)" />
+        </Apparition>
+        <View style={{ position: 'absolute', left: 20, bottom: 18, width: 178 }}>
+          <Pressable accessibilityRole="link" onPress={() => ouvrir(soir)} testID="plat-du-soir">
+            <Texte style={{ fontFamily: SERIF, fontSize: 25, lineHeight: 27, letterSpacing: -0.375 }}>{soir.titre}</Texte>
+          </Pressable>
+          <Texte style={{ marginTop: 6, fontSize: 14, color: DOUX }}>{resume(soir)}</Texte>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`Changer le plat de ${nomDuJour(semaine, aujourdhui).toLowerCase()}`}
+            testID={`changer-${aujourdhui}`}
+            onPress={() => changer(aujourdhui)}
+            style={{
+              marginTop: 12,
+              alignSelf: 'flex-start',
+              flexDirection: 'row',
+              alignItems: 'center',
+              gap: 8,
+              height: 44,
+              paddingLeft: 12,
+              paddingRight: 16,
+              borderRadius: 22,
+              backgroundColor: creme(0.1),
+              borderWidth: 1,
+              borderColor: creme(0.22),
+            }}>
+            <Echange />
+            <Texte style={[{ fontSize: 14 }, sans('500')]}>Changer</Texte>
+          </Pressable>
+        </View>
+      </View>
+
+      <View style={{ marginTop: 8 }}>
+        {autres.map(({ plat, i }) => (
+          <View
+            key={i}
+            style={{ flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: creme(0.1), opacity: i < aujourdhui ? 0.55 : 1 }}>
+            <Assiette recette={plat} taille={66} ombre="0 8px 14px rgba(0,0,0,0.35)" />
+            <Pressable accessibilityRole="link" onPress={() => ouvrir(plat)} style={{ flex: 1 }}>
+              <Etiquette style={{ fontSize: 11, letterSpacing: 1.1 }}>{nomDuJour(semaine, i)}</Etiquette>
+              <Texte style={{ marginTop: 2, fontFamily: SERIF, fontSize: 19, lineHeight: 21.5 }}>{plat.titre}</Texte>
+              <Texte style={{ marginTop: 3, fontSize: 13, color: DOUX }}>{resume(plat)}</Texte>
+            </Pressable>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={`Changer le plat de ${nomDuJour(semaine, i).toLowerCase()}`}
+              testID={`changer-${i}`}
+              onPress={() => changer(i)}
+              style={[VERRE, { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' }]}>
+              <Echange />
+            </Pressable>
+          </View>
+        ))}
+      </View>
+
+      <Etiquette style={{ marginTop: 40 }}>Courses</Etiquette>
+      <Titre taille={34} interligne={1.04} style={{ marginTop: 8 }} accessibilityRole="header">
+        Une seule liste.
+      </Titre>
+      <Texte style={{ marginTop: 10, fontSize: 15, lineHeight: 21, color: DOUX }}>Les sept dîners regroupés, rangés par rayon.</Texte>
+      <View style={{ marginTop: 18, gap: 10 }}>
+        {rayons.map((r) => (
+          <View key={r.nom} style={[VERRE, { borderRadius: 24, paddingVertical: 16, paddingHorizontal: 18 }]}>
+            <Texte style={[{ fontSize: 16 }, sans('600')]}>{r.nom}</Texte>
+            <Texte style={{ marginTop: 5, fontSize: 14, lineHeight: 19.6, color: DOUX }}>{phraseRayon(r)}</Texte>
+          </View>
+        ))}
+      </View>
+      <Texte style={{ marginTop: 12, fontSize: 13, lineHeight: 18, color: DOUX }}>
+        Sel, poivre et huile d’olive ne sont pas dans la liste : on suppose que tu en as.
+      </Texte>
+    </View>
+  );
+}
