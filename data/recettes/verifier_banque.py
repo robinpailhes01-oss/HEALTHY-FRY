@@ -36,6 +36,8 @@ SEUIL_AVIS, SEUIL_NOTE = 10, 4.0
 PROUVEE = 'notée par des cuisiniers'
 NIVEAUX = [PROUVEE, 'notée, sous la barre', 'aucune']
 MINIMUM = 200
+EN_LETTRES = dict(enumerate('zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split()))
+EN_LETTRES.update({30: 'thirty', 40: 'forty', 45: 'forty-five'})
 MOTS_VIDES = set("de du des la le les au aux a et en d l un une facon maison express sur avec ou airfryer air fryer mini".split())
 
 erreurs, alertes = [], []
@@ -225,7 +227,8 @@ def relire_reglage(qui, url, temperature, temps):
         # « 8 min », « 6 to 8 minutes », « 4 to 7 more minutes », ou « for 6 to 8 » quand la page oublie l'unité
         motif = (rf'\b{duree}\s?(?:-|–|à|to)?\s?(?:\d+\s?)?(?:more\s|additional\s|extra\s)?(?:min|mins|minutes?)\b'
                  rf'|\b(?:for|pendant)\s(?:\d+\s?(?:-|–|à|to)\s?)?{duree}\b'
-                 rf'|\b{duree}\s?(?:h\b|heures?\b|hours?\b|hrs?\b)')
+                 rf'|\b{duree}\s?(?:h\b|heures?\b|hours?\b|hrs?\b)'
+                 + (rf'|\b{EN_LETTRES[duree]}\s(?:(?:to|or|à)\s\w+\s)?(?:more\s|additional\s|extra\s)?(?:minutes?|heures?|hours?)\b' if duree in EN_LETTRES else ''))
         if not re.search(motif, t): err(qui, f"{duree} min introuvable sur {url}")
     return True
 
