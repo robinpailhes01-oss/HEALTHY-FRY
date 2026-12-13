@@ -225,6 +225,11 @@ Sources principales : Marmiton (34), BBC Good Food (11), CuisineAZ (5), Skinnyta
 - **Photos** : aucune.
 - **Apéros et desserts** : aucun ajouté, c'était voulu.
 
+## Décisions de Robin (à recopier par le QG dans `docs/decisions.md`)
+
+- **13/12/2026 — Plafond Treg pour ce chantier : 1 $.** Raison : Reddit et X ne se lisent qu'avec cet outil payant, et une recherche coûte 0,001 à 0,002 $. La dépense réelle est notée dans « État du chantier ».
+- **13/12/2026 — Robin veut des recettes dont il n'a pas à vérifier les temps lui-même.** Raison : il ne peut pas cuisiner 50 plats avant de sortir l'app. Conséquence : chaque recette doit prouver son temps et sa température par plusieurs sources indépendantes. Celles qui n'y arrivent pas sortent de la banque. « testée : non » reste écrit, parce que personne chez nous ne l'a cuisinée : c'est la preuve qui change, pas l'étiquette.
+
 ## Choix faits par la session, à confirmer par Robin
 
 - Les nouvelles recettes vont dans un fichier à part (`banque_diners.json`) pour ne pas gêner la session qui construit l'app et qui lit `recettes.json`.
