@@ -116,7 +116,7 @@ export default function Offre() {
       </View>
 
       <View style={{ marginTop: 20, gap: 10 }}>
-        {['Un menu neuf chaque semaine', 'Ta liste de courses, déjà regroupée', 'Tes recettes TikTok et Insta, depuis un lien'].map((b) => (
+        {['Un menu neuf chaque semaine', 'Ta liste de courses, déjà regroupée'].map((b) => (
           <View key={b} style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
             <CocheFine />
             <Texte style={[{ fontSize: 15 }, sans('500')]}>{b}</Texte>

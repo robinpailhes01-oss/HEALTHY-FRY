@@ -2,7 +2,7 @@
 // Il échoue à la moindre erreur, et prend une capture de chaque écran dans captures/app/.
 // Usage : npm run parcours   (construit d'abord la version web avec « npx expo export -p web »)
 import assert from 'node:assert/strict';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -14,6 +14,17 @@ const ici = dirname(fileURLToPath(import.meta.url));
 const CAPTURES = resolve(ici, '../captures/app');
 const ECHELLE = Number(process.env.ECHELLE ?? 1);
 mkdirSync(CAPTURES, { recursive: true });
+
+// Le parcours choisit « Ninja ». Ce qu'on attend à l'écran suit le fichier des modes : nom sourcé, ou texte générique.
+const modes = JSON.parse(readFileSync(resolve(ici, '../src/donnees/modes-airfryer.json'), 'utf8'));
+const ninja = modes.marques.ninja;
+const source = ninja.statut === 'sourcé' && ninja.mode && ninja.source;
+const MODE = {
+  promesse: source ? 'Le bon mode pour ton Ninja' : 'Le bon mode pour ton airfryer',
+  phrase: source ? `Sur ton Ninja : mode ${ninja.mode}` : `Mode ${modes.generique}`,
+  court: `mode ${source ? ninja.mode : modes.generique}`,
+};
+const mode = () => page.getByTestId('mode').last().innerText();
 
 const { serveur, url } = await servir(resolve(ici, '../dist'));
 const navigateur = await chromium.launch();
@@ -98,7 +109,7 @@ try {
   await etape('Préparation de la semaine', async () => {
     assert.match(page.url(), /\/preparation$/);
     await visible(texte('7 dîners pour 2 personnes'));
-    await visible(texte('Cuissons réglées pour ton Ninja'));
+    await visible(texte(MODE.promesse));
     await attendre(4600);
     await capture('08-preparation');
     await appuyer('voir-ma-semaine');
@@ -108,6 +119,7 @@ try {
   await etape('Semaine : 7 dîners et la liste de courses', async () => {
     assert.match(page.url(), /\/semaine$/);
     await visible(texte('Lundi · ce soir'));
+    await visible(texte(`Pour 2 personnes. ${MODE.promesse}, la bonne température, le bon temps.`));
     for (const jour of ['Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche']) await visible(texte(jour));
     await visible(texte('Boucherie et poisson'));
     await attendre(1500);
@@ -141,6 +153,7 @@ try {
     await visible(page.getByText('29,99 €'));
     await visible(page.getByText('7,99 €').first());
     await visible('mention-test');
+    assert.equal(await page.getByText(/depuis un lien|import/i).count(), 0, "l'offre ne promet pas l'import");
     await capture('10-offre');
     await appuyer('formule-mensuel');
     await visible(page.getByText('3 jours gratuits, puis 7,99 € par mois.', { exact: false }));
@@ -153,6 +166,7 @@ try {
     await visible('cuisiner');
     await visible(texte('Ce soir'));
     await attendre(2600);
+    assert.equal(await mode(), MODE.phrase);
     await capture('11-ce-soir');
     await appuyer('cuisiner');
     await attendre(600);
@@ -163,6 +177,7 @@ try {
     await visible('lancer-la-cuisson');
     assert.equal(await page.getByTestId('tuile-temps').last().innerText(), '10 min');
     await attendre(1600);
+    assert.equal(await mode(), MODE.phrase);
     await capture('12-recette', 1366);
     await texte('Surgelé').last().click();
     await attendre(200);
@@ -185,6 +200,7 @@ try {
     await attendre(600);
     assert.equal(await chrono(), '10:00');
     assert.equal(await statut(), 'Prêt à lancer');
+    assert.equal(await mode(), MODE.court);
     await capture('13-cuisson');
 
     await appuyer('lecture');

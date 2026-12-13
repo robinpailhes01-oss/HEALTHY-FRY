@@ -12,6 +12,7 @@ import { Fond } from '@/composants/Fond';
 import { animationsReduites, useValeur } from '@/composants/mouvement';
 import { Etiquette, Texte, Titre } from '@/composants/Texte';
 import { useEtat } from '@/etat/magasin';
+import { phraseMode } from '@/logique/modes';
 import { recette, resume, titreSurDeuxLignes } from '@/logique/recettes';
 import { NB_JOURS, nomDuJour, numeroDuJour } from '@/logique/semaine';
 import { CREME, creme, DORE, DOUX, NUIT, SERIF } from '@/theme';
@@ -29,6 +30,7 @@ const angleDe = (t: number) => A0 + ((Math.min(220, Math.max(100, t)) - 100) / 1
 /** « Ce soir » : le plat du jour, une assiette, un bouton. */
 export default function CeSoir() {
   const semaine = useEtat((e) => e.semaine);
+  const marque = useEtat((e) => e.reponses.marque);
   const trace = useValeur(animationsReduites() ? 1 : 0);
 
   useEffect(() => {
@@ -120,6 +122,9 @@ export default function CeSoir() {
         <Apparition delai={0.6} style={{ marginTop: 8 }}>
           <Texte style={{ fontSize: 15, color: DOUX }} maxFontSizeMultiplier={1}>
             {resume(plat)}
+          </Texte>
+          <Texte testID="mode" style={{ marginTop: 3, fontSize: 15, color: DOUX }} maxFontSizeMultiplier={1}>
+            {phraseMode(marque)}
           </Texte>
         </Apparition>
         <Apparition delai={0.7} style={{ marginTop: 16 }}>

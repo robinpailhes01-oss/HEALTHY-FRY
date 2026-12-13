@@ -12,6 +12,8 @@ import { retour } from '@/composants/navigation';
 import { Page } from '@/composants/Page';
 import { Segments } from '@/composants/Segments';
 import { Texte, Titre } from '@/composants/Texte';
+import { useEtat } from '@/etat/magasin';
+import { phraseMode } from '@/logique/modes';
 import { recette, titreSurDeuxLignes } from '@/logique/recettes';
 import { ecrireTemperature, libelleDuree, type Etat } from '@/logique/temps';
 import { CREME, creme, DORE, DOUX, sans, SERIF, SERIF_ITALIQUE, VERRE } from '@/theme';
@@ -27,6 +29,7 @@ export default function EcranRecette() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const r = recette(id);
   const [etat, setEtat] = useState<Etat>('frais');
+  const marque = useEtat((e) => e.reponses.marque);
 
   if (!r) {
     return (
@@ -80,6 +83,10 @@ export default function EcranRecette() {
         <Tuile icone={<Flamme />} valeur={temperature} unite="chaleur" />
         <Tuile icone={<Chrono />} valeur={duree} unite="cuisson" testID="tuile-temps" />
       </View>
+
+      <Texte testID="mode" style={{ marginTop: 14, textAlign: 'center', fontSize: 15, lineHeight: 20, color: DOUX }}>
+        {phraseMode(marque)}
+      </Texte>
 
       <View style={{ marginTop: 14 }}>
         <Segments

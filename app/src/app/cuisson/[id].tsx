@@ -13,6 +13,7 @@ import { Etiquette, Texte, Titre } from '@/composants/Texte';
 import { majMinuteur, ouvrirCuisson, useEtat } from '@/etat/magasin';
 import { cran, reussite, touche } from '@/etat/vibrations';
 import { ajuster, basculer, creerMinuteur, enMarche, partRestante, resteA, statut, TEXTE_STATUT, tic } from '@/logique/minuteur';
+import { modeCourt } from '@/logique/modes';
 import { recette } from '@/logique/recettes';
 import { ecrireChrono, ecrireDuree, ecrireTemperature } from '@/logique/temps';
 import { CREME, creme, DORE, DOUX, sans, SERIF, VERRE } from '@/theme';
@@ -27,6 +28,7 @@ export default function Cuisson() {
   const r = recette(id);
   const secondes = r?.duree ? r.duree.min * 60 : 0;
   const cuisson = useEtat((e) => e.cuisson);
+  const marque = useEtat((e) => e.reponses.marque);
   const [maintenant, setMaintenant] = useState(() => Date.now());
   const dejaFini = useRef(false);
 
@@ -113,7 +115,7 @@ export default function Cuisson() {
         style={{ position: 'absolute', left: 30, top: 150, width: 330, height: 330, alignItems: 'center', justifyContent: 'center' }}
         accessible
         accessibilityRole="timer"
-        accessibilityLabel={`Reste ${ecrireChrono(resteA(m, maintenant))}, à ${ecrireTemperature(r.temperature)}`}>
+        accessibilityLabel={`Reste ${ecrireChrono(resteA(m, maintenant))}, à ${ecrireTemperature(r.temperature)}, ${modeCourt(marque)}`}>
         <Etiquette style={{ fontSize: 11, letterSpacing: 1.54 }} maxFontSizeMultiplier={1}>
           Reste
         </Etiquette>
@@ -126,6 +128,9 @@ export default function Cuisson() {
         <Texte style={{ fontSize: 15, color: DOUX }} maxFontSizeMultiplier={1}>
           à {ecrireTemperature(r.temperature)}
           {plage}
+        </Texte>
+        <Texte testID="mode" style={{ marginTop: 2, fontSize: 13, color: DOUX }} maxFontSizeMultiplier={1}>
+          {modeCourt(marque)}
         </Texte>
       </View>
 

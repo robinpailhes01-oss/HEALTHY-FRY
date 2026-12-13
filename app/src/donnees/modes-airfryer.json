@@ -1,0 +1,11 @@
+{
+  "generique": "cuisson à air chaud",
+  "marques": {
+    "ninja": { "marque": "Ninja", "mode": null, "source": null, "statut": "à compléter", "note": "Source officielle pas encore vérifiée (recherche du 13/12/2026 en cours)." },
+    "philips": { "marque": "Philips", "mode": null, "source": null, "statut": "à compléter", "note": "Source officielle pas encore vérifiée (recherche du 13/12/2026 en cours)." },
+    "moulinex": { "marque": "Moulinex", "mode": null, "source": null, "statut": "à compléter", "note": "Source officielle pas encore vérifiée (recherche du 13/12/2026 en cours)." },
+    "cosori": { "marque": "Cosori", "mode": null, "source": null, "statut": "à compléter", "note": "Source officielle pas encore vérifiée (recherche du 13/12/2026 en cours)." },
+    "xiaomi": { "marque": "Xiaomi", "mode": null, "source": null, "statut": "à compléter", "note": "Source officielle pas encore vérifiée (recherche du 13/12/2026 en cours)." },
+    "silvercrest": { "marque": "Silvercrest", "mode": null, "source": null, "statut": "à compléter", "note": "Source officielle pas encore vérifiée (recherche du 13/12/2026 en cours)." }
+  }
+}

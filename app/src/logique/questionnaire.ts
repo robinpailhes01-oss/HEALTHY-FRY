@@ -1,6 +1,8 @@
 // Les 6 questions du départ. Les listes viennent de la maquette validée par Robin.
 // La liste des marques est provisoire (voir docs/decisions.md du 13/12/2026).
 
+import { promesseMode } from './modes';
+
 export type Option = { cle: string; libelle: string; detail?: string };
 
 export type Question = {
@@ -30,7 +32,7 @@ export const QUESTIONS: Question[] = [
   {
     cle: 'marque',
     titre: 'C’est quoi,\nton airfryer ?',
-    aide: 'On règle les cuissons sur ta machine.',
+    aide: 'Pour te dire quel mode choisir sur ta machine.',
     forme: 'grille',
     options: [
       { cle: 'ninja', libelle: 'Ninja' },
@@ -46,14 +48,14 @@ export const QUESTIONS: Question[] = [
   {
     cle: 'panier',
     titre: 'Et la taille\ndu panier ?',
-    aide: 'Un grand panier ne cuit pas comme un petit. On cale les temps sur le tien.',
+    aide: 'Pour mieux connaître ta machine.',
     forme: 'liste',
     options: [
       { cle: 'petit', libelle: 'Petit panier', detail: 'Moins de 4 litres' },
       { cle: 'moyen', libelle: 'Panier moyen', detail: 'De 4 à 6 litres' },
       { cle: 'grand', libelle: 'Grand panier', detail: 'Plus de 6 litres' },
       { cle: 'double', libelle: 'Double tiroir', detail: 'Deux paniers côte à côte' },
-      { cle: 'inconnu', libelle: 'Je ne sais pas', detail: 'On part sur un réglage moyen' },
+      { cle: 'inconnu', libelle: 'Je ne sais pas', detail: 'Ce n’est pas grave' },
     ],
   },
   {
@@ -141,19 +143,12 @@ export function aRepondu(q: Question, r: Reponses): boolean {
   return choix(q, r).length > 0;
 }
 
-function libelleDe(cleQuestion: Question['cle'], cle: string | null): string | null {
-  const q = QUESTIONS.find((x) => x.cle === cleQuestion)!;
-  return q.options.find((o) => o.cle === cle)?.libelle ?? null;
-}
-
 const FOYER: Record<string, string> = {
   solo: '1 personne',
   deux: '2 personnes',
   'trois-quatre': '3 à 4 personnes',
   'cinq-plus': '5 personnes et plus',
 };
-
-const MARQUES_NOMMEES = ['ninja', 'philips', 'moulinex', 'cosori', 'xiaomi', 'silvercrest'];
 
 const OBJECTIF: Record<string, string> = {
   sain: 'Des plats plus sains pour tes soirs',
@@ -162,30 +157,24 @@ const OBJECTIF: Record<string, string> = {
   varier: 'Des plats variés pour tes soirs',
 };
 
-const PANIER: Record<string, string> = {
-  petit: 'ton petit panier',
-  moyen: 'ton panier moyen',
-  grand: 'ton grand panier',
-  double: 'ton double tiroir',
-  inconnu: 'un panier moyen',
-};
-
 export function texteFoyer(r: Reponses): string {
   return FOYER[r.foyer ?? 'deux'] ?? FOYER.deux;
 }
 
 /** Les quatre lignes de l'écran « Ta semaine se prépare ». */
 export function lignesPreparation(r: Reponses): string[] {
-  const marque = r.marque && MARQUES_NOMMEES.includes(r.marque) ? libelleDe('marque', r.marque) : null;
   return [
     `7 dîners pour ${texteFoyer(r)}`,
-    marque ? `Cuissons réglées pour ton ${marque}` : 'Cuissons réglées pour ton airfryer',
+    promesseMode(r.marque),
     OBJECTIF[r.objectif ?? 'temps'] ?? OBJECTIF.temps,
     'Ta liste de courses, regroupée',
   ];
 }
 
-/** La phrase sous le titre de la semaine. */
+/**
+ * La phrase sous le titre de la semaine.
+ * Aucun temps n'est réglé par marque ni par panier : on ne promet que le mode, la température et le temps de la fiche.
+ */
 export function phraseSemaine(r: Reponses): string {
-  return `Pour ${texteFoyer(r)}, temps calés sur ${PANIER[r.panier ?? 'inconnu'] ?? PANIER.inconnu}.`;
+  return `Pour ${texteFoyer(r)}. ${promesseMode(r.marque)}, la bonne température, le bon temps.`;
 }
