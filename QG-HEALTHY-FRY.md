@@ -200,3 +200,17 @@ Tranché le 13/12 (Robin suit les recommandations, transmis à la session 2) : c
 
 Vérifié par le QG : commit 96480cb, tout dans `app/`, 94 tests repassent sur une copie. Parcours de 15 étapes sans erreur. Une ancienne réponse « panier » gardée sur un téléphone est ignorée sans rien casser. La maquette (`docs/app/maquette-tunnel/`) garde ses 6 questions : elle reste une référence d'étape, l'app fait foi. La fiche App Store ne parle pas du nombre de questions. Toujours pas vu sur un vrai iPhone.
 
+### Rapport final de la session 1 (recettes), vérifié le 13/12 à 14 h 35
+
+Vérifié par le QG : branche `claude/laughing-bardeen-cjiamw` (dernier commit de76b22), seulement `data/recettes/`, le script de contrôle passe (4 ressemblances à regarder à l'œil, pas des doublons).
+
+| Niveau de preuve | Dîners | Sens |
+|---|---|---|
+| ✅ notée par des cuisiniers | 67 | BBC Good Food, Skinnytaste ou Well Plated, au moins 10 avis, note de 4/5 ou plus |
+| ⚠️ notée, sous la barre | 33 | Des avis, mais pas assez ou une note plus basse |
+| aucune | 106 | Temps de l'auteur de la fiche, non confirmé (surtout Marmiton) |
+| **Total** | **206** (+ 11 d'origine = 217) | Quantités pour 2, rayons, source ; « testée : non » partout |
+
+Robin a demandé dans la session au moins 200 recettes, même sans preuve. Treg : 0,05 $ sur 1 $. Usage Claude de la session : environ 51 $.
+Prochaine étape : la session 2 branche `banque_diners.json`, selon la règle d'usage des niveaux que Robin choisit.
+
