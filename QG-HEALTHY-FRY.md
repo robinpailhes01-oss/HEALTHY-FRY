@@ -100,7 +100,7 @@ Limites : 13 dîners seulement (5 sans photo), le minuteur ne sonne pas si l'app
 | Conditions d'utilisation : les siennes ou celles d'Apple par défaut | À vérifier dans le compte Apple une fois récupéré |
 | Tester le socle sur son iPhone (app gratuite Expo Go) | Rien n'a encore été vu sur un vrai téléphone : vibrations, onglets, feuille du bas, polices |
 | ~~Oui ou non aux 5 écarts du socle~~ | Tranché le 13/12 : oui aux cinq, transmis à la session 2 |
-| Les deux phrases « réglé pour ton Ninja » et « temps calés sur ton panier » : Robin dit oui au changement, « mais les modes si ». Sens de « les modes » à préciser. | Un temps prouvé par plusieurs sources reste un temps moyen, pas un temps par machine. Recommandation du QG : les remplacer tant qu'aucun test par marque n'existe |
+| Les deux phrases « réglé pour ton Ninja » et « temps calés sur ton panier » : Tranché le 13/12 : phrases remplacées, le client voit le mode à choisir sur sa marque d'airfryer. Consigne envoyée à la session 2. | Un temps prouvé par plusieurs sources reste un temps moyen, pas un temps par machine. Recommandation du QG : les remplacer tant qu'aucun test par marque n'existe |
 | Ouvrir un compte Expo | Nécessaire le jour où on veut une version installable (TestFlight) |
 | Choisir l'identifiant de l'app chez Apple | Demandé par la session 2 ; ne se change plus après la sortie |
 
@@ -176,6 +176,6 @@ Récap attendu : ce qui marche, ce qui diffère de la maquette et pourquoi, ce q
 (compte Expo, test sur son iPhone).
 ```
 
-### À transmettre à la session 2 avec la consigne sur les phrases
+### Envoyé à la session 2 le 13/12 (avec les phrases et le mode par marque)
 
 - L'écran d'offre affiche encore « Tes recettes TikTok et Insta, depuis un lien ». L'import sort après la version 1 : la ligne doit partir (relevé par la session 4).
