@@ -30,7 +30,7 @@ RAYONS = ['Fruits et légumes', 'Boucherie et volaille', 'Poissonnerie', 'Charcu
           'Épicerie salée', 'Épicerie sucrée', 'Épices et condiments', 'Boulangerie', 'Surgelés', 'Rayon frais', 'Boissons']
 CHAMPS = ['id', 'titre', 'categorie', 'type_repas', 'famille', 'portions', 'ingredients', 'ingredients_detail', 'etapes',
           'temperature', 'temps_cuisson', 'sources', 'testee', 'complete', 'vues_max', 'preuve']
-F_VERS_C = {350: 180, 360: 180, 370: 190, 375: 190, 380: 190, 390: 200, 400: 200, 425: 220}
+F_VERS_C = {300: 150, 325: 160, 330: 165, 350: 180, 360: 180, 370: 190, 375: 190, 380: 190, 390: 200, 400: 200, 425: 220}
 SITES_RETENUS = ['BBC Good Food', 'Skinnytaste', 'Well Plated']
 SEUIL_AVIS, SEUIL_NOTE = 10, 4.0
 PROUVEE = 'notée par des cuisiniers'
@@ -220,11 +220,12 @@ def relire_reglage(qui, url, temperature, temps):
     t = texte_page(url)
     if len(t) < 2000: err(qui, f"page source illisible ({len(t)} caractères) : {url}"); return False
     for temp in nombres(temperature):
-        if not re.search(rf'\b{temp}\s?(?:°\s?[CF]?|[CF]\b|degrees)', t): err(qui, f"{temp}° introuvable sur {url}")
+        if not re.search(rf'\b{temp}\s?(?:[°º]\s?[CF]?|[CF]\b|degrees)', t): err(qui, f"{temp}° introuvable sur {url}")
     for duree in nombres(temps):
         # « 8 min », « 6 to 8 minutes », « 4 to 7 more minutes », ou « for 6 to 8 » quand la page oublie l'unité
         motif = (rf'\b{duree}\s?(?:-|–|à|to)?\s?(?:\d+\s?)?(?:more\s|additional\s|extra\s)?(?:min|mins|minutes?)\b'
-                 rf'|\b(?:for|pendant)\s(?:\d+\s?(?:-|–|à|to)\s?)?{duree}\b')
+                 rf'|\b(?:for|pendant)\s(?:\d+\s?(?:-|–|à|to)\s?)?{duree}\b'
+                 rf'|\b{duree}\s?(?:h\b|heures?\b|hours?\b|hrs?\b)')
         if not re.search(motif, t): err(qui, f"{duree} min introuvable sur {url}")
     return True
 
