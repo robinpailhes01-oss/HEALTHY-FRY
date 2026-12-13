@@ -194,5 +194,5 @@ Vérifié par le QG : 2 commits (0c76af1, 91c0f26), tout dans `app/`, 91 tests r
 | Silvercrest | Air Fry | Mode d'emploi officiel (SHFD 2150 B3) |
 | Une autre / Aucune idée | cuisson à air chaud | Texte générique |
 
-À trancher par Robin : cas Philips « pas de mode à choisir », « Manuel » pour Moulinex et Xiaomi, mode valable pour le cas courant de la marque (l'app ne connaît pas le modèle), garder ou retirer la question « taille du panier », confirmer que l'app affiche le mode (et non que le client le choisit).
+Tranché le 13/12 (Robin suit les recommandations, transmis à la session 2) : cas Philips « pas de mode à choisir », « Manuel » pour Moulinex et Xiaomi, mode valable pour le cas courant de la marque (l'app ne connaît pas le modèle), question « taille du panier » retirée (5 questions), l'app affiche le mode.
 

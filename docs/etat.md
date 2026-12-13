@@ -18,7 +18,7 @@ Choix faits dans la maquette, à confirmer par Robin :
 - Nom de la formule payante : « Healthy Fry+ » (provisoire).
 - L'essai de 3 jours s'applique aux deux formules.
 - Tailles d'airfryer proposées : moins de 4 L, 4 à 6 L, plus de 6 L, double tiroir.
-- La marque et la taille sont deux questions séparées (6 questions au total).
+- Questionnaire : 5 questions depuis le 13/12/2026 (la taille du panier est retirée). L'app dit le mode à choisir selon la marque.
 - Style : A « Nuit verte » allégée (fond vert nuit, titres en italique, une seule chose par écran, cadran rond en signature), plus le doré `#F4A259` en troisième couleur. Détail dans `docs/app/maquette-tunnel/README.md`.
 - Troisième couleur : le doré, validé par Robin le 13/12/2026.
 - Liste des marques d'airfryer : provisoire (Ninja, Philips, Moulinex, Cosori, Xiaomi, Silvercrest). À remplacer par les marques que la communauté cite le plus.
@@ -37,8 +37,7 @@ Ce qui attend Robin (détail dans `QG-HEALTHY-FRY.md`) :
 - Récupérer l'accès à son compte Apple (numéro de téléphone changé le 13/12/2026).
 - Donner une date de livraison visée et dire oui ou non aux 3 chiffres comme résultat attendu.
 - Import TikTok/Insta : dans la version 1 ou juste après.
-- Tester le socle de l'app sur son iPhone (Expo Go) et dire oui ou non aux 5 écarts avec la maquette.
-- Garder ou changer les phrases « réglé pour ton Ninja » et « temps calés sur ton panier » : aucun temps par machine n'existe.
+- Tester le socle de l'app sur son iPhone (Expo Go).
 - Les marques d'airfryer que sa communauté cite.
 - Le compte TikTok (10 000 abonnés) a-t-il repris les publications ?
 - Combien d'e-books vendus à ce jour, et à quel prix ?
