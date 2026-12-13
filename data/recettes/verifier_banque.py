@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""Vérifie la banque de dîners prouvés (banque_diners.json), la réserve (reserve_sans_preuve.json)
-et les repères de cuisson (reperes_cuisson.json).
+"""Vérifie la banque de dîners (banque_diners.json) et les repères de cuisson (reperes_cuisson.json).
 
     python3 data/recettes/verifier_banque.py            champs, doublons, sources, preuves, repères
     python3 data/recettes/verifier_banque.py --sources  relit en plus chaque page source : temps, température,
                                                         note et nombre d'avis (il faut Internet)
     python3 data/recettes/verifier_banque.py --md       réécrit les tableaux de BANQUE.md
 
-Une recette n'entre dans la banque que si sa fiche source vient d'un des trois sites retenus
-(BBC Good Food, Skinnytaste, Well Plated) ET porte au moins 10 avis de cuisiniers avec une note de 4/5 ou plus.
-Les autres vont dans la réserve.
+Chaque recette porte un niveau de preuve :
+  « notée par des cuisiniers » : fiche d'un des trois sites retenus (BBC Good Food, Skinnytaste, Well Plated)
+                                 avec au moins 10 avis et une note de 4/5 ou plus ;
+  « notée, sous la barre »     : la fiche a des avis, mais pas assez, ou une note plus basse, ou un autre site ;
+  « aucune »                   : la fiche n'a aucun avis.
 
 Le script sort avec le code 1 dès qu'une erreur est trouvée.
 """
@@ -18,7 +19,6 @@ from collections import Counter, defaultdict
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 BANQUE = os.path.join(ICI, 'banque_diners.json')
-RESERVE = os.path.join(ICI, 'reserve_sans_preuve.json')
 REPERES = os.path.join(ICI, 'reperes_cuisson.json')
 EXISTANT = os.path.join(ICI, 'recettes.json')
 CLASSEMENT = os.path.join(ICI, 'classement_existant.json')
@@ -33,6 +33,9 @@ CHAMPS = ['id', 'titre', 'categorie', 'type_repas', 'famille', 'portions', 'ingr
 F_VERS_C = {350: 180, 360: 180, 370: 190, 375: 190, 380: 190, 390: 200, 400: 200, 425: 220}
 SITES_RETENUS = ['BBC Good Food', 'Skinnytaste', 'Well Plated']
 SEUIL_AVIS, SEUIL_NOTE = 10, 4.0
+PROUVEE = 'notée par des cuisiniers'
+NIVEAUX = [PROUVEE, 'notée, sous la barre', 'aucune']
+MINIMUM = 200
 MOTS_VIDES = set("de du des la le les au aux a et en d l un une facon maison express sur avec ou airfryer air fryer mini".split())
 
 erreurs, alertes = [], []
@@ -119,29 +122,22 @@ def verifier_doublons(recettes, existant):
             if ma and mb and len(ma & mb) / len(ma | mb) >= 0.6: err(a, f"trop proche de « {b['titre']} » dans la banque")
 
 
-def verifier_preuves(banque, reserve):
-    """Banque : la fiche principale vient d'un des trois sites retenus, avec au moins 10 avis et 4/5.
-    Réserve : aucune recette n'y passe la barre (sinon elle doit monter dans la banque)."""
-    def passe(r):
-        s = r['sources'][0]
-        return s.get('site') in SITES_RETENUS and (s.get('avis') or 0) >= SEUIL_AVIS and (s.get('note') or 0) >= SEUIL_NOTE
-    banque, reserve = [r for r in banque if r.get('sources')], [r for r in reserve if r.get('sources')]
-    for r in banque:
+def verifier_preuves(banque):
+    """Le niveau de preuve écrit doit correspondre à la note et au nombre d'avis de la source principale."""
+    def passe(src):
+        return src.get('site') in SITES_RETENUS and (src.get('avis') or 0) >= SEUIL_AVIS and (src.get('note') or 0) >= SEUIL_NOTE
+    for r in [x for x in banque if x.get('sources')]:
         s, p = r['sources'][0], r.get('preuve') or {}
-        if s.get('site') not in SITES_RETENUS: err(r, f"source principale « {s.get('site')} » hors des trois sites retenus")
-        if not isinstance(s.get('note'), (int, float)) or not isinstance(s.get('avis'), int):
-            err(r, "note ou nombre d'avis absent sur la source principale"); continue
-        if s['avis'] < SEUIL_AVIS: err(r, f"seulement {s['avis']} avis (il en faut {SEUIL_AVIS})")
-        if s['note'] < SEUIL_NOTE: err(r, f"note {s['note']}/5 sous la barre de {SEUIL_NOTE}")
-        if p.get('niveau') != 'notée par des cuisiniers': err(r, f"niveau de preuve inattendu : {p.get('niveau')}")
-        if (p.get('note'), p.get('avis')) != (s['note'], s['avis']): err(r, "la preuve ne reprend pas la note de la source principale")
+        if p.get('niveau') not in NIVEAUX: err(r, f"niveau de preuve inconnu : {p.get('niveau')}"); continue
+        if 'avis' not in s or 'note' not in s: err(r, "note ou nombre d'avis absent sur la source principale"); continue
+        if (p.get('note'), p.get('avis')) != (s['note'], s['avis'] or 0): err(r, "la preuve ne reprend pas la note de la source principale")
+        if p['niveau'] == PROUVEE:
+            if not passe(s): err(r, f"dite « {PROUVEE} » mais {s.get('site')} · {s['note']}/5 · {s['avis']} avis ne passe pas la barre")
+        else:
+            if passe(s): err(r, f"passe la barre de preuve : son niveau doit être « {PROUVEE} »")
+            if not p.get('raison'): err(r, "recette sans preuve et sans raison écrite")
+            if p['niveau'] == 'aucune' and s['avis']: err(r, "niveau « aucune » alors que la fiche a des avis")
         if r['testee']: alerte(r, "marquée testée : vérifie que Robin l'a bien cuisinée")
-    ids = {r['id'] for r in banque}
-    for r in reserve:
-        p = r.get('preuve') or {}
-        if r['id'] in ids: err(r, "présente à la fois dans la banque et dans la réserve")
-        if p.get('niveau') != 'aucune' or not p.get('raison'): err(r, "recette de réserve sans raison écrite")
-        if passe(r): err(r, "passe la barre de preuve : elle doit monter dans la banque")
 
 
 def verifier_reperes(banque, reperes):
@@ -240,12 +236,12 @@ def relire_note(qui, url, note, avis):
     elif abs(n - note) > 0.1 or a < avis: alerte(qui, f"la note a bougé : {note}/5 · {avis} avis notés, {n}/5 · {a} avis sur la page {url}")
 
 
-def relire_sources(banque, reserve, reperes):
+def relire_sources(banque, reperes):
     """Relit chaque page : la température et chaque durée notées doivent s'y trouver, et pour les fiches
     qui servent de preuve, la note et le nombre d'avis aussi. Les fils Reddit ne sont pas relus (lus via Treg)."""
-    for r in banque + reserve:
+    for r in banque:
         for s in r['sources']:
-            if relire_reglage(r, s['url'], s['temperature'], s['temps_cuisson']) and r in banque:
+            if relire_reglage(r, s['url'], s['temperature'], s['temps_cuisson']) and r['preuve']['niveau'] == PROUVEE:
                 relire_note(r, s['url'], s['note'], s['avis'])
     for rep in reperes:
         rid = {'id': 'repère ' + rep['id']}
@@ -255,38 +251,46 @@ def relire_sources(banque, reserve, reperes):
     print(f"{len(PAGES)} pages relues")
 
 
-def tableau_familles(recettes, existant, classement):
-    lignes = ["| Famille | Dîners prouvés (banque) | Dîners complets déjà là (72 d'origine) | Total | En réserve, sans preuve |", "|---|---|---|---|---|"]
-    banque, reserve = recettes
-    nouveaux = Counter(r['famille'] for r in banque if r['type_repas'] == 'dîner')
-    attente = Counter(r['famille'] for r in reserve if r['type_repas'] == 'dîner')
+def tableau_familles(banque, existant, classement):
+    lignes = ["| Famille | Prouvées (10 avis et 4/5) | Sans preuve | Nouveaux dîners | Dîners complets déjà là (72 d'origine) | Total |",
+              "|---|---|---|---|---|---|"]
+    diners = [r for r in banque if r['type_repas'] == 'dîner']
+    prouv = Counter(r['famille'] for r in diners if r['preuve']['niveau'] == PROUVEE)
+    sans = Counter(r['famille'] for r in diners if r['preuve']['niveau'] != PROUVEE)
     complets = {e['titre'] for e in existant if e.get('complete')}
     deja = Counter(c['famille'] for t, c in classement.items() if c['type_repas'] == 'dîner' and t in complets)
     for f in FAMILLES:
-        lignes.append(f"| {f.capitalize()} | {nouveaux[f]} | {deja[f]} | {nouveaux[f] + deja[f]} | {attente[f]} |")
-    tn, td, ta = (sum(c[f] for f in FAMILLES) for c in (nouveaux, deja, attente))
-    lignes.append(f"| **Total** | **{tn}** | **{td}** | **{tn + td}** | **{ta}** |")
-    return '\n'.join(lignes), tn + td
+        lignes.append(f"| {f.capitalize()} | {prouv[f]} | {sans[f]} | {prouv[f] + sans[f]} | {deja[f]} | {prouv[f] + sans[f] + deja[f]} |")
+    tp, ts, td = (sum(c[f] for f in FAMILLES) for c in (prouv, sans, deja))
+    lignes.append(f"| **Total** | **{tp}** | **{ts}** | **{tp + ts}** | **{td}** | **{tp + ts + td}** |")
+    return '\n'.join(lignes), tp + ts + td
 
 
 def fr(x):
     return str(x).replace('.', ',')
 
 
-def ecrire_md(banque, reserve, reperes, existant, classement):
-    tab, total = tableau_familles((banque, reserve), existant, classement)
+def ecrire_md(banque, reperes, existant, classement):
+    tab, total = tableau_familles(banque, existant, classement)
     sites = Counter(s['site'] for r in banque for s in r['sources'][:1])
+    niv = Counter(r['preuve']['niveau'] for r in banque)
     blocs = [tab, '', f"Soit {total} dîners complets : de quoi remplir {total // 7} semaines de 7 dîners sans répéter un plat.", '',
-             "Sources principales de la banque : " + ', '.join(f"{s} ({n})" for s, n in sites.most_common()) + '.', '']
+             "Niveaux de preuve : " + ', '.join(f"« {n} » {niv[n]}" for n in NIVEAUX) + '.', '',
+             "Sources principales : " + ', '.join(f"{s} ({n})" for s, n in sites.most_common()) + '.', '']
     blocs += ["## Les recettes de la banque", "",
-              "La colonne « Preuve » donne la note et le nombre d'avis de cuisiniers lus sur la fiche source. "
-              "La colonne « Face au repère » compare le temps de la recette aux autres fiches notées du même aliment "
-              "(tableau des repères plus bas) ; un tiret veut dire que le plat n'a pas d'aliment comparable.", ""]
+              "« Preuve » donne le niveau, puis la note et le nombre d'avis lus sur la fiche source. "
+              "« Face au repère » compare le temps aux autres fiches notées du même aliment (tableau des repères plus bas) ; "
+              "un tiret veut dire que le plat n'a pas été rattaché à un aliment.", ""]
+    def preuve(r):
+        p = r['preuve']
+        if p['niveau'] == PROUVEE: return f"✅ {fr(p['note'])}/5 · {p['avis']} avis"
+        if p['niveau'] == 'aucune': return "aucun avis"
+        return f"⚠️ {fr(p['note'])}/5 · {p['avis']} avis"
     for f in FAMILLES:
-        blocs += [f"### {f.capitalize()}", "", "| Recette | Cuisson | Preuve | Face au repère | Cuisinée par Robin |", "|---|---|---|---|---|"]
-        for r in [x for x in banque if x['famille'] == f]:
-            preuve = ' + '.join(f"[{s['site']}]({s['url']}) {fr(s['note'])}/5 · {s['avis']} avis" for s in r['sources'])
-            blocs.append(f"| {r['titre']} | {r['temperature']} · {r['temps_cuisson']} | {preuve} | {r.get('_verdict', '—')} | {'oui' if r['testee'] else 'non'} |")
+        blocs += [f"### {f.capitalize()}", "", "| Recette | Cuisson | Source | Preuve | Face au repère |", "|---|---|---|---|---|"]
+        for r in sorted([x for x in banque if x['famille'] == f], key=lambda x: NIVEAUX.index(x['preuve']['niveau'])):
+            src = ' + '.join(f"[{s['site']}]({s['url']})" for s in r['sources'])
+            blocs.append(f"| {r['titre']} | {r['temperature']} · {r['temps_cuisson']} | {src} | {preuve(r)} | {r.get('_verdict', '—')} |")
         blocs.append('')
     blocs += ["## Les repères de cuisson", "",
               "Pour chaque aliment, la fourchette vient des fiches notées (détail et adresses dans `reperes_cuisson.json`). "
@@ -304,27 +308,24 @@ def ecrire_md(banque, reserve, reperes, existant, classement):
     for aliment, x in reddit:
         blocs.append(f"- {aliment} — {x['resume']} ([{x['votes_commentaire']} votes]({x['url']}))")
     blocs.append('')
-    pas_cuisinees = [r for r in banque if not r['testee']]
-    hors = [r for r in pas_cuisinees if r.get('_verdict', 'dans le repère') != 'dans le repère']
+    sans = [r for r in banque if r['preuve']['niveau'] != PROUVEE and not r['testee']]
+    hors = [r for r in banque if r.get('_verdict', 'dans le repère') != 'dans le repère']
     blocs += ["## Ce qui reste à tester en cuisine", "",
-              f"**Dans la banque : {len(pas_cuisinees)} recettes sur {len(banque)} n'ont pas encore été cuisinées par Robin.** "
-              "Leur réglage est prouvé par d'autres cuisiniers, donc rien ne bloque pour les mettre dans l'app. "
-              "Quand tu en cuisines une, passe « testee » à true dans `banque_diners.json` et corrige le temps si ton airfryer chauffe différemment.", ""]
-    if hors:
-        blocs += ["Celles à regarder d'abord, parce que leur temps sort de la fourchette des fiches comparables "
-                  "(c'est expliqué par la recette elle-même, mais c'est là qu'un écart se verrait) :", "",
-                  "| Recette | Cuisson | Écart | Pourquoi |", "|---|---|---|---|"]
-        for r in hors:
-            blocs.append(f"| {r['titre']} | {r['temperature']} · {r['temps_cuisson']} | {r['_verdict']} | {r.get('note_cuisson') or ''} |")
-        blocs.append('')
-    blocs += [f"**Dans la réserve : {len(reserve)} recettes sans preuve.** Elles ne sont pas dans la banque. "
-              "Chacune a une source et un réglage, mais pas assez d'avis de cuisiniers pour s'y fier sans essai. "
-              "Une recette de réserve entre dans la banque le jour où tu l'as cuisinée et validée.", ""]
+              f"Aucune des {len(banque)} recettes n'a encore été cuisinée par Robin. Quand tu en cuisines une, passe « testee » à true "
+              "dans `banque_diners.json` et corrige le temps si ton airfryer chauffe différemment.", "",
+              f"**En priorité : les {len(sans)} recettes sans preuve.** Leur temps et leur température viennent bien de leur fiche, "
+              "mais aucun groupe de cuisiniers ne les a confirmés. Ce sont elles qu'il faut essayer avant de les mettre en avant dans l'app.", ""]
     for f in FAMILLES:
-        blocs += [f"### Réserve — {f}", "", "| Recette | Réglage de la source | Source | Pourquoi elle reste en réserve |", "|---|---|---|---|"]
-        for r in [x for x in reserve if x['famille'] == f]:
+        blocs += [f"### Sans preuve — {f}", "", "| Recette | Réglage de la source | Source | Pourquoi |", "|---|---|---|---|"]
+        for r in [x for x in sans if x['famille'] == f]:
             s = r['sources'][0]
             blocs.append(f"| {r['titre']} | {r['temperature']} · {r['temps_cuisson']} | [{s['site']}]({s['url']}) | {r['preuve']['raison']} |")
+        blocs.append('')
+    if hors:
+        blocs += ["**À regarder aussi : les recettes dont le temps sort de la fourchette des fiches comparables.**", "",
+                  "| Recette | Cuisson | Écart | Explication |", "|---|---|---|---|"]
+        for r in hors:
+            blocs.append(f"| {r['titre']} | {r['temperature']} · {r['temps_cuisson']} | {r['_verdict']} | {r.get('note_cuisson') or ''} |")
         blocs.append('')
     genere = '\n'.join(blocs)
     debut, fin = '<!-- DÉBUT TABLEAUX (écrits par verifier_banque.py --md) -->', '<!-- FIN TABLEAUX -->'
@@ -337,23 +338,23 @@ def ecrire_md(banque, reserve, reperes, existant, classement):
 
 def main():
     banque = json.load(open(BANQUE, encoding='utf-8'))
-    reserve = json.load(open(RESERVE, encoding='utf-8'))
     reperes = json.load(open(REPERES, encoding='utf-8'))['reperes']
     existant = json.load(open(EXISTANT, encoding='utf-8'))
     classement = json.load(open(CLASSEMENT, encoding='utf-8'))['recettes']
-    verifier_champs(banque + reserve)
+    verifier_champs(banque)
     if not erreurs:
-        verifier_sources(banque + reserve)
+        verifier_sources(banque)
         verifier_doublons(banque, existant)
-        verifier_doublons(reserve, existant)
-        verifier_preuves(banque, reserve)
+        verifier_preuves(banque)
         verifier_reperes(banque, reperes)
+    if len(banque) < MINIMUM: erreurs.append(f"seulement {len(banque)} recettes : Robin en veut au moins {MINIMUM}")
     manquants = [e['titre'] for e in existant if e['titre'] not in classement]
     if manquants: erreurs.append(f"recettes existantes sans classement : {manquants}")
-    if '--sources' in sys.argv and not erreurs: relire_sources(banque, reserve, reperes)
-    tab, total = tableau_familles((banque, reserve), existant, classement)
-    print(f"{len(banque)} recettes prouvées dans la banque ({sum(1 for r in banque if not r['testee'])} pas encore cuisinées par Robin), "
-          f"{len(reserve)} en réserve, {len(reperes)} repères de cuisson\n")
+    if '--sources' in sys.argv and not erreurs: relire_sources(banque, reperes)
+    tab, total = tableau_familles(banque, existant, classement)
+    niv = Counter(r['preuve']['niveau'] for r in banque if 'preuve' in r)
+    print(f"{len(banque)} recettes dans la banque : " + ', '.join(f"{niv[n]} « {n} »" for n in NIVEAUX)
+          + f" ; {sum(1 for r in banque if not r['testee'])} pas encore cuisinées par Robin ; {len(reperes)} repères de cuisson\n")
     print(tab + '\n')
     vus = set()
     for a in alertes:
@@ -361,9 +362,9 @@ def main():
         vus.add(a)
     for e in erreurs: print("ERREUR", e)
     if erreurs: sys.exit(1)
-    print(f"OK : champs présents, pas de doublon, source présente, preuve présente pour chaque recette de la banque "
+    print(f"OK : champs présents, pas de doublon, source présente, niveau de preuve juste pour chaque recette "
           f"({len(vus)} point(s) à regarder).")
-    if '--md' in sys.argv: ecrire_md(banque, reserve, reperes, existant, classement)
+    if '--md' in sys.argv: ecrire_md(banque, reperes, existant, classement)
 
 
 if __name__ == '__main__':
