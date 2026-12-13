@@ -179,3 +179,20 @@ Récap attendu : ce qui marche, ce qui diffère de la maquette et pourquoi, ce q
 ### Envoyé à la session 2 le 13/12 (avec les phrases et le mode par marque)
 
 - L'écran d'offre affiche encore « Tes recettes TikTok et Insta, depuis un lien ». L'import sort après la version 1 : la ligne doit partir (relevé par la session 4).
+
+### Rapport de la session 2 sur le mode par marque, lu le 13/12 à 14 h 15
+
+Vérifié par le QG : 2 commits (0c76af1, 91c0f26), tout dans `app/`, 91 tests repassent sur une copie, la ligne d'import a disparu de l'offre.
+
+| Marque | Mode affiché | Source |
+|---|---|---|
+| Ninja | Air Fry (Air Crisp sur les anciens Foodi) | Modes d'emploi officiels, 12 modèles |
+| Philips | Pas de mode à choisir | Page officielle Philips |
+| Moulinex | Manuel | Mode d'emploi Groupe SEB (Easy Fry Mega) |
+| Cosori | Air Fry (modèles récents) | Mode d'emploi officiel TurboBlaze |
+| Xiaomi | Manuel | Page officielle mi.com |
+| Silvercrest | Air Fry | Mode d'emploi officiel (SHFD 2150 B3) |
+| Une autre / Aucune idée | cuisson à air chaud | Texte générique |
+
+À trancher par Robin : cas Philips « pas de mode à choisir », « Manuel » pour Moulinex et Xiaomi, mode valable pour le cas courant de la marque (l'app ne connaît pas le modèle), garder ou retirer la question « taille du panier », confirmer que l'app affiche le mode (et non que le client le choisit).
+
