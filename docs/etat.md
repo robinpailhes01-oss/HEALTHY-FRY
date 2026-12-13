@@ -11,7 +11,7 @@ _Mis à jour le 13/12/2026._
 | 3. Concept | Tranché le 12/12/2026 : un ensemble des familles gagnantes, ultra simple (`docs/decisions.md`) |
 | 4. Offre : gratuit ou bloqué, prix, durée de l'essai | Tranché le 12/12/2026 (`docs/decisions.md`) |
 | 5. Maquette cliquable du tunnel | 13 écrans dans le style « Nuit verte » doré (13/12/2026) : page d'accueil animée, questionnaire de 6 questions avec la marque de l'airfryer, règle de progression, boutons à glisser, photos réalistes provisoires. Robin : « dans l'ensemble c'est vraiment cool ». → https://claude.ai/artifact/KwMhUAYNLxBE5UTDiyf4Gd#page-nuit3 (copie dans `docs/app/maquette-tunnel/nuit-verte-doree/`). Vérifié dans un navigateur local ; le glisser du bouton n'est pas encore vérifié dans le canvas en ligne. |
-| 6. Fiche App Store | Premier jet des textes fait le 13/12/2026 → `docs/app/04-fiche-app-store.md`. Rien n'est publié. |
+| 6. Fiche App Store | Premier jet des textes fait puis relu et vérifié le 13/12/2026 → `docs/app/04-fiche-app-store.md` (section « Relecture ») : prix retirés de la description (règle d'Apple), mot-clé en double corrigé, Jow ajouté aux concurrents. Deux points attendent Robin : le mot « Airfryer » dans le nom (marque de Philips) et l'import dans la version 1 ou après. Rien n'est publié. |
 | 7. Construction de l'app | Go de Robin le 13/12/2026. Découpée en 5 sessions dans `QG-HEALTHY-FRY.md`. Les prompts des deux premières (banque de recettes, socle de l'app) sont prêts à coller. |
 
 Choix faits dans la maquette, à confirmer par Robin :
