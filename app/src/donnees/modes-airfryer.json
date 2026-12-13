@@ -1,11 +1,95 @@
 {
   "generique": "cuisson à air chaud",
+  "verifie_le": "2026-12-13",
+  "regle": "Chaque nom de mode vient d'un mode d'emploi ou d'une page du fabricant, dont l'adresse est dans « source ». Sans source : mode null, statut « à compléter », et l'app affiche le texte générique.",
   "marques": {
-    "ninja": { "marque": "Ninja", "mode": null, "source": null, "statut": "à compléter", "note": "Source officielle pas encore vérifiée (recherche du 13/12/2026 en cours)." },
-    "philips": { "marque": "Philips", "mode": null, "source": null, "statut": "à compléter", "note": "Source officielle pas encore vérifiée (recherche du 13/12/2026 en cours)." },
-    "moulinex": { "marque": "Moulinex", "mode": null, "source": null, "statut": "à compléter", "note": "Source officielle pas encore vérifiée (recherche du 13/12/2026 en cours)." },
-    "cosori": { "marque": "Cosori", "mode": null, "source": null, "statut": "à compléter", "note": "Source officielle pas encore vérifiée (recherche du 13/12/2026 en cours)." },
-    "xiaomi": { "marque": "Xiaomi", "mode": null, "source": null, "statut": "à compléter", "note": "Source officielle pas encore vérifiée (recherche du 13/12/2026 en cours)." },
-    "silvercrest": { "marque": "Silvercrest", "mode": null, "source": null, "statut": "à compléter", "note": "Source officielle pas encore vérifiée (recherche du 13/12/2026 en cours)." }
+    "ninja": {
+      "marque": "Ninja",
+      "mode": "Air Fry",
+      "source": "https://m.media-amazon.com/images/I/C1BBoz4-0jL.pdf",
+      "type_source": "Mode d'emploi officiel Ninja du Foodi MAX Dual Zone AF400EU (couverture ninjakitchen.eu), copie hébergée par un revendeur : le site ninjakitchen.fr refuse la lecture automatique.",
+      "citation": "AIR FRY (FRIRE SANS HUILE) : Utilisez cette fonction pour donner du croustillant à vos aliments, avec peu ou pas d’huile.",
+      "statut": "sourcé",
+      "autres_sources": [
+        "https://fc.darty.com/notices/2/e/b/6/2eb6fc2fd97d843d2fe54a43655d88b3dac21be2.pdf",
+        "https://m.media-amazon.com/images/I/C1mmgpk94JL.pdf",
+        "https://manuals.coolblue.be/b2/ninja-af110eu.pdf"
+      ],
+      "note": "Écrit AIR FRY en majuscules sur la machine. Même nom lu dans les notices des AF100EU, AF110EU, AF160EU, AF170EU, AF180EU, AF300EU, AF400EU, DZ300EU, AF500EU, Double Stack SL300EU, Crispi FN101EU et du multicuiseur OL550EU. Différence : les anciens multicuiseurs Foodi OP300EU et OP500EU disent AIR CRISP. MAX CRISP est un autre bouton, pour les surgelés."
+    },
+    "philips": {
+      "marque": "Philips",
+      "mode": null,
+      "source": "https://www.philips.fr/c-p/NA229_00/2000-series-airfryer-2000-series-42l",
+      "type_source": "Page officielle Philips (Airfryer Série 2000 4,2 L NA229).",
+      "citation": "Réglez la durée et la température manuellement ou utilisez les présélections",
+      "statut": "sans mode",
+      "autres_sources": [
+        "https://m.media-amazon.com/images/I/B1LucFIoNVL.pdf",
+        "https://m.media-amazon.com/images/I/A1dLWA2uvdL.pdf"
+      ],
+      "note": "Pas de mode « air chaud » à choisir sur les modèles lus (Série 2000 NA229 et NA230/231, Série 5000 XXL HD928X, Essential HD9252, double panier NA35x) : on règle la température et la durée, ou on prend une présélection par aliment. Pas vérifié : Série 3000 à un panier (NA32x à NA34x, « 16 fonctions »), Combi 7000 HD9880, Airfryer XL et XXL (HD9270, HD9650, HD976X)."
+    },
+    "moulinex": {
+      "marque": "Moulinex",
+      "mode": "Manuel",
+      "source": "https://dam.groupeseb.com/m/1c569b735f01f147/original/1820012985-IFU.pdf?timestamp=20261001131117",
+      "type_source": "Mode d'emploi officiel Groupe SEB de l'Easy Fry Mega 7,5 L (EZ855D20), lié depuis moulinex.fr.",
+      "citation": "L’écran affiche le programme « Manuel » par défaut",
+      "statut": "sourcé",
+      "autres_sources": [
+        "https://dam.groupeseb.com/m/69f668acbb10e9d2/original/1520018099-IFU-pdf.pdf?timestamp=20260924171621",
+        "https://dam.groupeseb.com/m/7e2b484d8838c29a/original/1820010998-IFU.pdf?timestamp=20261001110332",
+        "https://dam.groupeseb.com/m/6929e794ad2c1f34/original/1520018138-IFU.pdf?timestamp=20260925130820",
+        "https://dam.groupeseb.com/m/6119509edd433f8b/original/7L-Infrared_EY83_EZ83_1520017571_02_IFU.pdf?timestamp=20260904002527"
+      ],
+      "note": "Moulinex n'a pas de mode nommé « air chaud » : la cuisson libre (température et temps) passe par le mode ou programme Manuel, à côté des programmes par aliment (Frites, Poulet…). Lu sur Easy Fry Compact, Mega, Silence, Smart & Silence, Easy Fry & Grill Digital, Ever Fry, et écrit MANUAL sur les modèles à deux cuves (Dual, Flex, Crispy Stack). Différences : l'Easy Fry Infrared a un programme Air Fry ; la notice des Easy Fry Max et Pop 5 L ne décrit que 10 modes par aliment, sans mode manuel ; l'Essential et l'Easy Fry & Grill mécanique n'ont que deux boutons à tourner."
+    },
+    "cosori": {
+      "marque": "Cosori",
+      "mode": "Air Fry",
+      "source": "https://cdn.shopify.com/s/files/1/0622/3121/6321/files/KAAPAFCSNEU0183Y_CAF-DC601-KEU_manual_Air_Fryer_EU.pdf?v=1746757129",
+      "type_source": "Mode d'emploi officiel Cosori du TurboBlaze 6 L (CAF-DC601-KEU), hébergé par Cosori et lié depuis cosori.de (pas de site Cosori français joignable).",
+      "citation": "Appuyez sur AIR FRY (Friture à l’air).",
+      "statut": "sourcé",
+      "autres_sources": [
+        "https://cdn.shopify.com/s/files/1/0622/3121/6321/files/Cosori_Dual_Blaze.pdf?v=1709868635",
+        "https://cdn.shopify.com/s/files/1/0622/3121/6321/files/KAAPAFCSNDE0292Y_CAF-R901-AEU_Air_Fryer_Manual_EU.pdf?v=1746757133",
+        "https://cdn.shopify.com/s/files/1/0654/1990/3234/files/KAAPAFCSNEU0046_CAF-L501-KEU_Pro_LE_4.7-Litre_Air_Fryer_manual_EU_A5-2406-3.pdf?v=1717492538",
+        "https://cdn.shopify.com/s/files/1/0654/1990/3234/files/KAAPAFCSNEU0031_0028_0029_Premium_CP158-AF_5.5L_Air_Fryer_manual_EU_A8-240603.pdf?v=1717492541"
+      ],
+      "note": "Fonction Air Fry sur les modèles récents (TurboBlaze, Dual Blaze, Dual Basket). Différence importante : les modèles plus anciens (Pro LE, Premium 5,5 L CP158, Lite, Premium II Plus) n'ont pas de fonction Air Fry, seulement des fonctions par aliment et un réglage manuel de la température et de la durée. « Modèles récents = cas le plus courant » est un choix, pas un chiffre de ventes."
+    },
+    "xiaomi": {
+      "marque": "Xiaomi",
+      "mode": "Manuel",
+      "source": "https://www.mi.com/fr/support/faq/details/KA-65091/",
+      "type_source": "Page officielle Xiaomi France (questions fréquentes du Xiaomi Smart Air Fryer 6.5L).",
+      "citation": "le mode par défaut est « Mode manuel »",
+      "statut": "sourcé",
+      "autres_sources": [
+        "https://alsgp0.fds.api.xiaomi.com/xiaomi-b2c-i18n-upload/user-guides/3501856a2210cbd96e185b7e09706d99.pdf",
+        "https://user-guide2024.cnbj1.mi-fds.com/user-guide2024/Ecosystem/AIR%20FRYER/Xiaomi%20Smart%20Air%20Fryer%204.5L-EU.pdf",
+        "https://www.mi.com/fr/support/faq/details/KA-111122/",
+        "https://www.mi.com/fr/support/faq/details/KA-19653/",
+        "https://www.mi.com/fr/support/user-guide/"
+      ],
+      "note": "Xiaomi n'a pas de mode nommé « air chaud » : la cuisson libre passe par le mode manuel, à côté des programmes par aliment. Lu pour la gamme Smart (3.5L, 4.5L, 5.5L, 6.5L, Pro 4L) et le Double Stack 12L. Différences : le Xiaomi Air Fryer 6.5L (sans « Smart ») dit « mode personnalisé », lettre M à l'écran ; le Dual Zone 10L dit « mode DIY » dans la notice et « mode M personnalisé » sur sa page ; l'Air Fryer 6L n'a qu'un « Paramètre par défaut » ; l'Essential 6L n'a que deux boutons à tourner. Le texte exact affiché sur l'écran de la machine n'a pas été vérifié."
+    },
+    "silvercrest": {
+      "marque": "Silvercrest",
+      "mode": "Air Fry",
+      "source": "https://manuals.sit-connect.com/public/articlemanual/2ade6fcf-8088-454b-9043-44739e58b70b.pdf",
+      "type_source": "Mode d'emploi officiel de la friteuse à air chaud Silvercrest 6,7 L SHFD 2150 B3, sur l'hébergeur de notices de Lidl, lié depuis la fiche lidl.fr.",
+      "citation": "La DEL derrière AIR FRY s'allume.",
+      "statut": "sourcé",
+      "autres_sources": [
+        "https://www.lidl.fr/p/silvercrest-friteuse-a-air-chaud-6-7-l/p100408309",
+        "https://manuals.sit-connect.com/public/articlemanual/8f1c5422-9fbc-4304-a93b-1bc56e1f8c82.pdf",
+        "https://manuals.sit-connect.com/public/articlemanual/a6dd2647-6f1c-480a-9c42-dbc8b0b698dd.pdf",
+        "https://manuals.sit-connect.com/public/articlemanual/2f2b45e6-a3d0-4c2c-b35f-3153724f56d2.pdf"
+      ],
+      "note": "Écrit AIR FRY en majuscules sur la machine. Lu pour les modèles à molette de la gamme actuelle : 4,7 L (SHFD 2000 D1), 6,7 L (SHFD 2150 B2 et B3, SHFW 2150 B2) et les doubles (SHFDD 2600 D1, SHFDDR 2600 C2, SHFDV 2470 B1). Différences : le 8 L en verre (SHDG 2000 A1), le 9-en-1 (SHF 1800 C1) et le 2,5 L avec gril (SHFG 2460 A1) n'ont que des pictogrammes par aliment et un réglage manuel ; le 2 L (SHFD 1000 A1) n'a aucun programme. Pas vérifié : les modèles plus anciens qui ne sont plus sur lidl.fr (SHFD 1400, 1500, 1650, 2150 A1, SHFS 2150…)."
+    }
   }
 }

@@ -53,7 +53,7 @@ describe('les phrases qui reprennent les réponses', () => {
     expect(lignes[0]).toBe('7 dîners pour 2 personnes');
     expect(lignes[2]).toBe('Des plats rapides pour tes soirs');
     expect(lignes[3]).toBe('Ta liste de courses, regroupée');
-    expect(phraseSemaine(r)).toMatch(/^Pour 2 personnes\. Le bon mode pour ton \S+, la bonne température, le bon temps\.$/);
+    expect(phraseSemaine(r)).toMatch(/^Pour 2 personnes\. (Le bon mode pour ton \S+, l|L)a bonne température, le bon temps\.$/);
   });
 
   it('parle du mode, sans citer de marque quand on ne la connaît pas', () => {

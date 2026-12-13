@@ -11,6 +11,7 @@ Où on en est, ce qui diffère de la maquette et ce qui reste à faire : voir [`
 | Règle | Comment c'est tenu |
 |---|---|
 | Aucun temps inventé | Les temps et températures viennent tels quels des fiches. Le surgelé affiche « à tester ». Des tests le vérifient. |
+| Aucun nom de mode inventé | Le mode affiché par marque vient d'une source officielle, gardée dans `src/donnees/modes-airfryer.json`. Sans source : texte générique. |
 | Pas de compte, pas de base en ligne | Les réponses et la semaine sont gardées sur le téléphone, c'est tout (`src/etat/magasin.ts`). |
 | Pas de paiement | Le bouton de l'offre fait seulement entrer dans l'app. L'abonnement est un autre chantier. |
 | Les recettes ne sont que lues | `data/recettes/` n'est jamais modifié. `npm run recettes` en fait une copie dans l'app. |
@@ -40,9 +41,9 @@ la feuille qui monte du bas et les vibrations sont celles de l'iPhone, et ne se 
 |---|---|
 | `src/app/` | Les écrans. Un fichier = un écran. |
 | `src/composants/` | Les briques d'écran : cadran, assiette, bouton à glisser, textes, fond. |
-| `src/logique/` | Les règles, sans affichage : temps, minuteur, questionnaire, semaine, courses, tri de ce qu'un plat contient. |
+| `src/logique/` | Les règles, sans affichage : temps, minuteur, questionnaire, semaine, courses, mode par marque, tri de ce qu'un plat contient. |
 | `src/etat/` | Ce que le téléphone retient, et les vibrations. |
-| `src/donnees/` | La copie des recettes (`recettes.gen.json`, ne pas modifier à la main) et la sélection provisoire (`curation.ts`). |
+| `src/donnees/` | La copie des recettes (`recettes.gen.json`, ne pas modifier à la main), la sélection provisoire (`curation.ts`) et le mode par marque avec ses sources (`modes-airfryer.json`). |
 | `assets/` | Photos des plats (celles de la maquette), police Newsreader (licence libre OFL), icône provisoire. |
 | `tests/` | Les tests automatiques de la logique. |
 | `scripts/` | Copie des recettes, parcours de bout en bout, comparaison avec la maquette. |

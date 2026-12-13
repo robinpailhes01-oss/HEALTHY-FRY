@@ -165,7 +165,7 @@ export function texteFoyer(r: Reponses): string {
 export function lignesPreparation(r: Reponses): string[] {
   return [
     `7 dîners pour ${texteFoyer(r)}`,
-    promesseMode(r.marque),
+    promesseMode(r.marque) ?? 'La bonne température, le bon temps',
     OBJECTIF[r.objectif ?? 'temps'] ?? OBJECTIF.temps,
     'Ta liste de courses, regroupée',
   ];
@@ -176,5 +176,8 @@ export function lignesPreparation(r: Reponses): string[] {
  * Aucun temps n'est réglé par marque ni par panier : on ne promet que le mode, la température et le temps de la fiche.
  */
 export function phraseSemaine(r: Reponses): string {
-  return `Pour ${texteFoyer(r)}. ${promesseMode(r.marque)}, la bonne température, le bon temps.`;
+  const mode = promesseMode(r.marque);
+  return mode
+    ? `Pour ${texteFoyer(r)}. ${mode}, la bonne température, le bon temps.`
+    : `Pour ${texteFoyer(r)}. La bonne température, le bon temps.`;
 }
