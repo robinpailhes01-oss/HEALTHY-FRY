@@ -1,0 +1,1484 @@
+{
+ "_note": "Repères de cuisson à l'airfryer. La fourchette vient uniquement de fiches notées au moins 4 sur 5 par au moins 10 cuisiniers, sur les trois sites retenus (BBC Good Food, Skinnytaste, Well Plated) ; les retours Reddit sont donnés en complément et n'entrent pas dans la fourchette. Écrit par la session HF-RECETTES.",
+ "reperes": [
+  {
+   "id": "haut_de_cuisse_os",
+   "aliment": "Haut de cuisse de poulet, avec os et peau",
+   "fourchette": {
+    "temperature_c": [
+     180,
+     200
+    ],
+    "minutes": [
+     16,
+     25
+    ]
+   },
+   "temperature_a_coeur": "74°C (165°F), donné par Well Plated",
+   "references": [
+    {
+     "type": "fiche notée",
+     "site": "BBC Good Food",
+     "url": "https://www.bbcgoodfood.com/recipes/air-fryer-chicken-thighs",
+     "titre": "Air fryer chicken thighs",
+     "temperature": "180°C",
+     "temperature_c": 180,
+     "temps_cuisson": "10 min + 10 à 15 min",
+     "minutes": [
+      20,
+      25
+     ],
+     "precision": "peau vers le bas, puis retourné",
+     "note": 4.65,
+     "avis": 62,
+     "consulte_le": "2026-12-13"
+    },
+    {
+     "type": "fiche notée",
+     "site": "Skinnytaste",
+     "url": "https://www.skinnytaste.com/air-fryer-chicken-thighs/",
+     "titre": "Air Fryer Chicken Thighs",
+     "temperature": "400°F",
+     "temperature_c": 200,
+     "temps_cuisson": "12 min + 12 min",
+     "minutes": [
+      24,
+      24
+     ],
+     "precision": "peau vers le bas, puis retourné",
+     "note": 4.93,
+     "avis": 381,
+     "consulte_le": "2026-12-13"
+    },
+    {
+     "type": "fiche notée",
+     "site": "Well Plated",
+     "url": "https://www.wellplated.com/air-fryer-chicken-thighs/",
+     "titre": "Air Fryer Chicken Thighs",
+     "temperature": "400°F",
+     "temperature_c": 200,
+     "temps_cuisson": "16 à 22 min",
+     "minutes": [
+      16,
+      22
+     ],
+     "precision": "retourné à mi-cuisson",
+     "note": 4.8,
+     "avis": 245,
+     "consulte_le": "2026-12-13"
+    },
+    {
+     "type": "retour Reddit",
+     "site": "Reddit r/airfryer",
+     "url": "https://www.reddit.com/r/airfryer/comments/1htw4kp/got_an_air_fryer_for_christmas_cooking_chicken/",
+     "votes_commentaire": 155,
+     "votes_fil": 930,
+     "temperature_c": 180,
+     "minutes": [
+      25,
+      25
+     ],
+     "resume": "L'auteur du fil : 360°F pendant 25 min, retourné après 15 min, peau vers le bas au départ.",
+     "consulte_le": "2026-12-13"
+    },
+    {
+     "type": "retour Reddit",
+     "site": "Reddit r/airfryer",
+     "url": "https://www.reddit.com/r/airfryer/comments/1bjx92p/air_fryer_chicken_breasts_were_amazing_not_sure/",
+     "votes_commentaire": 93,
+     "votes_fil": 397,
+     "temperature_c": 200,
+     "minutes": [
+      24,
+      24
+     ],
+     "resume": "Avec os et peau : 400°F, 12 min par côté.",
+     "consulte_le": "2026-12-13"
+    },
+    {
+     "type": "retour Reddit",
+     "site": "Reddit r/airfryer",
+     "url": "https://www.reddit.com/r/airfryer/comments/1vo5fru/crispiest_thighs_ever/",
+     "votes_commentaire": 17,
+     "votes_fil": 874,
+     "temperature_c": 200,
+     "minutes": [
+      20,
+      20
+     ],
+     "resume": "20 min à 400°F, peau vers le bas au départ, retourné à mi-cuisson.",
+     "consulte_le": "2026-12-13"
+    }
+   ]
+  },
+  {
+   "id": "haut_de_cuisse_desosse",
+   "aliment": "Haut de cuisse de poulet désossé, sans peau",
+   "fourchette": {
+    "temperature_c": [
+     190,
+     200
+    ],
+    "minutes": [
+     14,
+     25
+    ]
+   },
+   "temperature_a_coeur": "74°C (165°F), donné par Skinnytaste",
+   "references": [
+    {
+     "type": "fiche notée",
+     "site": "Skinnytaste",
+     "url": "https://www.skinnytaste.com/air-fryer-asian-glazed-boneless-chicken-thighs/",
+     "titre": "Air Fryer Asian-Glazed Boneless Chicken Thighs",
+     "temperature": "400°F",
+     "temperature_c": 200,
+     "temps_cuisson": "14 min",
+     "minutes": [
+      14,
+      14
+     ],
+     "precision": "entier, mariné, retourné à mi-cuisson",
+     "note": 4.9,
+     "avis": 169,
+     "consulte_le": "2026-12-13"
+    },
+    {
+     "type": "fiche notée",
+     "site": "Skinnytaste",
+     "url": "https://www.skinnytaste.com/air-fryer-boneless-chicken-thighs/",
+     "titre": "Air Fryer Boneless Chicken Thighs",
+     "temperature": "400°F",
+     "temperature_c": 200,
+     "temps_cuisson": "14 min",
+     "minutes": [
+      14,
+      14
+     ],
+     "precision": "entier, retourné à mi-cuisson",
+     "note": 5.0,
+     "avis": 29,
+     "consulte_le": "2026-12-13"
+    },
+    {
+     "type": "fiche notée",
+     "site": "BBC Good Food",
+     "url": "https://www.bbcgoodfood.com/premium/air-fryer-mediterranean-style-chicken-bowl",
+     "titre": "Air fryer Mediterranean-style chicken bowl",
+     "temperature": "190°C",
+     "temperature_c": 190,
+     "temps_cuisson": "20 à 25 min",
+     "minutes": [
+      20,
+      25
+     ],
+     "precision": "coupé en deux, posé sur un lit d'oignons",
+     "note": 4.6,
+     "avis": 84,
+     "consulte_le": "2026-12-13"
+    }
+   ]
+  },
+  {
+   "id": "blanc_de_poulet_entier",
+   "aliment": "Blanc de poulet entier",
+   "fourchette": {
+    "temperature_c": [
+     180,
+     190
+    ],
+    "minutes": [
+     8,
+     20
+    ]
+   },
+   "temperature_a_coeur": "70°C selon BBC Good Food ; 74°C (165°F) selon Skinnytaste et Well Plated",
+   "references": [
+    {
+     "type": "fiche notée",
+     "site": "BBC Good Food",
+     "url": "https://www.bbcgoodfood.com/recipes/air-fryer-chicken-breasts",
+     "titre": "Air fryer chicken breasts",
+     "temperature": "180°C",
+     "temperature_c": 180,
+     "temps_cuisson": "18 à 20 min",
+     "minutes": [
+      18,
+      20
+     ],
+     "precision": "retourné après 10 min",
+     "note": 4.55,
+     "avis": 67,
+     "consulte_le": "2026-12-13"
+    },
+    {
+     "type": "fiche notée",
+     "site": "Well Plated",
+     "url": "https://www.wellplated.com/air-fryer-chicken-breast/",
+     "titre": "Air Fryer Chicken Breast",
+     "temperature": "375°F",
+     "temperature_c": 190,
+     "temps_cuisson": "6 min + 2 à 8 min",
+     "minutes": [
+      8,
+      14
+     ],
+     "precision": "jusqu'à 68 à 71°C à cœur, puis repos",
+     "note": 4.7,
+     "avis": 852,
+     "consulte_le": "2026-12-13"
+    },
+    {
+     "type": "fiche notée",
+     "site": "Skinnytaste",
+     "url": "https://www.skinnytaste.com/air-fryer-chicken-breast/",
+     "titre": "Air Fryer Chicken Breast",
+     "temperature": "380°F",
+     "temperature_c": 190,
+     "temps_cuisson": "5 min + 5 min",
+     "minutes": [
+      10,
+      10
+     ],
+     "precision": "petits blancs de 170 g",
+     "note": 4.68,
+     "avis": 158,
+     "consulte_le": "2026-12-13"
+    },
+    {
+     "type": "retour Reddit",
+     "site": "Reddit r/airfryer",
+     "url": "https://www.reddit.com/r/airfryer/comments/1bjx92p/air_fryer_chicken_breasts_were_amazing_not_sure/",
+     "votes_commentaire": 31,
+     "votes_fil": 397,
+     "temperature_c": 190,
+     "minutes": [
+      15,
+      20
+     ],
+     "resume": "L'auteur du fil : blancs marinés, 375°F pendant 15 à 20 min, température à cœur vérifiée en fin de cuisson.",
+     "consulte_le": "2026-12-13"
+    }
+   ]
+  },
+  {
+   "id": "escalope_de_poulet_panee",
+   "aliment": "Escalope de poulet fine, panée",
+   "fourchette": {
+    "temperature_c": [
+     180,
+     200
+    ],
+    "minutes": [
+     7,
+     25
+    ]
+   },
+   "temperature_a_coeur": null,
+   "references": [
+    {
+     "type": "fiche notée",
+     "site": "Skinnytaste",
+     "url": "https://www.skinnytaste.com/air-fryer-chicken-milanese/",
+     "titre": "Air Fryer Chicken Milanese with Arugula",
+     "temperature": "400°F",
+     "temperature_c": 200,
+     "temps_cuisson": "7 min",
+     "minutes": [
+      7,
+      7
+     ],
+     "precision": "aplatie à 6 mm",
+     "note": 4.85,
+     "avis": 38,
+     "consulte_le": "2026-12-13"
+    },
+    {
+     "type": "fiche notée",
+     "site": "Skinnytaste",
+     "url": "https://www.skinnytaste.com/air-fryer-chicken-cutlets/",
+     "titre": "Air Fryer Chicken Cutlets",
+     "temperature": "400°F",
+     "temperature_c": 200,
+     "temps_cuisson": "4 min + 3 à 4 min",
+     "minutes": [
+      7,
+      8
+     ],
+     "precision": "retournée",
+     "note": 4.84,
+     "avis": 30,
+     "consulte_le": "2026-12-13"
+    },
+    {
+     "type": "fiche notée",
+     "site": "BBC Good Food",
+     "url": "https://www.bbcgoodfood.com/recipes/air-fryer-chicken-parmigiana",
+     "titre": "Air fryer chicken parmigiana",
+     "temperature": "180°C",
+     "temperature_c": 180,
+     "temps_cuisson": "15 min + 5 à 10 min",
+     "minutes": [
+      20,
+      25
+     ],
+     "precision": "température plus basse, puis gratinée avec sauce et mozzarella",
+     "note": 4.65,
+     "avis": 12,
+     "consulte_le": "2026-12-13"
+    }
+   ]
+  },
+  {
+   "id": "poulet_en_morceaux",
+   "aliment": "Poulet en lanières ou en bouchées",
+   "fourchette": {
+    "temperature_c": [
+     180,
+     200
+    ],
+    "minutes": [
+     12,
+     20
+    ]
+   },
+   "temperature_a_coeur": null,
+   "references": [
+    {
+     "type": "fiche notée",
+     "site": "BBC Good Food",
+     "url": "https://www.bbcgoodfood.com/premium/air-fryer-chicken-fajitas",
+     "titre": "Air fryer chicken fajitas",
+     "temperature": "190°C",
+     "temperature_c": 190,
+     "temps_cuisson": "15 min",
+     "minutes": [
+      15,
+      15
+     ],
+     "precision": "lanières de blanc de 1 cm, avec poivrons",
+     "note": 4.75,
+     "avis": 56,
+     "consulte_le": "2026-12-13"
+    },
+    {
+     "type": "fiche notée",
+     "site": "BBC Good Food",
+     "url": "https://www.bbcgoodfood.com/recipes/air-fryer-salt-pepper-chicken",
+     "titre": "Air fryer salt & pepper chicken",
+     "temperature": "200°C",
+     "temperature_c": 200,
+     "temps_cuisson": "15 min",
+     "minutes": [
+      15,
+      15
+     ],
+     "precision": "haut de cuisse désossé en morceaux",
+     "note": 4.45,
+     "avis": 27,
+     "consulte_le": "2026-12-13"
+    },
+    {
+     "type": "fiche notée",
+     "site": "BBC Good Food",
+     "url": "https://www.bbcgoodfood.com/recipes/air-fryer-chicken-tikka-kebabs",
+     "titre": "Air fryer chicken tikka kebabs",
+     "temperature": "180°C",
+     "temperature_c": 180,
+     "temps_cuisson": "15 à 20 min",
+     "minutes": [
+      15,
+      20
+     ],
+     "precision": "bouchées de blanc marinées au yaourt",
+     "note": 4.95,
+     "avis": 14,
+     "consulte_le": "2026-12-13"
+    },
+    {
+     "type": "fiche notée",
+     "site": "Skinnytaste",
+     "url": "https://www.skinnytaste.com/air-fryer-chicken-bites/",
+     "titre": "Air Fryer Chicken Bites",
+     "temperature": "400°F",
+     "temperature_c": 200,
+     "temps_cuisson": "12 min",
+     "minutes": [
+      12,
+      12
+     ],
+     "precision": "cubes de blanc de 2,5 cm",
+     "note": 4.78,
+     "avis": 54,
+     "consulte_le": "2026-12-13"
+    }
+   ]
+  },
+  {
+   "id": "pave_de_saumon",
+   "aliment": "Pavé de saumon (environ 130 à 170 g)",
+   "fourchette": {
+    "temperature_c": [
+     180,
+     200
+    ],
+    "minutes": [
+     6,
+     11
+    ]
+   },
+   "temperature_a_coeur": "63°C (145°F), donné par Well Plated",
+   "references": [
+    {
+     "type": "fiche notée",
+     "site": "BBC Good Food",
+     "url": "https://www.bbcgoodfood.com/recipes/air-fryer-salmon",
+     "titre": "Air fryer salmon",
+     "temperature": "180°C",
+     "temperature_c": 180,
+     "temps_cuisson": "8 à 10 min",
+     "minutes": [
+      8,
+      10
+     ],
+     "precision": "pavés de 130 g ; plus longtemps si plus gros",
+     "note": 4.6,
+     "avis": 63,
+     "consulte_le": "2026-12-13"
+    },
+    {
+     "type": "fiche notée",
+     "site": "Skinnytaste",
+     "url": "https://www.skinnytaste.com/air-fryer-salmon-with-maple-soy-glaze/",
+     "titre": "Air Fryer Salmon Recipe with Maple Soy Glaze",
+     "temperature": "400°F",
+     "temperature_c": 200,
+     "temps_cuisson": "7 à 8 min",
+     "minutes": [
+      7,
+      8
+     ],
+     "precision": "pavés de 170 g sans peau",
+     "note": 4.93,
+     "avis": 210,
+     "consulte_le": "2026-12-13"
+    },
+    {
+     "type": "fiche notée",
+     "site": "Well Plated",
+     "url": "https://www.wellplated.com/air-fryer-salmon/",
+     "titre": "Air Fryer Salmon",
+     "temperature": "400°F",
+     "temperature_c": 200,
+     "temps_cuisson": "6 à 11 min",
+     "minutes": [
+      6,
+      11
+     ],
+     "precision": "selon l'épaisseur ; 8 à 9 min pour 2,5 cm",
+     "note": 4.85,
+     "avis": 427,
+     "consulte_le": "2026-12-13"
+    },
+    {
+     "type": "retour Reddit",
+     "site": "Reddit r/airfryer",
+     "url": "https://www.reddit.com/r/airfryer/comments/1g1m8vw/hooked_on_salmon_filets/",
+     "votes_commentaire": 3,
+     "votes_fil": 688,
+     "temperature_c": 180,
+     "minutes": [
+      10,
+      10
+     ],
+     "resume": "Pavés avec la peau : 10 min à 180°C, peau vers le haut.",
+     "consulte_le": "2026-12-13"
+    },
+    {
+     "type": "retour Reddit",
+     "site": "Reddit r/airfryer",
+     "url": "https://www.reddit.com/r/airfryer/comments/tkzts7/air_fryer_salmon/",
+     "votes_commentaire": 4,
+     "votes_fil": 319,
+     "temperature_c": 180,
+     "minutes": [
+      7,
+      7
+     ],
+     "resume": "7 min à 360°F ; au-delà, le saumon sèche.",
+     "consulte_le": "2026-12-13"
+    },
+    {
+     "type": "retour Reddit",
+     "site": "Reddit r/airfryer",
+     "url": "https://www.reddit.com/r/airfryer/comments/1mz8515/who_else_likes_salmon_in_the_air_fryer_slightly/",
+     "votes_commentaire": 18,
+     "votes_fil": 856,
+     "temperature_c": 200,
+     "minutes": [
+      10,
+      10
+     ],
+     "resume": "Un saumon nature sèche au-delà de 400°F et 10 min.",
+     "consulte_le": "2026-12-13"
+    }
+   ]
+  },
+  {
+   "id": "saumon_en_cubes",
+   "aliment": "Saumon en cubes de 2 à 2,5 cm",
+   "fourchette": {
+    "temperature_c": [
+     175,
+     200
+    ],
+    "minutes": [
+     5,
+     7
+    ]
+   },
+   "temperature_a_coeur": null,
+   "references": [
+    {
+     "type": "fiche notée",
+     "site": "BBC Good Food",
+     "url": "https://www.bbcgoodfood.com/premium/sticky-air-fryer-salmon-rice-bowl",
+     "titre": "Sticky air fryer salmon rice bowl",
+     "temperature": "175°C",
+     "temperature_c": 175,
+     "temps_cuisson": "5 à 7 min",
+     "minutes": [
+      5,
+      7
+     ],
+     "precision": "cubes de 2 cm marinés",
+     "note": 4.75,
+     "avis": 71,
+     "consulte_le": "2026-12-13"
+    },
+    {
+     "type": "fiche notée",
+     "site": "Skinnytaste",
+     "url": "https://www.skinnytaste.com/blackened-air-fryer-salmon-bites/",
+     "titre": "Blackened Air Fryer Salmon Bites",
+     "temperature": "400°F",
+     "temperature_c": 200,
+     "temps_cuisson": "5 à 7 min",
+     "minutes": [
+      5,
+      7
+     ],
+     "precision": "cubes de 2,5 cm",
+     "note": 4.96,
+     "avis": 126,
+     "consulte_le": "2026-12-13"
+    }
+   ]
+  },
+  {
+   "id": "crevettes_crues",
+   "aliment": "Grosses crevettes crues décortiquées",
+   "fourchette": {
+    "temperature_c": [
+     200,
+     200
+    ],
+    "minutes": [
+     4,
+     8
+    ]
+   },
+   "temperature_a_coeur": null,
+   "references": [
+    {
+     "type": "fiche notée",
+     "site": "BBC Good Food",
+     "url": "https://www.bbcgoodfood.com/premium/air-fryer-kung-pao-style-peanut-prawns",
+     "titre": "Air fryer kung pao-style peanut prawns",
+     "temperature": "200°C",
+     "temperature_c": 200,
+     "temps_cuisson": "6 à 8 min",
+     "minutes": [
+      6,
+      8
+     ],
+     "precision": "avec poivron",
+     "note": 4.9,
+     "avis": 11,
+     "consulte_le": "2026-12-13"
+    },
+    {
+     "type": "fiche notée",
+     "site": "Skinnytaste",
+     "url": "https://www.skinnytaste.com/air-fryer-cajun-shrimp-dinner/",
+     "titre": "Air Fryer Cajun Shrimp Dinner",
+     "temperature": "400°F",
+     "temperature_c": 200,
+     "temps_cuisson": "8 min",
+     "minutes": [
+      8,
+      8
+     ],
+     "precision": "avec courgettes et saucisse",
+     "note": 4.93,
+     "avis": 157,
+     "consulte_le": "2026-12-13"
+    },
+    {
+     "type": "fiche notée",
+     "site": "Skinnytaste",
+     "url": "https://www.skinnytaste.com/perfect-air-fryer-shrimp/",
+     "titre": "Perfect Air Fryer Shrimp",
+     "temperature": "400°F",
+     "temperature_c": 200,
+     "temps_cuisson": "5 à 6 min",
+     "minutes": [
+      5,
+      6
+     ],
+     "precision": "crevettes seules",
+     "note": 4.89,
+     "avis": 117,
+     "consulte_le": "2026-12-13"
+    },
+    {
+     "type": "fiche notée",
+     "site": "Well Plated",
+     "url": "https://www.wellplated.com/air-fryer-shrimp/",
+     "titre": "Air Fryer Shrimp",
+     "temperature": "390°F",
+     "temperature_c": 200,
+     "temps_cuisson": "2 min + 2 min",
+     "minutes": [
+      4,
+      4
+     ],
+     "precision": "crevettes seules, retournées",
+     "note": 4.93,
+     "avis": 40,
+     "consulte_le": "2026-12-13"
+    }
+   ]
+  },
+  {
+   "id": "poisson_blanc_en_morceaux",
+   "aliment": "Poisson blanc en bâtonnets ou en bouchées",
+   "fourchette": {
+    "temperature_c": [
+     180,
+     200
+    ],
+    "minutes": [
+     8,
+     10
+    ]
+   },
+   "temperature_a_coeur": null,
+   "references": [
+    {
+     "type": "fiche notée",
+     "site": "Skinnytaste",
+     "url": "https://www.skinnytaste.com/fish-sticks-in-air-fryer/",
+     "titre": "Air Fryer Fish Sticks",
+     "temperature": "400°F",
+     "temperature_c": 200,
+     "temps_cuisson": "8 min",
+     "minutes": [
+      8,
+      8
+     ],
+     "precision": "bâtonnets de cabillaud panés",
+     "note": 4.75,
+     "avis": 24,
+     "consulte_le": "2026-12-13"
+    },
+    {
+     "type": "fiche notée",
+     "site": "BBC Good Food",
+     "url": "https://www.bbcgoodfood.com/recipes/air-fryer-fish-tacos",
+     "titre": "Air-fryer fish tacos",
+     "temperature": "180°C",
+     "temperature_c": 180,
+     "temps_cuisson": "8 à 10 min",
+     "minutes": [
+      8,
+      10
+     ],
+     "precision": "bouchées de poisson blanc ferme",
+     "note": 4.45,
+     "avis": 16,
+     "consulte_le": "2026-12-13"
+    },
+    {
+     "type": "retour Reddit",
+     "site": "Reddit r/airfryer",
+     "url": "https://www.reddit.com/r/airfryer/comments/q1vf5j/omg_i_just_put_a_fillet_of_cod_fish_in_the/",
+     "votes_commentaire": 41,
+     "votes_fil": 210,
+     "temperature_c": 200,
+     "minutes": [
+      12,
+      12
+     ],
+     "resume": "Filet de cabillaud entier, très épais : 400°F, 6 min par côté.",
+     "consulte_le": "2026-12-13"
+    }
+   ]
+  },
+  {
+   "id": "cote_de_porc",
+   "aliment": "Côte de porc (2 cm, avec ou sans os)",
+   "fourchette": {
+    "temperature_c": [
+     190,
+     200
+    ],
+    "minutes": [
+     9,
+     13
+    ]
+   },
+   "temperature_a_coeur": "75°C selon BBC Good Food ; 63°C (145°F) puis repos selon Well Plated",
+   "references": [
+    {
+     "type": "fiche notée",
+     "site": "BBC Good Food",
+     "url": "https://www.bbcgoodfood.com/recipes/air-fryer-pork-chops",
+     "titre": "Air fryer pork chops",
+     "temperature": "190°C",
+     "temperature_c": 190,
+     "temps_cuisson": "5 min + 5 à 8 min",
+     "minutes": [
+      10,
+      13
+     ],
+     "precision": "retournée",
+     "note": 4.25,
+     "avis": 33,
+     "consulte_le": "2026-12-13"
+    },
+    {
+     "type": "fiche notée",
+     "site": "Skinnytaste",
+     "url": "https://www.skinnytaste.com/crispy-breaded-pork-chops-in-the-air-fryer/",
+     "titre": "Crispy Air Fryer Pork Chops",
+     "temperature": "400°F",
+     "temperature_c": 200,
+     "temps_cuisson": "12 min",
+     "minutes": [
+      12,
+      12
+     ],
+     "precision": "sans os, 2 cm, panée",
+     "note": 4.88,
+     "avis": 165,
+     "consulte_le": "2026-12-13"
+    },
+    {
+     "type": "fiche notée",
+     "site": "Skinnytaste",
+     "url": "https://www.skinnytaste.com/honey-mustard-air-fryer-pork-chops/",
+     "titre": "Honey-Mustard Air Fryer Pork Chops",
+     "temperature": "400°F",
+     "temperature_c": 200,
+     "temps_cuisson": "10 à 12 min",
+     "minutes": [
+      10,
+      12
+     ],
+     "precision": "sans os, 2 cm, panée",
+     "note": 4.89,
+     "avis": 34,
+     "consulte_le": "2026-12-13"
+    },
+    {
+     "type": "fiche notée",
+     "site": "Well Plated",
+     "url": "https://www.wellplated.com/air-fryer-pork-chops/",
+     "titre": "Air Fryer Pork Chops",
+     "temperature": "375°F",
+     "temperature_c": 190,
+     "temps_cuisson": "5 min + 4 à 7 min",
+     "minutes": [
+      9,
+      12
+     ],
+     "precision": "épaisse, avec os",
+     "note": 4.88,
+     "avis": 63,
+     "consulte_le": "2026-12-13"
+    },
+    {
+     "type": "retour Reddit",
+     "site": "Reddit r/airfryer",
+     "url": "https://www.reddit.com/r/airfryer/comments/1qdgf4z/pork_chop_in_the_air_fryer/",
+     "votes_commentaire": 5,
+     "votes_fil": 737,
+     "temperature_c": 200,
+     "minutes": [
+      12,
+      12
+     ],
+     "resume": "Côtes avec os : 12 min en tout à 400°F, retournées à mi-cuisson, sorties à 61°C puis repos 5 min.",
+     "consulte_le": "2026-12-13"
+    },
+    {
+     "type": "retour Reddit",
+     "site": "Reddit r/airfryer",
+     "url": "https://www.reddit.com/r/airfryer/comments/1qdgf4z/pork_chop_in_the_air_fryer/",
+     "votes_commentaire": 44,
+     "votes_fil": 737,
+     "temperature_c": 190,
+     "minutes": [
+      20,
+      20
+     ],
+     "resume": "Réponse à l'auteur, qui cuisait 35 à 45 min : 190°C, 10 min par côté suffisent.",
+     "consulte_le": "2026-12-13"
+    }
+   ]
+  },
+  {
+   "id": "filet_mignon_de_porc",
+   "aliment": "Filet mignon de porc (demi-filet de 300 à 350 g)",
+   "fourchette": {
+    "temperature_c": [
+     200,
+     200
+    ],
+    "minutes": [
+     11,
+     20
+    ]
+   },
+   "temperature_a_coeur": "63 à 66°C (145 à 150°F), donné par Skinnytaste",
+   "references": [
+    {
+     "type": "fiche notée",
+     "site": "Skinnytaste",
+     "url": "https://www.skinnytaste.com/air-fryer-bacon-wrapped-pork-tenderloin/",
+     "titre": "Air Fryer Bacon Wrapped Pork Tenderloin",
+     "temperature": "400°F",
+     "temperature_c": 200,
+     "temps_cuisson": "20 min",
+     "minutes": [
+      20,
+      20
+     ],
+     "precision": "enroulé de lard, retourné",
+     "note": 4.83,
+     "avis": 47,
+     "consulte_le": "2026-12-13"
+    },
+    {
+     "type": "fiche notée",
+     "site": "Well Plated",
+     "url": "https://www.wellplated.com/air-fryer-pork-tenderloin/",
+     "titre": "Air Fryer Pork Tenderloin",
+     "temperature": "400°F",
+     "temperature_c": 200,
+     "temps_cuisson": "11 à 14 min",
+     "minutes": [
+      11,
+      14
+     ],
+     "precision": "nature, sorti à 57°C puis repos 5 à 10 min",
+     "note": 4.68,
+     "avis": 61,
+     "consulte_le": "2026-12-13"
+    }
+   ]
+  },
+  {
+   "id": "steak",
+   "aliment": "Steak de 2 à 2,5 cm (entrecôte, faux-filet)",
+   "fourchette": {
+    "temperature_c": [
+     200,
+     200
+    ],
+    "minutes": [
+     6,
+     12
+    ]
+   },
+   "temperature_a_coeur": "54°C saignant-à point, 60°C à point (130°F et 140°F), donné par Well Plated",
+   "references": [
+    {
+     "type": "fiche notée",
+     "site": "BBC Good Food",
+     "url": "https://www.bbcgoodfood.com/recipes/air-fryer-steak",
+     "titre": "Air fryer steak",
+     "temperature": "200°C",
+     "temperature_c": 200,
+     "temps_cuisson": "6 min + 2 min",
+     "minutes": [
+      8,
+      12
+     ],
+     "precision": "2 cm ; saignant à 8 min, +2 min à point, +2 min bien cuit",
+     "note": 4.1,
+     "avis": 34,
+     "consulte_le": "2026-12-13"
+    },
+    {
+     "type": "fiche notée",
+     "site": "Skinnytaste",
+     "url": "https://www.skinnytaste.com/air-fryer-steak/",
+     "titre": "Air Fryer Steak",
+     "temperature": "400°F",
+     "temperature_c": 200,
+     "temps_cuisson": "10 min",
+     "minutes": [
+      10,
+      12
+     ],
+     "precision": "2,5 cm ; 10 min saignant-à point, 12 min à point",
+     "note": 4.81,
+     "avis": 72,
+     "consulte_le": "2026-12-13"
+    },
+    {
+     "type": "fiche notée",
+     "site": "Well Plated",
+     "url": "https://www.wellplated.com/air-fryer-steak/",
+     "titre": "Air Fryer Steak",
+     "temperature": "400°F",
+     "temperature_c": 200,
+     "temps_cuisson": "6 à 8 min",
+     "minutes": [
+      6,
+      12
+     ],
+     "precision": "2,5 cm ; 6 à 8 min saignant-à point, 10 à 12 min à point",
+     "note": 4.82,
+     "avis": 33,
+     "consulte_le": "2026-12-13"
+    },
+    {
+     "type": "retour Reddit",
+     "site": "Reddit r/airfryer",
+     "url": "https://www.reddit.com/r/airfryer/comments/1g4lk2v/air_fried_steak/",
+     "votes_commentaire": 25,
+     "votes_fil": 656,
+     "temperature_c": 200,
+     "minutes": [
+      15,
+      15
+     ],
+     "resume": "Basse côte : 400°F pendant 15 min, retournée à mi-cuisson.",
+     "consulte_le": "2026-12-13"
+    },
+    {
+     "type": "retour Reddit",
+     "site": "Reddit r/airfryer",
+     "url": "https://www.reddit.com/r/airfryer/comments/1g4lk2v/air_fried_steak/",
+     "votes_commentaire": 3,
+     "votes_fil": 656,
+     "temperature_c": 200,
+     "minutes": [
+      16,
+      16
+     ],
+     "resume": "Entrecôtes : environ 8 min par côté à 400°F.",
+     "consulte_le": "2026-12-13"
+    }
+   ]
+  },
+  {
+   "id": "steak_hache",
+   "aliment": "Steak haché frais (1 à 1,3 cm)",
+   "fourchette": {
+    "temperature_c": [
+     190,
+     200
+    ],
+    "minutes": [
+     8,
+     10
+    ]
+   },
+   "temperature_a_coeur": "68°C (155°F), donné par Well Plated",
+   "references": [
+    {
+     "type": "fiche notée",
+     "site": "BBC Good Food",
+     "url": "https://www.bbcgoodfood.com/premium/air-fryer-smash-burgers-with-cheese-bacon",
+     "titre": "Air fryer smash burgers with cheese & bacon",
+     "temperature": "200°C",
+     "temperature_c": 200,
+     "temps_cuisson": "8 à 10 min",
+     "minutes": [
+      8,
+      10
+     ],
+     "precision": "écrasé à 1 cm, retourné",
+     "note": 4.65,
+     "avis": 48,
+     "consulte_le": "2026-12-13"
+    },
+    {
+     "type": "fiche notée",
+     "site": "Well Plated",
+     "url": "https://www.wellplated.com/air-fryer-hamburgers/",
+     "titre": "Air Fryer Hamburgers",
+     "temperature": "375°F",
+     "temperature_c": 190,
+     "temps_cuisson": "6 min + 2 à 4 min",
+     "minutes": [
+      8,
+      10
+     ],
+     "precision": "1,3 cm, retourné",
+     "note": 4.57,
+     "avis": 51,
+     "consulte_le": "2026-12-13"
+    },
+    {
+     "type": "retour Reddit",
+     "site": "Reddit r/airfryer",
+     "url": "https://www.reddit.com/r/airfryer/comments/xqfum8/hamburgers/",
+     "votes_commentaire": 67,
+     "votes_fil": 81,
+     "temperature_c": 200,
+     "minutes": [
+      14,
+      14
+     ],
+     "resume": "Steaks décongelés : 400°F, 7 min par côté.",
+     "consulte_le": "2026-12-13"
+    },
+    {
+     "type": "retour Reddit",
+     "site": "Reddit r/airfryer",
+     "url": "https://www.reddit.com/r/airfryer/comments/1stsiox/air_fryer_burger/",
+     "votes_commentaire": 18,
+     "votes_fil": 66,
+     "temperature_c": 190,
+     "minutes": [
+      7,
+      7
+     ],
+     "resume": "Steaks frais : 375°F environ 7 min, retournés à mi-cuisson.",
+     "consulte_le": "2026-12-13"
+    },
+    {
+     "type": "retour Reddit",
+     "site": "Reddit r/airfryer",
+     "url": "https://www.reddit.com/r/airfryer/comments/1stsiox/air_fryer_burger/",
+     "votes_commentaire": 2,
+     "votes_fil": 66,
+     "temperature_c": 200,
+     "minutes": [
+      11,
+      11
+     ],
+     "resume": "400°F : 8 min, retournés, puis 3 min.",
+     "consulte_le": "2026-12-13"
+    }
+   ]
+  },
+  {
+   "id": "boulettes_de_viande",
+   "aliment": "Boulettes de viande hachée (environ 30 g pièce)",
+   "fourchette": {
+    "temperature_c": [
+     180,
+     200
+    ],
+    "minutes": [
+     7,
+     12
+    ]
+   },
+   "temperature_a_coeur": "74°C (165°F) pour la volaille, donné par Skinnytaste et Well Plated",
+   "references": [
+    {
+     "type": "fiche notée",
+     "site": "BBC Good Food",
+     "url": "https://www.bbcgoodfood.com/recipes/air-fryer-meatballs",
+     "titre": "Air fryer meatballs",
+     "temperature": "180°C",
+     "temperature_c": 180,
+     "temps_cuisson": "10 à 12 min",
+     "minutes": [
+      10,
+      12
+     ],
+     "precision": "bœuf et chair à saucisse",
+     "note": 4.55,
+     "avis": 32,
+     "consulte_le": "2026-12-13"
+    },
+    {
+     "type": "fiche notée",
+     "site": "Skinnytaste",
+     "url": "https://www.skinnytaste.com/air-fryer-asian-meatballs/",
+     "titre": "Air Fryer Asian Meatballs",
+     "temperature": "400°F",
+     "temperature_c": 200,
+     "temps_cuisson": "8 à 10 min",
+     "minutes": [
+      8,
+      10
+     ],
+     "precision": "dinde, retournées",
+     "note": 4.84,
+     "avis": 36,
+     "consulte_le": "2026-12-13"
+    },
+    {
+     "type": "fiche notée",
+     "site": "Well Plated",
+     "url": "https://www.wellplated.com/air-fryer-meatballs/",
+     "titre": "Air Fryer Meatballs",
+     "temperature": "400°F",
+     "temperature_c": 200,
+     "temps_cuisson": "7 à 9 min",
+     "minutes": [
+      7,
+      9
+     ],
+     "precision": "retournées",
+     "note": 4.95,
+     "avis": 18,
+     "consulte_le": "2026-12-13"
+    },
+    {
+     "type": "fiche notée",
+     "site": "Skinnytaste",
+     "url": "https://www.skinnytaste.com/air-fryer-meatball-subs/",
+     "titre": "Air Fryer Meatball Subs",
+     "temperature": "400°F",
+     "temperature_c": 200,
+     "temps_cuisson": "8 à 10 min",
+     "minutes": [
+      8,
+      10
+     ],
+     "precision": "poulet haché",
+     "note": 4.92,
+     "avis": 12,
+     "consulte_le": "2026-12-13"
+    }
+   ]
+  },
+  {
+   "id": "saucisses",
+   "aliment": "Saucisses crues",
+   "fourchette": {
+    "temperature_c": [
+     180,
+     180
+    ],
+    "minutes": [
+     10,
+     15
+    ]
+   },
+   "temperature_a_coeur": "75°C, donné par BBC Good Food",
+   "references": [
+    {
+     "type": "fiche notée",
+     "site": "BBC Good Food",
+     "url": "https://www.bbcgoodfood.com/recipes/air-fryer-sausages",
+     "titre": "Air fryer sausages",
+     "temperature": "180°C",
+     "temperature_c": 180,
+     "temps_cuisson": "10 à 15 min",
+     "minutes": [
+      10,
+      15
+     ],
+     "precision": "retournées toutes les 5 min",
+     "note": 4.55,
+     "avis": 40,
+     "consulte_le": "2026-12-13"
+    }
+   ]
+  },
+  {
+   "id": "pomme_de_terre_entiere",
+   "aliment": "Pomme de terre entière, avec la peau (200 à 250 g)",
+   "fourchette": {
+    "temperature_c": [
+     200,
+     200
+    ],
+    "minutes": [
+     35,
+     50
+    ]
+   },
+   "temperature_a_coeur": null,
+   "references": [
+    {
+     "type": "fiche notée",
+     "site": "BBC Good Food",
+     "url": "https://www.bbcgoodfood.com/recipes/air-fryer-baked-potatoes",
+     "titre": "Air fryer baked potatoes",
+     "temperature": "200°C",
+     "temperature_c": 200,
+     "temps_cuisson": "40 à 50 min",
+     "minutes": [
+      40,
+      50
+     ],
+     "precision": "250 g pièce",
+     "note": 4.3,
+     "avis": 103,
+     "consulte_le": "2026-12-13"
+    },
+    {
+     "type": "fiche notée",
+     "site": "Skinnytaste",
+     "url": "https://www.skinnytaste.com/air-fryer-baked-potato/",
+     "titre": "Air Fryer Baked Potato",
+     "temperature": "400°F",
+     "temperature_c": 200,
+     "temps_cuisson": "35 à 40 min",
+     "minutes": [
+      35,
+      40
+     ],
+     "precision": "200 g pièce, retournée à mi-cuisson",
+     "note": 4.98,
+     "avis": 77,
+     "consulte_le": "2026-12-13"
+    },
+    {
+     "type": "fiche notée",
+     "site": "Well Plated",
+     "url": "https://www.wellplated.com/air-fryer-baked-potato/",
+     "titre": "Air Fryer Baked Potato",
+     "temperature": "400°F",
+     "temperature_c": 200,
+     "temps_cuisson": "25 min + 10 à 25 min",
+     "minutes": [
+      35,
+      50
+     ],
+     "precision": "retournée après 25 min",
+     "note": 4.97,
+     "avis": 114,
+     "consulte_le": "2026-12-13"
+    },
+    {
+     "type": "retour Reddit",
+     "site": "Reddit r/airfryer",
+     "url": "https://www.reddit.com/r/airfryer/comments/11605fa/any_of_you_that_cook_baked_potatoes_in_the_air/",
+     "votes_commentaire": 122,
+     "votes_fil": 211,
+     "temperature_c": 190,
+     "minutes": [
+      5,
+      10
+     ],
+     "resume": "Raccourci le plus voté : 5 à 6 min au micro-ondes d'abord, puis 5 à 10 min à 180-200°C pour la peau.",
+     "consulte_le": "2026-12-13"
+    },
+    {
+     "type": "retour Reddit",
+     "site": "Reddit r/airfryer",
+     "url": "https://www.reddit.com/r/airfryer/comments/1ex6lzk/i_will_never_make_baked_potatoes_any_other_way/",
+     "votes_commentaire": 37,
+     "votes_fil": 525,
+     "temperature_c": 195,
+     "minutes": [
+      15,
+      15
+     ],
+     "resume": "Même raccourci : 10 à 12 min au micro-ondes, puis environ 15 min à 190-200°C.",
+     "consulte_le": "2026-12-13"
+    }
+   ]
+  },
+  {
+   "id": "tofu_en_cubes",
+   "aliment": "Tofu extra-ferme en cubes",
+   "fourchette": {
+    "temperature_c": [
+     190,
+     200
+    ],
+    "minutes": [
+     11,
+     14
+    ]
+   },
+   "temperature_a_coeur": null,
+   "references": [
+    {
+     "type": "fiche notée",
+     "site": "Skinnytaste",
+     "url": "https://www.skinnytaste.com/air-fryer-peanut-curry-tofu/",
+     "titre": "Air Fryer Peanut Curry Tofu with Gingery Cauliflower Rice",
+     "temperature": "370°F",
+     "temperature_c": 190,
+     "temps_cuisson": "12 à 14 min",
+     "minutes": [
+      12,
+      14
+     ],
+     "precision": "secoué à mi-cuisson",
+     "note": 4.72,
+     "avis": 35,
+     "consulte_le": "2026-12-13"
+    },
+    {
+     "type": "fiche notée",
+     "site": "Well Plated",
+     "url": "https://www.wellplated.com/air-fryer-tofu/",
+     "titre": "Air Fryer Tofu",
+     "temperature": "400°F",
+     "temperature_c": 200,
+     "temps_cuisson": "9 min + 2 à 4 min",
+     "minutes": [
+      11,
+      13
+     ],
+     "precision": "cubes de 2,5 cm enrobés de fécule",
+     "note": 4.79,
+     "avis": 90,
+     "consulte_le": "2026-12-13"
+    }
+   ]
+  },
+  {
+   "id": "falafels",
+   "aliment": "Falafels (boules de 6 pour 220 g de pois chiches en boîte)",
+   "fourchette": {
+    "temperature_c": [
+     180,
+     180
+    ],
+    "minutes": [
+     14,
+     14
+    ]
+   },
+   "temperature_a_coeur": null,
+   "references": [
+    {
+     "type": "fiche notée",
+     "site": "Skinnytaste",
+     "url": "https://www.skinnytaste.com/air-fryer-falafel/",
+     "titre": "Air Fryer Falafel",
+     "temperature": "350°F",
+     "temperature_c": 180,
+     "temps_cuisson": "14 min",
+     "minutes": [
+      14,
+      14
+     ],
+     "precision": "retournés à mi-cuisson",
+     "note": 4.68,
+     "avis": 78,
+     "consulte_le": "2026-12-13"
+    }
+   ]
+  },
+  {
+   "id": "halloumi",
+   "aliment": "Halloumi en tranches ou en bâtonnets",
+   "fourchette": {
+    "temperature_c": [
+     200,
+     200
+    ],
+    "minutes": [
+     8,
+     13
+    ]
+   },
+   "temperature_a_coeur": null,
+   "references": [
+    {
+     "type": "fiche notée",
+     "site": "BBC Good Food",
+     "url": "https://www.bbcgoodfood.com/premium/air-fryer-shawarma-spiced-halloumi-wraps",
+     "titre": "Air fryer shawarma-spiced halloumi wraps",
+     "temperature": "200°C",
+     "temperature_c": 200,
+     "temps_cuisson": "8 à 10 min",
+     "minutes": [
+      8,
+      10
+     ],
+     "precision": "gros bâtonnets, secoués",
+     "note": 4.7,
+     "avis": 38,
+     "consulte_le": "2026-12-13"
+    },
+    {
+     "type": "fiche notée",
+     "site": "BBC Good Food",
+     "url": "https://www.bbcgoodfood.com/recipes/air-fryer-halloumi",
+     "titre": "Air fryer halloumi",
+     "temperature": "200°C",
+     "temperature_c": 200,
+     "temps_cuisson": "8 min + 2 à 5 min",
+     "minutes": [
+      10,
+      13
+     ],
+     "precision": "tranches de 1 cm, retournées",
+     "note": 4.75,
+     "avis": 27,
+     "consulte_le": "2026-12-13"
+    }
+   ]
+  },
+  {
+   "id": "chou_fleur_en_bouquets",
+   "aliment": "Chou-fleur en petits bouquets",
+   "fourchette": {
+    "temperature_c": [
+     200,
+     200
+    ],
+    "minutes": [
+     12,
+     15
+    ]
+   },
+   "temperature_a_coeur": null,
+   "references": [
+    {
+     "type": "fiche notée",
+     "site": "Skinnytaste",
+     "url": "https://www.skinnytaste.com/air-fryer-roasted-cauliflower-tacos/",
+     "titre": "Air Fryer Roasted Cauliflower Tacos",
+     "temperature": "400°F",
+     "temperature_c": 200,
+     "temps_cuisson": "12 à 15 min",
+     "minutes": [
+      12,
+      15
+     ],
+     "precision": "secoué à mi-cuisson",
+     "note": 4.94,
+     "avis": 15,
+     "consulte_le": "2026-12-13"
+    },
+    {
+     "type": "fiche notée",
+     "site": "Well Plated",
+     "url": "https://www.wellplated.com/air-fryer-cauliflower/",
+     "titre": "Air Fryer Cauliflower",
+     "temperature": "390°F",
+     "temperature_c": 200,
+     "temps_cuisson": "12 à 15 min",
+     "minutes": [
+      12,
+      15
+     ],
+     "precision": "secoué",
+     "note": 4.73,
+     "avis": 11,
+     "consulte_le": "2026-12-13"
+    }
+   ]
+  }
+ ]
+}
