@@ -14,7 +14,8 @@ Chaque recette porte un niveau de preuve :
 
 Le script sort avec le code 1 dès qu'une erreur est trouvée.
 """
-import json, os, re, sys, unicodedata, subprocess, html
+import json, os, re, sys, unicodedata, subprocess, html, warnings
+warnings.filterwarnings("ignore", category=DeprecationWarning)
 from collections import Counter, defaultdict
 
 ICI = os.path.dirname(os.path.abspath(__file__))

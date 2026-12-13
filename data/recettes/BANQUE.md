@@ -4,18 +4,24 @@ _Mis à jour le 13/12/2026 par la session HF-RECETTES._
 
 ## En bref
 
-- **44 dîners prouvés**, tous avec des quantités pour 2 personnes, le rayon de chaque ingrédient et l'adresse de la source.
-- « Prouvé » veut dire : la fiche d'origine est notée **4/5 ou plus par au moins 10 personnes qui l'ont cuisinée**, sur un des trois sites retenus. La note et le nombre d'avis sont écrits dans chaque recette, et le script les relit sur la page.
-- Avec les 11 dîners complets déjà présents dans les 72 recettes d'origine, on arrive à **55 dîners** : 7 semaines de 7 dîners sans répéter un plat.
-- **45 autres recettes sont en réserve** : elles ont une source et un réglage, mais pas d'avis de cuisiniers. Elles ne sont pas dans la banque.
-- « testée » reste à « non » partout : ni Robin ni la session n'ont cuisiné ces plats. Ce qui a changé, c'est que le temps et la température ne reposent plus sur une fiche que personne n'a notée.
+- **206 dîners**, tous avec des quantités pour 2 personnes, le rayon de chaque ingrédient et l'adresse de la source.
+- Avec les 11 dîners complets déjà présents dans les 72 recettes d'origine, on arrive à **217 dîners** : 31 semaines de 7 dîners sans répéter un plat.
+- Chaque recette dit **à quel point son réglage est sûr**, dans le champ `preuve` :
+
+| Niveau | Combien | Ce que ça veut dire |
+|---|---|---|
+| ✅ « notée par des cuisiniers » | 67 | La fiche d'origine (BBC Good Food, Skinnytaste ou Well Plated) est notée 4/5 ou plus par au moins 10 personnes qui l'ont cuisinée. |
+| ⚠️ « notée, sous la barre » | 33 | La fiche a des avis, mais pas assez, ou une note plus basse, ou elle vient d'un autre site. |
+| « aucune » | 106 | La fiche n'a aucun avis : le temps et la température sont ceux de l'auteur de la fiche, personne ne les a confirmés. |
+
+- « testée » reste à « non » partout : ni Robin ni la session n'ont cuisiné ces plats.
+- Dans tous les cas, **le temps et la température viennent de la page source**, et le script les y retrouve.
 
 | Fichier | À quoi il sert |
 |---|---|
-| `banque_diners.json` | Les 44 recettes prouvées. Même forme que `recettes.json`, avec des champs en plus. C'est le fichier à donner à l'app. |
-| `reserve_sans_preuve.json` | Les 45 recettes sans preuve, même forme. À ne pas mettre dans l'app avant un essai en cuisine. |
+| `banque_diners.json` | Les 206 recettes. Même forme que `recettes.json`, avec des champs en plus. C'est le fichier à donner à l'app. |
 | `reperes_cuisson.json` | 20 aliments (haut de cuisse, pavé de saumon, côte de porc…) avec la fourchette de température et de temps tirée des fiches notées, plus des retours lus sur Reddit. |
-| `verifier_banque.py` | Le script qui contrôle les trois fichiers et réécrit les tableaux de cette page. |
+| `verifier_banque.py` | Le script qui contrôle la banque et les repères, et réécrit les tableaux de cette page. |
 | `classement_existant.json` | Le type de repas et la famille de chacune des 72 recettes d'origine. `recettes.json` n'est pas touché. |
 
 Pour vérifier :
@@ -28,23 +34,21 @@ python3 data/recettes/verifier_banque.py
 python3 data/recettes/verifier_banque.py --sources
 ```
 
-La première commande contrôle les champs, les doublons, les sources, la preuve de chaque recette et les repères. La deuxième relit en plus chaque page sur Internet : la température et chaque durée notées doivent s'y trouver, et la note comme le nombre d'avis doivent toujours passer la barre. Dernier passage le 13/12/2026 : 118 pages relues, aucune erreur.
+La première commande contrôle les champs, les doublons, les sources, le niveau de preuve de chaque recette, les repères, et refuse la banque sous 200 recettes. La deuxième relit en plus chaque page sur Internet : la température et chaque durée notées doivent s'y trouver ; pour les recettes ✅, la note et le nombre d'avis doivent toujours passer la barre. Dernier passage le 13/12/2026 : 229 pages relues, aucune erreur.
 
-## Comment une recette entre dans la banque
+## Les niveaux de preuve
 
-Trois conditions, toutes contrôlées par le script :
+Trois conditions pour le niveau ✅, toutes contrôlées par le script :
 
 1. La fiche vient d'un des trois sites retenus : **BBC Good Food**, **Skinnytaste**, **Well Plated**.
 2. Elle porte **au moins 10 avis** de cuisiniers.
 3. Sa note est de **4/5 ou plus**.
 
-Pourquoi ces trois sites. BBC Good Food écrit que ses recettes sont testées trois fois. Well Plated écrit que les siennes sont testées plusieurs fois dans une cuisine de maison. Skinnytaste ne l'écrit pas (rien trouvé sur le site) : ce sont les recettes d'une seule autrice, mais ses fiches sont celles qui portent le plus d'avis. Dans les trois cas, ce qui compte ici est la note laissée par les gens qui ont fait le plat.
+Pourquoi ces trois sites. BBC Good Food écrit que ses recettes sont testées trois fois. Well Plated écrit que les siennes sont testées plusieurs fois dans une cuisine de maison. Skinnytaste ne l'écrit pas (rien trouvé sur le site) : ce sont les recettes d'une seule autrice, mais ses fiches sont celles qui portent le plus d'avis.
 
-Ce que ça donne pour les 44 recettes : de 11 à 381 avis par fiche (la moitié en ont plus de 35), des notes de 4,0 à 4,96 sur 5. Douze recettes ont moins de 20 avis : ce sont les moins solides de la banque.
+Pourquoi tant de recettes sans avis. Marmiton fournit 97 recettes, et sur les 327 fiches airfryer de Marmiton, 291 ne portent aucun avis. Taste of Home, Pinch of Nom et Jamie Oliver ont des fiches peu notées. Robin a demandé au moins 200 recettes, même sans preuve : elles sont donc dans la banque, avec leur niveau écrit, pour que l'app puisse les distinguer (par exemple mettre les ✅ en avant, ou afficher « recette pas encore confirmée »).
 
-Pourquoi les 51 recettes de la première version n'ont pas toutes tenu. 34 venaient de Marmiton, et sur les 327 fiches airfryer de Marmiton, 291 ne portent aucun avis. 5 venaient d'une série de fiches CuisineAZ qui affichent toutes 11 à 13 avis, presque tous à 5/5 : trop uniforme pour servir de preuve. Ces 39 recettes sont passées en réserve, avec 6 fiches BBC Good Food trop peu notées ou mal notées.
-
-Les repères de cuisson servent de deuxième contrôle. Pour 32 recettes sur 44, le temps est comparé à celui des autres fiches notées du même aliment. 30 tombent dans la fourchette ; les 2 qui en sortent sont plus longues, et la raison est écrite dans la recette. Aucune n'est plus courte que son repère. Les 12 autres sont des plats sans aliment comparable (gratin, frittata, galettes…).
+Les repères de cuisson servent de deuxième contrôle. Pour 32 recettes, le temps est comparé à celui des autres fiches notées du même aliment. 30 tombent dans la fourchette ; les 2 qui en sortent sont plus longues, et la raison est écrite dans la recette.
 
 ## Ce que contient une recette
 
@@ -54,16 +58,16 @@ Les champs de `recettes.json` sont tous là (`titre`, `categorie`, `portions`, `
 |---|---|
 | `id` | Un nom court et unique, sans accent. |
 | `type_repas` | `dîner`, `apéro` ou `dessert`. Ici : toujours `dîner`. |
-| `famille` | `poulet` (toute la volaille, dinde comprise), `poisson` (et fruits de mer), `végétarien`, `porc`, `bœuf`. |
+| `famille` | `poulet` (toute la volaille : dinde, canard, pintade, coquelet), `poisson` (et fruits de mer), `végétarien`, `porc`, `bœuf` (le veau et l'agneau y sont rangés). |
 | `ingredients_detail` | Pour chaque ingrédient : `nom`, `quantite` (un nombre), `unite`, `rayon`, et parfois `precision`. Le sel, le poivre et quelques « au goût » n'ont pas de nombre : ils portent `placard: true`. |
 | `temps_preparation` | Le temps de préparation donné par la source. |
 | `accompagnement` | Une idée pour compléter l'assiette. Sans quantité : il n'entre pas dans la liste de courses. |
-| `materiel` | Ce qu'il faut en plus du panier (plat, moule). |
-| `note_cuisson` | Ce qu'il faut savoir sur la cuisson : sources qui ne donnent pas le même réglage, temps plus long que le repère, étape hors airfryer. |
+| `materiel` | Ce qu'il faut en plus du panier (plat, moule, papier cuisson). |
+| `note_cuisson` | Ce qu'il faut savoir sur la cuisson : sources qui ne donnent pas le même réglage, airfryer à deux tiroirs, temps plus long que le repère, étape hors airfryer, chiffre que la source ne donne pas. |
 | `adaptation` | Comment les quantités de la source ont été ramenées à 2 personnes, et les conversions depuis les mesures américaines. |
 | `testee` | `false` tant que Robin ne l'a pas cuisinée. |
-| `preuve` | `niveau` (« notée par des cuisiniers » dans la banque, « aucune » dans la réserve), `note`, `avis`, et dans la réserve la `raison`. Quand plusieurs sources sont notées : `sources_notees` et `avis_cumules`. |
-| `repere` | L'aliment de `reperes_cuisson.json` auquel la recette est comparée, avec sa température et son temps total en minutes. Absent quand aucun aliment ne correspond. |
+| `preuve` | `niveau`, `note`, `avis`, et pour les recettes sans ✅ la `raison`. Quand plusieurs sources sont notées : `sources_notees` et `avis_cumules`. |
+| `repere` | L'aliment de `reperes_cuisson.json` auquel la recette est comparée. Absent quand aucun aliment ne correspond. |
 | `sources` | Pour chaque source : l'adresse, le site, le titre d'origine, le nombre de portions, la température et le temps tels qu'ils sont écrits sur la page, la note, le nombre d'avis et la date de consultation. |
 
 Les 12 rayons : Fruits et légumes, Boucherie et volaille, Poissonnerie, Charcuterie, Crèmerie et œufs, Épicerie salée, Épicerie sucrée, Épices et condiments, Boulangerie, Surgelés, Rayon frais, Boissons.
@@ -71,99 +75,263 @@ Les 12 rayons : Fruits et légumes, Boucherie et volaille, Poissonnerie, Charcut
 ## Les règles suivies
 
 - On garde l'idée du plat, les ingrédients, la température et le temps. Les étapes sont réécrites avec nos mots, au tutoiement. Aucun texte ni aucune photo ne sont repris.
-- La température et le temps viennent toujours de la page source. `temperature` et `temps_cuisson` reprennent ceux de la source principale (la première de la liste).
+- La température et le temps viennent toujours de la page source. `temperature` et `temps_cuisson` reprennent ceux de la source principale (la première de la liste). Quand la source ne donne pas un réglage, c'est écrit dans `note_cuisson`, sans chiffre inventé.
 - Quand deux sources ne donnent pas le même réglage, les deux sont gardées dans `sources` et l'écart est expliqué dans `note_cuisson`.
-- Les quantités de la source sont ramenées à 2 personnes. Ce qui ne se coupe pas (un œuf, une gousse d'ail) est arrondi, et c'est écrit dans `adaptation`.
-- Skinnytaste et Well Plated sont américains. Les degrés Fahrenheit sont convertis (400°F = 200°C, 375°F = 190°C, 350°F = 180°C), les onces et les livres passent en grammes, les « cups » en cuillères à soupe (1 tasse = 16 c. à s.). La page d'origine garde ses chiffres dans `sources`.
+- Les quantités de la source sont ramenées à 2 personnes. Ce qui ne se coupe pas (un œuf, une gousse d'ail, un poulet entier, un rôti) est gardé entier ou arrondi, et c'est écrit dans `adaptation` (avec « il y aura des restes » quand c'est le cas).
+- Les sites américains sont convertis : degrés Fahrenheit (400°F = 200°C, 375°F = 190°C, 350°F = 180°C, 300°F = 150°C), onces et livres en grammes, « cups » en cuillères à soupe (1 tasse = 16 c. à s.). La page d'origine garde ses chiffres dans `sources`.
 - Le temps de la source vaut pour ses quantités et son appareil. Avec moitié moins dans le panier ou un airfryer plus puissant, il peut bouger de quelques minutes.
 
 <!-- DÉBUT TABLEAUX (écrits par verifier_banque.py --md) -->
 
-| Famille | Dîners prouvés (banque) | Dîners complets déjà là (72 d'origine) | Total | En réserve, sans preuve |
-|---|---|---|---|---|
-| Poulet | 13 | 3 | 16 | 10 |
-| Poisson | 9 | 3 | 12 | 9 |
-| Végétarien | 9 | 3 | 12 | 10 |
-| Porc | 7 | 1 | 8 | 10 |
-| Bœuf | 6 | 1 | 7 | 6 |
-| **Total** | **44** | **11** | **55** | **45** |
+| Famille | Prouvées (10 avis et 4/5) | Sans preuve | Nouveaux dîners | Dîners complets déjà là (72 d'origine) | Total |
+|---|---|---|---|---|---|
+| Poulet | 25 | 32 | 57 | 3 | 60 |
+| Poisson | 11 | 27 | 38 | 3 | 41 |
+| Végétarien | 13 | 27 | 40 | 3 | 43 |
+| Porc | 11 | 26 | 37 | 1 | 38 |
+| Bœuf | 7 | 27 | 34 | 1 | 35 |
+| **Total** | **67** | **139** | **206** | **11** | **217** |
 
-Soit 55 dîners complets : de quoi remplir 7 semaines de 7 dîners sans répéter un plat.
+Soit 217 dîners complets : de quoi remplir 31 semaines de 7 dîners sans répéter un plat.
 
-Sources principales de la banque : BBC Good Food (26), Skinnytaste (17), Well Plated (1).
+Niveaux de preuve : « notée par des cuisiniers » 67, « notée, sous la barre » 33, « aucune » 106.
+
+Sources principales : Marmiton (97), BBC Good Food (42), Skinnytaste (29), Taste of Home (11), Pinch of Nom (8), Jamie Oliver (8), Well Plated (6), CuisineAZ (5).
 
 ## Les recettes de la banque
 
-La colonne « Preuve » donne la note et le nombre d'avis de cuisiniers lus sur la fiche source. La colonne « Face au repère » compare le temps de la recette aux autres fiches notées du même aliment (tableau des repères plus bas) ; un tiret veut dire que le plat n'a pas d'aliment comparable.
+« Preuve » donne le niveau, puis la note et le nombre d'avis lus sur la fiche source. « Face au repère » compare le temps aux autres fiches notées du même aliment (tableau des repères plus bas) ; un tiret veut dire que le plat n'a pas été rattaché à un aliment.
 
 ### Poulet
 
-| Recette | Cuisson | Preuve | Face au repère | Cuisinée par Robin |
+| Recette | Cuisson | Source | Preuve | Face au repère |
 |---|---|---|---|---|
-| Poulet parmigiana | 180°C · 15 min + 5 à 10 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-chicken-parmigiana) 4,65/5 · 12 avis | dans le repère | non |
-| Gyros de poulet, frites & tzatziki | 200°C puis 180°C · 15 à 20 min + 20 à 25 min + 5 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-gyros) 4,9/5 · 11 avis | dans le repère | non |
-| Poulet à la grecque, courgette, pois chiches & feta | 200°C · 10 min | [Skinnytaste](https://www.skinnytaste.com/air-fryer-greek-chicken/) 4,87/5 · 45 avis | — | non |
-| Bol de poulet à la méditerranéenne, semoule perlée & crudités | 190°C · 20 à 25 min | [BBC Good Food](https://www.bbcgoodfood.com/premium/air-fryer-mediterranean-style-chicken-bowl) 4,6/5 · 84 avis | dans le repère | non |
-| Poulet laqué miel & soja, pommes de terre croustillantes | 190°C · 8 min + 15 min | [BBC Good Food](https://www.bbcgoodfood.com/premium/air-fryer-sticky-chicken-with-crispy-potatoes) 4,15/5 · 80 avis | dans le repère | non |
-| Fajitas de poulet aux poivrons | 190°C · 15 min | [BBC Good Food](https://www.bbcgoodfood.com/premium/air-fryer-chicken-fajitas) 4,75/5 · 56 avis | dans le repère | non |
-| Poulet sel & poivre, poivrons & pak choï | 200°C · 15 min + 10 min + 5 min + 2 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-salt-pepper-chicken) 4,45/5 · 27 avis | dans le repère | non |
-| Blancs de poulet au bacon, sauce barbecue & cheddar | 190°C · 15 min + 10 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-hunters-chicken) 4,25/5 · 15 avis | plus long que le repère (8 à 20 min) | non |
-| Poulet tikka & naans | 180°C · 15 à 20 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-chicken-tikka-kebabs) 4,95/5 · 14 avis | dans le repère | non |
-| Hauts de cuisse de poulet laqués soja & balsamique | 200°C · 14 min | [Skinnytaste](https://www.skinnytaste.com/air-fryer-asian-glazed-boneless-chicken-thighs/) 4,9/5 · 169 avis | dans le repère | non |
-| Escalopes de poulet milanaises & roquette au citron | 200°C · 7 min | [Skinnytaste](https://www.skinnytaste.com/air-fryer-chicken-milanese/) 4,85/5 · 38 avis | dans le repère | non |
-| Hauts de cuisse de poulet croustillants, citron & épices | 200°C · 12 min + 12 min | [Skinnytaste](https://www.skinnytaste.com/air-fryer-chicken-thighs/) 4,93/5 · 381 avis + [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-chicken-thighs) 4,65/5 · 62 avis + [Well Plated](https://www.wellplated.com/air-fryer-chicken-thighs/) 4,8/5 · 245 avis | dans le repère | non |
-| Boulettes de dinde à l'asiatique, riz & edamame | 200°C · 8 à 10 min | [Skinnytaste](https://www.skinnytaste.com/air-fryer-asian-meatballs/) 4,84/5 · 36 avis | dans le repère | non |
+| Poulet parmigiana | 180°C · 15 min + 5 à 10 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-chicken-parmigiana) | ✅ 4,65/5 · 12 avis | dans le repère |
+| Gyros de poulet, frites & tzatziki | 200°C puis 180°C · 15 à 20 min + 20 à 25 min + 5 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-gyros) | ✅ 4,9/5 · 11 avis | dans le repère |
+| Poulet à la grecque, courgette, pois chiches & feta | 200°C · 10 min | [Skinnytaste](https://www.skinnytaste.com/air-fryer-greek-chicken/) | ✅ 4,87/5 · 45 avis | — |
+| Bol de poulet à la méditerranéenne, semoule perlée & crudités | 190°C · 20 à 25 min | [BBC Good Food](https://www.bbcgoodfood.com/premium/air-fryer-mediterranean-style-chicken-bowl) | ✅ 4,6/5 · 84 avis | dans le repère |
+| Poulet laqué miel & soja, pommes de terre croustillantes | 190°C · 8 min + 15 min | [BBC Good Food](https://www.bbcgoodfood.com/premium/air-fryer-sticky-chicken-with-crispy-potatoes) | ✅ 4,15/5 · 80 avis | dans le repère |
+| Fajitas de poulet aux poivrons | 190°C · 15 min | [BBC Good Food](https://www.bbcgoodfood.com/premium/air-fryer-chicken-fajitas) | ✅ 4,75/5 · 56 avis | dans le repère |
+| Poulet sel & poivre, poivrons & pak choï | 200°C · 15 min + 10 min + 5 min + 2 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-salt-pepper-chicken) | ✅ 4,45/5 · 27 avis | dans le repère |
+| Blancs de poulet au bacon, sauce barbecue & cheddar | 190°C · 15 min + 10 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-hunters-chicken) | ✅ 4,25/5 · 15 avis | plus long que le repère (8 à 20 min) |
+| Poulet tikka & naans | 180°C · 15 à 20 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-chicken-tikka-kebabs) | ✅ 4,95/5 · 14 avis | dans le repère |
+| Hauts de cuisse de poulet laqués soja & balsamique | 200°C · 14 min | [Skinnytaste](https://www.skinnytaste.com/air-fryer-asian-glazed-boneless-chicken-thighs/) | ✅ 4,9/5 · 169 avis | dans le repère |
+| Escalopes de poulet milanaises & roquette au citron | 200°C · 7 min | [Skinnytaste](https://www.skinnytaste.com/air-fryer-chicken-milanese/) | ✅ 4,85/5 · 38 avis | dans le repère |
+| Hauts de cuisse de poulet croustillants, citron & épices | 200°C · 12 min + 12 min | [Skinnytaste](https://www.skinnytaste.com/air-fryer-chicken-thighs/) + [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-chicken-thighs) + [Well Plated](https://www.wellplated.com/air-fryer-chicken-thighs/) | ✅ 4,93/5 · 381 avis | dans le repère |
+| Boulettes de dinde à l'asiatique, riz & edamame | 200°C · 8 à 10 min | [Skinnytaste](https://www.skinnytaste.com/air-fryer-asian-meatballs/) | ✅ 4,84/5 · 36 avis | dans le repère |
+| Blancs de poulet au paprika, juteux & dorés | 190°C · 6 min + 2 à 8 min | [Well Plated](https://www.wellplated.com/air-fryer-chicken-breast/) + [Skinnytaste](https://www.skinnytaste.com/air-fryer-chicken-breast/) + [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-chicken-breasts) | ✅ 4,7/5 · 852 avis | — |
+| Aiguillettes de poulet panées au citron | 200°C · 5 à 6 min + 5 à 6 min | [Skinnytaste](https://www.skinnytaste.com/air-fryer-chicken-tenders/) | ✅ 4,9/5 · 227 avis | — |
+| Burger de poulet croustillant, mayo sriracha & cornichons | 190°C · 15 à 18 min | [Skinnytaste](https://www.skinnytaste.com/air-fryer-chicken-sandwich/) | ✅ 4,69/5 · 122 avis | — |
+| Poulet rôti entier au paprika & herbes | 180°C puis 200°C · 30 min + 10 min + 10 à 15 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-roast-chicken) + [Skinnytaste](https://www.skinnytaste.com/air-fryer-rotisserie-chicken/) | ✅ 4,7/5 · 65 avis | — |
+| Blanc de dinde rôti sur l'os, épices à volaille | 180°C · 20 min + 30 à 40 min | [Skinnytaste](https://www.skinnytaste.com/air-fryer-turkey-breast/) + [Well Plated](https://www.wellplated.com/air-fryer-turkey-breast/) | ✅ 4,98/5 · 67 avis | — |
+| Bouchées de poulet marinées à l'italienne | 200°C · 12 min | [Skinnytaste](https://www.skinnytaste.com/air-fryer-chicken-bites/) | ✅ 4,78/5 · 54 avis | — |
+| Mini pains de viande à la dinde & courgette | 180°C · 15 min + 5 min | [Skinnytaste](https://www.skinnytaste.com/air-fryer-turkey-meatloaf/) | ✅ 4,73/5 · 43 avis | — |
+| Blanc de poulet sur l'os mariné au babeurre & fines herbes | 150°C puis 180°C · 10 min + 30 à 35 min | [Skinnytaste](https://www.skinnytaste.com/air-fryer-herbed-buttermilk-chicken-breast/) | ✅ 4,84/5 · 36 avis | — |
+| Hauts de cuisse de poulet marinés au yaourt & épices cajun | 200°C · 14 min | [Skinnytaste](https://www.skinnytaste.com/air-fryer-boneless-chicken-thighs/) | ✅ 5,0/5 · 29 avis | — |
+| Pilons de poulet au paprika fumé & cassonade | 200°C · 10 min + 8 min | [Well Plated](https://www.wellplated.com/air-fryer-chicken-legs/) | ✅ 4,61/5 · 84 avis | — |
+| Blancs de poulet roulés dans le lard | 190°C puis 200°C · 6 min + 6 min + 1 min | [Skinnytaste](https://www.skinnytaste.com/bacon-wrapped-air-fryer-chicken-breast/) | ✅ 4,66/5 · 20 avis | — |
+| Sandwichs aux boulettes de poulet, sauce tomate & mozzarella | 200°C · 8 à 10 min + 1 min + 1 min | [Skinnytaste](https://www.skinnytaste.com/air-fryer-meatball-subs/) + [Well Plated](https://www.wellplated.com/air-fryer-meatballs/) | ✅ 4,92/5 · 12 avis | — |
+| Blancs de poulet rôtis, fenouil & pois chiches | 200°C · 20 à 25 min | [CuisineAZ](https://www.cuisineaz.com/recettes/blancs-de-poulet-rotis-au-fenouil-et-pois-chiches-minceur-au-airfryer-117376.aspx) | ⚠️ 4,7/5 · 12 avis | — |
+| Burgers de poulet pané au gochujang & salade croquante | 200°C · 16 min | [Jamie Oliver](https://www.jamieoliver.com/recipes/chicken/air-fryer-gochujang-chicken-burgers/) | ⚠️ 5,0/5 · 6 avis | — |
+| Blancs de poulet farcis façon fajitas & cheddar | 190°C · 6 min + 6 à 8 min | [Taste of Home](https://www.tasteofhome.com/recipes/air-fryer-fajita-stuffed-chicken/) | ⚠️ 5,0/5 · 2 avis | — |
+| Blancs de poulet citron, feta & origan | 200°C · 20 à 25 min | [Taste of Home](https://www.tasteofhome.com/recipes/air-fryer-lemon-feta-chicken/) | ⚠️ 5,0/5 · 1 avis | — |
+| Poulet entier rôti aux épices à volaille & romarin | 160°C · 35 min + 10 à 15 min | [Marmiton](https://www.marmiton.org/recettes/recette_poulet-roti-au-airfryer_536732.aspx) | ⚠️ 5,0/5 · 1 avis | — |
+| Pilons de poulet panés, marinés au yaourt & paprika | 180°C · 20 à 25 min | [Marmiton](https://www.marmiton.org/recettes/recette_poulet-frit-au-airfryer_536747.aspx) | ⚠️ 5,0/5 · 1 avis | — |
+| Cuisses de poulet rôties, butternut & patate douce | 200°C · 30 min + 5 min | [Marmiton](https://www.marmiton.org/recettes/recette_cuisses-de-poulet-et-petits-legumes-au-airfryer_538204.aspx) | aucun avis | — |
+| Poulet basquaise | 180°C · 20 min + 20 min | [Marmiton](https://www.marmiton.org/recettes/recette_poulet-basquaise-au-airfryer_538208.aspx) | aucun avis | — |
+| Poulet au curry vert & lait de coco | 180°C · 5 min + 15 min + 15 min | [Marmiton](https://www.marmiton.org/recettes/recette_filet-de-poulet-au-curry-au-airfryer_538446.aspx) | aucun avis | — |
+| Brochettes de poulet mariné aux poivrons | 180°C · 12 min | [Marmiton](https://www.marmiton.org/recettes/recette_brochettes-de-poulet-au-airfryer_537901.aspx) | aucun avis | — |
+| Poivrons farcis au poulet & parmesan | 180°C · 12 min | [Marmiton](https://www.marmiton.org/recettes/recette_poivrons-farcis-au-poulet-au-airfryer_537429.aspx) | aucun avis | — |
+| Poulet croustillant à la coréenne | 200°C · 13 min | [Marmiton](https://www.marmiton.org/recettes/recette_poulet-frit-a-la-coreenne-au-airfryer_538224.aspx) | aucun avis | — |
+| Escalopes de dinde panées au paprika | 200°C · 5 min + 5 min | [Marmiton](https://www.marmiton.org/recettes/recette_escalopes-de-dinde-panees-au-airfryer_536782.aspx) | aucun avis | — |
+| Boulettes de dinde, carottes rôties & pois chiches | 180°C · 16 min | [Marmiton](https://www.marmiton.org/recettes/recette_boulettes-de-dinde-aux-carottes-au-airfryer_538108.aspx) | aucun avis | — |
+| Aiguillettes de poulet, champignons & carottes au cumin | 180°C · 10 min + 6 min + 6 min | [Marmiton](https://www.marmiton.org/recettes/recette_aiguillettes-de-poulet-au-airfryer_537887.aspx) | aucun avis | — |
+| Coquelet rôti au citron confit & herbes | 200°C · 50 min | [Marmiton](https://www.marmiton.org/recettes/recette_coquelet-roti-au-citron-et-aux-herbes-au-airfryer_537351.aspx) | aucun avis | — |
+| Cordons bleus de poulet maison | 180°C · 15 min | [Marmiton](https://www.marmiton.org/recettes/recette_cordons-bleus-au-airfryer_536990.aspx) | aucun avis | — |
+| Escalopes de dinde à la crème & moutarde | 190°C · 6 min + 6 min | [Marmiton](https://www.marmiton.org/recettes/recette_escalope-de-dinde-a-la-creme-au-airfryer_537162.aspx) | aucun avis | — |
+| Paprikash de poulet & spaetzle | 180°C · 30 min (spaetzle : 15 min en même temps) | [Marmiton](https://www.marmiton.org/recettes/recette_paprikash-de-poulet-et-spaetzle-au-airfryer_538223.aspx) | aucun avis | — |
+| Paupiettes de poulet aux champignons & carotte | 160°C · 30 min | [Marmiton](https://www.marmiton.org/recettes/recette_paupiette-de-poulet-au-airfryer_537134.aspx) | aucun avis | — |
+| Pintade au cidre & lardons | 160°C et 180°C · 8 min + 3 min + 20 min + 15 min | [Marmiton](https://www.marmiton.org/recettes/recette_pintade-au-cidre-au-airfryer_537778.aspx) | aucun avis | — |
+| Tajine de poulet aux olives | 180°C · 20 min | [Marmiton](https://www.marmiton.org/recettes/recette_tajine-de-poulet-aux-olives-au-airfryer_536823.aspx) | aucun avis | — |
+| Aiguillettes de canard caramélisées miel & balsamique | 180°C · 15 min | [Marmiton](https://www.marmiton.org/recettes/recette_aiguillettes-de-canard-caramelisees-au-airfryer_537137.aspx) | aucun avis | — |
+| Suprêmes de pintade à l'orange & dés de butternut | 180°C · 20 min + 5 min + 10 min + 10 min | [Marmiton](https://www.marmiton.org/recettes/recette_supremes-de-pintade-au-airfryer_537777.aspx) | aucun avis | — |
+| Batbouts farcis au poulet épicé & poivrons | 180°C et 200°C · 18 min (légumes : 12 min en même temps) + 8 à 10 min | [Marmiton](https://www.marmiton.org/recettes/recette_batbouts-farcis-au-poulet-et-aux-legumes-au-airfryer_538260.aspx) | aucun avis | — |
+| Burgers de poulet sel & poivre, salade croquante & mayo sriracha | 180°C · 10 à 15 min | [Pinch of Nom](https://pinchofnom.com/recipes/air-fryer-salt-and-pepper-chicken-burgers/) | aucun avis | — |
+| Rôti de dinde au paprika & thym | 180°C · 45 à 50 min | [Marmiton](https://www.marmiton.org/recettes/recette_roti-de-dinde-au-airfryer_536741.aspx) | aucun avis | — |
+| Pilons de poulet marinés soja, miel & romarin | 200°C · 20 min | [Marmiton](https://www.marmiton.org/recettes/recette_pilon-de-poulet-airfryer_539367.aspx) | aucun avis | — |
+| Filets de dinde grillés, marinade ail, romarin & paprika | 180°C · 15 min | [Marmiton](https://www.marmiton.org/recettes/recette_filet-de-dinde-grille-au-airfryer_537136.aspx) | aucun avis | — |
+| Magret de canard laqué miel & vinaigre balsamique | 200°C · 7 min + 8 min | [Marmiton](https://www.marmiton.org/recettes/recette_magret-de-canard-caramelise-au-airfryer_538461.aspx) | aucun avis | — |
+| Tenders de poulet en double panure, paprika & herbes | 180°C · 15 min | [Marmiton](https://www.marmiton.org/recettes/recette_tenders-de-poulet-croustillants-au-airfryer_537329.aspx) | aucun avis | — |
+| Pintade rôtie, champignons & châtaignes | 180°C · 45 min + 5 min + 5 min | [Marmiton](https://www.marmiton.org/recettes/recette_pintade-au-airfryer_537751.aspx) | aucun avis | — |
 
 ### Poisson
 
-| Recette | Cuisson | Preuve | Face au repère | Cuisinée par Robin |
+| Recette | Cuisson | Source | Preuve | Face au repère |
 |---|---|---|---|---|
-| Tacos de poisson épicé, chou rouge & avocat | 180°C · 8 à 10 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-fish-tacos) 4,45/5 · 16 avis | dans le repère | non |
-| Gratin de pâtes au thon & mozzarella | 190°C puis 170°C · 3 min + 5 min + 5 min + 5 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-tuna-pasta-bake) 4,2/5 · 41 avis | — | non |
-| Bol de riz au saumon laqué, edamame & concombre | 175°C · 5 à 7 min | [BBC Good Food](https://www.bbcgoodfood.com/premium/sticky-air-fryer-salmon-rice-bowl) 4,75/5 · 71 avis | dans le repère | non |
-| Crevettes kung pao aux cacahuètes | 200°C · 6 à 8 min | [BBC Good Food](https://www.bbcgoodfood.com/premium/air-fryer-kung-pao-style-peanut-prawns) 4,9/5 · 11 avis | dans le repère | non |
-| Saumon glacé érable & soja | 200°C · 7 à 8 min | [Skinnytaste](https://www.skinnytaste.com/air-fryer-salmon-with-maple-soy-glaze/) 4,93/5 · 210 avis + [Well Plated](https://www.wellplated.com/air-fryer-salmon/) 4,85/5 · 427 avis + [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-salmon) 4,6/5 · 63 avis | dans le repère | non |
-| Crevettes cajun, saucisse fumée & courgettes | 200°C · 8 min | [Skinnytaste](https://www.skinnytaste.com/air-fryer-cajun-shrimp-dinner/) 4,93/5 · 157 avis | dans le repère | non |
-| Bouchées de saumon aux épices cajun | 200°C · 5 à 7 min | [Skinnytaste](https://www.skinnytaste.com/blackened-air-fryer-salmon-bites/) 4,96/5 · 126 avis | dans le repère | non |
-| Croquettes de saumon à l'aneth | 200°C · 8 à 10 min | [Skinnytaste](https://www.skinnytaste.com/air-fryer-salmon-patties/) 4,92/5 · 48 avis | — | non |
-| Bâtonnets de cabillaud panés, sauce tartare au yaourt | 200°C · 8 min | [Skinnytaste](https://www.skinnytaste.com/fish-sticks-in-air-fryer/) 4,75/5 · 24 avis | dans le repère | non |
+| Tacos de poisson épicé, chou rouge & avocat | 180°C · 8 à 10 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-fish-tacos) | ✅ 4,45/5 · 16 avis | dans le repère |
+| Gratin de pâtes au thon & mozzarella | 190°C puis 170°C · 3 min + 5 min + 5 min + 5 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-tuna-pasta-bake) | ✅ 4,2/5 · 41 avis | — |
+| Bol de riz au saumon laqué, edamame & concombre | 175°C · 5 à 7 min | [BBC Good Food](https://www.bbcgoodfood.com/premium/sticky-air-fryer-salmon-rice-bowl) | ✅ 4,75/5 · 71 avis | dans le repère |
+| Crevettes kung pao aux cacahuètes | 200°C · 6 à 8 min | [BBC Good Food](https://www.bbcgoodfood.com/premium/air-fryer-kung-pao-style-peanut-prawns) | ✅ 4,9/5 · 11 avis | dans le repère |
+| Saumon glacé érable & soja | 200°C · 7 à 8 min | [Skinnytaste](https://www.skinnytaste.com/air-fryer-salmon-with-maple-soy-glaze/) + [Well Plated](https://www.wellplated.com/air-fryer-salmon/) + [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-salmon) | ✅ 4,93/5 · 210 avis | dans le repère |
+| Crevettes cajun, saucisse fumée & courgettes | 200°C · 8 min | [Skinnytaste](https://www.skinnytaste.com/air-fryer-cajun-shrimp-dinner/) | ✅ 4,93/5 · 157 avis | dans le repère |
+| Bouchées de saumon aux épices cajun | 200°C · 5 à 7 min | [Skinnytaste](https://www.skinnytaste.com/blackened-air-fryer-salmon-bites/) | ✅ 4,96/5 · 126 avis | dans le repère |
+| Croquettes de saumon à l'aneth | 200°C · 8 à 10 min | [Skinnytaste](https://www.skinnytaste.com/air-fryer-salmon-patties/) | ✅ 4,92/5 · 48 avis | — |
+| Bâtonnets de cabillaud panés, sauce tartare au yaourt | 200°C · 8 min | [Skinnytaste](https://www.skinnytaste.com/fish-sticks-in-air-fryer/) | ✅ 4,75/5 · 24 avis | dans le repère |
+| Saumon piment & citron vert | 200°C · 6 à 8 min | [Skinnytaste](https://www.skinnytaste.com/chili-lime-air-fryer-salmon/) | ✅ 4,98/5 · 37 avis | — |
+| Burger de saumon pané, mayo citron & câpres | 200°C · 8 min | [Skinnytaste](https://www.skinnytaste.com/air-fryer-salmon-sandwich/) | ✅ 4,91/5 · 11 avis | — |
+| Cabillaud rôti au paprika & haricots verts | 200°C · 10 à 12 min | [CuisineAZ](https://www.cuisineaz.com/recettes/cabillaud-roti-aux-haricots-verts-minceur-au-airfryer-117375.aspx) + [Marmiton](https://www.marmiton.org/recettes/recette_dos-de-cabillaud-au-airfryer_536735.aspx) | ⚠️ 4,8/5 · 12 avis | — |
+| Fish and chips | 200°C · 18 à 22 min + 8 à 10 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-fish-chips) + [Marmiton](https://www.marmiton.org/recettes/recette_fish-and-chips-au-airfryer_536760.aspx) | ⚠️ 4,85/5 · 7 avis | — |
+| Crevettes au curry rouge & lait de coco | 180°C · 15 min | [CuisineAZ](https://www.cuisineaz.com/recettes/crevettes-au-curry-et-lait-de-coco-au-airfryer-122040.aspx) | ⚠️ 5,0/5 · 12 avis | — |
+| Sardines grillées & légumes du soleil | 200°C · 10 min + 5 min | [CuisineAZ](https://www.cuisineaz.com/recettes/sardines-aux-legumes-minceur-au-airfryer-120655.aspx) | ⚠️ 5,0/5 · 13 avis | — |
+| Poisson blanc au jambon cru, haricots blancs à l'ail & épinards | 200°C · 5 min + 10 min + 10 min + 2 min | [Jamie Oliver](https://www.jamieoliver.com/recipes/fish/air-fryer-prosciutto-baked-fish/) | ⚠️ 4,33/5 · 9 avis | — |
+| Saumon farci aux herbes, légumes verts & salsa de poivrons | 200°C · 20 min + 4 min + 8 min | [Jamie Oliver](https://www.jamieoliver.com/recipes/salmon/air-fryer-crispy-herb-stuffed-salmon/) | ⚠️ 4,67/5 · 3 avis | — |
+| Saumon sur lit de pommes de terre croustillantes au thym & asperges | 180°C puis 190°C · 15 min + 10 min + 10 min | [Jamie Oliver](https://www.jamieoliver.com/recipes/fish/air-fryer-salmon-with-crispy-potatoes/) | ⚠️ 4,5/5 · 2 avis | — |
+| Cabillaud mariné à l'italienne, curry & paprika | 190°C · 8 à 10 min | [Taste of Home](https://www.tasteofhome.com/recipes/air-fryer-cod/) | ⚠️ 5,0/5 · 3 avis | — |
+| Saumon teriyaki caramélisé | 180°C · 12 min | [Marmiton](https://www.marmiton.org/recettes/recette_saumon-teriyaki-tendre-et-caramelise-au-airfryer_538063.aspx) | aucun avis | — |
+| Filets de maquereau & brocoli rôti à l'ail | 190°C puis 180°C · 10 min + 10 min | [Marmiton](https://www.marmiton.org/recettes/recette_filets-de-maquereau-au-airfryer_537885.aspx) | aucun avis | — |
+| Daurade grillée citron & thym | 200°C · 15 min | [Marmiton](https://www.marmiton.org/recettes/recette_daurade-grillee-au-airfryer_536992.aspx) | aucun avis | — |
+| Gnocchis aux crevettes & pesto de courgette | 180°C · 12 min | [Marmiton](https://www.marmiton.org/recettes/recette_gnocchis-aux-crevettes-au-airfryer_538236.aspx) | aucun avis | — |
+| Saumon à la toscane, épinards & tomates séchées | 180°C · 6 min + 3 min + 4 min + 2 min + 2 min | [Marmiton](https://www.marmiton.org/recettes/recette_saumon-a-la-toscane-au-airfryer_537425.aspx) | aucun avis | — |
+| Bar en papillote de courgettes & pamplemousse rôti au miel | 200°C puis 180°C · 15 min + 10 min | [Marmiton](https://www.marmiton.org/recettes/recette_bar-aux-courgettes-et-au-pamplemousse-cuit-au-airfryer_538251.aspx) | aucun avis | — |
+| Bricks au thon, fromage frais & persil | 180°C · 9 min | [Marmiton](https://www.marmiton.org/recettes/recette_bricks-au-thon-au-airfryer_536824.aspx) | aucun avis | — |
+| Calamars à la romaine | 190°C · 10 min | [Marmiton](https://www.marmiton.org/recettes/recette_calamars-a-la-romaine-a-l-airfryer_536819.aspx) | aucun avis | — |
+| Crevettes caramélisées sauce yakitori | 200°C · 6 min | [Marmiton](https://www.marmiton.org/recettes/recette_crevettes-caramelisees-au-airfryer_537138.aspx) | aucun avis | — |
+| Filets de bar à l'ail, échalote & persil | 180°C · 10 min | [Marmiton](https://www.marmiton.org/recettes/recette_filet-de-bar-au-airfryer_536799.aspx) | aucun avis | — |
+| Filets de merlan aux herbes de Provence & citron | 180°C · 10 min | [Marmiton](https://www.marmiton.org/recettes/recette_filet-de-merlan-au-airfryer_537160.aspx) | aucun avis | — |
+| Cabillaud en croûte d'herbes & butternut Hasselback | 180°C · 20 à 25 min + 10 min | [Marmiton](https://www.marmiton.org/recettes/recette_filets-de-poisson-en-croute-et-butternut-au-airfryer_538103.aspx) | aucun avis | — |
+| Moules marinière | 180°C · 10 min + 10 min | [Marmiton](https://www.marmiton.org/recettes/recette_moules-a-la-mariniere-au-airfryer_537330.aspx) | aucun avis | — |
+| Papillotes de cabillaud, carottes & tomates cerises | 180°C · 25 min | [Marmiton](https://www.marmiton.org/recettes/recette_papillote-de-poisson-au-airfryer_537173.aspx) | aucun avis | — |
+| Tarte thon-tomate à la moutarde | 180°C · 20 à 25 min | [Marmiton](https://www.marmiton.org/recettes/recette_tarte-thon-tomate-croustillante-au-airfryer_538456.aspx) | aucun avis | — |
+| Burgers de cabillaud pané, roquette & sauce tartare | 180°C · 10 min + 10 min | [Pinch of Nom](https://pinchofnom.com/recipes/air-fryer-crispy-fish-burgers/) | aucun avis | — |
+| Po'boys aux crevettes épicées & rémoulade de céleri | 190°C · 7 à 9 min | [BBC Good Food](https://www.bbcgoodfood.com/premium/air-fryer-spiced-shrimp-po-boys-with-celeriac-remoulade) | aucun avis | — |
+| Batbouts farcis au thon, olives & œuf dur | 200°C · 2 min + 2 min | [Marmiton](https://www.marmiton.org/recettes/recette_batbouts-farcis-au-thon-au-airfryer_538405.aspx) | aucun avis | — |
+| Filets de merlu au beurre d'ail & persil | 180°C · 9 min + 1 min | [Marmiton](https://www.marmiton.org/recettes/recette_filet-de-poisson-grille-au-airfryer_537431.aspx) | aucun avis | — |
 
 ### Végétarien
 
-| Recette | Cuisson | Preuve | Face au repère | Cuisinée par Robin |
+| Recette | Cuisson | Source | Preuve | Face au repère |
 |---|---|---|---|---|
-| Patates douces rôties, yaourt au tahini & ail confit | 200°C · 35 min + 15 min + 5 à 6 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-sweet-potato-jackets-with-tahini-yogurt) 4,35/5 · 11 avis | — | non |
-| Wraps de halloumi aux épices shawarma, chou rouge & carotte | 200°C · 8 à 10 min | [BBC Good Food](https://www.bbcgoodfood.com/premium/air-fryer-shawarma-spiced-halloumi-wraps) 4,7/5 · 38 avis | dans le repère | non |
-| Falafels aux herbes | 180°C · 14 min | [Skinnytaste](https://www.skinnytaste.com/air-fryer-falafel/) 4,68/5 · 78 avis | dans le repère | non |
-| Tofu croustillant au curry, sauce cacahuète & riz de chou-fleur | 190°C · 12 à 14 min | [Skinnytaste](https://www.skinnytaste.com/air-fryer-peanut-curry-tofu/) 4,72/5 · 35 avis | dans le repère | non |
-| Tacos de chou-fleur rôti & oignons rouges marinés | 200°C · 12 à 15 min | [Skinnytaste](https://www.skinnytaste.com/air-fryer-roasted-cauliflower-tacos/) 4,94/5 · 15 avis | dans le repère | non |
-| Feuilletés filo épinards & feta | 180°C · 12 à 14 min | [BBC Good Food](https://www.bbcgoodfood.com/premium/air-fryer-spinach-feta-filo-parcels) 4,45/5 · 15 avis | — | non |
-| Poêlée de patate douce rôtie, poivron & œuf au plat | 200°C · 15 à 20 min | [BBC Good Food](https://www.bbcgoodfood.com/premium/air-fryer-sweet-potato-hash) 4,0/5 · 33 avis | — | non |
-| Pommes de terre au four à la peau croustillante | 200°C · 40 à 50 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-baked-potatoes) 4,3/5 · 103 avis + [Skinnytaste](https://www.skinnytaste.com/air-fryer-baked-potato/) 4,98/5 · 77 avis + [Well Plated](https://www.wellplated.com/air-fryer-baked-potato/) 4,97/5 · 114 avis | dans le repère | non |
-| Galettes de maïs | 200°C · 12 à 15 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-sweetcorn-fritters) 4,0/5 · 16 avis | — | non |
+| Patates douces rôties, yaourt au tahini & ail confit | 200°C · 35 min + 15 min + 5 à 6 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-sweet-potato-jackets-with-tahini-yogurt) | ✅ 4,35/5 · 11 avis | — |
+| Wraps de halloumi aux épices shawarma, chou rouge & carotte | 200°C · 8 à 10 min | [BBC Good Food](https://www.bbcgoodfood.com/premium/air-fryer-shawarma-spiced-halloumi-wraps) | ✅ 4,7/5 · 38 avis | dans le repère |
+| Falafels aux herbes | 180°C · 14 min | [Skinnytaste](https://www.skinnytaste.com/air-fryer-falafel/) | ✅ 4,68/5 · 78 avis | dans le repère |
+| Tofu croustillant au curry, sauce cacahuète & riz de chou-fleur | 190°C · 12 à 14 min | [Skinnytaste](https://www.skinnytaste.com/air-fryer-peanut-curry-tofu/) | ✅ 4,72/5 · 35 avis | dans le repère |
+| Tacos de chou-fleur rôti & oignons rouges marinés | 200°C · 12 à 15 min | [Skinnytaste](https://www.skinnytaste.com/air-fryer-roasted-cauliflower-tacos/) | ✅ 4,94/5 · 15 avis | dans le repère |
+| Feuilletés filo épinards & feta | 180°C · 12 à 14 min | [BBC Good Food](https://www.bbcgoodfood.com/premium/air-fryer-spinach-feta-filo-parcels) | ✅ 4,45/5 · 15 avis | — |
+| Poêlée de patate douce rôtie, poivron & œuf au plat | 200°C · 15 à 20 min | [BBC Good Food](https://www.bbcgoodfood.com/premium/air-fryer-sweet-potato-hash) | ✅ 4,0/5 · 33 avis | — |
+| Pommes de terre au four à la peau croustillante | 200°C · 40 à 50 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-baked-potatoes) + [Skinnytaste](https://www.skinnytaste.com/air-fryer-baked-potato/) + [Well Plated](https://www.wellplated.com/air-fryer-baked-potato/) | ✅ 4,3/5 · 103 avis | dans le repère |
+| Galettes de maïs | 200°C · 12 à 15 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-sweetcorn-fritters) | ✅ 4,0/5 · 16 avis | — |
+| Tofu croustillant soja & érable | 200°C · 9 min + 2 à 4 min | [Well Plated](https://www.wellplated.com/air-fryer-tofu/) | ✅ 4,79/5 · 90 avis | — |
+| Tomates cerises rôties, burrata & roquette | 200°C · 10 min | [Skinnytaste](https://www.skinnytaste.com/air-fryer-burst-tomato-burrata-caprese-salad/) | ✅ 4,94/5 · 15 avis | — |
+| Croque végétarien cheddar & gruyère, moutarde au yaourt | 180°C · 4 à 6 min + 3 à 4 min | [Well Plated](https://www.wellplated.com/air-fryer-grilled-cheese/) | ✅ 4,9/5 · 19 avis | — |
+| Halloumi grillé au paprika fumé | 200°C · 8 min + 2 à 5 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-halloumi) | ✅ 4,75/5 · 27 avis | — |
+| Curry de patate douce & pois chiches | 200°C · 15 min + 5 min + 2 min + 4 à 5 min + 8 à 12 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-veggie-curry) | ⚠️ 3,55/5 · 7 avis | — |
+| Cocotte de saucisses végétales & haricots blancs | 180°C · 5 min + 5 min + 20 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-veggie-sausage-casserole) | ⚠️ 5,0/5 · 3 avis | — |
+| Bricks ricotta & épinards | 180°C · 10 min | [CuisineAZ](https://www.cuisineaz.com/recettes/bricks-legeres-a-la-ricotta-et-aux-epinards-au-airfryer-117372.aspx) | ⚠️ 5,0/5 · 11 avis | — |
+| Macaroni au cheddar gratinés | 180°C · 15 à 20 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-mac-cheese) | ⚠️ 4,75/5 · 4 avis | — |
+| Chou-fleur du général Tso & riz | 200°C · 10 à 12 min | [Taste of Home](https://www.tasteofhome.com/recipes/air-fryer-general-tso-s-cauliflower/) | ⚠️ 5,0/5 · 1 avis | — |
+| Riz frit aux petits pois, carotte & œufs brouillés | 180°C · 8 min + 12 min | [Marmiton](https://www.marmiton.org/recettes/recette_riz-frit-au-airfryer_536828.aspx) | ⚠️ 4,5/5 · 2 avis | — |
+| Falafels maison | 180°C · 18 min | [Marmiton](https://www.marmiton.org/recettes/recette_falafels-au-airfryer_537793.aspx) + [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-falafel) | aucun avis | — |
+| Aubergines façon parmigiana | 210°C puis 200°C · 15 min + 8 min + 3 min | [Marmiton](https://www.marmiton.org/recettes/recette_aubergines-parmigiana-express-au-airfryer_537433.aspx) | aucun avis | — |
+| Moussaka végétarienne à la feta | 180°C · 20 min | [Marmiton](https://www.marmiton.org/recettes/recette_moussaka-vegetarienne-savoureuse-et-legere-au-airfryer_538065.aspx) | aucun avis | — |
+| Gnocchis croustillants au parmesan & sauce tomate | 200°C et 190°C · 15 min + 12 min | [Marmiton](https://www.marmiton.org/recettes/recette_gnocchis-rotis-au-parmesan-et-sauce-tomate-au-airfryer_538227.aspx) | aucun avis | — |
+| Chakchouka aux œufs | 180°C · 10 min + 5 à 7 min + 3 à 5 min | [Marmiton](https://www.marmiton.org/recettes/recette_chakchouka-inratable-au-airfryer_538064.aspx) | aucun avis | — |
+| Fajitas aux légumes grillés & haricots rouges | 180°C · 15 min + 5 min | [Marmiton](https://www.marmiton.org/recettes/recette_fajitas-legeres-aux-legumes-au-airfryer_538030.aspx) | aucun avis | — |
+| Quiche sans pâte courgette & feta | 170°C · 20 min | [Marmiton](https://www.marmiton.org/recettes/recette_quiche-sans-pate-courgette-et-feta-au-airfryer_537352.aspx) | aucun avis | — |
+| Aubergines façon pizza margherita | 180°C · 10 min | [Marmiton](https://www.marmiton.org/recettes/recette_aubergines-facon-pizza-margherita-au-airfryer_538936.aspx) | aucun avis | — |
+| Avocat grillé aux pois chiches rôtis & sauce tahini | 200°C · 5 min + 7 min | [Marmiton](https://www.marmiton.org/recettes/recette_avocat-grille-aux-pois-chiches-rotis-au-airfryer_536930.aspx) | aucun avis | — |
+| Galettes de courgette, carotte & pomme de terre à la feta | 180°C · 12 min | [Marmiton](https://www.marmiton.org/recettes/recette_galettes-de-legumes-et-feta-au-airfryer_538644.aspx) | aucun avis | — |
+| Gratin de chou-fleur au parmesan & paprika fumé | 180°C · 20 min | [Marmiton](https://www.marmiton.org/recettes/recette_gratin-de-chou-fleur-au-airfryer_537426.aspx) | aucun avis | — |
+| Quenelles gratinées à la béchamel | 180°C puis 200°C · 10 min + 5 min | [Marmiton](https://www.marmiton.org/recettes/recette_quenelles-gratinees-a-la-bechamel-au-airfryer_537355.aspx) | aucun avis | — |
+| Mont d'Or chaud à l'ail & au vin blanc | 180°C · 15 min | [Marmiton](https://www.marmiton.org/recettes/recette_mont-d-or-au-airfryer_537767.aspx) | aucun avis | — |
+| Chou-fleur katsu, sauce curry maison | 180°C · 10 à 12 min | [Pinch of Nom](https://pinchofnom.com/recipes/air-fryer-cauliflower-katsu/) | aucun avis | — |
+| Mini Kyivs de tofu à l'ail & au persil | 180°C · 10 à 15 min | [Pinch of Nom](https://pinchofnom.com/recipes/air-fryer-mini-tofu-kyivs/) | aucun avis | — |
+| Curry de chou-fleur rôti & rotis coco-oignon | 190°C puis 200°C · 15 min + 4 à 6 min + 8 à 10 min | [Jamie Oliver](https://www.jamieoliver.com/recipes/vegetables/air-fryer-cauliflower-curry/) | aucun avis | — |
+| Pâtes à la feta rôtie & tomates cerises | 200°C · 15 min | [Jamie Oliver](https://www.jamieoliver.com/recipes/pasta/air-fryer-feta-and-tomato-pasta/) | aucun avis | — |
+| Burgers de haricots noirs | 190°C · 3 à 4 min + 3 à 4 min | [Taste of Home](https://www.tasteofhome.com/recipes/air-fryer-black-bean-veggie-burgers/) | aucun avis | — |
+| Pommes de terre au four façon turque, chou rouge & maïs | 200°C · 15 min | [Pinch of Nom](https://pinchofnom.com/recipes/air-fryer-turkish-style-baked-potato/) | aucun avis | — |
+| Nouilles udon à l'aubergine laquée & pak choï | 200°C · 15 min + 5 min | [Jamie Oliver](https://www.jamieoliver.com/recipes/aubergine/air-fryer-sticky-aubergine-noodles/) | aucun avis | — |
+| Tacos de patate douce & haricots noirs, salsa de pastèque | 180°C · 30 min | [Jamie Oliver](https://www.jamieoliver.com/recipes/beans/air-fryer-sweet-potato-black-bean-tacos/) | aucun avis | — |
 
 ### Porc
 
-| Recette | Cuisson | Preuve | Face au repère | Cuisinée par Robin |
+| Recette | Cuisson | Source | Preuve | Face au repère |
 |---|---|---|---|---|
-| Côtes de porc panées croustillantes | 200°C · 12 min | [Skinnytaste](https://www.skinnytaste.com/crispy-breaded-pork-chops-in-the-air-fryer/) 4,88/5 · 165 avis | dans le repère | non |
-| Côtes de porc miel & moutarde en croûte de panko | 200°C · 10 à 12 min | [Skinnytaste](https://www.skinnytaste.com/honey-mustard-air-fryer-pork-chops/) 4,89/5 · 34 avis | dans le repère | non |
-| Filet mignon de porc lardé | 200°C · 20 min | [Skinnytaste](https://www.skinnytaste.com/air-fryer-bacon-wrapped-pork-tenderloin/) 4,83/5 · 47 avis | dans le repère | non |
-| Côtes de porc aux épices & parmesan | 190°C · 5 min + 5 à 8 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-pork-chops) 4,25/5 · 33 avis + [Well Plated](https://www.wellplated.com/air-fryer-pork-chops/) 4,88/5 · 63 avis | dans le repère | non |
-| Koftas de porc & pomme de terre, salade de boulgour | 190°C · 15 à 18 min | [BBC Good Food](https://www.bbcgoodfood.com/premium/air-fryer-pork-potato-kofte) 4,3/5 · 24 avis | plus long que le repère (7 à 12 min) | non |
-| Frittata au bacon & cheddar | 200°C puis 170°C · 5 à 7 min + 8 à 12 min + 1 à 2 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-loaded-frittata-with-bacon-cheddar) 4,4/5 · 13 avis | — | non |
-| Croque au jambon, cheddar & moutarde | 190°C · 10 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-cheese-ham-toastie) 4,5/5 · 46 avis | — | non |
+| Côtes de porc panées croustillantes | 200°C · 12 min | [Skinnytaste](https://www.skinnytaste.com/crispy-breaded-pork-chops-in-the-air-fryer/) | ✅ 4,88/5 · 165 avis | dans le repère |
+| Côtes de porc miel & moutarde en croûte de panko | 200°C · 10 à 12 min | [Skinnytaste](https://www.skinnytaste.com/honey-mustard-air-fryer-pork-chops/) | ✅ 4,89/5 · 34 avis | dans le repère |
+| Filet mignon de porc lardé | 200°C · 20 min | [Skinnytaste](https://www.skinnytaste.com/air-fryer-bacon-wrapped-pork-tenderloin/) | ✅ 4,83/5 · 47 avis | dans le repère |
+| Côtes de porc aux épices & parmesan | 190°C · 5 min + 5 à 8 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-pork-chops) + [Well Plated](https://www.wellplated.com/air-fryer-pork-chops/) | ✅ 4,25/5 · 33 avis | dans le repère |
+| Koftas de porc & pomme de terre, salade de boulgour | 190°C · 15 à 18 min | [BBC Good Food](https://www.bbcgoodfood.com/premium/air-fryer-pork-potato-kofte) | ✅ 4,3/5 · 24 avis | plus long que le repère (7 à 12 min) |
+| Frittata au bacon & cheddar | 200°C puis 170°C · 5 à 7 min + 8 à 12 min + 1 à 2 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-loaded-frittata-with-bacon-cheddar) | ✅ 4,4/5 · 13 avis | — |
+| Croque au jambon, cheddar & moutarde | 190°C · 10 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-cheese-ham-toastie) | ✅ 4,5/5 · 46 avis | — |
+| Rôti de porc à la couenne croustillante | 210°C puis 160°C · 20 min + 40 à 50 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-pork-joint) | ✅ 4,8/5 · 36 avis | — |
+| Poitrine de porc rôtie, peau croustillante à l'ail | 200°C puis 180°C · 30 min + 20 à 30 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-pork-belly) | ✅ 4,6/5 · 36 avis | — |
+| Filet mignon de porc au balsamique, romarin & ail | 200°C · 11 à 14 min | [Well Plated](https://www.wellplated.com/air-fryer-pork-tenderloin/) | ✅ 4,68/5 · 61 avis | — |
+| Saucisses grillées à l'airfryer | 180°C · 10 à 15 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-sausages) | ✅ 4,55/5 · 40 avis | — |
+| Saucisses à la harissa, butternut & chou kale | 180°C · 15 min + 5 min + 15 min + 5 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-harissa-sausage-veg-traybake) | ⚠️ 2,6/5 · 5 avis | — |
+| Gnocchis gratinés au jambon & fromage frais | 170°C · 5 min + 5 à 6 min | [BBC Good Food](https://www.bbcgoodfood.com/premium/easy-air-fryer-cheese-ham-hock-gnocchi) | ⚠️ 3,5/5 · 24 avis | — |
+| Chipolatas en pâte dorée (toad-in-the-hole) | 200°C · 3 min + 8 à 10 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-toad-in-the-hole) | ⚠️ 3,85/5 · 22 avis | — |
+| Boudin noir croustillant | 180°C · 10 min | [Marmiton](https://www.marmiton.org/recettes/recette_boudin-noir-au-airfryer_536753.aspx) | ⚠️ 5,0/5 · 1 avis | — |
+| Joues de porc confites au miel, thym & romarin | 120°C puis 200°C · 1 heure + 10 min | [Marmiton](https://www.marmiton.org/recettes/recette_joue-de-porc-confite-au-airfryer_538450.aspx) | ⚠️ 5,0/5 · 1 avis | — |
+| Brochettes de porc au parmesan & moutarde | 190°C · 6 min + 4 min | [Pinch of Nom](https://pinchofnom.com/recipes/air-fryer-parmesan-pork-skewers/) | ⚠️ 5,0/5 · 2 avis | — |
+| Tacos de poitrine de porc caramélisée, salsa prune & piment | 190°C · 15 à 18 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-sticky-pork-tacos-with-plum-chilli-salsa) | ⚠️ 4,9/5 · 8 avis | — |
+| Quesadillas au chorizo & cheddar | 180°C · 10 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-cheese-chorizo-quesadillas) | ⚠️ 4,9/5 · 8 avis | — |
+| Rôti de porc à la moutarde, carottes au bouillon | 200°C · 15 min + 15 min + 30 min | [Marmiton](https://www.marmiton.org/recettes/recette_roti-de-porc-au-airfryer_536744.aspx) | ⚠️ 5,0/5 · 1 avis | — |
+| Côtes de porc à la moutarde & grenailles au paprika fumé | 200°C · 20 min + 10 min + 10 min | [Marmiton](https://www.marmiton.org/recettes/recette_cote-de-porc-au-airfryer_537781.aspx) + [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-pork-chops) | aucun avis | — |
+| Côtelettes de porc laquées miel & soja | 190°C · 10 min + 5 min | [Marmiton](https://www.marmiton.org/recettes/recette_cotelettes-de-porc-laquees-au-airfryer_538014.aspx) | aucun avis | — |
+| Travers de porc laqués soja, miel & gingembre | 180°C · 25 min | [Marmiton](https://www.marmiton.org/recettes/recette_travers-de-porc-au-airfryer_537790.aspx) + [Marmiton](https://www.marmiton.org/recettes/recette_ribs-de-porc-laques-au-miel-et-au-thym-au-airfryer_537312.aspx) | aucun avis | — |
+| Rougail saucisse express | 180°C · 8 min + 12 min | [Marmiton](https://www.marmiton.org/recettes/recette_rougail-saucisse-rapide-au-airfryer_538454.aspx) | aucun avis | — |
+| Saucisses & lentilles vertes aux carottes | 180°C · 12 à 15 min | [Marmiton](https://www.marmiton.org/recettes/recette_saucisses-aux-lentilles-au-airfryer_538460.aspx) | aucun avis | — |
+| Endives au jambon gratinées | 180°C · 15 min | [Marmiton](https://www.marmiton.org/recettes/recette_endives-au-jambon-express-au-airfryer_538010.aspx) | aucun avis | — |
+| Croziflette | 180°C · 15 min | [Marmiton](https://www.marmiton.org/recettes/recette_croziflette-au-airfryer_538196.aspx) | aucun avis | — |
+| Burgers de porc à la pomme & chutney | 200°C · 6 à 8 min | [Pinch of Nom](https://pinchofnom.com/recipes/air-fryer-ploughmans-burgers/) | aucun avis | — |
+| Andouillettes rôties | 180°C · 15 min | [Marmiton](https://www.marmiton.org/recettes/recette_andouillette-au-airfryer_537899.aspx) | aucun avis | — |
+| Boudin blanc doré | 180°C · 10 min | [Marmiton](https://www.marmiton.org/recettes/recette_boudin-blanc-au-airfryer_537765.aspx) | aucun avis | — |
+| Jarret de porc rôti au vin blanc & herbes | 180°C · 30 min + 15 min | [Marmiton](https://www.marmiton.org/recettes/recette_jarret-de-porc-au-airfryer_537167.aspx) | aucun avis | — |
+| Tarte poireaux & lardons | 150°C puis 180°C · 3 min + 3 min + 20 min | [Marmiton](https://www.marmiton.org/recettes/recette_tarte-poireaux-et-lardons-au-airfryer_538206.aspx) | aucun avis | — |
+| Hot-dogs maison, petits pains aux amandes | 160°C puis 200°C · 14 min + 10 min | [Marmiton](https://www.marmiton.org/recettes/recette_hot-dogs-au-airfryer_538253.aspx) | aucun avis | — |
+| Escalopes de porc parmigiana | 200°C · 12 min + 3 à 4 min | [Pinch of Nom](https://pinchofnom.com/recipes/air-fryer-pork-parmigiana/) | aucun avis | — |
+| Médaillons de filet mignon panés, sauce abricot & brocoli | 190°C · 4 à 5 min + 4 à 5 min + 4 à 6 min | [Taste of Home](https://www.tasteofhome.com/recipes/air-fryer-pork-tenderloin-medallions/) | aucun avis | — |
+| Travers de porc barbecue, rub paprika & cumin | 180°C · 25 min + 5 min | [Taste of Home](https://www.tasteofhome.com/recipes/air-fryer-pork-ribs/) | aucun avis | — |
+| Poitrine de porc rôtie à la couenne croustillante | 200°C · 25 min + 25 min | [Marmiton](https://www.marmiton.org/recettes/recette_poitrine-de-porc-au-airfryer_537795.aspx) | aucun avis | — |
 
 ### Bœuf
 
-| Recette | Cuisson | Preuve | Face au repère | Cuisinée par Robin |
+| Recette | Cuisson | Source | Preuve | Face au repère |
 |---|---|---|---|---|
-| Bœuf croustillant au piment | 220°C · 6 min + 4 à 6 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-crispy-chilli-beef) 4,35/5 · 99 avis | — | non |
-| Entrecôte grillée | 200°C · 6 min + 2 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-steak) 4,1/5 · 34 avis + [Skinnytaste](https://www.skinnytaste.com/air-fryer-steak/) 4,81/5 · 72 avis + [Well Plated](https://www.wellplated.com/air-fryer-steak/) 4,82/5 · 33 avis | dans le repère | non |
-| Smash burgers fromage & bacon | 200°C · 8 à 9 min + 8 à 10 min + 1 min | [BBC Good Food](https://www.bbcgoodfood.com/premium/air-fryer-smash-burgers-with-cheese-bacon) 4,65/5 · 48 avis + [Well Plated](https://www.wellplated.com/air-fryer-hamburgers/) 4,57/5 · 51 avis | dans le repère | non |
-| Boulettes de bœuf & saucisse | 180°C · 10 à 12 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-meatballs) 4,55/5 · 32 avis | dans le repère | non |
-| Steak pané croustillant | 200°C · 5 min + 5 min | [Skinnytaste](https://www.skinnytaste.com/air-fryer-breaded-cubed-steak/) 4,88/5 · 25 avis | — | non |
-| Bouchées de steak soja & sucre roux | 200°C · 4 à 6 min | [Well Plated](https://www.wellplated.com/air-fryer-steak-bites/) 4,67/5 · 12 avis | — | non |
+| Bœuf croustillant au piment | 220°C · 6 min + 4 à 6 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-crispy-chilli-beef) | ✅ 4,35/5 · 99 avis | — |
+| Entrecôte grillée | 200°C · 6 min + 2 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-steak) + [Skinnytaste](https://www.skinnytaste.com/air-fryer-steak/) + [Well Plated](https://www.wellplated.com/air-fryer-steak/) | ✅ 4,1/5 · 34 avis | dans le repère |
+| Smash burgers fromage & bacon | 200°C · 8 à 9 min + 8 à 10 min + 1 min | [BBC Good Food](https://www.bbcgoodfood.com/premium/air-fryer-smash-burgers-with-cheese-bacon) + [Well Plated](https://www.wellplated.com/air-fryer-hamburgers/) | ✅ 4,65/5 · 48 avis | dans le repère |
+| Boulettes de bœuf & saucisse | 180°C · 10 à 12 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-meatballs) | ✅ 4,55/5 · 32 avis | dans le repère |
+| Steak pané croustillant | 200°C · 5 min + 5 min | [Skinnytaste](https://www.skinnytaste.com/air-fryer-breaded-cubed-steak/) | ✅ 4,88/5 · 25 avis | — |
+| Bouchées de steak soja & sucre roux | 200°C · 4 à 6 min | [Well Plated](https://www.wellplated.com/air-fryer-steak-bites/) | ✅ 4,67/5 · 12 avis | — |
+| Rôti de bœuf au thym & moutarde | 220°C puis 170°C · 10 min + 30 à 40 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-beef-joint) | ✅ 4,35/5 · 30 avis | — |
+| Mini pains de viande glacés au ketchup | 160°C · 20 min + 10 à 15 min | [Taste of Home](https://www.tasteofhome.com/recipes/air-fryer-meat-loaf/) | ⚠️ 5,0/5 · 5 avis | — |
+| Fajitas de bœuf, salsa fraîche au citron vert | 200°C · 6 à 8 min + 6 à 8 min + 2 à 3 min | [Taste of Home](https://www.tasteofhome.com/recipes/air-fryer-steak-fajitas/) | ⚠️ 5,0/5 · 1 avis | — |
+| Tournedos au lard, sauce champignons & whisky | 180°C puis 190°C · 3 à 4 min + 7 à 10 min | [Taste of Home](https://www.tasteofhome.com/recipes/air-fryer-bacon-wrapped-filet-mignon/) | ⚠️ 5,0/5 · 2 avis | — |
+| Brochettes de bœuf au gingembre & sriracha | 200°C · 4 à 5 min | [Taste of Home](https://www.tasteofhome.com/recipes/air-fryer-spicy-ginger-beef-skewers/) | ⚠️ 4,0/5 · 1 avis | — |
+| Bavette & pommes de terre au paprika fumé | 200°C puis 180°C · 8 min + 6 min + 4 min | [Marmiton](https://www.marmiton.org/recettes/recette_bavette-et-pommes-de-terre-au-airfryer_538060.aspx) | aucun avis | — |
+| Hachis parmentier gratiné | 180°C · 3 min + 3 min + 12 min | [Marmiton](https://www.marmiton.org/recettes/recette_hachis-parmentier-facile-au-airfryer_538175.aspx) | aucun avis | — |
+| Keftas aux épices & salade de poivrons grillés | 200°C puis 190°C · 20 min + 10 min | [Marmiton](https://www.marmiton.org/recettes/recette_kefta-aux-epices-et-sa-salade-de-poivrons-au-airfryer_538867.aspx) | aucun avis | — |
+| Chili con carne | 180°C puis 160°C · 5 min + 5 min + 25 min + 10 min | [Marmiton](https://www.marmiton.org/recettes/recette_chili-con-carne-au-airfryer_538197.aspx) | aucun avis | — |
+| Courgettes farcies au bœuf | 180°C · 5 min + 15 min | [Marmiton](https://www.marmiton.org/recettes/recette_courgettes-farcies-au-airfryer_537784.aspx) | aucun avis | — |
+| Tomates farcies | 190°C puis 180°C · 20 min + 6 min | [Marmiton](https://www.marmiton.org/recettes/recette_tomates-farcies-au-airfryer-livoo_539096.aspx) | aucun avis | — |
+| Bricks croustillantes au bœuf & persil | 200°C · 12 min | [Marmiton](https://www.marmiton.org/recettes/recette_bricks-a-la-viande-hachee-au-airfryer_538218.aspx) | aucun avis | — |
+| Cannellonis à la viande gratinés | 170°C · 20 min + 10 min | [Marmiton](https://www.marmiton.org/recettes/recette_cannellonis-italiens-au-airfryer_538214.aspx) | aucun avis | — |
+| Carbonade flamande à la bière brune | 180°C puis 200°C puis 150°C · 2 min + 3 min + 1 min par face + 50 min + 50 min | [Marmiton](https://www.marmiton.org/recettes/recette_carbonade-flamande-au-airfryer_538205.aspx) | aucun avis | — |
+| Côte de bœuf au vin rouge & échalotes rôties | 200°C · 15 min + 5 min | [Marmiton](https://www.marmiton.org/recettes/recette_cote-de-boeuf-au-vin-rouge-et-echalotes-au-airfryer_537356.aspx) | aucun avis | — |
+| Steaks hachés au paprika | 200°C · 10 min | [Marmiton](https://www.marmiton.org/recettes/recette_steaks-haches-au-airfryer_536998.aspx) | aucun avis | — |
+| Tournedos saignants | 200°C · 10 min | [Marmiton](https://www.marmiton.org/recettes/recette_tournedos-airfryer_538668.aspx) | aucun avis | — |
+| Paupiettes de veau, carottes & panais | 180°C · 15 min + 10 min | [Marmiton](https://www.marmiton.org/recettes/recette_paupiettes-de-veau-au-airfryer_538203.aspx) | aucun avis | — |
+| Rôti de veau & petits légumes au paprika | 180°C · 25 min + 20 min | [Marmiton](https://www.marmiton.org/recettes/recette_roti-de-veau-et-petits-legumes-au-airfryer_537000.aspx) | aucun avis | — |
+| Osso bucco de veau au vin blanc | 180°C · 3 min + 3 min + 20 min + 10 min | [Marmiton](https://www.marmiton.org/recettes/recette_osso-bucco-de-veau-au-airfryer_538207.aspx) | aucun avis | — |
+| Moussaka express au bœuf | 180°C · 10 min + 20 min | [Marmiton](https://www.marmiton.org/recettes/recette_moussaka-revisitee-au-airfryer_538457.aspx) | aucun avis | — |
+| Carré d'agneau en croûte de pistaches & romarin | 180°C · 19 min + 4 min | [Marmiton](https://www.marmiton.org/recettes/recette_carre-d-agneau-en-croute-de-pistaches-au-airfryer_537061.aspx) | aucun avis | — |
+| Gozleme à l'agneau, poivron vert & sumac | 200°C · 4 min + 4 min | [Marmiton](https://www.marmiton.org/recettes/recette_gozleme-d-agneau-au-airfryer_538232.aspx) | aucun avis | — |
+| Boureks à la viande hachée & au fromage fondu | 200°C · 10 à 12 min | [Marmiton](https://www.marmiton.org/recettes/recette_bourek-a-la-viande-hachee-et-au-fromage-au-airfryer_538259.aspx) | aucun avis | — |
+| Bricks marocaines au bœuf, œuf & harissa | 180°C · 6 min + 4 min + 6 min | [Marmiton](https://www.marmiton.org/recettes/recette_bricks-marocaines-au-airfryer_538406.aspx) | aucun avis | — |
+| Empanadas au bœuf, jalapeños & cheddar | 200°C · 25 min | [Marmiton](https://www.marmiton.org/recettes/recette_empanadas-airfryer_538670.aspx) | aucun avis | — |
+| Msemen farcis au bœuf épicé & coriandre | 180°C · 6 min + 4 min + 5 min + 4 min | [Marmiton](https://www.marmiton.org/recettes/recette_msemen-farcis-au-airfryer_538408.aspx) | aucun avis | — |
+| Lasagnes roulées façon cannellonis, bolognaise & béchamel | 205°C · 10 à 12 min | [Marmiton](https://www.marmiton.org/recettes/recette_lasagnes-roulees-facon-cannellonis-au-airfryer_539250.aspx) | aucun avis | — |
 
 ## Les repères de cuisson
 
@@ -214,20 +382,13 @@ Ce que disent les retours Reddit (r/airfryer), avec le nombre de votes du commen
 
 ## Ce qui reste à tester en cuisine
 
-**Dans la banque : 44 recettes sur 44 n'ont pas encore été cuisinées par Robin.** Leur réglage est prouvé par d'autres cuisiniers, donc rien ne bloque pour les mettre dans l'app. Quand tu en cuisines une, passe « testee » à true dans `banque_diners.json` et corrige le temps si ton airfryer chauffe différemment.
+Aucune des 206 recettes n'a encore été cuisinée par Robin. Quand tu en cuisines une, passe « testee » à true dans `banque_diners.json` et corrige le temps si ton airfryer chauffe différemment.
 
-Celles à regarder d'abord, parce que leur temps sort de la fourchette des fiches comparables (c'est expliqué par la recette elle-même, mais c'est là qu'un écart se verrait) :
+**En priorité : les 139 recettes sans preuve.** Leur temps et leur température viennent bien de leur fiche, mais aucun groupe de cuisiniers ne les a confirmés. Ce sont elles qu'il faut essayer avant de les mettre en avant dans l'app.
 
-| Recette | Cuisson | Écart | Pourquoi |
-|---|---|---|---|
-| Blancs de poulet au bacon, sauce barbecue & cheddar | 190°C · 15 min + 10 min | plus long que le repère (8 à 20 min) | Plus long qu'un blanc de poulet nature (8 à 20 min dans les autres fiches notées) : ici le blanc est enroulé dans la poitrine fumée, puis recuit avec la sauce et le fromage. Si les blancs sont très épais, la source les cuit d'abord 10 min seuls, avant de les enrouler dans la poitrine fumée. |
-| Koftas de porc & pomme de terre, salade de boulgour | 190°C · 15 à 18 min | plus long que le repère (7 à 12 min) | Plus long que des boulettes ordinaires (7 à 12 min dans les autres fiches notées) : ici ce sont 4 grosses pièces, avec de la pomme de terre crue râpée dedans. Le temps est celui de la fiche BBC Good Food. |
+### Sans preuve — poulet
 
-**Dans la réserve : 45 recettes sans preuve.** Elles ne sont pas dans la banque. Chacune a une source et un réglage, mais pas assez d'avis de cuisiniers pour s'y fier sans essai. Une recette de réserve entre dans la banque le jour où tu l'as cuisinée et validée.
-
-### Réserve — poulet
-
-| Recette | Réglage de la source | Source | Pourquoi elle reste en réserve |
+| Recette | Réglage de la source | Source | Pourquoi |
 |---|---|---|---|
 | Cuisses de poulet rôties, butternut & patate douce | 200°C · 30 min + 5 min | [Marmiton](https://www.marmiton.org/recettes/recette_cuisses-de-poulet-et-petits-legumes-au-airfryer_538204.aspx) | fiche sans avis de cuisiniers |
 | Poulet basquaise | 180°C · 20 min + 20 min | [Marmiton](https://www.marmiton.org/recettes/recette_poulet-basquaise-au-airfryer_538208.aspx) | fiche sans avis de cuisiniers |
@@ -238,25 +399,65 @@ Celles à regarder d'abord, parce que leur temps sort de la fourchette des fiche
 | Escalopes de dinde panées au paprika | 200°C · 5 min + 5 min | [Marmiton](https://www.marmiton.org/recettes/recette_escalopes-de-dinde-panees-au-airfryer_536782.aspx) | fiche sans avis de cuisiniers |
 | Boulettes de dinde, carottes rôties & pois chiches | 180°C · 16 min | [Marmiton](https://www.marmiton.org/recettes/recette_boulettes-de-dinde-aux-carottes-au-airfryer_538108.aspx) | fiche sans avis de cuisiniers |
 | Aiguillettes de poulet, champignons & carottes au cumin | 180°C · 10 min + 6 min + 6 min | [Marmiton](https://www.marmiton.org/recettes/recette_aiguillettes-de-poulet-au-airfryer_537887.aspx) | fiche sans avis de cuisiniers |
-| Blancs de poulet rôtis, fenouil & pois chiches | 200°C · 20 à 25 min | [CuisineAZ](https://www.cuisineaz.com/recettes/blancs-de-poulet-rotis-au-fenouil-et-pois-chiches-minceur-au-airfryer-117376.aspx) | seulement 12 avis, sur un site qui n'est pas dans les trois retenus |
+| Blancs de poulet rôtis, fenouil & pois chiches | 200°C · 20 à 25 min | [CuisineAZ](https://www.cuisineaz.com/recettes/blancs-de-poulet-rotis-au-fenouil-et-pois-chiches-minceur-au-airfryer-117376.aspx) | 12 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Coquelet rôti au citron confit & herbes | 200°C · 50 min | [Marmiton](https://www.marmiton.org/recettes/recette_coquelet-roti-au-citron-et-aux-herbes-au-airfryer_537351.aspx) | fiche sans avis de cuisiniers |
+| Cordons bleus de poulet maison | 180°C · 15 min | [Marmiton](https://www.marmiton.org/recettes/recette_cordons-bleus-au-airfryer_536990.aspx) | fiche sans avis de cuisiniers |
+| Escalopes de dinde à la crème & moutarde | 190°C · 6 min + 6 min | [Marmiton](https://www.marmiton.org/recettes/recette_escalope-de-dinde-a-la-creme-au-airfryer_537162.aspx) | fiche sans avis de cuisiniers |
+| Paprikash de poulet & spaetzle | 180°C · 30 min (spaetzle : 15 min en même temps) | [Marmiton](https://www.marmiton.org/recettes/recette_paprikash-de-poulet-et-spaetzle-au-airfryer_538223.aspx) | fiche sans avis de cuisiniers |
+| Paupiettes de poulet aux champignons & carotte | 160°C · 30 min | [Marmiton](https://www.marmiton.org/recettes/recette_paupiette-de-poulet-au-airfryer_537134.aspx) | fiche sans avis de cuisiniers |
+| Pintade au cidre & lardons | 160°C et 180°C · 8 min + 3 min + 20 min + 15 min | [Marmiton](https://www.marmiton.org/recettes/recette_pintade-au-cidre-au-airfryer_537778.aspx) | fiche sans avis de cuisiniers |
+| Tajine de poulet aux olives | 180°C · 20 min | [Marmiton](https://www.marmiton.org/recettes/recette_tajine-de-poulet-aux-olives-au-airfryer_536823.aspx) | fiche sans avis de cuisiniers |
+| Aiguillettes de canard caramélisées miel & balsamique | 180°C · 15 min | [Marmiton](https://www.marmiton.org/recettes/recette_aiguillettes-de-canard-caramelisees-au-airfryer_537137.aspx) | fiche sans avis de cuisiniers |
+| Suprêmes de pintade à l'orange & dés de butternut | 180°C · 20 min + 5 min + 10 min + 10 min | [Marmiton](https://www.marmiton.org/recettes/recette_supremes-de-pintade-au-airfryer_537777.aspx) | fiche sans avis de cuisiniers |
+| Batbouts farcis au poulet épicé & poivrons | 180°C et 200°C · 18 min (légumes : 12 min en même temps) + 8 à 10 min | [Marmiton](https://www.marmiton.org/recettes/recette_batbouts-farcis-au-poulet-et-aux-legumes-au-airfryer_538260.aspx) | fiche sans avis de cuisiniers |
+| Burgers de poulet sel & poivre, salade croquante & mayo sriracha | 180°C · 10 à 15 min | [Pinch of Nom](https://pinchofnom.com/recipes/air-fryer-salt-and-pepper-chicken-burgers/) | fiche sans avis de cuisiniers |
+| Burgers de poulet pané au gochujang & salade croquante | 200°C · 16 min | [Jamie Oliver](https://www.jamieoliver.com/recipes/chicken/air-fryer-gochujang-chicken-burgers/) | 6 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Blancs de poulet farcis façon fajitas & cheddar | 190°C · 6 min + 6 à 8 min | [Taste of Home](https://www.tasteofhome.com/recipes/air-fryer-fajita-stuffed-chicken/) | 2 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Blancs de poulet citron, feta & origan | 200°C · 20 à 25 min | [Taste of Home](https://www.tasteofhome.com/recipes/air-fryer-lemon-feta-chicken/) | 1 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Rôti de dinde au paprika & thym | 180°C · 45 à 50 min | [Marmiton](https://www.marmiton.org/recettes/recette_roti-de-dinde-au-airfryer_536741.aspx) | fiche sans avis de cuisiniers |
+| Pilons de poulet marinés soja, miel & romarin | 200°C · 20 min | [Marmiton](https://www.marmiton.org/recettes/recette_pilon-de-poulet-airfryer_539367.aspx) | fiche sans avis de cuisiniers |
+| Poulet entier rôti aux épices à volaille & romarin | 160°C · 35 min + 10 à 15 min | [Marmiton](https://www.marmiton.org/recettes/recette_poulet-roti-au-airfryer_536732.aspx) | 1 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Pilons de poulet panés, marinés au yaourt & paprika | 180°C · 20 à 25 min | [Marmiton](https://www.marmiton.org/recettes/recette_poulet-frit-au-airfryer_536747.aspx) | 1 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Filets de dinde grillés, marinade ail, romarin & paprika | 180°C · 15 min | [Marmiton](https://www.marmiton.org/recettes/recette_filet-de-dinde-grille-au-airfryer_537136.aspx) | fiche sans avis de cuisiniers |
+| Magret de canard laqué miel & vinaigre balsamique | 200°C · 7 min + 8 min | [Marmiton](https://www.marmiton.org/recettes/recette_magret-de-canard-caramelise-au-airfryer_538461.aspx) | fiche sans avis de cuisiniers |
+| Tenders de poulet en double panure, paprika & herbes | 180°C · 15 min | [Marmiton](https://www.marmiton.org/recettes/recette_tenders-de-poulet-croustillants-au-airfryer_537329.aspx) | fiche sans avis de cuisiniers |
+| Pintade rôtie, champignons & châtaignes | 180°C · 45 min + 5 min + 5 min | [Marmiton](https://www.marmiton.org/recettes/recette_pintade-au-airfryer_537751.aspx) | fiche sans avis de cuisiniers |
 
-### Réserve — poisson
+### Sans preuve — poisson
 
-| Recette | Réglage de la source | Source | Pourquoi elle reste en réserve |
+| Recette | Réglage de la source | Source | Pourquoi |
 |---|---|---|---|
-| Cabillaud rôti au paprika & haricots verts | 200°C · 10 à 12 min | [CuisineAZ](https://www.cuisineaz.com/recettes/cabillaud-roti-aux-haricots-verts-minceur-au-airfryer-117375.aspx) | seulement 12 avis, sur un site qui n'est pas dans les trois retenus |
+| Cabillaud rôti au paprika & haricots verts | 200°C · 10 à 12 min | [CuisineAZ](https://www.cuisineaz.com/recettes/cabillaud-roti-aux-haricots-verts-minceur-au-airfryer-117375.aspx) | 12 avis, mais sur un site qui n'est pas dans les trois retenus |
 | Fish and chips | 200°C · 18 à 22 min + 8 à 10 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-fish-chips) | seulement 7 avis de cuisiniers (il en faut 10) |
 | Saumon teriyaki caramélisé | 180°C · 12 min | [Marmiton](https://www.marmiton.org/recettes/recette_saumon-teriyaki-tendre-et-caramelise-au-airfryer_538063.aspx) | fiche sans avis de cuisiniers |
 | Filets de maquereau & brocoli rôti à l'ail | 190°C puis 180°C · 10 min + 10 min | [Marmiton](https://www.marmiton.org/recettes/recette_filets-de-maquereau-au-airfryer_537885.aspx) | fiche sans avis de cuisiniers |
 | Daurade grillée citron & thym | 200°C · 15 min | [Marmiton](https://www.marmiton.org/recettes/recette_daurade-grillee-au-airfryer_536992.aspx) | fiche sans avis de cuisiniers |
 | Gnocchis aux crevettes & pesto de courgette | 180°C · 12 min | [Marmiton](https://www.marmiton.org/recettes/recette_gnocchis-aux-crevettes-au-airfryer_538236.aspx) | fiche sans avis de cuisiniers |
 | Saumon à la toscane, épinards & tomates séchées | 180°C · 6 min + 3 min + 4 min + 2 min + 2 min | [Marmiton](https://www.marmiton.org/recettes/recette_saumon-a-la-toscane-au-airfryer_537425.aspx) | fiche sans avis de cuisiniers |
-| Crevettes au curry rouge & lait de coco | 180°C · 15 min | [CuisineAZ](https://www.cuisineaz.com/recettes/crevettes-au-curry-et-lait-de-coco-au-airfryer-122040.aspx) | seulement 12 avis, sur un site qui n'est pas dans les trois retenus |
-| Sardines grillées & légumes du soleil | 200°C · 10 min + 5 min | [CuisineAZ](https://www.cuisineaz.com/recettes/sardines-aux-legumes-minceur-au-airfryer-120655.aspx) | seulement 13 avis, sur un site qui n'est pas dans les trois retenus |
+| Crevettes au curry rouge & lait de coco | 180°C · 15 min | [CuisineAZ](https://www.cuisineaz.com/recettes/crevettes-au-curry-et-lait-de-coco-au-airfryer-122040.aspx) | 12 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Sardines grillées & légumes du soleil | 200°C · 10 min + 5 min | [CuisineAZ](https://www.cuisineaz.com/recettes/sardines-aux-legumes-minceur-au-airfryer-120655.aspx) | 13 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Bar en papillote de courgettes & pamplemousse rôti au miel | 200°C puis 180°C · 15 min + 10 min | [Marmiton](https://www.marmiton.org/recettes/recette_bar-aux-courgettes-et-au-pamplemousse-cuit-au-airfryer_538251.aspx) | fiche sans avis de cuisiniers |
+| Bricks au thon, fromage frais & persil | 180°C · 9 min | [Marmiton](https://www.marmiton.org/recettes/recette_bricks-au-thon-au-airfryer_536824.aspx) | fiche sans avis de cuisiniers |
+| Calamars à la romaine | 190°C · 10 min | [Marmiton](https://www.marmiton.org/recettes/recette_calamars-a-la-romaine-a-l-airfryer_536819.aspx) | fiche sans avis de cuisiniers |
+| Crevettes caramélisées sauce yakitori | 200°C · 6 min | [Marmiton](https://www.marmiton.org/recettes/recette_crevettes-caramelisees-au-airfryer_537138.aspx) | fiche sans avis de cuisiniers |
+| Filets de bar à l'ail, échalote & persil | 180°C · 10 min | [Marmiton](https://www.marmiton.org/recettes/recette_filet-de-bar-au-airfryer_536799.aspx) | fiche sans avis de cuisiniers |
+| Filets de merlan aux herbes de Provence & citron | 180°C · 10 min | [Marmiton](https://www.marmiton.org/recettes/recette_filet-de-merlan-au-airfryer_537160.aspx) | fiche sans avis de cuisiniers |
+| Cabillaud en croûte d'herbes & butternut Hasselback | 180°C · 20 à 25 min + 10 min | [Marmiton](https://www.marmiton.org/recettes/recette_filets-de-poisson-en-croute-et-butternut-au-airfryer_538103.aspx) | fiche sans avis de cuisiniers |
+| Moules marinière | 180°C · 10 min + 10 min | [Marmiton](https://www.marmiton.org/recettes/recette_moules-a-la-mariniere-au-airfryer_537330.aspx) | fiche sans avis de cuisiniers |
+| Papillotes de cabillaud, carottes & tomates cerises | 180°C · 25 min | [Marmiton](https://www.marmiton.org/recettes/recette_papillote-de-poisson-au-airfryer_537173.aspx) | fiche sans avis de cuisiniers |
+| Tarte thon-tomate à la moutarde | 180°C · 20 à 25 min | [Marmiton](https://www.marmiton.org/recettes/recette_tarte-thon-tomate-croustillante-au-airfryer_538456.aspx) | fiche sans avis de cuisiniers |
+| Burgers de cabillaud pané, roquette & sauce tartare | 180°C · 10 min + 10 min | [Pinch of Nom](https://pinchofnom.com/recipes/air-fryer-crispy-fish-burgers/) | fiche sans avis de cuisiniers |
+| Po'boys aux crevettes épicées & rémoulade de céleri | 190°C · 7 à 9 min | [BBC Good Food](https://www.bbcgoodfood.com/premium/air-fryer-spiced-shrimp-po-boys-with-celeriac-remoulade) | seulement 0 avis de cuisiniers (il en faut 10) |
+| Poisson blanc au jambon cru, haricots blancs à l'ail & épinards | 200°C · 5 min + 10 min + 10 min + 2 min | [Jamie Oliver](https://www.jamieoliver.com/recipes/fish/air-fryer-prosciutto-baked-fish/) | 9 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Saumon farci aux herbes, légumes verts & salsa de poivrons | 200°C · 20 min + 4 min + 8 min | [Jamie Oliver](https://www.jamieoliver.com/recipes/salmon/air-fryer-crispy-herb-stuffed-salmon/) | 3 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Saumon sur lit de pommes de terre croustillantes au thym & asperges | 180°C puis 190°C · 15 min + 10 min + 10 min | [Jamie Oliver](https://www.jamieoliver.com/recipes/fish/air-fryer-salmon-with-crispy-potatoes/) | 2 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Cabillaud mariné à l'italienne, curry & paprika | 190°C · 8 à 10 min | [Taste of Home](https://www.tasteofhome.com/recipes/air-fryer-cod/) | 3 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Batbouts farcis au thon, olives & œuf dur | 200°C · 2 min + 2 min | [Marmiton](https://www.marmiton.org/recettes/recette_batbouts-farcis-au-thon-au-airfryer_538405.aspx) | fiche sans avis de cuisiniers |
+| Filets de merlu au beurre d'ail & persil | 180°C · 9 min + 1 min | [Marmiton](https://www.marmiton.org/recettes/recette_filet-de-poisson-grille-au-airfryer_537431.aspx) | fiche sans avis de cuisiniers |
 
-### Réserve — végétarien
+### Sans preuve — végétarien
 
-| Recette | Réglage de la source | Source | Pourquoi elle reste en réserve |
+| Recette | Réglage de la source | Source | Pourquoi |
 |---|---|---|---|
 | Falafels maison | 180°C · 18 min | [Marmiton](https://www.marmiton.org/recettes/recette_falafels-au-airfryer_537793.aspx) | fiche sans avis de cuisiniers |
 | Aubergines façon parmigiana | 210°C puis 200°C · 15 min + 8 min + 3 min | [Marmiton](https://www.marmiton.org/recettes/recette_aubergines-parmigiana-express-au-airfryer_537433.aspx) | fiche sans avis de cuisiniers |
@@ -267,11 +468,28 @@ Celles à regarder d'abord, parce que leur temps sort de la fourchette des fiche
 | Quiche sans pâte courgette & feta | 170°C · 20 min | [Marmiton](https://www.marmiton.org/recettes/recette_quiche-sans-pate-courgette-et-feta-au-airfryer_537352.aspx) | fiche sans avis de cuisiniers |
 | Curry de patate douce & pois chiches | 200°C · 15 min + 5 min + 2 min + 4 à 5 min + 8 à 12 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-veggie-curry) | seulement 7 avis de cuisiniers (il en faut 10) |
 | Cocotte de saucisses végétales & haricots blancs | 180°C · 5 min + 5 min + 20 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-veggie-sausage-casserole) | seulement 3 avis de cuisiniers (il en faut 10) |
-| Bricks ricotta & épinards | 180°C · 10 min | [CuisineAZ](https://www.cuisineaz.com/recettes/bricks-legeres-a-la-ricotta-et-aux-epinards-au-airfryer-117372.aspx) | seulement 11 avis, sur un site qui n'est pas dans les trois retenus |
+| Bricks ricotta & épinards | 180°C · 10 min | [CuisineAZ](https://www.cuisineaz.com/recettes/bricks-legeres-a-la-ricotta-et-aux-epinards-au-airfryer-117372.aspx) | 11 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Aubergines façon pizza margherita | 180°C · 10 min | [Marmiton](https://www.marmiton.org/recettes/recette_aubergines-facon-pizza-margherita-au-airfryer_538936.aspx) | fiche sans avis de cuisiniers |
+| Avocat grillé aux pois chiches rôtis & sauce tahini | 200°C · 5 min + 7 min | [Marmiton](https://www.marmiton.org/recettes/recette_avocat-grille-aux-pois-chiches-rotis-au-airfryer_536930.aspx) | fiche sans avis de cuisiniers |
+| Galettes de courgette, carotte & pomme de terre à la feta | 180°C · 12 min | [Marmiton](https://www.marmiton.org/recettes/recette_galettes-de-legumes-et-feta-au-airfryer_538644.aspx) | fiche sans avis de cuisiniers |
+| Gratin de chou-fleur au parmesan & paprika fumé | 180°C · 20 min | [Marmiton](https://www.marmiton.org/recettes/recette_gratin-de-chou-fleur-au-airfryer_537426.aspx) | fiche sans avis de cuisiniers |
+| Quenelles gratinées à la béchamel | 180°C puis 200°C · 10 min + 5 min | [Marmiton](https://www.marmiton.org/recettes/recette_quenelles-gratinees-a-la-bechamel-au-airfryer_537355.aspx) | fiche sans avis de cuisiniers |
+| Mont d'Or chaud à l'ail & au vin blanc | 180°C · 15 min | [Marmiton](https://www.marmiton.org/recettes/recette_mont-d-or-au-airfryer_537767.aspx) | fiche sans avis de cuisiniers |
+| Chou-fleur katsu, sauce curry maison | 180°C · 10 à 12 min | [Pinch of Nom](https://pinchofnom.com/recipes/air-fryer-cauliflower-katsu/) | fiche sans avis de cuisiniers |
+| Mini Kyivs de tofu à l'ail & au persil | 180°C · 10 à 15 min | [Pinch of Nom](https://pinchofnom.com/recipes/air-fryer-mini-tofu-kyivs/) | fiche sans avis de cuisiniers |
+| Curry de chou-fleur rôti & rotis coco-oignon | 190°C puis 200°C · 15 min + 4 à 6 min + 8 à 10 min | [Jamie Oliver](https://www.jamieoliver.com/recipes/vegetables/air-fryer-cauliflower-curry/) | fiche sans avis de cuisiniers |
+| Pâtes à la feta rôtie & tomates cerises | 200°C · 15 min | [Jamie Oliver](https://www.jamieoliver.com/recipes/pasta/air-fryer-feta-and-tomato-pasta/) | fiche sans avis de cuisiniers |
+| Macaroni au cheddar gratinés | 180°C · 15 à 20 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-mac-cheese) | seulement 4 avis de cuisiniers (il en faut 10) |
+| Chou-fleur du général Tso & riz | 200°C · 10 à 12 min | [Taste of Home](https://www.tasteofhome.com/recipes/air-fryer-general-tso-s-cauliflower/) | 1 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Burgers de haricots noirs | 190°C · 3 à 4 min + 3 à 4 min | [Taste of Home](https://www.tasteofhome.com/recipes/air-fryer-black-bean-veggie-burgers/) | fiche sans avis de cuisiniers |
+| Pommes de terre au four façon turque, chou rouge & maïs | 200°C · 15 min | [Pinch of Nom](https://pinchofnom.com/recipes/air-fryer-turkish-style-baked-potato/) | fiche sans avis de cuisiniers |
+| Nouilles udon à l'aubergine laquée & pak choï | 200°C · 15 min + 5 min | [Jamie Oliver](https://www.jamieoliver.com/recipes/aubergine/air-fryer-sticky-aubergine-noodles/) | fiche sans avis de cuisiniers |
+| Tacos de patate douce & haricots noirs, salsa de pastèque | 180°C · 30 min | [Jamie Oliver](https://www.jamieoliver.com/recipes/beans/air-fryer-sweet-potato-black-bean-tacos/) | fiche sans avis de cuisiniers |
+| Riz frit aux petits pois, carotte & œufs brouillés | 180°C · 8 min + 12 min | [Marmiton](https://www.marmiton.org/recettes/recette_riz-frit-au-airfryer_536828.aspx) | 2 avis, mais sur un site qui n'est pas dans les trois retenus |
 
-### Réserve — porc
+### Sans preuve — porc
 
-| Recette | Réglage de la source | Source | Pourquoi elle reste en réserve |
+| Recette | Réglage de la source | Source | Pourquoi |
 |---|---|---|---|
 | Côtes de porc à la moutarde & grenailles au paprika fumé | 200°C · 20 min + 10 min + 10 min | [Marmiton](https://www.marmiton.org/recettes/recette_cote-de-porc-au-airfryer_537781.aspx) | fiche sans avis de cuisiniers |
 | Côtelettes de porc laquées miel & soja | 190°C · 10 min + 5 min | [Marmiton](https://www.marmiton.org/recettes/recette_cotelettes-de-porc-laquees-au-airfryer_538014.aspx) | fiche sans avis de cuisiniers |
@@ -283,10 +501,26 @@ Celles à regarder d'abord, parce que leur temps sort de la fourchette des fiche
 | Saucisses à la harissa, butternut & chou kale | 180°C · 15 min + 5 min + 15 min + 5 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-harissa-sausage-veg-traybake) | seulement 5 avis de cuisiniers (il en faut 10) |
 | Gnocchis gratinés au jambon & fromage frais | 170°C · 5 min + 5 à 6 min | [BBC Good Food](https://www.bbcgoodfood.com/premium/easy-air-fryer-cheese-ham-hock-gnocchi) | note trop basse : 3,5/5 |
 | Chipolatas en pâte dorée (toad-in-the-hole) | 200°C · 3 min + 8 à 10 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-toad-in-the-hole) | note trop basse : 3,85/5 |
+| Burgers de porc à la pomme & chutney | 200°C · 6 à 8 min | [Pinch of Nom](https://pinchofnom.com/recipes/air-fryer-ploughmans-burgers/) | fiche sans avis de cuisiniers |
+| Andouillettes rôties | 180°C · 15 min | [Marmiton](https://www.marmiton.org/recettes/recette_andouillette-au-airfryer_537899.aspx) | fiche sans avis de cuisiniers |
+| Boudin blanc doré | 180°C · 10 min | [Marmiton](https://www.marmiton.org/recettes/recette_boudin-blanc-au-airfryer_537765.aspx) | fiche sans avis de cuisiniers |
+| Boudin noir croustillant | 180°C · 10 min | [Marmiton](https://www.marmiton.org/recettes/recette_boudin-noir-au-airfryer_536753.aspx) | 1 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Jarret de porc rôti au vin blanc & herbes | 180°C · 30 min + 15 min | [Marmiton](https://www.marmiton.org/recettes/recette_jarret-de-porc-au-airfryer_537167.aspx) | fiche sans avis de cuisiniers |
+| Joues de porc confites au miel, thym & romarin | 120°C puis 200°C · 1 heure + 10 min | [Marmiton](https://www.marmiton.org/recettes/recette_joue-de-porc-confite-au-airfryer_538450.aspx) | 1 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Tarte poireaux & lardons | 150°C puis 180°C · 3 min + 3 min + 20 min | [Marmiton](https://www.marmiton.org/recettes/recette_tarte-poireaux-et-lardons-au-airfryer_538206.aspx) | fiche sans avis de cuisiniers |
+| Hot-dogs maison, petits pains aux amandes | 160°C puis 200°C · 14 min + 10 min | [Marmiton](https://www.marmiton.org/recettes/recette_hot-dogs-au-airfryer_538253.aspx) | fiche sans avis de cuisiniers |
+| Escalopes de porc parmigiana | 200°C · 12 min + 3 à 4 min | [Pinch of Nom](https://pinchofnom.com/recipes/air-fryer-pork-parmigiana/) | fiche sans avis de cuisiniers |
+| Brochettes de porc au parmesan & moutarde | 190°C · 6 min + 4 min | [Pinch of Nom](https://pinchofnom.com/recipes/air-fryer-parmesan-pork-skewers/) | 2 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Médaillons de filet mignon panés, sauce abricot & brocoli | 190°C · 4 à 5 min + 4 à 5 min + 4 à 6 min | [Taste of Home](https://www.tasteofhome.com/recipes/air-fryer-pork-tenderloin-medallions/) | fiche sans avis de cuisiniers |
+| Travers de porc barbecue, rub paprika & cumin | 180°C · 25 min + 5 min | [Taste of Home](https://www.tasteofhome.com/recipes/air-fryer-pork-ribs/) | fiche sans avis de cuisiniers |
+| Tacos de poitrine de porc caramélisée, salsa prune & piment | 190°C · 15 à 18 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-sticky-pork-tacos-with-plum-chilli-salsa) | seulement 8 avis de cuisiniers (il en faut 10) |
+| Quesadillas au chorizo & cheddar | 180°C · 10 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-cheese-chorizo-quesadillas) | seulement 8 avis de cuisiniers (il en faut 10) |
+| Rôti de porc à la moutarde, carottes au bouillon | 200°C · 15 min + 15 min + 30 min | [Marmiton](https://www.marmiton.org/recettes/recette_roti-de-porc-au-airfryer_536744.aspx) | 1 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Poitrine de porc rôtie à la couenne croustillante | 200°C · 25 min + 25 min | [Marmiton](https://www.marmiton.org/recettes/recette_poitrine-de-porc-au-airfryer_537795.aspx) | fiche sans avis de cuisiniers |
 
-### Réserve — bœuf
+### Sans preuve — bœuf
 
-| Recette | Réglage de la source | Source | Pourquoi elle reste en réserve |
+| Recette | Réglage de la source | Source | Pourquoi |
 |---|---|---|---|
 | Bavette & pommes de terre au paprika fumé | 200°C puis 180°C · 8 min + 6 min + 4 min | [Marmiton](https://www.marmiton.org/recettes/recette_bavette-et-pommes-de-terre-au-airfryer_538060.aspx) | fiche sans avis de cuisiniers |
 | Hachis parmentier gratiné | 180°C · 3 min + 3 min + 12 min | [Marmiton](https://www.marmiton.org/recettes/recette_hachis-parmentier-facile-au-airfryer_538175.aspx) | fiche sans avis de cuisiniers |
@@ -294,27 +528,55 @@ Celles à regarder d'abord, parce que leur temps sort de la fourchette des fiche
 | Chili con carne | 180°C puis 160°C · 5 min + 5 min + 25 min + 10 min | [Marmiton](https://www.marmiton.org/recettes/recette_chili-con-carne-au-airfryer_538197.aspx) | fiche sans avis de cuisiniers |
 | Courgettes farcies au bœuf | 180°C · 5 min + 15 min | [Marmiton](https://www.marmiton.org/recettes/recette_courgettes-farcies-au-airfryer_537784.aspx) | fiche sans avis de cuisiniers |
 | Tomates farcies | 190°C puis 180°C · 20 min + 6 min | [Marmiton](https://www.marmiton.org/recettes/recette_tomates-farcies-au-airfryer-livoo_539096.aspx) | fiche sans avis de cuisiniers |
+| Bricks croustillantes au bœuf & persil | 200°C · 12 min | [Marmiton](https://www.marmiton.org/recettes/recette_bricks-a-la-viande-hachee-au-airfryer_538218.aspx) | fiche sans avis de cuisiniers |
+| Cannellonis à la viande gratinés | 170°C · 20 min + 10 min | [Marmiton](https://www.marmiton.org/recettes/recette_cannellonis-italiens-au-airfryer_538214.aspx) | fiche sans avis de cuisiniers |
+| Carbonade flamande à la bière brune | 180°C puis 200°C puis 150°C · 2 min + 3 min + 1 min par face + 50 min + 50 min | [Marmiton](https://www.marmiton.org/recettes/recette_carbonade-flamande-au-airfryer_538205.aspx) | fiche sans avis de cuisiniers |
+| Côte de bœuf au vin rouge & échalotes rôties | 200°C · 15 min + 5 min | [Marmiton](https://www.marmiton.org/recettes/recette_cote-de-boeuf-au-vin-rouge-et-echalotes-au-airfryer_537356.aspx) | fiche sans avis de cuisiniers |
+| Steaks hachés au paprika | 200°C · 10 min | [Marmiton](https://www.marmiton.org/recettes/recette_steaks-haches-au-airfryer_536998.aspx) | fiche sans avis de cuisiniers |
+| Tournedos saignants | 200°C · 10 min | [Marmiton](https://www.marmiton.org/recettes/recette_tournedos-airfryer_538668.aspx) | fiche sans avis de cuisiniers |
+| Paupiettes de veau, carottes & panais | 180°C · 15 min + 10 min | [Marmiton](https://www.marmiton.org/recettes/recette_paupiettes-de-veau-au-airfryer_538203.aspx) | fiche sans avis de cuisiniers |
+| Rôti de veau & petits légumes au paprika | 180°C · 25 min + 20 min | [Marmiton](https://www.marmiton.org/recettes/recette_roti-de-veau-et-petits-legumes-au-airfryer_537000.aspx) | fiche sans avis de cuisiniers |
+| Osso bucco de veau au vin blanc | 180°C · 3 min + 3 min + 20 min + 10 min | [Marmiton](https://www.marmiton.org/recettes/recette_osso-bucco-de-veau-au-airfryer_538207.aspx) | fiche sans avis de cuisiniers |
+| Moussaka express au bœuf | 180°C · 10 min + 20 min | [Marmiton](https://www.marmiton.org/recettes/recette_moussaka-revisitee-au-airfryer_538457.aspx) | fiche sans avis de cuisiniers |
+| Mini pains de viande glacés au ketchup | 160°C · 20 min + 10 à 15 min | [Taste of Home](https://www.tasteofhome.com/recipes/air-fryer-meat-loaf/) | 5 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Fajitas de bœuf, salsa fraîche au citron vert | 200°C · 6 à 8 min + 6 à 8 min + 2 à 3 min | [Taste of Home](https://www.tasteofhome.com/recipes/air-fryer-steak-fajitas/) | 1 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Tournedos au lard, sauce champignons & whisky | 180°C puis 190°C · 3 à 4 min + 7 à 10 min | [Taste of Home](https://www.tasteofhome.com/recipes/air-fryer-bacon-wrapped-filet-mignon/) | 2 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Brochettes de bœuf au gingembre & sriracha | 200°C · 4 à 5 min | [Taste of Home](https://www.tasteofhome.com/recipes/air-fryer-spicy-ginger-beef-skewers/) | 1 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Carré d'agneau en croûte de pistaches & romarin | 180°C · 19 min + 4 min | [Marmiton](https://www.marmiton.org/recettes/recette_carre-d-agneau-en-croute-de-pistaches-au-airfryer_537061.aspx) | fiche sans avis de cuisiniers |
+| Gozleme à l'agneau, poivron vert & sumac | 200°C · 4 min + 4 min | [Marmiton](https://www.marmiton.org/recettes/recette_gozleme-d-agneau-au-airfryer_538232.aspx) | fiche sans avis de cuisiniers |
+| Boureks à la viande hachée & au fromage fondu | 200°C · 10 à 12 min | [Marmiton](https://www.marmiton.org/recettes/recette_bourek-a-la-viande-hachee-et-au-fromage-au-airfryer_538259.aspx) | fiche sans avis de cuisiniers |
+| Bricks marocaines au bœuf, œuf & harissa | 180°C · 6 min + 4 min + 6 min | [Marmiton](https://www.marmiton.org/recettes/recette_bricks-marocaines-au-airfryer_538406.aspx) | fiche sans avis de cuisiniers |
+| Empanadas au bœuf, jalapeños & cheddar | 200°C · 25 min | [Marmiton](https://www.marmiton.org/recettes/recette_empanadas-airfryer_538670.aspx) | fiche sans avis de cuisiniers |
+| Msemen farcis au bœuf épicé & coriandre | 180°C · 6 min + 4 min + 5 min + 4 min | [Marmiton](https://www.marmiton.org/recettes/recette_msemen-farcis-au-airfryer_538408.aspx) | fiche sans avis de cuisiniers |
+| Lasagnes roulées façon cannellonis, bolognaise & béchamel | 205°C · 10 à 12 min | [Marmiton](https://www.marmiton.org/recettes/recette_lasagnes-roulees-facon-cannellonis-au-airfryer_539250.aspx) | fiche sans avis de cuisiniers |
+
+**À regarder aussi : les recettes dont le temps sort de la fourchette des fiches comparables.**
+
+| Recette | Cuisson | Écart | Explication |
+|---|---|---|---|
+| Blancs de poulet au bacon, sauce barbecue & cheddar | 190°C · 15 min + 10 min | plus long que le repère (8 à 20 min) | Plus long qu'un blanc de poulet nature (8 à 20 min dans les autres fiches notées) : ici le blanc est enroulé dans la poitrine fumée, puis recuit avec la sauce et le fromage. Si les blancs sont très épais, la source les cuit d'abord 10 min seuls, avant de les enrouler dans la poitrine fumée. |
+| Koftas de porc & pomme de terre, salade de boulgour | 190°C · 15 à 18 min | plus long que le repère (7 à 12 min) | Plus long que des boulettes ordinaires (7 à 12 min dans les autres fiches notées) : ici ce sont 4 grosses pièces, avec de la pomme de terre crue râpée dedans. Le temps est celui de la fiche BBC Good Food. |
 
 <!-- FIN TABLEAUX -->
+
 ## D'où viennent les recettes et les repères
 
-- **Sites de recettes.** 976 fiches airfryer lues sur 7 sites. Trois sites donnent assez de fiches bien notées pour servir : BBC Good Food (89 fiches à 10 avis et 4/5 ou plus), Skinnytaste (57), Well Plated (34). Les 44 recettes de la banque en viennent : 26 de BBC Good Food, 17 de Skinnytaste, 1 de Well Plated. 6 recettes ont une deuxième ou une troisième fiche notée qui donne son propre réglage.
-- **Reddit** (lu avec Treg). 28 recherches et 24 fils de discussion sur r/airfryer. 17 retours avec une température et un temps sont rangés dans `reperes_cuisson.json`, avec leur nombre de votes. 8 tombent dans la fourchette des fiches notées (par exemple le haut de cuisse 25 min à 180°C, 155 votes), 6 donnent un temps plus long (un filet de cabillaud très épais, des steaks décongelés, une basse côte), 1 un temps plus court, et 2 décrivent un raccourci au micro-ondes pour la pomme de terre. Reddit ne donne pas de recettes complètes avec quantités : il sert de contrôle, pas de source, et il n'entre pas dans les fourchettes.
-- **X** (lu avec Treg). Quelques recherches, rien d'utilisable : des publicités et des photos, pas de réglages. Arrêté tout de suite.
+- **Sites de recettes.** Sources principales : Marmiton 97, BBC Good Food 42, Skinnytaste 29, Taste of Home 11, Pinch of Nom 8, Jamie Oliver 8, Well Plated 6, CuisineAZ 5. 15 recettes ont une deuxième ou une troisième fiche qui donne son propre réglage.
+- **Reddit** (lu avec Treg). 28 recherches et 24 fils de discussion sur r/airfryer. 17 retours avec une température et un temps sont rangés dans `reperes_cuisson.json`, avec leur nombre de votes. Reddit ne donne pas de recettes complètes avec quantités : il sert de contrôle, pas de source.
+- **X** (lu avec Treg). Quelques recherches, rien d'utilisable. Arrêté tout de suite.
 - **Treg : 0,05 $ dépensés sur le plafond de 1 $** (solde lu avant et après).
-- **Marmiton et CuisineAZ** : les recettes qui en viennent sont toutes dans la réserve.
 - **Sites non lus.** Allrecipes, Delish, Ninja, Tesco, 750g et Cuisine Actuelle refusent la lecture depuis nos outils. Budget Bytes, Feel Good Foodie et Hungry Healthy Happy n'affichent pas leurs notes d'une façon lisible par le script.
 
 ## Ce qui manque
 
-- **Les classiques français.** Hachis parmentier, tomates farcies, endives au jambon, croziflette, poulet basquaise, rougail saucisse : ils sont dans la réserve, parce qu'aucune fiche airfryer bien notée n'existe pour eux sur les sites lus. La banque est donc très anglo-saxonne (halloumi, cheddar, burgers, tacos). C'est le prix de la preuve.
-- **Porc et bœuf** : 7 et 6 dîners prouvés, contre 9 à 13 pour les autres familles.
-- **Dix fiches BBC Good Food sont dans la rubrique « premium » du site.** Elles se lisaient sans compte le 13/12/2026. Si le site les ferme, l'adresse restera juste mais la page demandera un abonnement.
-- **Quelques ingrédients américains ont été remplacés** : le mélange d'épices Old Bay (deux recettes de poisson) et le Tajín (tacos de chou-fleur) sont notés comme « mélange d'épices pour poisson » et « assaisonnement piment & citron vert », avec le nom d'origine entre parenthèses. Sept recettes gardent une mesure en cuillères issue d'une « cup » (la chapelure surtout). Trois ingrédients restent mesurés en millilitres parce que la source ne donne pas leur poids : le riz cuit et les edamame des boulettes de dinde, le chou-fleur des tacos. Un verre mesureur suffit, mais ce n'est pas pratique pour une liste de courses.
-- **Les 11 dîners d'origine** n'ont ni quantités pour 2 personnes ni rayons. Ce sont les recettes de Robin : les chiffres doivent venir de lui, pas d'une estimation.
-- **Temps « surgelé », par marque et par taille de panier** : aucun. Ils demandent des essais en cuisine.
-- **Accompagnements** : ce sont des idées, sans quantités. La liste de courses ne les compte pas.
-- **Photos** : aucune.
+- **Deux tiers des recettes n'ont pas de preuve.** 139 recettes reposent sur une seule fiche peu ou pas notée. Leur réglage n'est pas inventé, mais personne ne l'a confirmé.
+- **Bœuf** : 34 dîners, dont seulement 7 ✅.
+- **Recettes pour airfryer à deux tiroirs.** Une dizaine de fiches Marmiton et Jamie Oliver cuisent deux choses en même temps. La marche à suivre avec un seul panier est écrite dans `note_cuisson`.
+- **Grosses pièces** (poulet entier, rôtis, dinde sur l'os, poitrine) : elles ne se divisent pas ; elles font plusieurs repas, c'est écrit dans `adaptation`.
+- **Quelques ingrédients américains remplacés** (Old Bay, Tajín, buttermilk, adobo…), avec le nom d'origine entre parenthèses. Quelques ingrédients restent en millilitres ou en tasses parce que la source ne donne pas leur poids.
+- **Dix fiches BBC Good Food sont dans la rubrique « premium » du site.** Elles se lisaient sans compte le 13/12/2026.
+- **Les 11 dîners d'origine** n'ont ni quantités pour 2 personnes ni rayons. Ce sont les recettes de Robin : les chiffres doivent venir de lui.
+- **Temps « surgelé », par marque et par taille de panier, photos** : aucun.
 - **Apéros et desserts** : aucun ajouté, c'était voulu.
 
 ## Décisions de Robin (à recopier par le QG dans `docs/decisions.md`)
@@ -325,18 +587,19 @@ Celles à regarder d'abord, parce que leur temps sort de la fourchette des fiche
 
 ## Choix faits par la session, à confirmer par Robin
 
-- La barre de preuve (trois sites, 10 avis, 4/5) est un choix de la session. La monter à 20 avis ferait sortir 12 recettes ; la baisser ne ferait rien entrer d'utile.
-- Les recettes prouvées vont dans un fichier à part (`banque_diners.json`) pour ne pas gêner la session qui construit l'app et qui lit `recettes.json`.
-- La dinde est rangée avec le poulet. Les crevettes et les pâtes au thon sont rangées avec le poisson. Les plats au jambon, au bacon et aux saucisses de porc sont rangés avec le porc.
-- Les recettes de la réserve sont gardées plutôt que jetées : le travail de quantités et de rayons est fait, il ne leur manque qu'un essai.
-- Le script signale deux titres proches de recettes d'origine. Ce ne sont pas des doublons : le poulet à la grecque n'est pas le plat de gnocchis au poulet, et les croquettes de saumon ne sont pas les feuilletés au saumon.
-- Quand une source annonce plus de portions que ce que le plat nourrit vraiment au dîner (par exemple 1 haut de cuisse par personne), la quantité est recomptée et c'est écrit dans `adaptation`.
+- La barre du niveau ✅ (trois sites, 10 avis, 4/5) est un choix de la session.
+- Les recettes vont dans un fichier à part (`banque_diners.json`) pour ne pas gêner la session qui construit l'app et qui lit `recettes.json`.
+- La dinde, le canard, la pintade et le coquelet sont rangés avec le poulet ; le veau et l'agneau avec le bœuf ; les crevettes, moules et calamars avec le poisson ; les plats au jambon, au bacon, au chorizo et aux saucisses de porc avec le porc.
+- Les doublons ont été jugés plat par plat : un même plat avec une autre sauce est écarté, une autre viande ou une autre façon de servir est gardée. Le script signale 4 titres proches à regarder à l'œil (poulet à la grecque, croquettes de saumon, filet mignon au balsamique, magret au balsamique) : ils ont été gardés parce que le plat est différent.
+- Une quarantaine de fiches lues ont été écartées : plat déjà présent, page qui se contredit, pas de température d'airfryer, pas de portions, accompagnement ou apéro plutôt que dîner.
+- Quand une source annonce plus de portions que ce que le plat nourrit vraiment au dîner, la quantité est recomptée et c'est écrit dans `adaptation`.
 
 ## État du chantier
 
 | Attendu | État |
 |---|---|
-| Un fichier de recettes vérifié par un script | Fait : 44 recettes prouvées, script sans erreur, 118 pages relues (réglages, notes et avis). |
+| Au moins 200 recettes | Fait : 206 (67 ✅, 33 ⚠️, 106 sans avis). |
+| Un fichier de recettes vérifié par un script | Fait : script sans erreur, 229 pages relues (réglages, notes et avis). |
 | Un tableau des dîners par famille | Fait, ci-dessus. |
-| La liste de ce qui reste à tester | Fait, ci-dessus : les 45 recettes de la réserve, et 2 recettes de la banque à regarder en premier. |
+| La liste de ce qui reste à tester | Fait, ci-dessus : les 139 recettes sans ✅, plus 2 recettes ✅ dont le temps sort du repère. |
 | Reddit et X | Fait avec Treg, 0,05 $ sur 1 $. Reddit sert aux repères, X n'a rien donné. |
