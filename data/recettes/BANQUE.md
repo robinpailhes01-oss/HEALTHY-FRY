@@ -321,6 +321,7 @@ Celles à regarder d'abord, parce que leur temps sort de la fourchette des fiche
 
 - **13/12/2026 — Plafond Treg pour ce chantier : 1 $.** Raison : Reddit et X ne se lisent qu'avec cet outil payant, et une recherche coûte 0,001 à 0,002 $. Dépensé : 0,05 $.
 - **13/12/2026 — Robin veut des recettes dont il n'a pas à vérifier les temps lui-même.** Raison : il ne peut pas cuisiner 50 plats avant de sortir l'app. Conséquence : une recette n'entre dans la banque que si sa fiche est notée 4/5 ou plus par au moins 10 cuisiniers sur un des trois sites retenus ; les autres passent en réserve. « testée : non » reste écrit, parce que personne chez nous ne l'a cuisinée : c'est la preuve qui change, pas l'étiquette.
+- **13/12/2026 — Il faut au moins 200 recettes dans la banque, y compris celles qui n'ont pas de preuve.** Raison, avec les mots de Robin : « même si elles ne sont pas testées, il nous faut au moins 200 recettes ». Conséquence : les recettes sans avis de cuisiniers entrent dans la banque, chacune avec son niveau de preuve écrit, pour que l'app puisse les distinguer.
 
 ## Choix faits par la session, à confirmer par Robin
 
