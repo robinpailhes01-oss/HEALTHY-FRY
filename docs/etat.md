@@ -12,7 +12,7 @@ _Mis à jour le 13/12/2026._
 | 4. Offre : gratuit ou bloqué, prix, durée de l'essai | Tranché le 12/12/2026 (`docs/decisions.md`) |
 | 5. Maquette cliquable du tunnel | 13 écrans dans le style « Nuit verte » doré (13/12/2026) : page d'accueil animée, questionnaire de 6 questions avec la marque de l'airfryer, règle de progression, boutons à glisser, photos réalistes provisoires. Robin : « dans l'ensemble c'est vraiment cool ». → https://claude.ai/artifact/KwMhUAYNLxBE5UTDiyf4Gd#page-nuit3 (copie dans `docs/app/maquette-tunnel/nuit-verte-doree/`). Vérifié dans un navigateur local ; le glisser du bouton n'est pas encore vérifié dans le canvas en ligne. |
 | 6. Fiche App Store | Premier jet des textes fait le 13/12/2026 → `docs/app/04-fiche-app-store.md`. Rien n'est publié. |
-| 7. Construction de l'app | Go de Robin le 13/12/2026. Découpée en 5 sessions dans `QG-HEALTHY-FRY.md`. Les deux premières (banque de recettes, socle de l'app) ont été lancées par Robin le 13/12/2026 ; leurs rapports sont attendus. |
+| 7. Construction de l'app | Go de Robin le 13/12/2026. Découpée en 5 sessions dans `QG-HEALTHY-FRY.md`. **Socle de l'app** : rendu le 13/12 sur la branche `claude/intelligent-ptolemy-4djozy`, tout le parcours marche dans l'aperçu navigateur, 77 tests, pas encore vu sur un vrai iPhone, sans paiement. **Banque de recettes** : 51 nouveaux dîners pour 2 sur la branche `claude/laughing-bardeen-cjiamw` ; deuxième passe en cours (recettes dont les temps sont prouvés par plusieurs sources). Rien n'est fusionné ni envoyé à Apple. |
 
 Choix faits dans la maquette, à confirmer par Robin :
 - Nom de la formule payante : « Healthy Fry+ » (provisoire).
@@ -37,7 +37,9 @@ Ce qui attend Robin (détail dans `QG-HEALTHY-FRY.md`) :
 - Récupérer l'accès à son compte Apple (numéro de téléphone changé le 13/12/2026).
 - Donner une date de livraison visée et dire oui ou non aux 3 chiffres comme résultat attendu.
 - Import TikTok/Insta : dans la version 1 ou juste après.
-- Plafond de dépense pour la recherche de recettes sur Reddit et X.
+- Tester le socle de l'app sur son iPhone (Expo Go) et dire oui ou non aux 5 écarts avec la maquette.
+- Garder ou changer les phrases « réglé pour ton Ninja » et « temps calés sur ton panier » : aucun temps par machine n'existe.
+- Les trois choix de la fiche App Store : nom en deux mots, import après la version 1, conditions d'utilisation.
 - Les marques d'airfryer que sa communauté cite.
 - Le compte TikTok (10 000 abonnés) a-t-il repris les publications ?
 - Combien d'e-books vendus à ce jour, et à quel prix ?
