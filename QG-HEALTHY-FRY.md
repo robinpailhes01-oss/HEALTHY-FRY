@@ -99,8 +99,8 @@ Limites : 13 dîners seulement (5 sans photo), le minuteur ne sonne pas si l'app
 | Nom de l'app : « Airfryer » en un mot (marque de Philips au moins aux États-Unis, d'après la session 4) ou « Air Fryer » en deux mots | Recommandation du QG : deux mots, « Healthy Fry: Recette Air Fryer ». Changer de nom après la sortie coûte plus cher que de le choisir prudemment maintenant. |
 | Conditions d'utilisation : les siennes ou celles d'Apple par défaut | À vérifier dans le compte Apple une fois récupéré |
 | Tester le socle sur son iPhone (app gratuite Expo Go) | Rien n'a encore été vu sur un vrai téléphone : vibrations, onglets, feuille du bas, polices |
-| Oui ou non aux 5 écarts du socle (tableau plus haut) | Sinon la session 2 ne sait pas si elle doit les défaire |
-| Les deux phrases « réglé pour ton Ninja » et « temps calés sur ton panier » : on les garde ou on les change ? | Un temps prouvé par plusieurs sources reste un temps moyen, pas un temps par machine. Recommandation du QG : les remplacer tant qu'aucun test par marque n'existe |
+| ~~Oui ou non aux 5 écarts du socle~~ | Tranché le 13/12 : oui aux cinq, transmis à la session 2 |
+| Les deux phrases « réglé pour ton Ninja » et « temps calés sur ton panier » : Robin dit oui au changement, « mais les modes si ». Sens de « les modes » à préciser. | Un temps prouvé par plusieurs sources reste un temps moyen, pas un temps par machine. Recommandation du QG : les remplacer tant qu'aucun test par marque n'existe |
 | Ouvrir un compte Expo | Nécessaire le jour où on veut une version installable (TestFlight) |
 | Choisir l'identifiant de l'app chez Apple | Demandé par la session 2 ; ne se change plus après la sortie |
 
