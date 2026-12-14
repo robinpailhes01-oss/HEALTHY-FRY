@@ -16,7 +16,7 @@ Où on en est, ce qui diffère de la maquette et ce qui reste à faire : voir [`
 | Pas de paiement | Le bouton de l'offre fait seulement entrer dans l'app. L'abonnement est un autre chantier. |
 | Les recettes ne sont que lues | `data/recettes/` n'est jamais modifié. `npm run recettes` en fait une copie dans l'app. |
 | Jamais de clé ni de mot de passe dans un fichier | Il n'y en a aucun ici, et l'app n'en a besoin d'aucun pour l'instant. |
-| Rien n'est envoyé à Apple ni mis en ligne sans l'OK de Robin | Aucune commande d'envoi n'est branchée. |
+| Rien n'est envoyé à Apple ni mis en ligne sans l'OK de Robin | Aucune commande d'envoi n'est branchée. `app.json` désigne le projet Expo de Robin (`@robinpailhes/healthy-fry`) pour les versions de test dans Expo Go ; les envois sont faits par le QG, avec son accord. La clé Expo n'est dans aucun fichier. |
 
 ## Lancer l'app
 

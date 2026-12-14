@@ -1,4 +1,4 @@
-# État du socle de l'app — 13 décembre 2026 (mis à jour : mode par marque, questionnaire à 5 questions)
+# État du socle de l'app — 13 décembre 2026 (mis à jour le 14 : mode par marque, 5 questions, projet Expo)
 
 Session HF-APP-SOCLE. Ce fichier ne parle que du dossier `app/`. L'état du projet entier reste dans `docs/etat.md`.
 
@@ -106,8 +106,10 @@ Les phrases qui ont remplacé les promesses :
 
 ## Ce qui attend Robin
 
-1. Tester sur son iPhone (app gratuite « Expo Go », puis `npm start` sur un ordinateur du même wifi).
-2. Un compte Expo et l'accès au compte Apple Developer, le jour où on veut une version installable (TestFlight).
+1. Tester sur son iPhone dans l'app gratuite « Expo Go ». D'après le QG (14/12/2026), une première version de test
+   y a été envoyée avec l'accord de Robin, sur son projet Expo `@robinpailhes/healthy-fry`. `app.json` pointe maintenant
+   sur ce projet (identifiant vérifié auprès d'Expo). Cette session n'envoie rien sur Expo : c'est le QG, avec l'OK de Robin.
+2. L'accès au compte Apple Developer, le jour où on veut une version installable (TestFlight).
 3. Choisir l'identifiant de l'app chez Apple.
 4. La liste des dîners reste provisoire, en attendant la banque de recettes. Les autres écarts sont validés (transmis par le QG le 13/12/2026).
 
