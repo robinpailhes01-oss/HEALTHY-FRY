@@ -222,3 +222,17 @@ Version de test envoyée par le QG sur le projet Expo @robinpailhes/healthy-fry 
 ### 14/12 : retours de Robin après le test sur iPhone
 
 « Dans l'ensemble j'aime beaucoup. » Consigne envoyée à la session 2 : trois bugs vus sur iPhone (texte des boutons à glisser pas centré, arc de l'écran de préparation trop épais, assiettes vides), trois demandes (objectif à choix multiples, portions modifiables avec quantités à jour, vraie liste de courses à cocher et à partager) et le branchement de la banque de 206 dîners (menus dans les 100 recettes avec avis, règle réglable). Photos : aucune génération sans plafond écrit par Robin.
+
+### 14/12, 16 h 20 : rapport final A à G de la session 2, vérifié
+
+Commits 9227875 et c4220c5. Vérifié par le QG : 196 tests et types repassent sur une copie ; hors de `app/`, la branche ne contient que la fusion des 6 fichiers de la banque, non modifiés ; aucune clé. Version 2 envoyée sur Expo (branche « apercu »).
+
+Fait : boutons à glisser recentrés (pas vu sur iPhone), repli sans photo par famille de plat, objectif à choix multiples, portions − / + avec quantités, liste de courses additionnée, à cocher et à partager, 100 recettes dans les menus, badge de note sur 67 recettes, pastille dorée du mode, transitions, note sur les temps.
+
+À trancher par Robin :
+| Point | Recommandation du QG |
+|---|---|
+| Plus aucune photo dans les menus (les 8 plats photographiés n'ont pas de quantités, sortis des menus) | Générer les photos des recettes des menus dès que la clé kie.ai est renouvelée |
+| « Manger plus sain » et « Dépenser moins » : rien dans les données ne les tient | Les retirer de la question tant qu'on n'a ni calories ni prix |
+| Départ du nombre de personnes : « 3 à 4 » → 4, « 5 et plus » → 5 | Oui |
+| 5 recettes notées 4,95 ou plus s'affichent « 5/5 » | Oui, c'est l'arrondi normal |
