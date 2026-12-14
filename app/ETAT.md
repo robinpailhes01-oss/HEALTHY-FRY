@@ -1,4 +1,4 @@
-# État du socle de l'app — 13 décembre 2026 (mis à jour le 14 : mode par marque, 5 questions, projet Expo)
+# État du socle de l'app — 14 décembre 2026 (banque de 206 dîners branchée, portions, liste de courses)
 
 Session HF-APP-SOCLE. Ce fichier ne parle que du dossier `app/`. L'état du projet entier reste dans `docs/etat.md`.
 
@@ -6,25 +6,26 @@ Session HF-APP-SOCLE. Ce fichier ne parle que du dossier `app/`. L'état du proj
 
 | Critère | Résultat |
 |---|---|
-| L'app se lance, on va de l'accueil à la fin d'une cuisson sans erreur | Oui, dans l'aperçu navigateur : `npm run parcours`, 15 étapes, aucune erreur. **Pas encore vu sur un vrai iPhone.** |
-| Des captures de chaque écran sont comparées à la maquette | Oui : 12 images dans `captures/comparaison/`, plus 6 écrans annexes dans `captures/app/`. |
-| Les tests automatiques passent | Oui : 94 tests (`npm test`). Types, style et `expo-doctor` passent aussi. |
+| L'app se lance, on va de l'accueil à la fin d'une cuisson sans erreur | Oui, dans l'aperçu navigateur : `npm run parcours`, 17 étapes, aucune erreur. Robin l'a testée une première fois sur son iPhone (Expo Go) le 14/12 ; **les corrections faites depuis ne sont pas encore revues sur iPhone** (voir plus bas). |
+| Des captures de chaque écran sont comparées à la maquette | Oui : 12 images dans `captures/comparaison/`, plus 9 écrans annexes dans `captures/app/`. Refaites le 14/12. |
+| Les tests automatiques passent | Oui : 181 tests (`npm test`). Types, style et `expo-doctor` (20 sur 20) passent aussi. |
 
 ## Ce qui marche
 
 | Écran | Ce qu'il fait |
 |---|---|
 | Accueil | Cadran qui se dessine, 3 plats qui se succèdent, bouton à glisser (un simple appui marche aussi). |
-| 5 questions | Foyer, marque de l'airfryer, objectif, ce qu'on ne mange pas, comment tu nous as connus. Une réponse est demandée avant de continuer. Retour possible. Réponses gardées. |
-| Préparation | Reprend les réponses, compose la semaine. |
-| Semaine | 7 dîners à partir d'aujourd'hui, sans les plats écartés, et la liste de courses par rayon. |
+| 5 questions | Foyer, marque de l'airfryer, objectif, ce qu'on ne mange pas, comment tu nous as connus. Une réponse est demandée avant de continuer. « Qu'est-ce qui t'aiderait le plus ? » accepte plusieurs réponses (cases à cocher). Retour possible. Réponses gardées. |
+| Préparation | Reprend les réponses (une phrase pour une réponse, une formule pour plusieurs), compose la semaine. |
+| Semaine | 7 dîners de la banque à partir d'aujourd'hui, sans les plats écartés, en variant les familles (poulet, poisson, végétarien, porc, bœuf), et un aperçu de la liste de courses. |
 | Changer un plat | Feuille qui monte du bas, avec les plats possibles. La liste de courses suit. |
 | Offre | Affichée comme la maquette, sans la ligne sur l'import TikTok / Insta (il sort après la version 1). Le bouton ne lance aucun paiement, c'est écrit dessous. |
 | Ce soir | Le plat du jour, sa température, son temps, et le mode à choisir sur l'airfryer de la marque donnée. |
-| Recette | Ingrédients et étapes de la fiche, et le mode à choisir. Frais ou surgelé : en surgelé le temps affiche « à tester ». |
-| Cuisson | Minuteur : lancer, pause, +1 / −1 min, fin avec vibration. Le mode est rappelé dans le cadran. L'écran reste allumé. |
-| Onglets | Ma semaine, Recettes, Courses (barre d'onglets de l'iPhone). |
-| Mémoire | On ferme, on rouvre : réponses et semaine sont là. Semaine finie : une nouvelle est composée. |
+| Recette | Ingrédients et étapes de la fiche, et le mode à choisir. Nombre de personnes réglable avec − et + : les quantités suivent, la température et le temps ne bougent pas. Frais ou surgelé : en surgelé le temps affiche « à tester ». |
+| Cuisson | Minuteur : lancer, pause, +1 / −1 min, fin avec vibration. Une cuisson en plusieurs temps (« 15 min + 5 à 10 min ») s'enchaîne temps par temps : rien ne repart tout seul. Le mode est rappelé dans le cadran. L'écran reste allumé. |
+| Courses | Une seule liste pour la semaine : quantités additionnées par ingrédient, rangée par rayon, pour le nombre de personnes du foyer (réglable). Cases à cocher gardées sur le téléphone. Bouton « Partager la liste » : la feuille de partage de l'iPhone, avec la liste en texte. |
+| Onglets | Ma semaine, Recettes (260 recettes cuisinables), Courses (barre d'onglets de l'iPhone). |
+| Mémoire | On ferme, on rouvre : réponses, semaine, nombre de personnes et cases cochées sont là. Semaine finie : une nouvelle est composée, avec d'autres plats. |
 
 ## Ce qui diffère de la maquette, et pourquoi
 
@@ -34,7 +35,10 @@ Session HF-APP-SOCLE. Ce fichier ne parle que du dossier `app/`. L'état du proj
 | Aucune réponse cochée d'avance (sauf « Je mange de tout ») | Une réponse précochée fausserait ce qu'on apprend, surtout « Comment tu nous as connus ». |
 | Barre d'onglets de l'iPhone au lieu de la barre flottante | Règle du chantier : composants du système quand ils existent. La barre flottante ne sert que dans l'aperçu navigateur. |
 | Changer un plat ouvre une feuille | Règle du chantier. La maquette échangeait le plat d'un coup. |
-| Ingrédients, étapes et courses viennent des vraies fiches | Les textes de la maquette étaient des exemples. Portions « — » quand la fiche ne le dit pas. Pas de quantités dans les courses. |
+| Ingrédients, étapes et courses viennent des vraies fiches | Les textes de la maquette étaient des exemples. |
+| Les plats sans photo ont une assiette avec le dessin de leur famille | La banque n'a aucune photo. Poulet, poisson, végétarien, porc, bœuf ont chacun leur dessin ; le reste a des couverts. |
+| Recette : un − / + à côté de « Ingrédients » et une note sous le titre | Demande de Robin du 14/12 : portions modifiables. La note dit que température, temps et étapes sont ceux de la fiche. |
+| Liste de courses : cases à cocher, − / +, bouton « Partager la liste » | Demande de Robin du 14/12. Sur l'écran d'avant l'offre, la liste reste un aperçu par rayon. |
 | 5 questions au lieu de 6 : la question « taille du panier » est retirée | Décision transmise par le QG le 13/12/2026 : elle ne servait plus depuis qu'aucun temps ne change selon le panier. L'accueil dit « 5 questions », la règle et le compteur vont jusqu'à 5. Une ancienne réponse « panier » déjà gardée sur un téléphone est simplement ignorée. |
 | Mention « Version de test : ce bouton ne lance aucun paiement » | Pour que personne ne croie s'abonner. |
 | Offre : la ligne « Tes recettes TikTok et Insta, depuis un lien » est retirée | Décision transmise par le QG le 13/12/2026 : l'import sort après la version 1, l'offre ne promet que ce que l'app fait. |
@@ -85,35 +89,88 @@ Les phrases qui ont remplacé les promesses :
 | Question « ton airfryer » | On règle les cuissons sur ta machine. | Pour te dire quel mode choisir sur ta machine. |
 | Question « taille du panier » | Un grand panier ne cuit pas comme un petit. On cale les temps sur le tien. | Question retirée |
 
+## La banque de dîners et les réglages
+
+`data/recettes/banque_diners.json` (206 dîners, écrits pour 2 personnes) est copiée dans l'app par `npm run recettes`,
+avec les 72 fiches d'origine. L'app ne modifie jamais ce dossier.
+
+| Chiffre | Valeur |
+|---|---|
+| Recettes dans l'app | 278 (72 fiches d'origine + 206 de la banque) |
+| Recettes qu'on peut cuisiner (étapes, température et temps lus) | 260 |
+| Dîners | 216 |
+| Dîners qui entrent dans les menus | 100 (67 « notée par des cuisiniers » + 33 « notée, sous la barre ») |
+
+Tout ce qui se règle est dans un seul fichier, `src/donnees/reglages.ts` :
+
+| Réglage | Valeur aujourd'hui | À savoir |
+|---|---|---|
+| Niveaux de preuve admis dans les menus | « notée par des cuisiniers », puis « notée, sous la barre » | Règle posée par le QG le 14/12, **à confirmer par Robin**. Les 106 recettes sans avis restent dans l'onglet Recettes. Aucun badge de preuve n'est affiché. |
+| Fiches d'origine dans les menus | Non | Elles ne disent pas pour combien de personnes elles sont écrites : ni les portions ni la liste de courses ne peuvent suivre. Conséquence : **la semaine n'a plus aucune photo** (les 8 photos sont sur ces fiches). |
+| Plats de la même famille dans une semaine | 2 au plus | Quand le régime le permet. |
+| Personnes au départ | Juste moi : 1 · 2 personnes : 2 · 3 à 4 : 4 · 5 et plus : 5 | Choix de cette session, **à confirmer par Robin**. Réglable ensuite de 1 à 12. |
+| Placard (jamais dans la liste de courses) | Sel, poivre, huile d'olive, eau | |
+
+Comment la semaine est choisie : d'abord les plats pas encore servis, puis ceux qui ont une photo, puis le niveau de
+preuve, puis, pour qui a coché « Gagner du temps le soir », les plus rapides. Un plat de chaque famille, puis un deuxième.
+
+## Les portions et la liste de courses : les arrondis
+
+La température, le temps et les étapes ne changent jamais avec le nombre de personnes. Seules les quantités changent.
+
+| Ce qu'on mesure | Arrondi |
+|---|---|
+| Grammes, millilitres | À 5 près jusqu'à 100, à 10 près au-delà, au gramme sous 10. |
+| Cuillères | Au quart sous 1, à la demie au-delà. |
+| Pièces données entières dans la fiche (œuf, pavé, tortilla) | Toujours entières : jamais « 0,75 œuf ». |
+| Pièces données en part (1/2 citron) | Parts simples : 1/4, 1/3, 1/2, 2/3, 3/4, puis à la demie. |
+| Liste de courses | Même ingrédient additionné entre les plats (les cuillères entre elles, les grammes entre eux), pièces arrondies au-dessus. |
+
 ## Ce que l'écran dit et que les données ne tiennent pas encore
 
 À régler avant la sortie, sinon l'app promet plus qu'elle ne fait.
 
 | Ce qui est écrit | La réalité aujourd'hui |
 |---|---|
-| « Pour 2 personnes » | Les quantités ne changent pas selon le foyer : les fiches n'ont pas de quantités par personne. |
+| « Plusieurs choix possibles. On choisit tes plats en fonction. » | Tenu pour « Gagner du temps le soir » (les plus rapides d'abord) et « Varier » (familles alternées, autres plats chaque semaine). **Pas tenu pour « Manger plus sain » ni « Dépenser moins en courses »** : la banque n'a ni calories ni prix. |
+| « Quantités pour 4 personnes. La température, le temps et les étapes sont ceux de la fiche, donnés pour 2 personnes. » | C'est honnête, mais un panier deux fois plus rempli ne cuit pas forcément dans le même temps. Aucun temps n'est inventé : à tester en cuisine. Les nombres écrits dans le texte des étapes (« ajoute les 2 œufs ») ne changent pas non plus. |
 | Le mode affiché (« Sur ton Cosori : mode Air Fry ») | Il vaut pour le cas le plus courant de la marque, pas pour chaque modèle : l'app ne connaît pas le modèle. Certains modèles n'ont pas ce mode (voir le tableau). |
-| « On choisit tes plats en fonction » (objectif) | L'objectif est gardé, mais ne change pas encore le choix des plats. |
-| Plats écartés (allergies, régimes) | Tri automatique par mots-clés, large exprès. À faire relire par un humain. |
+| Plats écartés (allergies, régimes) | Tri automatique par mots-clés sur les ingrédients et la famille (plus sur le titre), large exprès. À faire relire par un humain. |
+
+## À vérifier sur l'iPhone de Robin
+
+Corrigé d'après son test du 14/12, mais vu seulement dans l'aperçu navigateur :
+
+| Point | Ce qui a été fait | Ce qui reste à voir |
+|---|---|---|
+| Texte collé en haut des boutons à glisser | Le texte est maintenant dans une boîte qui le centre. Vérifié par un calcul avec le moteur de mise en page de l'iPhone, pas sur un iPhone. | Les trois boutons : « Préparer ma semaine », « Voir ma semaine », « Garder ma semaine », et « Cuisiner », « Lancer la cuisson ». |
+| Arc de « Ta semaine se prépare » en gros pâtés orange | La maquette a déjà des pastilles épaisses ; la cause exacte sur iPhone n'a pas été trouvée. Les 7 segments sont maintenant de simples blocs arrondis, sans dessin vectoriel. | Que les 7 pastilles ressemblent à la capture `captures/app/08-preparation.png`. |
+| Feuille de partage | Le bouton appelle le partage du système. Dans le navigateur, seul le texte envoyé a pu être vérifié. | Que la feuille s'ouvre bien et que la liste arrive dans Notes ou Messages. |
+| Cases à cocher, − / + | Marchent dans le navigateur. | Le confort au doigt, les vibrations. |
 
 ## Limites connues
 
-- 13 dîners seulement, dont 5 sans photo (assiette vide).
+- Aucune photo dans la semaine (voir les réglages). Ne rien générer : outil payant, pas de plafond écrit.
+- Les noms d'ingrédients ne s'accordent pas quand la quantité change (« Œuf : 2 »).
+- Les fiches d'origine n'ont pas de portions : pas de − / + sur ces recettes, et pas de quantités dans la liste de courses.
+- Liste de courses : deux écritures proches du même produit restent sur deux lignes (« Pavés de saumon » et « Pavés de saumon avec la peau »).
+- La remarque de cuisson de la banque est affichée telle quelle sous les étapes : ton à relire. L'accompagnement proposé par la banque n'est pas affiché.
+- Le partage n'envoie pas les articles déjà cochés (il envoie ce qui reste à acheter).
 - Le minuteur ne sonne pas si l'app est fermée ou le téléphone verrouillé (pas de notification).
 - Une nouvelle semaine est composée gratuitement quand l'ancienne est finie : à brancher sur l'abonnement.
 - Icône provisoire. L'identifiant de l'app chez Apple n'est pas choisi.
-- Rien n'a été testé sur un vrai iPhone : vibrations, barre d'onglets, feuille du bas et polices sont à vérifier là.
 
 ## Ce qui attend Robin
 
-1. Tester sur son iPhone dans l'app gratuite « Expo Go ». D'après le QG (14/12/2026), une première version de test
-   y a été envoyée avec l'accord de Robin, sur son projet Expo `@robinpailhes/healthy-fry`. `app.json` pointe maintenant
-   sur ce projet (identifiant vérifié auprès d'Expo). Cette session n'envoie rien sur Expo : c'est le QG, avec l'OK de Robin.
+1. Retester sur son iPhone dans « Expo Go », surtout les quatre points du tableau « À vérifier sur l'iPhone ».
+   Cette session n'envoie rien sur Expo : c'est le QG qui envoie la version de test, avec l'OK de Robin, sur son
+   projet `@robinpailhes/healthy-fry`.
 2. L'accès au compte Apple Developer, le jour où on veut une version installable (TestFlight).
 3. Choisir l'identifiant de l'app chez Apple.
-4. La liste des dîners reste provisoire, en attendant la banque de recettes. Les autres écarts sont validés (transmis par le QG le 13/12/2026).
+4. Confirmer la règle des niveaux de preuve dans les menus, et le départ à 4 personnes pour « 3 à 4 » et 5 pour « 5 et plus ».
+5. Dire si « Manger plus sain » et « Dépenser moins en courses » restent proposés tant que rien ne les tient.
 
 ## Chantiers suivants, hors de ce socle
 
-Abonnement (paiement Apple), banque de recettes avec `type_repas` et photos, temps surgelé testés en cuisine,
-notification de fin de cuisson, compte.
+Abonnement (paiement Apple), photos des recettes de la banque, temps surgelé testés en cuisine, temps pour un panier
+plus rempli, notification de fin de cuisson, compte.

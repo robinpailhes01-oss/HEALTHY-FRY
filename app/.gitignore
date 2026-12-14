@@ -44,3 +44,6 @@ example
 
 # captures de la maquette : elles se refont avec « npm run comparer » et sont déjà dans captures/comparaison/
 captures/maquette/
+
+# Capture prise quand le parcours automatique échoue
+captures/app/echec.png

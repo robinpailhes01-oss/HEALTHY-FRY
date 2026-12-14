@@ -6,7 +6,7 @@ import { VueSemaine } from '@/composants/VueSemaine';
 export default function Courses() {
   return (
     <Page defile sousOnglets haut={62} bas={30} fond={<Fond x={0.8} y={0.236} rx={0.9} ry={0.315} />}>
-      <VueSemaine />
+      <VueSemaine liste="complete" />
     </Page>
   );
 }

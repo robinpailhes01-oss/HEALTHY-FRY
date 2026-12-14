@@ -1,28 +1,50 @@
 // Le catalogue : les fiches de data/recettes/ mises en forme pour l'app.
+// Deux origines : « maison » (les 72 fiches de départ) et « banque » (les dîners avec quantités pour 2).
 
-import { CURATION, DINERS } from '@/donnees/curation';
+import { CURATION } from '@/donnees/curation';
 import brut from '@/donnees/recettes.gen.json';
 
-import { contenu, type Regime } from './regimes';
-import { ecrireDuree, ecrireTemperature, lireDuree, lireTemperature, type Duree } from './temps';
+import type { Detail } from './portions';
+import { contenu, contenuDetail, type Regime } from './regimes';
+import { dureeTotale, ecrireDuree, ecrireTemperatures, lirePhases, lireTemperatures, type Duree } from './temps';
 
 export type Ingredient = { nom: string; quantite: string };
 
+export type Famille = 'poulet' | 'poisson' | 'végétarien' | 'porc' | 'bœuf' | 'autre';
+const FAMILLES: Famille[] = ['poulet', 'poisson', 'végétarien', 'porc', 'bœuf', 'autre'];
+
 export type Recette = {
   id: string;
+  origine: 'maison' | 'banque';
   titre: string;
   /** Le début du titre, pour l'en-tête de la cuisson. */
   titreCourt: string;
   categorie: string;
+  /** La famille écrite dans la fiche : elle sert au tri et à l'assiette sans photo. */
+  famille: Famille | null;
+  /** Le niveau de preuve écrit par la banque. Jamais affiché pour l'instant. */
+  preuve: string | null;
   /** Tel qu'écrit dans la fiche, ou null si la fiche ne le dit pas. */
   portions: string | null;
+  /** Pour combien de personnes la fiche est écrite, quand elle le dit (« 2 personnes » → 2). */
+  personnes: number | null;
+  /** Les ingrédients lus dans le texte de la fiche (fiches d'origine). */
   ingredients: Ingredient[];
-  ingredientsBruts: string[];
+  /** Les ingrédients avec leur quantité chiffrée et leur rayon (fiches de la banque), sinon null. */
+  detail: Detail[] | null;
   etapes: string[];
-  /** Les lignes « Résultat : … » de la fiche : une remarque, pas une étape. */
+  /** Les remarques de la fiche : « Résultat : … », ou ce qu'il faut savoir sur la cuisson. */
   notes: string[];
+  /** La première température à régler, ou null. */
   temperature: number | null;
+  /** Toutes les températures de la fiche, dans l'ordre. */
+  temperatures: number[];
+  /** Les temps de cuisson, dans l'ordre : « 15 min + 5 à 10 min » → deux temps. */
+  phases: Duree[];
+  /** Le temps de cuisson en tout (la somme des temps), ou null. */
   duree: Duree | null;
+  /** Les minutes de préparation écrites en tête de la fiche (sans marinade ni repos), ou null. */
+  preparation: number | null;
   photo: number | null;
   contient: Regime[];
   diner: boolean;
@@ -37,7 +59,7 @@ const UNITES: [RegExp, string][] = [
   [/^(?:c\.?\s?à\.?\s?c\.?|càc|cc)$/i, 'c. à c.'],
 ];
 
-function majuscule(s: string): string {
+export function majuscule(s: string): string {
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
@@ -63,38 +85,49 @@ function titrePropre(titre: string): string {
   return titre.replace(/\s*&\s*/g, ' et ').replace(/\s+/g, ' ').trim();
 }
 
-function preparer(r: Brute, auMoinsUnType: boolean): Recette {
+function preparer(r: Brute): Recette {
   const fiche = CURATION[r.id] ?? {};
   const titre = fiche.titre ?? titrePropre(r.titre);
-  const temperature = lireTemperature(r.temperature);
-  const duree = lireDuree(r.temps_cuisson);
+  const temperatures = lireTemperatures(r.temperature) ?? [];
+  const phases = lirePhases(r.temps_cuisson) ?? [];
   const etapesBrutes = r.etapes as string[];
   const estNote = (e: string) => /^résultat\s*:/i.test(e.trim());
-  const cuisinable = r.complete && temperature !== null && duree !== null && etapesBrutes.length > 0;
-  const type = r.type_repas as string | null;
-  const diner = auMoinsUnType ? /d[iî]ner/i.test(type ?? '') : DINERS.includes(r.id);
+  const cuisinable = r.complete && temperatures.length > 0 && phases.length > 0 && etapesBrutes.length > 0;
+  const detail = (r.detail as Detail[] | null) ?? null;
+  const famille = FAMILLES.includes(r.famille as Famille) ? (r.famille as Famille) : null;
+  const personnes = r.portions?.match(/^(\d+)\s+personnes?$/i);
+  const preparation = r.temps_preparation?.match(/^(\d+)\s*min/i);
+  const notes = etapesBrutes.filter(estNote).map((e) => e.replace(/^résultat\s*:\s*/i, '').trim());
+  if (r.note_cuisson) notes.push(typo(r.note_cuisson));
   return {
     id: r.id,
+    origine: r.origine === 'banque' ? 'banque' : 'maison',
     titre,
     titreCourt: titre.split(/,| et | au | aux /)[0].trim(),
     categorie: r.categorie,
+    famille,
+    preuve: r.preuve ?? null,
     portions: r.portions ?? null,
+    personnes: personnes ? Number(personnes[1]) : null,
     ingredients: (r.ingredients as string[]).map(lireIngredient),
-    ingredientsBruts: r.ingredients as string[],
+    detail,
     etapes: etapesBrutes.filter((e) => !estNote(e)).map(typo),
-    notes: etapesBrutes.filter(estNote).map((e) => e.replace(/^résultat\s*:\s*/i, '').trim()),
-    temperature,
-    duree,
+    notes,
+    temperature: temperatures[0] ?? null,
+    temperatures,
+    phases,
+    duree: phases.length ? dureeTotale(phases) : null,
+    preparation: preparation ? Number(preparation[1]) : null,
     photo: fiche.photo ?? null,
-    contient: contenu(r.titre, r.ingredients as string[]),
-    diner: diner && cuisinable,
+    contient: detail
+      ? contenuDetail(famille, detail.map((i) => (i.precision ? `${i.nom} (${i.precision})` : i.nom)))
+      : contenu(r.titre, r.ingredients as string[]),
+    diner: /^d[iî]ner$/i.test(r.type_repas ?? '') && cuisinable,
     cuisinable,
   };
 }
 
-const auMoinsUnType = brut.some((r) => r.type_repas);
-
-export const RECETTES: Recette[] = brut.map((r) => preparer(r, auMoinsUnType));
+export const RECETTES: Recette[] = brut.map(preparer);
 
 const PAR_ID = new Map(RECETTES.map((r) => [r.id, r]));
 
@@ -102,16 +135,12 @@ export function recette(id: string | undefined | null): Recette | undefined {
   return id ? PAR_ID.get(id) : undefined;
 }
 
-/** Les dîners, ceux de la maquette d'abord. */
-export const LES_DINERS: Recette[] = RECETTES.filter((r) => r.diner).sort((a, b) => {
-  const ia = DINERS.indexOf(a.id);
-  const ib = DINERS.indexOf(b.id);
-  return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib);
-});
+/** Tous les dîners qu'on peut cuisiner (le choix de ceux qui entrent dans les menus est dans logique/semaine). */
+export const LES_DINERS: Recette[] = RECETTES.filter((r) => r.diner);
 
-/** « 180 °C · 10 min » */
+/** « 180 °C · 10 min » ; avec deux températures : « 200 °C puis 180 °C · 35 min ». */
 export function resume(r: Recette): string {
-  const t = r.temperature !== null ? ecrireTemperature(r.temperature) : null;
+  const t = r.temperatures.length ? ecrireTemperatures(r.temperatures) : null;
   const d = r.duree ? ecrireDuree(r.duree) : null;
   return [t, d].filter(Boolean).join(' · ');
 }

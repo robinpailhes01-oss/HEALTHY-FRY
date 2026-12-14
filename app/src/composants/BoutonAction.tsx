@@ -178,8 +178,12 @@ function AGlisser({ libelle, onPress, inactif, style, testID }: Props) {
       <Animated.View pointerEvents="none" style={[styles.rond, styles.rondGlisse, { transform: [{ translateX: Animated.add(dx, coup) }] }]}>
         <Fleche />
       </Animated.View>
-      <Animated.View pointerEvents="none" style={{ flex: 1, opacity: estompe }}>
-        <Texte style={styles.libelle}>{libelle}</Texte>
+      {/* Le libellé est centré par sa boîte, qui prend toute la hauteur de la pilule : sur iPhone, un texte
+          « flex: 1 » posé dans une boîte sans hauteur s'étire et se retrouve collé en haut. */}
+      <Animated.View pointerEvents="none" style={[styles.boiteLibelle, { opacity: estompe }]}>
+        <Texte numberOfLines={1} style={styles.libelleGlisse}>
+          {libelle}
+        </Texte>
       </Animated.View>
       <Animated.View pointerEvents="none" style={[styles.chevrons, { opacity: estompe }]}>
         {chevrons.map((c, i) => (
@@ -220,6 +224,8 @@ const styles = StyleSheet.create({
     borderRadius: ROND / 2,
     backgroundColor: 'rgba(244,162,89,0.42)',
   },
-  libelle: { flex: 1, textAlign: 'center', color: NUIT, fontSize: 17, letterSpacing: -0.17, ...sans('600') },
+  libelle: { flex: 1, textAlign: 'center', color: NUIT, fontSize: 17, lineHeight: 22, letterSpacing: -0.17, ...sans('600') },
+  boiteLibelle: { flex: 1, alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center' },
+  libelleGlisse: { textAlign: 'center', color: NUIT, fontSize: 17, lineHeight: 22, letterSpacing: -0.17, ...sans('600') },
   chevrons: { width: 34, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 2 },
 });

@@ -1,13 +1,19 @@
 // Copie les recettes de ../data/recettes/ dans l'app (lecture seule côté data/).
-// Usage : npm run recettes [-- chemin/vers/un/autre/fichier.json]
+// Usage : npm run recettes
 // L'app ne lit jamais data/ directement : elle embarque src/donnees/recettes.gen.json.
+//
+// Trois fichiers sont lus :
+//  - recettes.json             les 72 fiches d'origine (« maison »)
+//  - classement_existant.json  leur type de repas et leur famille
+//  - banque_diners.json        les dîners de la banque, avec quantités pour 2 et niveau de preuve
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ici = dirname(fileURLToPath(import.meta.url));
-const source = resolve(process.argv[2] ?? resolve(ici, '../../data/recettes/recettes.json'));
+const data = resolve(ici, '../../data/recettes');
 const cible = resolve(ici, '../src/donnees/recettes.gen.json');
+const lire = (nom) => JSON.parse(readFileSync(resolve(data, nom), 'utf8'));
 
 const slug = (s) =>
   s
@@ -18,27 +24,63 @@ const slug = (s) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
 
-const brut = JSON.parse(readFileSync(source, 'utf8'));
-const vus = new Set();
-const recettes = brut.map((r) => {
-  const id = slug(r.titre);
-  if (vus.has(id)) throw new Error(`Deux recettes ont le même identifiant : ${id}`);
-  vus.add(id);
+const classement = lire('classement_existant.json').recettes;
+
+const maison = lire('recettes.json').map((r) => {
+  const classe = classement[r.titre];
+  if (!classe) throw new Error(`Pas de classement pour la fiche d'origine « ${r.titre} »`);
   return {
-    id,
+    id: slug(r.titre),
+    origine: 'maison',
     titre: r.titre,
     categorie: r.categorie,
+    type_repas: classe.type_repas ?? null,
+    famille: classe.famille ?? null,
     portions: r.portions ?? null,
     ingredients: r.ingredients ?? [],
+    detail: null,
     etapes: r.etapes ?? [],
     temperature: r.temperature ?? null,
     temps_cuisson: r.temps_cuisson ?? null,
+    temps_preparation: null,
+    note_cuisson: null,
+    preuve: null,
     complete: r.complete === true,
-    // Champs que la session « banque de recettes » ajoutera ; absents pour l'instant.
-    type_repas: r.type_repas ?? null,
-    testee: r.testee ?? null,
   };
 });
 
+const banque = lire('banque_diners.json').map((r) => ({
+  id: r.id,
+  origine: 'banque',
+  titre: r.titre,
+  categorie: r.categorie,
+  type_repas: r.type_repas ?? null,
+  famille: r.famille ?? null,
+  portions: r.portions ?? null,
+  ingredients: r.ingredients ?? [],
+  detail: (r.ingredients_detail ?? []).map((i) => ({
+    nom: i.nom,
+    quantite: typeof i.quantite === 'number' ? i.quantite : null,
+    unite: i.unite,
+    rayon: i.rayon,
+    ...(i.precision ? { precision: i.precision } : {}),
+  })),
+  etapes: r.etapes ?? [],
+  temperature: r.temperature ?? null,
+  temps_cuisson: r.temps_cuisson ?? null,
+  temps_preparation: r.temps_preparation ?? null,
+  note_cuisson: r.note_cuisson ?? null,
+  preuve: r.preuve?.niveau ?? null,
+  complete: r.complete === true,
+}));
+
+const recettes = [...maison, ...banque];
+const vus = new Set();
+for (const r of recettes) {
+  if (!r.id) throw new Error(`Recette sans identifiant : ${r.titre}`);
+  if (vus.has(r.id)) throw new Error(`Deux recettes ont le même identifiant : ${r.id}`);
+  vus.add(r.id);
+}
+
 writeFileSync(cible, JSON.stringify(recettes, null, 1) + '\n');
-console.log(`${recettes.length} recettes copiées depuis ${source}`);
+console.log(`${recettes.length} recettes copiées : ${maison.length} d'origine, ${banque.length} de la banque`);

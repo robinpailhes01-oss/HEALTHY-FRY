@@ -66,3 +66,40 @@ export const TEXTE_STATUT: Record<Statut, string> = {
 export function partRestante(m: Minuteur, maintenant: number): number {
   return m.total ? Math.min(1, resteA(m, maintenant) / m.total) : 0;
 }
+
+// ——— Une cuisson en plusieurs temps : « 15 min + 5 à 10 min » ———
+
+export type Cuisson = {
+  /** La durée de chaque temps, en secondes, dans l'ordre de la fiche. */
+  phases: number[];
+  /** Le temps en cours (0 = le premier). */
+  phase: number;
+  minuteur: Minuteur;
+};
+
+export function creerCuisson(phases: number[]): Cuisson {
+  return { phases, phase: 0, minuteur: creerMinuteur(phases[0] ?? 0) };
+}
+
+export function dernierTemps(c: Cuisson): boolean {
+  return c.phase >= c.phases.length - 1;
+}
+
+/**
+ * Le gros bouton. Pendant un temps : lance ou met en pause. Quand un temps est fini : lance le suivant
+ * (on a fait le geste de la recette entre les deux). Quand tout est fini : remet la cuisson au début.
+ */
+export function appuyer(c: Cuisson, maintenant: number): Cuisson {
+  if (resteA(c.minuteur, maintenant) > 0) return { ...c, minuteur: basculer(c.minuteur, maintenant) };
+  if (dernierTemps(c)) return creerCuisson(c.phases);
+  const suivant = c.phase + 1;
+  return { ...c, phase: suivant, minuteur: basculer(creerMinuteur(c.phases[suivant]), maintenant) };
+}
+
+export type StatutCuisson = Statut | 'temps-fini';
+
+/** Comme le statut du minuteur, sauf qu'un temps fini qui n'est pas le dernier n'est pas « C'est prêt ». */
+export function statutCuisson(c: Cuisson, maintenant: number): StatutCuisson {
+  const s = statut(c.minuteur, maintenant);
+  return s === 'cest-pret' && !dernierTemps(c) ? 'temps-fini' : s;
+}

@@ -12,7 +12,7 @@ import { DOUX } from '@/theme';
 export default function Semaine() {
   return (
     <Page defile haut={62} bas={30} fond={<Fond x={0.8} y={0.236} rx={0.9} ry={0.315} />}>
-      <VueSemaine />
+      <VueSemaine liste="apercu" />
       <View style={{ marginTop: 30 }}>
         <BoutonAction glisser testID="garder-ma-semaine" libelle="Garder ma semaine" onPress={() => router.push('/offre')} />
       </View>

@@ -1,4 +1,7 @@
-import { ajuster, basculer, creerMinuteur, enMarche, partRestante, resteA, statut, TEXTE_STATUT, tic } from '@/logique/minuteur';
+import {
+  ajuster, appuyer, basculer, creerCuisson, creerMinuteur, dernierTemps, enMarche, partRestante, resteA, statut,
+  statutCuisson, TEXTE_STATUT, tic,
+} from '@/logique/minuteur';
 
 const T0 = 1_000_000;
 const s = (n: number) => T0 + n * 1000;
@@ -71,5 +74,61 @@ describe('le minuteur', () => {
     expect(resteA(m, s(70))).toBe(60);
     expect(enMarche(m)).toBe(false);
     expect(statut(m, s(70))).toBe('pret-a-lancer');
+  });
+});
+
+describe('une cuisson en plusieurs temps', () => {
+  it('commence par le premier temps de la fiche, sans rien lancer', () => {
+    const c = creerCuisson([900, 300]);
+    expect(c.phase).toBe(0);
+    expect(resteA(c.minuteur, T0)).toBe(900);
+    expect(enMarche(c.minuteur)).toBe(false);
+    expect(dernierTemps(c)).toBe(false);
+    expect(statutCuisson(c, T0)).toBe('pret-a-lancer');
+  });
+
+  it('lance et met en pause avec le gros bouton', () => {
+    let c = appuyer(creerCuisson([900, 300]), T0);
+    expect(statutCuisson(c, s(10))).toBe('ca-cuit');
+    c = appuyer(c, s(100));
+    expect(statutCuisson(c, s(100))).toBe('en-pause');
+    expect(resteA(c.minuteur, s(5000))).toBe(800);
+  });
+
+  it('ne dit pas « C’est prêt » à la fin du premier temps, et attend qu’on lance le suivant', () => {
+    let c = appuyer(creerCuisson([900, 300]), T0);
+    expect(statutCuisson(c, s(900))).toBe('temps-fini');
+    // Rien ne démarre tout seul : on a le temps de retourner le plat.
+    expect(statutCuisson(c, s(1500))).toBe('temps-fini');
+    expect(c.phase).toBe(0);
+    c = appuyer(c, s(960));
+    expect(c.phase).toBe(1);
+    expect(dernierTemps(c)).toBe(true);
+    expect(resteA(c.minuteur, s(960))).toBe(300);
+    expect(statutCuisson(c, s(970))).toBe('ca-cuit');
+    expect(statutCuisson(c, s(1260))).toBe('cest-pret');
+  });
+
+  it('garde pour chaque temps la durée écrite dans la fiche', () => {
+    let c = appuyer(creerCuisson([360, 120]), T0);
+    c = appuyer(c, s(400));
+    expect(c.minuteur.total).toBe(120);
+    expect(c.phases).toEqual([360, 120]);
+  });
+
+  it('recommence au début quand tout est fini', () => {
+    let c = appuyer(creerCuisson([60, 30]), T0);
+    c = appuyer(c, s(60));
+    c = appuyer(c, s(200));
+    expect(c.phase).toBe(0);
+    expect(enMarche(c.minuteur)).toBe(false);
+    expect(resteA(c.minuteur, s(200))).toBe(60);
+  });
+
+  it('se comporte comme avant avec un seul temps', () => {
+    const c = appuyer(creerCuisson([600]), T0);
+    expect(dernierTemps(c)).toBe(true);
+    expect(statutCuisson(c, s(300))).toBe('ca-cuit');
+    expect(statutCuisson(c, s(600))).toBe('cest-pret');
   });
 });

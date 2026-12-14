@@ -1,9 +1,9 @@
 import { router } from 'expo-router';
 import { Pressable, View } from 'react-native';
 
-import { useEtat } from '@/etat/magasin';
+import { personnesDe, useEtat } from '@/etat/magasin';
 import { touche } from '@/etat/vibrations';
-import { listeDeCourses, phraseRayon } from '@/logique/courses';
+import { listeDeCourses, nombreArticles, phraseRayon } from '@/logique/courses';
 import { phraseSemaine } from '@/logique/questionnaire';
 import { recette, resume, type Recette } from '@/logique/recettes';
 import { NB_JOURS, nomDuJour, numeroDuJour } from '@/logique/semaine';
@@ -12,6 +12,7 @@ import { creme, DORE, DOUX, sans, SERIF, VERRE } from '@/theme';
 import { Apparition } from './Apparition';
 import { Assiette } from './Assiette';
 import { Echange } from './Icones';
+import { ListeCourses } from './ListeCourses';
 import { Etiquette, Texte, Titre } from './Texte';
 
 const ouvrir = (r: Recette) => router.push({ pathname: '/recette/[id]', params: { id: r.id } });
@@ -20,10 +21,19 @@ const changer = (jour: number) => {
   router.push({ pathname: '/changer', params: { jour: String(jour) } });
 };
 
+type Props = {
+  /**
+   * « apercu » : avant l'offre, les rayons en une phrase chacun (comme la maquette).
+   * « complete » : dans l'onglet Courses, la vraie liste, à cocher et à partager.
+   */
+  liste: 'apercu' | 'complete';
+};
+
 /** La semaine : la carte du soir, les six autres jours, puis la liste de courses par rayon. */
-export function VueSemaine() {
+export function VueSemaine({ liste }: Props) {
   const semaine = useEtat((e) => e.semaine);
   const reponses = useEtat((e) => e.reponses);
+  const pour = useEtat(personnesDe);
 
   const plats = (semaine?.plats ?? []).map((id) => recette(id));
   if (!semaine || plats.length < NB_JOURS || plats.some((p) => !p)) {
@@ -44,7 +54,7 @@ export function VueSemaine() {
   const aujourdhui = Math.min(NB_JOURS - 1, Math.max(0, numeroDuJour(semaine, new Date())));
   const soir = jours[aujourdhui];
   const autres = jours.map((plat, i) => ({ plat, i })).filter((x) => x.i !== aujourdhui);
-  const rayons = listeDeCourses(jours);
+  const rayons = listeDeCourses(jours, pour);
 
   return (
     <View>
@@ -55,7 +65,7 @@ export function VueSemaine() {
         </Titre>
       </Apparition>
       <Apparition delai={0.1} style={{ marginTop: 12 }}>
-        <Texte style={{ fontSize: 15, lineHeight: 21, color: DOUX }}>{phraseSemaine(reponses)}</Texte>
+        <Texte style={{ fontSize: 15, lineHeight: 21, color: DOUX }}>{phraseSemaine(reponses, pour)}</Texte>
       </Apparition>
 
       <View style={[VERRE, { marginTop: 26, height: 224, borderRadius: 34, overflow: 'hidden' }]}>
@@ -67,7 +77,9 @@ export function VueSemaine() {
         </Apparition>
         <View style={{ position: 'absolute', left: 20, bottom: 18, width: 178 }}>
           <Pressable accessibilityRole="link" onPress={() => ouvrir(soir)} testID="plat-du-soir">
-            <Texte style={{ fontFamily: SERIF, fontSize: 25, lineHeight: 27, letterSpacing: -0.375 }}>{soir.titre}</Texte>
+            <Texte testID={`titre-plat-${aujourdhui}`} numberOfLines={3} style={{ fontFamily: SERIF, fontSize: soir.titre.length > 40 ? 21 : 25, lineHeight: soir.titre.length > 40 ? 23 : 27, letterSpacing: -0.375 }}>
+              {soir.titre}
+            </Texte>
           </Pressable>
           <Texte style={{ marginTop: 6, fontSize: 14, color: DOUX }}>{resume(soir)}</Texte>
           <Pressable
@@ -103,7 +115,9 @@ export function VueSemaine() {
             <Assiette recette={plat} taille={66} ombre="0 8px 14px rgba(0,0,0,0.35)" />
             <Pressable accessibilityRole="link" onPress={() => ouvrir(plat)} style={{ flex: 1 }}>
               <Etiquette style={{ fontSize: 11, letterSpacing: 1.1 }}>{nomDuJour(semaine, i)}</Etiquette>
-              <Texte style={{ marginTop: 2, fontFamily: SERIF, fontSize: 19, lineHeight: 21.5 }}>{plat.titre}</Texte>
+              <Texte testID={`titre-plat-${i}`} numberOfLines={2} style={{ marginTop: 2, fontFamily: SERIF, fontSize: 19, lineHeight: 21.5 }}>
+                {plat.titre}
+              </Texte>
               <Texte style={{ marginTop: 3, fontSize: 13, color: DOUX }}>{resume(plat)}</Texte>
             </Pressable>
             <Pressable
@@ -122,18 +136,28 @@ export function VueSemaine() {
       <Titre taille={34} interligne={1.04} style={{ marginTop: 8 }} accessibilityRole="header">
         Une seule liste.
       </Titre>
-      <Texte style={{ marginTop: 10, fontSize: 15, lineHeight: 21, color: DOUX }}>Les sept dîners regroupés, rangés par rayon.</Texte>
-      <View style={{ marginTop: 18, gap: 10 }}>
-        {rayons.map((r) => (
-          <View key={r.nom} style={[VERRE, { borderRadius: 24, paddingVertical: 16, paddingHorizontal: 18 }]}>
-            <Texte style={[{ fontSize: 16 }, sans('600')]}>{r.nom}</Texte>
-            <Texte style={{ marginTop: 5, fontSize: 14, lineHeight: 19.6, color: DOUX }}>{phraseRayon(r)}</Texte>
+      {liste === 'complete' ? (
+        <ListeCourses rayons={rayons} diners={jours.length} />
+      ) : (
+        <>
+          <Texte testID="resume-courses" style={{ marginTop: 10, fontSize: 15, lineHeight: 21, color: DOUX }}>
+            Les sept dîners regroupés : {nombreArticles(rayons)} articles, rangés par rayon.
+          </Texte>
+          <View style={{ marginTop: 18, gap: 10 }}>
+            {rayons.map((r) => (
+              <View key={r.nom} style={[VERRE, { borderRadius: 24, paddingVertical: 16, paddingHorizontal: 18 }]}>
+                <Texte style={[{ fontSize: 16 }, sans('600')]}>{r.nom}</Texte>
+                <Texte numberOfLines={2} style={{ marginTop: 5, fontSize: 14, lineHeight: 19.6, color: DOUX }}>
+                  {phraseRayon(r)}
+                </Texte>
+              </View>
+            ))}
           </View>
-        ))}
-      </View>
-      <Texte style={{ marginTop: 12, fontSize: 13, lineHeight: 18, color: DOUX }}>
-        Sel, poivre et huile d’olive ne sont pas dans la liste : on suppose que tu en as.
-      </Texte>
+          <Texte style={{ marginTop: 12, fontSize: 13, lineHeight: 18, color: DOUX }}>
+            Sel, poivre et huile d’olive ne sont pas dans la liste : on suppose que tu en as.
+          </Texte>
+        </>
+      )}
     </View>
   );
 }

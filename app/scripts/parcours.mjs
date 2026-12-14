@@ -26,10 +26,24 @@ const MODE = {
 };
 const mode = () => page.getByTestId('mode').last().innerText();
 
+// Les recettes embarquées dans l'app : le parcours y lit ce que l'écran doit montrer (temps, quantités).
+const RECETTES = JSON.parse(readFileSync(resolve(ici, '../src/donnees/recettes.gen.json'), 'utf8'));
+const fiche = (id) => RECETTES.find((r) => r.id === id) ?? assert.fail(`recette inconnue : ${id}`);
+/** Les minutes de départ de chaque temps de cuisson : « 15 min + 5 à 10 min » → [15, 5]. */
+const tempsDe = (r) => r.temps_cuisson.split('+').map((t) => Number(t.match(/\d+/)[0]));
+const deux = (n) => String(n).padStart(2, '0');
+
 const { serveur, url } = await servir(resolve(ici, '../dist'));
 const navigateur = await chromium.launch();
 const contexte = await navigateur.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: ECHELLE, locale: 'fr-FR', hasTouch: false });
 const page = await contexte.newPage();
+// Le navigateur de test n'a pas de feuille de partage : on note le texte que l'app veut partager.
+await page.addInitScript(() => {
+  window.__partages = [];
+  navigator.share = async (quoi) => {
+    window.__partages.push(quoi);
+  };
+});
 const erreurs = [];
 page.on('pageerror', (e) => erreurs.push('erreur de page : ' + e.message));
 page.on('console', (m) => {
@@ -80,7 +94,7 @@ try {
   const reponses = [
     ['02-foyer', '2 personnes'],
     ['03-marque', 'Ninja'],
-    ['05-objectif', 'Gagner du temps le soir'],
+    ['05-objectif', ['Gagner du temps le soir', 'Varier, sortir des frites']],
     ['06-gouts', null],
     ['07-source', 'TikTok'],
   ];
@@ -96,7 +110,15 @@ try {
       const continuer = page.getByTestId('continuer').last();
       if (choix) {
         assert.equal(await continuer.getAttribute('aria-disabled'), 'true', 'Continuer doit attendre une réponse');
-        await texte(choix).last().click();
+        for (const c of [choix].flat()) await texte(c).last().click();
+        if (Array.isArray(choix)) {
+          // Plusieurs réponses possibles : les deux cases restent cochées, et on peut en décocher une.
+          const cochees = () => page.getByRole('checkbox', { checked: true }).filter({ visible: true }).count();
+          assert.equal(await cochees(), choix.length, 'les deux réponses doivent rester cochées');
+          await texte(choix[0]).last().click();
+          assert.equal(await cochees(), choix.length - 1);
+          await texte(choix[0]).last().click();
+        }
       }
       await attendre(1600);
       assert.notEqual(await continuer.getAttribute('aria-disabled'), 'true');
@@ -110,39 +132,42 @@ try {
     assert.match(page.url(), /\/preparation$/);
     await visible(texte('7 dîners pour 2 personnes'));
     await visible(texte(MODE.promesse));
+    await visible(texte('Des plats rapides et variés pour tes soirs'));
     await attendre(4600);
     await capture('08-preparation');
     await appuyer('voir-ma-semaine');
     await attendre(600);
   });
 
-  await etape('Semaine : 7 dîners et la liste de courses', async () => {
+  const titres = () => page.getByTestId(/^titre-plat-/).filter({ visible: true }).allInnerTexts();
+  await etape('Semaine : 7 dîners et l’aperçu de la liste de courses', async () => {
     assert.match(page.url(), /\/semaine$/);
     await visible(texte('Lundi · ce soir'));
     await visible(texte(`Pour 2 personnes. ${MODE.promesse}, la bonne température, le bon temps.`));
     for (const jour of ['Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche']) await visible(texte(jour));
-    await visible(texte('Boucherie et poisson'));
+    assert.equal(new Set(await titres()).size, 7, 'sept plats différents');
+    await visible(texte('Fruits et légumes'));
+    assert.match(await page.getByTestId('resume-courses').last().innerText(), /^Les sept dîners regroupés : \d+ articles, rangés par rayon\.$/);
     await attendre(1500);
-    await capture('09-semaine', 1660);
+    await capture('09-semaine', 2100);
   });
 
   await etape('Changer un plat (feuille du bas)', async () => {
-    await visible(texte('Mini tacos croustillants'));
+    const avant = await titres();
     await appuyer('changer-1');
     await attendre(600);
     await visible(texte('Un autre plat\npour mardi ?'), 'la feuille pour changer le plat de mardi');
     await capture('09b-changer-un-plat');
-    await appuyer('choisir-legumes-rotis-miel-et-romarin');
+    const premier = page.getByTestId(/^choisir-/).first();
+    const nouveau = fiche((await premier.getAttribute('data-testid')).replace('choisir-', ''));
+    await premier.click();
     await attendre(600);
     assert.match(page.url(), /\/semaine$/);
-    await visible(texte('Légumes rôtis, miel et romarin'));
-    assert.equal(await texte('Mini tacos croustillants').filter({ visible: true }).count(), 0, 'les tacos devaient quitter la semaine');
-    // On remet les tacos, pour que la suite ressemble à la maquette.
-    await appuyer('changer-1');
-    await attendre(600);
-    await appuyer('choisir-mini-tacos-croustillants');
-    await attendre(600);
-    await visible(texte('Mini tacos croustillants'));
+    const apres = await titres();
+    assert.equal(apres.length, 7);
+    assert.notDeepEqual(apres, avant, 'le plat de mardi devait changer');
+    assert.equal(apres.filter((t, i) => t !== avant[i]).length, 1, 'un seul plat change');
+    assert.ok(nouveau.preuve && nouveau.preuve !== 'aucune', 'le plat proposé vient des recettes qui ont des avis');
   });
 
   await etape('Offre (affichée, sans paiement)', async () => {
@@ -172,21 +197,49 @@ try {
     await attendre(600);
   });
 
-  await etape('Recette, frais et surgelé', async () => {
-    assert.match(page.url(), /\/recette\/pave-de-saumon-au-citron-et-herbes$/);
+  const tuile = (nom) => page.getByTestId(`tuile-${nom}`).last().innerText();
+  const quantites = () => page.getByTestId('ingredient').filter({ visible: true }).allInnerTexts();
+  let duSoir;
+  await etape('Recette : portions qui changent, frais et surgelé', async () => {
+    assert.match(page.url(), /\/recette\/[a-z0-9-]+$/);
+    duSoir = fiche(page.url().split('/').pop());
     await visible('lancer-la-cuisson');
-    assert.equal(await page.getByTestId('tuile-temps').last().innerText(), '10 min');
+    assert.equal(duSoir.origine, 'banque');
+    assert.equal(await tuile('portions'), '2', 'la fiche part du foyer : 2 personnes');
+    assert.equal(await page.getByTestId('note-portions').count(), 0);
+    const temps = await tuile('temps');
+    const pour2 = await quantites();
+    assert.equal(pour2.length, duSoir.detail.length);
     await attendre(1600);
     assert.equal(await mode(), MODE.phrase);
-    await capture('12-recette', 1366);
+    await capture('12-recette', 1700);
+
+    // + deux fois : 4 personnes. Les quantités changent, le temps et la température non.
+    await appuyer('portions-plus');
+    await appuyer('portions-plus');
+    await attendre(200);
+    assert.equal(await tuile('portions'), '4');
+    assert.equal(await tuile('temps'), temps, 'le temps ne change pas avec le nombre de personnes');
+    assert.match(await page.getByTestId('note-portions').last().innerText(), /donnés pour 2 personnes/);
+    const pour4 = await quantites();
+    assert.notDeepEqual(pour4, pour2);
+    const i = duSoir.detail.findIndex((d) => d.unite === 'g' && d.quantite >= 50 && d.quantite % 10 === 0);
+    if (i >= 0) assert.ok(pour4[i].includes(`${duSoir.detail[i].quantite * 2} g`), `« ${duSoir.detail[i].nom} » devait doubler : ${pour4[i]}`);
+    for (const q of pour4) assert.doesNotMatch(q, /\d[.,]\d\d/, `quantité illisible : ${q}`);
+    await capture('12c-recette-4-personnes', 1700);
+    await appuyer('portions-moins');
+    await appuyer('portions-moins');
+    await attendre(200);
+    assert.deepEqual(await quantites(), pour2, 'revenu à 2 personnes, on retrouve la fiche');
+
     await texte('Surgelé').last().click();
     await attendre(200);
-    assert.equal(await page.getByTestId('tuile-temps').last().innerText(), 'à tester');
+    assert.equal(await tuile('temps'), 'à tester');
     assert.equal(await page.getByTestId('pastille-temps').last().innerText(), 'à tester');
-    await capture('12b-recette-surgele', 1366);
+    await capture('12b-recette-surgele', 1700);
     await texte('Frais').last().click();
     await attendre(200);
-    assert.equal(await page.getByTestId('tuile-temps').last().innerText(), '10 min');
+    assert.equal(await tuile('temps'), temps);
     await page.getByTestId('lancer-la-cuisson').last().scrollIntoViewIfNeeded();
     await appuyer('lancer-la-cuisson');
     await attendre(600);
@@ -195,10 +248,11 @@ try {
   const chrono = () => page.getByTestId('chrono').last().innerText();
   const statut = () => page.getByTestId('statut').last().innerText();
   await etape('Cuisson : le minuteur jusqu’au bout', async () => {
-    assert.match(page.url(), /\/cuisson\/pave-de-saumon-au-citron-et-herbes/);
+    assert.match(page.url(), new RegExp(`/cuisson/${duSoir.id}`));
+    const [minutes] = tempsDe(duSoir);
     await visible('lecture');
     await attendre(600);
-    assert.equal(await chrono(), '10:00');
+    assert.equal(await chrono(), `${deux(minutes)}:00`);
     assert.equal(await statut(), 'Prêt à lancer');
     assert.equal(await mode(), MODE.court);
     await capture('13-cuisson');
@@ -207,41 +261,119 @@ try {
     await attendre(300);
     assert.equal(await statut(), 'Ça cuit.');
     await sauter(59_500);
-    assert.equal(await chrono(), '09:00');
+    assert.equal(await chrono(), `${deux(minutes - 1)}:00`);
     await capture('13b-cuisson-en-cours');
 
     await appuyer('plus-une-minute');
     await attendre(300);
-    assert.equal(await chrono(), '10:00');
+    assert.equal(await chrono(), `${deux(minutes)}:00`);
     await appuyer('moins-une-minute');
     await attendre(300);
-    assert.equal(await chrono(), '09:00');
+    assert.equal(await chrono(), `${deux(minutes - 1)}:00`);
 
     await appuyer('lecture');
     await attendre(300);
     assert.equal(await statut(), 'En pause');
     await sauter(30_000);
-    assert.equal(await chrono(), '09:00', 'en pause, le temps ne doit pas avancer');
+    assert.equal(await chrono(), `${deux(minutes - 1)}:00`, 'en pause, le temps ne doit pas avancer');
 
     await appuyer('lecture');
-    await sauter(9 * 60_000 + 2000);
+    await sauter((minutes - 1) * 60_000 + 2000);
     assert.equal(await chrono(), '00:00');
-    assert.equal(await statut(), 'C’est prêt.');
+    if (tempsDe(duSoir).length === 1) assert.equal(await statut(), 'C’est prêt.');
     await capture('13c-cuisson-finie');
+  });
+
+  await etape('Cuisson en plusieurs temps', async () => {
+    // Une recette de la banque qui cuit en deux temps : « 15 min + 5 à 10 min ».
+    const r = fiche('poulet-parmigiana');
+    const temps = tempsDe(r);
+    assert.ok(temps.length > 1);
+    await page.goto(`${url}/recette/${r.id}`);
+    await visible('lancer-la-cuisson');
+    assert.equal(await page.getByTestId('temps-detail').last().innerText(), `Cuisson en ${temps.length} temps : 15 min + 5 à 10 min`);
+    assert.equal(await tuile('temps'), '20 à 25 min');
+    await page.getByTestId('lancer-la-cuisson').last().scrollIntoViewIfNeeded();
+    await appuyer('lancer-la-cuisson');
+    await attendre(600);
+    for (const [i, minutes] of temps.entries()) {
+      assert.equal(await page.getByTestId('temps-en-cours').last().innerText(), `TEMPS ${i + 1} SUR ${temps.length}`.toUpperCase());
+      if (i === 0) {
+        assert.equal(await chrono(), `${deux(minutes)}:00`);
+        await appuyer('lecture');
+        await attendre(300);
+      }
+      assert.equal(await statut(), 'Ça cuit.');
+      await sauter(minutes * 60_000 + 2000);
+      assert.equal(await chrono(), '00:00');
+      if (i < temps.length - 1) {
+        assert.equal(await statut(), `Temps ${i + 1} terminé.`);
+        await capture('13d-cuisson-entre-deux-temps');
+        // Le gros bouton lance le temps suivant.
+        await appuyer('lecture');
+        await attendre(300);
+        assert.equal(await chrono(), `${deux(temps[i + 1])}:00`);
+      } else {
+        assert.equal(await statut(), 'C’est prêt.');
+      }
+    }
+  });
+
+  const article = () => page.getByTestId(/^article-/).filter({ visible: true });
+  await etape('Liste de courses : cocher, changer le nombre de personnes, partager', async () => {
+    await page.goto(url);
+    await visible('cuisiner');
+    await page.getByLabel('Courses').last().click();
+    await attendre(1500);
+    await visible(texte('Une seule liste.'));
+    const total = await article().count();
+    assert.ok(total > 20, `une vraie liste : ${total} articles`);
+    assert.equal(await page.getByTestId('resume-courses').last().innerText(), `${total} articles pour tes 7 dîners, rangés par rayon.`);
+    assert.equal(await page.getByTestId('foyer-valeur').last().innerText(), '2 personnes');
+    const pour2 = await article().allInnerTexts();
+    await capture('14-onglet-courses', 2400);
+
+    // On coche les deux premiers articles.
+    await article().nth(0).click();
+    await article().nth(1).click();
+    await attendre(200);
+    assert.equal(await page.getByRole('checkbox', { checked: true }).filter({ visible: true }).count(), 2);
+    assert.equal(await page.getByTestId('resume-courses').last().innerText(), `2 sur ${total} dans le panier.`);
+
+    // 4 personnes : les quantités montent, ce qui est coché le reste.
+    await appuyer('foyer-plus');
+    await appuyer('foyer-plus');
+    await attendre(200);
+    assert.equal(await page.getByTestId('foyer-valeur').last().innerText(), '4 personnes');
+    const pour4 = await article().allInnerTexts();
+    assert.notDeepEqual(pour4, pour2);
+    assert.equal(await page.getByRole('checkbox', { checked: true }).filter({ visible: true }).count(), 2);
+    await capture('14b-courses-cochees', 2400);
+
+    // Le bouton Partager envoie la liste en texte, sans ce qui est déjà coché.
+    await appuyer('partager');
+    await attendre(300);
+    const partages = await page.evaluate(() => window.__partages);
+    assert.equal(partages.length, 1, 'un partage');
+    const envoye = partages[0].text ?? partages[0].message ?? '';
+    assert.match(envoye, /^Reste à acheter — 7 dîners pour 4 personnes\n\nFRUITS ET LÉGUMES\n- /);
+    assert.equal(envoye.split('\n').filter((l) => l.startsWith('- ')).length, total - 2, 'les deux articles cochés ne sont pas envoyés');
   });
 
   await etape('Retour dans l’app : tout est gardé sur le téléphone', async () => {
     await page.goto(url);
     await visible('cuisiner');
     assert.match(page.url(), /127\.0\.0\.1:\d+\/?$/);
-    await visible(texte('Pavé de saumon,\ncitron et herbes'));
+    assert.ok((await page.getByTestId('titre-du-soir').last().innerText()).length > 3);
     await page.getByLabel('Courses').last().click();
     await attendre(1500);
-    await visible(texte('Une seule liste.'));
-    await capture('14-onglet-courses', 1560);
+    assert.equal(await page.getByTestId('foyer-valeur').last().innerText(), '4 personnes', 'le nombre de personnes est gardé');
+    assert.equal(await page.getByRole('checkbox', { checked: true }).filter({ visible: true }).count(), 2, 'les cases cochées sont gardées');
     await page.getByLabel('Recettes').last().click();
     await attendre(800);
     await visible(texte('Salé'));
+    const nombre = Number((await page.getByTestId('nombre-recettes').last().innerText()).match(/^(\d+) recettes/)[1]);
+    assert.ok(nombre > 200, `la banque est branchée : ${nombre} recettes`);
     await capture('15-onglet-recettes');
   });
 

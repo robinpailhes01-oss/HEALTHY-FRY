@@ -10,12 +10,12 @@ import { Fond } from '@/composants/Fond';
 import { Lecture, Pause, Retour } from '@/composants/Icones';
 import { retour } from '@/composants/navigation';
 import { Etiquette, Texte, Titre } from '@/composants/Texte';
-import { majMinuteur, ouvrirCuisson, useEtat } from '@/etat/magasin';
+import { appuyerCuisson, majMinuteur, ouvrirCuisson, useEtat } from '@/etat/magasin';
 import { cran, reussite, touche } from '@/etat/vibrations';
-import { ajuster, basculer, creerMinuteur, enMarche, partRestante, resteA, statut, TEXTE_STATUT, tic } from '@/logique/minuteur';
+import { ajuster, creerCuisson, enMarche, partRestante, resteA, statutCuisson, TEXTE_STATUT, tic } from '@/logique/minuteur';
 import { modeCourt } from '@/logique/modes';
 import { recette } from '@/logique/recettes';
-import { ecrireChrono, ecrireDuree, ecrireTemperature } from '@/logique/temps';
+import { ecrireChrono, ecrireDuree, ecrireTemperatures } from '@/logique/temps';
 import { CREME, creme, DORE, DOUX, sans, SERIF, VERRE } from '@/theme';
 
 const R_ARC = 128;
@@ -26,15 +26,16 @@ const VEILLE = 'cuisson';
 export default function Cuisson() {
   const { id, etat } = useLocalSearchParams<{ id: string; etat?: string }>();
   const r = recette(id);
-  const secondes = r?.duree ? r.duree.min * 60 : 0;
+  // Chaque temps de la fiche a son minuteur ; un temps donné en fourchette part du plus court.
+  const cle = r ? r.phases.map((p) => p.min * 60).join(',') : '';
   const cuisson = useEtat((e) => e.cuisson);
   const marque = useEtat((e) => e.reponses.marque);
   const [maintenant, setMaintenant] = useState(() => Date.now());
-  const dejaFini = useRef(false);
+  const dejaSignale = useRef('');
 
   useEffect(() => {
-    if (r && secondes) ouvrirCuisson(r.id, secondes);
-  }, [r, secondes]);
+    if (r && cle) ouvrirCuisson(r.id, cle.split(',').map(Number));
+  }, [r, cle]);
 
   // L'écran reste allumé tant qu'on est sur la cuisson.
   useEffect(() => {
@@ -53,20 +54,26 @@ export default function Cuisson() {
     return () => clearInterval(horloge);
   }, []);
 
-  const m = cuisson && r && cuisson.recetteId === r.id ? cuisson.minuteur : creerMinuteur(secondes);
-  const etatMinuteur = statut(m, maintenant);
+  const c = cuisson && r && cuisson.recetteId === r.id ? cuisson : creerCuisson(cle ? cle.split(',').map(Number) : [0]);
+  const m = c.minuteur;
+  const etatCuisson = statutCuisson(c, maintenant);
+  const signal = `${c.phase}:${etatCuisson}`;
 
+  // Une vibration à la fin de chaque temps, trois à la fin de la cuisson.
   useEffect(() => {
-    if (etatMinuteur === 'cest-pret' && !dejaFini.current) {
-      dejaFini.current = true;
-      reussite();
-      const rappels = [setTimeout(reussite, 700), setTimeout(reussite, 1400)];
-      return () => rappels.forEach(clearTimeout);
+    if (etatCuisson !== 'cest-pret' && etatCuisson !== 'temps-fini') {
+      dejaSignale.current = '';
+      return;
     }
-    if (etatMinuteur !== 'cest-pret') dejaFini.current = false;
-  }, [etatMinuteur]);
+    if (dejaSignale.current === signal) return;
+    dejaSignale.current = signal;
+    reussite();
+    if (etatCuisson !== 'cest-pret') return;
+    const rappels = [setTimeout(reussite, 700), setTimeout(reussite, 1400)];
+    return () => rappels.forEach(clearTimeout);
+  }, [signal, etatCuisson]);
 
-  if (!r || !r.duree || r.temperature === null) {
+  if (!r || !r.phases.length || !r.temperatures.length) {
     return (
       <Affiche fond={<Fond x={0.5} y={0.37} rx={0.62} ry={0.34} couleur="#254A33" />}>
         <BoutonRetour />
@@ -83,7 +90,20 @@ export default function Cuisson() {
     f(t);
     setMaintenant(t);
   };
-  const plage = r.duree.min === r.duree.max ? '' : ` · ${ecrireDuree(r.duree)}`;
+  const nbTemps = r.phases.length;
+  const tempsEnCours = r.phases[Math.min(c.phase, nbTemps - 1)];
+  const plage = tempsEnCours.min === tempsEnCours.max ? '' : ` · ${ecrireDuree(tempsEnCours)}`;
+  // Avec plusieurs températures, la fiche ne dit pas laquelle va avec quel temps : on les écrit toutes, dans l'ordre.
+  const chaleur = ecrireTemperatures(r.temperatures);
+  const texteStatut = etatCuisson === 'temps-fini' ? `Temps ${c.phase + 1} terminé.` : TEXTE_STATUT[etatCuisson];
+  const conseil =
+    etatCuisson === 'temps-fini'
+      ? 'Fais le geste de la recette (retourner, ajouter…),\npuis lance le temps suivant.'
+      : etat === 'surgele'
+        ? 'Temps du frais : celui du surgelé reste à tester.\nL’écran reste allumé pendant la cuisson.'
+        : nbTemps > 1
+          ? `Cuisson en ${nbTemps} temps : suis les étapes de la recette entre deux.\nL’écran reste allumé pendant la cuisson.`
+          : 'L’écran reste allumé pendant la cuisson.';
 
   return (
     <Affiche fond={<Fond x={0.5} y={0.37} rx={0.62} ry={0.34} couleur="#254A33" />}>
@@ -115,9 +135,9 @@ export default function Cuisson() {
         style={{ position: 'absolute', left: 30, top: 150, width: 330, height: 330, alignItems: 'center', justifyContent: 'center' }}
         accessible
         accessibilityRole="timer"
-        accessibilityLabel={`Reste ${ecrireChrono(resteA(m, maintenant))}, à ${ecrireTemperature(r.temperature)}, ${modeCourt(marque)}`}>
-        <Etiquette style={{ fontSize: 11, letterSpacing: 1.54 }} maxFontSizeMultiplier={1}>
-          Reste
+        accessibilityLabel={`${nbTemps > 1 ? `Temps ${c.phase + 1} sur ${nbTemps}, ` : ''}reste ${ecrireChrono(resteA(m, maintenant))}, à ${chaleur}, ${modeCourt(marque)}`}>
+        <Etiquette testID="temps-en-cours" style={{ fontSize: 11, letterSpacing: 1.54 }} maxFontSizeMultiplier={1}>
+          {nbTemps > 1 ? `Temps ${c.phase + 1} sur ${nbTemps}` : 'Reste'}
         </Etiquette>
         <Texte
           testID="chrono"
@@ -126,7 +146,7 @@ export default function Cuisson() {
           {ecrireChrono(resteA(m, maintenant))}
         </Texte>
         <Texte style={{ fontSize: 15, color: DOUX }} maxFontSizeMultiplier={1}>
-          à {ecrireTemperature(r.temperature)}
+          à {chaleur}
           {plage}
         </Texte>
         <Texte testID="mode" style={{ marginTop: 2, fontSize: 13, color: DOUX }} maxFontSizeMultiplier={1}>
@@ -141,7 +161,7 @@ export default function Cuisson() {
         accessibilityLiveRegion="polite"
         style={{ position: 'absolute', left: 24, right: 24, top: 512, textAlign: 'center', paddingRight: 0, letterSpacing: -0.42 }}
         maxFontSizeMultiplier={1}>
-        {TEXTE_STATUT[etatMinuteur]}
+        {texteStatut}
       </Titre>
 
       <View style={{ position: 'absolute', left: 0, right: 0, top: 584, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 30 }}>
@@ -163,11 +183,19 @@ export default function Cuisson() {
         </Pressable>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={enMarche(m) ? 'Mettre en pause' : etatMinuteur === 'cest-pret' ? 'Remettre le minuteur à zéro' : 'Lancer la cuisson'}
+          accessibilityLabel={
+            enMarche(m)
+              ? 'Mettre en pause'
+              : etatCuisson === 'cest-pret'
+                ? 'Recommencer la cuisson'
+                : etatCuisson === 'temps-fini'
+                  ? 'Lancer le temps suivant'
+                  : 'Lancer la cuisson'
+          }
           testID="lecture"
           onPress={agir((t) => {
             touche();
-            majMinuteur((x) => basculer(x, t));
+            appuyerCuisson(t);
           })}
           style={({ pressed }) => [styles.lecture, pressed && { opacity: 0.86 }]}>
           {enMarche(m) ? <Pause /> : <Lecture />}
@@ -191,9 +219,7 @@ export default function Cuisson() {
       </View>
 
       <Texte style={{ position: 'absolute', left: 24, right: 24, top: 730, textAlign: 'center', fontSize: 13, lineHeight: 18, color: DOUX }} maxFontSizeMultiplier={1}>
-        {etat === 'surgele'
-          ? 'Temps du frais : celui du surgelé reste à tester.\nL’écran reste allumé pendant la cuisson.'
-          : 'L’écran reste allumé pendant la cuisson.'}
+        {conseil}
       </Texte>
     </Affiche>
   );

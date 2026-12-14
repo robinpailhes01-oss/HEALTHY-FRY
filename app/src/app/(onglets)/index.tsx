@@ -115,8 +115,13 @@ export default function CeSoir() {
 
       <View style={{ position: 'absolute', left: 24, right: 24, bottom: 98 }}>
         <Apparition delai={0.5}>
-          <Texte style={{ fontFamily: SERIF, fontSize: 29, lineHeight: 31, letterSpacing: -0.435 }} maxFontSizeMultiplier={1}>
-            {titreSurDeuxLignes(plat.titre)}
+          {/* Les titres de la banque sont plus longs que ceux de la maquette : au-delà de 40 lettres, on écrit plus petit. */}
+          <Texte
+            testID="titre-du-soir"
+            numberOfLines={3}
+            style={{ fontFamily: SERIF, fontSize: plat.titre.length > 40 ? 24 : 29, lineHeight: plat.titre.length > 40 ? 26 : 31, letterSpacing: -0.435 }}
+            maxFontSizeMultiplier={1}>
+            {plat.titre.length > 40 ? plat.titre : titreSurDeuxLignes(plat.titre)}
           </Texte>
         </Apparition>
         <Apparition delai={0.6} style={{ marginTop: 8 }}>

@@ -148,3 +148,35 @@ export function Pause() {
     </Svg>
   );
 }
+
+export function Moins({ couleur = CREME }: P) {
+  return (
+    <Svg width={16} height={16} viewBox="0 0 16 16">
+      <Path d="M3.5 8h9" stroke={couleur} strokeWidth={2} fill="none" strokeLinecap="round" />
+    </Svg>
+  );
+}
+
+export function Plus({ couleur = CREME }: P) {
+  return (
+    <Svg width={16} height={16} viewBox="0 0 16 16">
+      <Path d="M3.5 8h9M8 3.5v9" stroke={couleur} strokeWidth={2} fill="none" strokeLinecap="round" />
+    </Svg>
+  );
+}
+
+/** Le carré avec une flèche vers le haut : le signe « partager » de l'iPhone. */
+export function Partage({ couleur = CREME, taille = 20 }: P) {
+  return (
+    <Svg width={taille} height={taille} viewBox="0 0 20 20">
+      <Path
+        d="M10 12.5V3M6.8 5.8L10 2.6l3.2 3.2M6.5 8.5H5.2a1.2 1.2 0 0 0-1.2 1.2v6.6a1.2 1.2 0 0 0 1.2 1.2h9.6a1.2 1.2 0 0 0 1.2-1.2V9.7a1.2 1.2 0 0 0-1.2-1.2h-1.3"
+        stroke={couleur}
+        strokeWidth={1.7}
+        fill="none"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </Svg>
+  );
+}

@@ -81,6 +81,8 @@ function Choix({ q, option, coche }: { q: Question; option: Option; coche: boole
   const a11y = {
     accessibilityRole: q.plusieurs ? ('checkbox' as const) : ('radio' as const),
     accessibilityState: q.plusieurs ? { checked: coche } : { selected: coche },
+    // Le même état, écrit aussi pour le web (lecteurs d'écran et test automatique).
+    'aria-checked': coche,
     accessibilityLabel: option.detail ? `${option.libelle}, ${option.detail}` : option.libelle,
   };
 
@@ -129,7 +131,8 @@ function Choix({ q, option, coche }: { q: Question; option: Option; coche: boole
         style={{
           width: 26,
           height: 26,
-          borderRadius: 13,
+          // Un rond pour un seul choix, une case carrée quand on peut en cocher plusieurs.
+          borderRadius: q.plusieurs ? 8 : 13,
           borderWidth: 1.5,
           alignItems: 'center',
           justifyContent: 'center',

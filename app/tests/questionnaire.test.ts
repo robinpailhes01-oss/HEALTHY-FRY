@@ -1,6 +1,6 @@
 import {
-  aRepondu, choix, cocher, lignesPreparation, NB_QUESTIONS, phraseSemaine, QUESTIONS, reponsesConnues, REPONSES_VIDES,
-  type Reponses,
+  aRepondu, choix, cocher, lignesPreparation, NB_QUESTIONS, phraseObjectif, phraseSemaine, QUESTIONS, reponsesConnues,
+  REPONSES_VIDES, type Reponses,
 } from '@/logique/questionnaire';
 
 const q = (cle: string) => QUESTIONS.find((x) => x.cle === cle)!;
@@ -35,6 +35,27 @@ describe('le questionnaire', () => {
     expect(REPONSES_VIDES.foyer).toBeNull();
   });
 
+  it('accepte plusieurs réponses à « Qu’est-ce qui t’aiderait le plus ? »', () => {
+    expect(q('objectif').plusieurs).toBe(true);
+    expect(q('objectif').aide).toMatch(/plusieurs choix/i);
+    let r = cocher(q('objectif'), REPONSES_VIDES, 'temps');
+    r = cocher(q('objectif'), r, 'varier');
+    expect(r.objectif).toEqual(['temps', 'varier']);
+    expect(choix(q('objectif'), r)).toEqual(['temps', 'varier']);
+    // Un deuxième appui décoche.
+    r = cocher(q('objectif'), r, 'temps');
+    expect(r.objectif).toEqual(['varier']);
+    expect(REPONSES_VIDES.objectif).toEqual([]);
+  });
+
+  it('demande au moins une réponse pour continuer', () => {
+    expect(aRepondu(q('objectif'), REPONSES_VIDES)).toBe(false);
+    let r = cocher(q('objectif'), REPONSES_VIDES, 'sain');
+    expect(aRepondu(q('objectif'), r)).toBe(true);
+    r = cocher(q('objectif'), r, 'sain');
+    expect(aRepondu(q('objectif'), r)).toBe(false);
+  });
+
   it('cumule ce qu’on ne mange pas, et « Je mange de tout » efface tout', () => {
     let r = cocher(q('exclus'), REPONSES_VIDES, 'porc');
     r = cocher(q('exclus'), r, 'gluten');
@@ -48,21 +69,39 @@ describe('le questionnaire', () => {
 });
 
 describe('les phrases qui reprennent les réponses', () => {
-  const r: Reponses = { ...REPONSES_VIDES, foyer: 'deux', marque: 'ninja', objectif: 'temps' };
+  const r: Reponses = { ...REPONSES_VIDES, foyer: 'deux', marque: 'ninja', objectif: ['temps'] };
 
   it('reprend le foyer et l’objectif', () => {
-    const lignes = lignesPreparation(r);
+    const lignes = lignesPreparation(r, 2);
     expect(lignes).toHaveLength(4);
     expect(lignes[0]).toBe('7 dîners pour 2 personnes');
     expect(lignes[2]).toBe('Des plats rapides pour tes soirs');
     expect(lignes[3]).toBe('Ta liste de courses, regroupée');
-    expect(phraseSemaine(r)).toMatch(/^Pour 2 personnes\. (Le bon mode pour ton \S+, l|L)a bonne température, le bon temps\.$/);
+    expect(phraseSemaine(r, 2)).toMatch(/^Pour 2 personnes\. (Le bon mode pour ton \S+, l|L)a bonne température, le bon temps\.$/);
+  });
+
+  it('suit le nombre de personnes réglé, au singulier comme au pluriel', () => {
+    expect(lignesPreparation(r, 1)[0]).toBe('7 dîners pour 1 personne');
+    expect(lignesPreparation(r, 5)[0]).toBe('7 dîners pour 5 personnes');
+    expect(phraseSemaine(r, 1)).toMatch(/^Pour 1 personne\. /);
+  });
+
+  it('reprend une réponse, ou une formule quand il y en a plusieurs', () => {
+    expect(phraseObjectif(['temps'])).toBe('Des plats rapides pour tes soirs');
+    expect(phraseObjectif(['sain'])).toBe('Des plats plus sains pour tes soirs');
+    expect(phraseObjectif(['temps', 'varier'])).toBe('Des plats rapides et variés pour tes soirs');
+    // L'ordre des appuis ne change pas la phrase.
+    expect(phraseObjectif(['varier', 'temps'])).toBe('Des plats rapides et variés pour tes soirs');
+    expect(phraseObjectif(['sain', 'budget'])).toBe('Des plats plus sains et économiques pour tes soirs');
+    expect(phraseObjectif(['sain', 'temps', 'varier'])).toBe('Des plats choisis selon tes envies');
+    expect(phraseObjectif(['sain', 'temps', 'budget', 'varier'])).toBe('Des plats choisis selon tes envies');
+    expect(lignesPreparation({ ...r, objectif: ['varier', 'temps'] }, 2)[2]).toBe('Des plats rapides et variés pour tes soirs');
   });
 
   it('parle du mode, sans citer de marque quand on ne la connaît pas', () => {
     for (const marque of ['autre', 'inconnue', null]) {
-      expect(lignesPreparation({ ...r, marque })[1]).toBe('Le bon mode pour ton airfryer');
-      expect(phraseSemaine({ ...r, marque })).toBe(
+      expect(lignesPreparation({ ...r, marque }, 2)[1]).toBe('Le bon mode pour ton airfryer');
+      expect(phraseSemaine({ ...r, marque }, 2)).toBe(
         'Pour 2 personnes. Le bon mode pour ton airfryer, la bonne température, le bon temps.',
       );
     }
@@ -71,7 +110,7 @@ describe('les phrases qui reprennent les réponses', () => {
   it('ne promet plus de temps réglé par machine ni par panier', () => {
     const marques = QUESTIONS.find((x) => x.cle === 'marque')!.options.map((o) => o.cle);
     const ecrits = QUESTIONS.flatMap((x) => [x.titre, x.aide, ...x.options.flatMap((o) => [o.libelle, o.detail ?? ''])]);
-    for (const marque of marques) ecrits.push(...lignesPreparation({ ...r, marque }), phraseSemaine({ ...r, marque }));
+    for (const marque of marques) ecrits.push(...lignesPreparation({ ...r, marque }, 2), phraseSemaine({ ...r, marque }, 2));
     for (const texte of ecrits) expect(texte).not.toMatch(/r[èé]gl|cal[eé]s?\b|panier/i);
   });
 });
@@ -79,7 +118,16 @@ describe('les phrases qui reprennent les réponses', () => {
 describe('des réponses relues sur le téléphone', () => {
   it('laisse de côté une ancienne réponse « panier » et garde le reste', () => {
     const anciennes = { foyer: 'deux', marque: 'ninja', panier: 'grand', objectif: 'temps', exclus: ['porc'], source: 'tiktok' };
-    expect(reponsesConnues(anciennes)).toEqual({ foyer: 'deux', marque: 'ninja', objectif: 'temps', exclus: ['porc'], source: 'tiktok' });
+    expect(reponsesConnues(anciennes)).toEqual({ foyer: 'deux', marque: 'ninja', objectif: ['temps'], exclus: ['porc'], source: 'tiktok' });
+  });
+
+  it('relit une ancienne réponse unique à « objectif » comme une liste d’un seul choix', () => {
+    expect(reponsesConnues({ objectif: 'varier' }).objectif).toEqual(['varier']);
+    expect(reponsesConnues({ objectif: ['temps', 'varier'] }).objectif).toEqual(['temps', 'varier']);
+    // Une clé inconnue, un doublon ou autre chose que du texte ne sont pas gardés.
+    expect(reponsesConnues({ objectif: ['temps', 'temps', 'inconnu', 3] }).objectif).toEqual(['temps']);
+    expect(reponsesConnues({ objectif: 'inconnu' }).objectif).toEqual([]);
+    expect(reponsesConnues({ objectif: null }).objectif).toEqual([]);
   });
 
   it('repart de réponses vides quand ce qui est gardé est absent ou abîmé', () => {

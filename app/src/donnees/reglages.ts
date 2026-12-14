@@ -1,0 +1,37 @@
+// Les réglages de l'app qu'on change à un seul endroit.
+// Chaque ligne est une décision : la changer ici suffit, rien d'autre n'est à toucher dans le code.
+
+/**
+ * Les niveaux de preuve des recettes de la banque qui ont le droit d'entrer dans les menus de la semaine,
+ * dans l'ordre de préférence. Les recettes « aucune » (sans avis de cuisiniers) restent visibles dans
+ * l'onglet Recettes mais n'entrent pas dans les menus.
+ * Recommandation du QG du 14/12/2026, à confirmer par Robin.
+ */
+export const NIVEAUX_DES_MENUS: string[] = ['notée par des cuisiniers', 'notée, sous la barre'];
+
+/**
+ * Les dîners « maison » (les 72 fiches d'origine, dont les 8 qui ont une photo) dans les menus ?
+ * Non pour l'instant : ces fiches ne disent pas pour combien de personnes elles sont écrites, donc
+ * ni les portions ni la liste de courses ne peuvent suivre. Elles restent dans l'onglet Recettes.
+ */
+export const MAISON_DANS_LES_MENUS = false;
+
+/** Pas plus de tant de plats de la même famille (poulet, poisson…) dans une semaine, quand c'est possible. */
+export const MAX_PAR_FAMILLE = 2;
+
+/**
+ * Le nombre de personnes de départ selon la réponse « Tu cuisines pour combien ? ».
+ * « 3 à 4 » part sur 4 et « 5 et plus » sur 5 : le client ajuste ensuite avec − et +.
+ */
+export const PERSONNES_DU_FOYER: Record<string, number> = {
+  solo: 1,
+  deux: 2,
+  'trois-quatre': 4,
+  'cinq-plus': 5,
+};
+
+export const PERSONNES_MIN = 1;
+export const PERSONNES_MAX = 12;
+
+/** Ce qu'on suppose déjà dans le placard : jamais dans la liste de courses. */
+export const PLACARD = ['sel', 'poivre', "huile d'olive", 'eau'];

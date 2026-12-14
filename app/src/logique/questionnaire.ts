@@ -49,8 +49,9 @@ export const QUESTIONS: Question[] = [
   {
     cle: 'objectif',
     titre: 'Qu’est-ce qui t’aiderait le plus ?',
-    aide: 'On choisit tes plats en fonction.',
+    aide: 'Plusieurs choix possibles. On choisit tes plats en fonction.',
     forme: 'liste',
+    plusieurs: true,
     options: [
       { cle: 'sain', libelle: 'Manger plus sain' },
       { cle: 'temps', libelle: 'Gagner du temps le soir' },
@@ -96,7 +97,8 @@ export const NB_QUESTIONS = QUESTIONS.length;
 export type Reponses = {
   foyer: string | null;
   marque: string | null;
-  objectif: string | null;
+  /** Plusieurs réponses possibles, dans l'ordre où elles ont été cochées. Vide = pas encore répondu. */
+  objectif: string[];
   /** Vide = « Je mange de tout ». */
   exclus: string[];
   source: string | null;
@@ -105,7 +107,7 @@ export type Reponses = {
 export const REPONSES_VIDES: Reponses = {
   foyer: null,
   marque: null,
-  objectif: null,
+  objectif: [],
   exclus: [],
   source: null,
 };
@@ -113,12 +115,17 @@ export const REPONSES_VIDES: Reponses = {
 /** Ce qui est coché pour une question, sous forme de liste de clés. */
 export function choix(q: Question, r: Reponses): string[] {
   if (q.cle === 'exclus') return r.exclus.length ? r.exclus : [q.aucun!];
+  if (q.cle === 'objectif') return r.objectif;
   const v = r[q.cle];
   return v ? [v] : [];
 }
 
 /** Applique un appui sur une option et rend les nouvelles réponses. */
 export function cocher(q: Question, r: Reponses, cle: string): Reponses {
+  if (q.cle === 'objectif') {
+    const deja = r.objectif.includes(cle);
+    return { ...r, objectif: deja ? r.objectif.filter((x) => x !== cle) : [...r.objectif, cle] };
+  }
   if (q.cle !== 'exclus') return { ...r, [q.cle]: cle };
   if (cle === q.aucun) return { ...r, exclus: [] };
   const deja = r.exclus.includes(cle);
@@ -128,15 +135,19 @@ export function cocher(q: Question, r: Reponses, cle: string): Reponses {
 /**
  * Remet en forme des réponses relues sur le téléphone : on ne garde que les questions qui existent encore
  * (une ancienne réponse « panier » est laissée de côté) et que des valeurs du bon type.
+ * Avant le 14/12/2026 la question « objectif » n'avait qu'une réponse : elle est relue comme une liste d'un seul choix.
  */
 export function reponsesConnues(garde: unknown): Reponses {
   const g = (garde && typeof garde === 'object' ? garde : {}) as Record<string, unknown>;
   const texte = (v: unknown) => (typeof v === 'string' ? v : null);
+  const liste = (v: unknown) => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : []);
+  const connus = QUESTIONS.find((q) => q.cle === 'objectif')!.options.map((o) => o.cle);
+  const objectif = (typeof g.objectif === 'string' ? [g.objectif] : liste(g.objectif)).filter((o) => connus.includes(o));
   return {
     foyer: texte(g.foyer),
     marque: texte(g.marque),
-    objectif: texte(g.objectif),
-    exclus: Array.isArray(g.exclus) ? g.exclus.filter((x): x is string => typeof x === 'string') : [],
+    objectif: [...new Set(objectif)],
+    exclus: liste(g.exclus),
     source: texte(g.source),
   };
 }
@@ -145,13 +156,6 @@ export function aRepondu(q: Question, r: Reponses): boolean {
   return choix(q, r).length > 0;
 }
 
-const FOYER: Record<string, string> = {
-  solo: '1 personne',
-  deux: '2 personnes',
-  'trois-quatre': '3 à 4 personnes',
-  'cinq-plus': '5 personnes et plus',
-};
-
 const OBJECTIF: Record<string, string> = {
   sain: 'Des plats plus sains pour tes soirs',
   temps: 'Des plats rapides pour tes soirs',
@@ -159,16 +163,33 @@ const OBJECTIF: Record<string, string> = {
   varier: 'Des plats variés pour tes soirs',
 };
 
-export function texteFoyer(r: Reponses): string {
-  return FOYER[r.foyer ?? 'deux'] ?? FOYER.deux;
+/** Pour réunir deux réponses en une phrase : « Des plats rapides et variés pour tes soirs ». */
+const QUALITE: Record<string, string> = {
+  sain: 'plus sains',
+  temps: 'rapides',
+  budget: 'économiques',
+  varier: 'variés',
+};
+
+/** La ligne « objectif » de l'écran de préparation : une réponse, deux réponses, ou plus. */
+export function phraseObjectif(objectifs: string[]): string {
+  // Dans l'ordre de la question, pas dans l'ordre des appuis : la phrase ne dépend pas du doigt.
+  const connus = Object.keys(OBJECTIF).filter((o) => objectifs.includes(o));
+  if (connus.length <= 1) return OBJECTIF[connus[0] ?? 'temps'];
+  if (connus.length === 2) return `Des plats ${QUALITE[connus[0]]} et ${QUALITE[connus[1]]} pour tes soirs`;
+  return 'Des plats choisis selon tes envies';
+}
+
+function personnes(n: number): string {
+  return `${n} ${n > 1 ? 'personnes' : 'personne'}`;
 }
 
 /** Les quatre lignes de l'écran « Ta semaine se prépare ». */
-export function lignesPreparation(r: Reponses): string[] {
+export function lignesPreparation(r: Reponses, pour: number): string[] {
   return [
-    `7 dîners pour ${texteFoyer(r)}`,
+    `7 dîners pour ${personnes(pour)}`,
     promesseMode(r.marque) ?? 'La bonne température, le bon temps',
-    OBJECTIF[r.objectif ?? 'temps'] ?? OBJECTIF.temps,
+    phraseObjectif(r.objectif),
     'Ta liste de courses, regroupée',
   ];
 }
@@ -177,9 +198,9 @@ export function lignesPreparation(r: Reponses): string[] {
  * La phrase sous le titre de la semaine.
  * Aucun temps n'est réglé par marque : on ne promet que le mode, la température et le temps de la fiche.
  */
-export function phraseSemaine(r: Reponses): string {
+export function phraseSemaine(r: Reponses, pour: number): string {
   const mode = promesseMode(r.marque);
   return mode
-    ? `Pour ${texteFoyer(r)}. ${mode}, la bonne température, le bon temps.`
-    : `Pour ${texteFoyer(r)}. La bonne température, le bon temps.`;
+    ? `Pour ${personnes(pour)}. ${mode}, la bonne température, le bon temps.`
+    : `Pour ${personnes(pour)}. La bonne température, le bon temps.`;
 }

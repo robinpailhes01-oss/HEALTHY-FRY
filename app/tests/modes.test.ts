@@ -108,8 +108,8 @@ describe('avec un fichier de modes donné (indépendant des données du jour)', 
     expect(m.phraseMode('ninja')).toBe('Sur ton Ninja : mode Mode Test');
     expect(m.modeCourt('ninja')).toBe('mode Mode Test');
     expect(m.marquesACompleter()).toEqual([]);
-    expect(q.lignesPreparation({ ...reponses, marque: 'ninja' })[1]).toBe('Le bon mode pour ton Ninja');
-    expect(q.phraseSemaine({ ...reponses, marque: 'ninja' })).toBe(
+    expect(q.lignesPreparation({ ...reponses, marque: 'ninja' }, 2)[1]).toBe('Le bon mode pour ton Ninja');
+    expect(q.phraseSemaine({ ...reponses, marque: 'ninja' }, 2)).toBe(
       'Pour 2 personnes. Le bon mode pour ton Ninja, la bonne température, le bon temps.',
     );
   });
@@ -119,8 +119,8 @@ describe('avec un fichier de modes donné (indépendant des données du jour)', 
       philips: { marque: 'Philips', mode: null, source: 'https://exemple.test/page', statut: 'sans mode', note: '' },
     });
     expect(m.phraseMode('philips')).toBe('Sur ton Philips : pas de mode à choisir');
-    expect(q.lignesPreparation({ ...reponses, marque: 'philips' })[1]).toBe('La bonne température, le bon temps');
-    expect(q.phraseSemaine({ ...reponses, marque: 'philips' })).toBe('Pour 2 personnes. La bonne température, le bon temps.');
+    expect(q.lignesPreparation({ ...reponses, marque: 'philips' }, 2)[1]).toBe('La bonne température, le bon temps');
+    expect(q.phraseSemaine({ ...reponses, marque: 'philips' }, 2)).toBe('Pour 2 personnes. La bonne température, le bon temps.');
   });
 
   it('refuse un nom ou une affirmation sans source, même écrits dans le fichier', () => {
@@ -141,7 +141,7 @@ it('les phrases de la semaine suivent le mode de la marque choisie', () => {
   for (const o of marquesDesQuestions) {
     const r = { ...REPONSES_VIDES, foyer: 'deux', marque: o.cle };
     const promesse = promesseMode(o.cle);
-    expect(lignesPreparation(r)[1]).toBe(promesse ?? 'La bonne température, le bon temps');
-    expect(phraseSemaine(r)).toContain('la bonne température, le bon temps.'.slice(promesse ? 0 : 3));
+    expect(lignesPreparation(r, 2)[1]).toBe(promesse ?? 'La bonne température, le bon temps');
+    expect(phraseSemaine(r, 2)).toContain('la bonne température, le bon temps.'.slice(promesse ? 0 : 3));
   }
 });

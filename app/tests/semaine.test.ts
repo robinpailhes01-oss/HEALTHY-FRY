@@ -1,7 +1,18 @@
-import { LES_DINERS, recette } from '@/logique/recettes';
+import { MAISON_DANS_LES_MENUS, MAX_PAR_FAMILLE, NIVEAUX_DES_MENUS } from '@/donnees/reglages';
+import { LES_DINERS, recette, RECETTES, type Recette } from '@/logique/recettes';
 import {
-  choisirPlats, cleDuJour, creerSemaine, dinersPossibles, estFinie, NB_JOURS, nomDuJour, numeroDuJour, remplacants, remplacer,
+  choisirPlats, cleDuJour, creerSemaine, dinersDesMenus, dinersPossibles, estFinie, NB_JOURS, nomDuJour, numeroDuJour,
+  remplacants, remplacer,
 } from '@/logique/semaine';
+
+/** Un plat inventé pour les tests, avec juste ce que le choix regarde. */
+const faux = (id: string, plus: Partial<Recette> = {}): Recette =>
+  ({
+    id, origine: 'banque', preuve: NIVEAUX_DES_MENUS[0], famille: 'poulet', photo: null, contient: [],
+    preparation: 10, duree: { min: 10, max: 10 }, ...plus,
+  }) as Recette;
+
+const minutes = (r: Recette) => (r.preparation ?? 0) + (r.duree?.max ?? 0);
 
 const DIMANCHE = new Date(2026, 11, 13, 19, 30); // dimanche 13 décembre 2026, le soir
 
@@ -13,8 +24,12 @@ describe('composer la semaine', () => {
     for (const id of plats) expect(recette(id)?.cuisinable).toBe(true);
   });
 
-  it('commence par les plats de la maquette', () => {
-    expect(choisirPlats(LES_DINERS, [])[0]).toBe('pave-de-saumon-au-citron-et-herbes');
+  it('varie les familles : pas plus de deux plats de la même dans la semaine', () => {
+    const familles = choisirPlats(LES_DINERS, []).map((id) => recette(id)!.famille);
+    const compte = new Map<string | null, number>();
+    for (const f of familles) compte.set(f, (compte.get(f) ?? 0) + 1);
+    expect(Math.max(...compte.values())).toBeLessThanOrEqual(MAX_PAR_FAMILLE);
+    expect(compte.size).toBeGreaterThanOrEqual(4);
   });
 
   const CAS: string[][] = [
@@ -38,6 +53,82 @@ describe('composer la semaine', () => {
 
   it('rend une semaine vide si rien ne convient, sans planter', () => {
     expect(choisirPlats([], [])).toEqual([]);
+  });
+});
+
+describe('les niveaux de preuve (réglés à un seul endroit : donnees/reglages)', () => {
+  const SANS_AVIS = RECETTES.filter((r) => r.origine === 'banque' && !NIVEAUX_DES_MENUS.includes(r.preuve ?? ''));
+
+  it('les recettes sans avis existent bien dans le carnet', () => {
+    expect(SANS_AVIS.length).toBeGreaterThan(0);
+    expect(SANS_AVIS.some((r) => r.diner)).toBe(true);
+    for (const r of SANS_AVIS) expect(RECETTES).toContain(r);
+  });
+
+  it('n’a aucune recette sans avis parmi les dîners des menus', () => {
+    const menus = dinersDesMenus(LES_DINERS);
+    expect(menus.length).toBeGreaterThanOrEqual(NB_JOURS);
+    for (const r of menus) {
+      if (r.origine === 'banque') expect(NIVEAUX_DES_MENUS).toContain(r.preuve);
+      else expect(MAISON_DANS_LES_MENUS).toBe(true);
+    }
+    for (const r of SANS_AVIS) expect(menus).not.toContain(r);
+  });
+
+  const REGIMES: string[][] = [[], ['viande'], ['poisson', 'fruits-de-mer'], ['viande', 'poisson', 'fruits-de-mer'], ['lactose', 'gluten'], ['porc']];
+  it.each(REGIMES.map((c) => [c.join(' + ') || 'tout', c]))('ne sert ni ne propose jamais une recette sans avis (%s)', (_nom, exclus) => {
+    const sansAvis = new Set(SANS_AVIS.map((r) => r.id));
+    // Dix semaines de suite, pour passer par le renouvellement des plats.
+    let dejaServis: string[] = [];
+    for (let semaine = 0; semaine < 10; semaine++) {
+      const plats = choisirPlats(LES_DINERS, exclus as string[], { dejaServis, objectifs: ['temps'] });
+      for (const id of plats) expect(sansAvis.has(id)).toBe(false);
+      dejaServis = [...dejaServis, ...plats];
+    }
+    const s = creerSemaine(LES_DINERS, exclus as string[], DIMANCHE);
+    for (const r of remplacants(LES_DINERS, exclus as string[], s, 0)) expect(sansAvis.has(r.id)).toBe(false);
+  });
+
+  it('préfère « notée par des cuisiniers » à « notée, sous la barre »', () => {
+    const rangs = dinersPossibles(LES_DINERS, []).map((r) => NIVEAUX_DES_MENUS.indexOf(r.preuve!));
+    expect([...rangs].sort((a, b) => a - b)).toEqual(rangs);
+    expect(new Set(rangs).size).toBe(NIVEAUX_DES_MENUS.length);
+    const ordre = dinersPossibles([faux('b', { preuve: NIVEAUX_DES_MENUS[1] }), faux('a'), faux('c', { preuve: 'aucune' })], []);
+    expect(ordre.map((r) => r.id)).toEqual(['a', 'b']);
+  });
+});
+
+describe('ce que le choix préfère', () => {
+  it('sert d’abord les plats qui ont une photo', () => {
+    const ordre = dinersPossibles([faux('sans'), faux('avec', { photo: 3 }), faux('sans-2')], []);
+    expect(ordre.map((r) => r.id)).toEqual(['avec', 'sans', 'sans-2']);
+    expect(choisirPlats([faux('sans'), faux('avec', { photo: 3, famille: 'poisson' })], [])[0]).toBe('avec');
+  });
+
+  it('sert d’abord les plus rapides à qui veut gagner du temps le soir', () => {
+    const plats = [faux('long', { duree: { min: 40, max: 45 } }), faux('court', { duree: { min: 8, max: 8 }, preparation: 5 })];
+    expect(dinersPossibles(plats, []).map((r) => r.id)).toEqual(['long', 'court']);
+    expect(dinersPossibles(plats, [], { objectifs: ['temps'] }).map((r) => r.id)).toEqual(['court', 'long']);
+    expect(dinersPossibles(plats, [], { objectifs: ['sain', 'varier'] }).map((r) => r.id)).toEqual(['long', 'court']);
+
+    const total = (objectifs: string[]) =>
+      choisirPlats(LES_DINERS, [], { objectifs }).reduce((t, id) => t + minutes(recette(id)!), 0);
+    expect(total(['temps'])).toBeLessThan(total([]));
+    expect(total(['temps', 'varier'])).toBe(total(['temps']));
+  });
+
+  it('ne ressert pas les plats des semaines passées tant qu’il en reste d’autres', () => {
+    const premiere = choisirPlats(LES_DINERS, []);
+    const deuxieme = choisirPlats(LES_DINERS, [], { dejaServis: premiere });
+    expect(deuxieme).toHaveLength(NB_JOURS);
+    for (const id of deuxieme) expect(premiere).not.toContain(id);
+  });
+
+  it('ressert un plat déjà servi plutôt que de laisser un jour vide', () => {
+    const plats = [faux('a'), faux('b', { famille: 'poisson' })];
+    const semaine = choisirPlats(plats, [], { dejaServis: ['a', 'b'] });
+    expect(semaine).toHaveLength(NB_JOURS);
+    expect(new Set(semaine)).toEqual(new Set(['a', 'b']));
   });
 });
 

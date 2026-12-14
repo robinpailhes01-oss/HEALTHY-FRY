@@ -1,11 +1,14 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
+import { NIVEAUX_DES_MENUS } from '@/donnees/reglages';
 import {
-  changerPlat, CLE_STOCKAGE, composerSemaine, finirTunnel, lireEtat, majMinuteur, ouvrirCuisson, rafraichirSemaine,
-  relire, repondre, toutEffacer,
+  appuyerCuisson, basculerCoche, changerPlat, CLE_STOCKAGE, composerSemaine, finirTunnel, lireEtat, majMinuteur,
+  ouvrirCuisson, personnesDe, platsDe, rafraichirSemaine, reglerPersonnes, relire, repondre, toutDecocher, toutEffacer,
 } from '@/etat/magasin';
-import { basculer } from '@/logique/minuteur';
+import { listeDeCourses } from '@/logique/courses';
+import { basculer, enMarche, resteA } from '@/logique/minuteur';
 import { QUESTIONS } from '@/logique/questionnaire';
+import { recette } from '@/logique/recettes';
 
 const q = (cle: string) => QUESTIONS.find((x) => x.cle === cle)!;
 const garde = async () => JSON.parse((await AsyncStorage.getItem(CLE_STOCKAGE)) ?? 'null');
@@ -54,10 +57,10 @@ describe('ce que le téléphone retient', () => {
     expect(e.tunnelFini).toBe(true);
   });
 
-  it('ne garde que le nécessaire : rien d’autre que les réponses et la semaine', async () => {
+  it('ne garde que le nécessaire : les réponses, la semaine, le nombre de personnes et les cases cochées', async () => {
     await relire();
     repondre(q('source'), 'tiktok');
-    expect(Object.keys(await garde()).sort()).toEqual(['reponses', 'semaine', 'tunnelFini']);
+    expect(Object.keys(await garde()).sort()).toEqual(['coches', 'dejaServis', 'personnes', 'reponses', 'semaine', 'tunnelFini']);
     expect(await AsyncStorage.getAllKeys()).toEqual([CLE_STOCKAGE]);
   });
 
@@ -72,7 +75,12 @@ describe('ce que le téléphone retient', () => {
     const e = lireEtat();
     expect(e.tunnelFini).toBe(true);
     expect(e.semaine).toEqual(ancien.semaine);
-    expect(e.reponses).toEqual({ foyer: 'deux', marque: 'ninja', objectif: 'temps', exclus: ['porc'], source: 'tiktok' });
+    expect(e.reponses).toEqual({ foyer: 'deux', marque: 'ninja', objectif: ['temps'], exclus: ['porc'], source: 'tiktok' });
+    // Ce qui n'existait pas encore dans l'ancienne version part de zéro.
+    expect(e.personnes).toBeNull();
+    expect(e.coches).toEqual([]);
+    expect(e.dejaServis).toEqual([]);
+    expect(personnesDe(e)).toBe(2);
     // À la prochaine écriture, l'ancienne réponse n'est plus gardée.
     repondre(q('foyer'), 'solo');
     expect(JSON.stringify(await garde())).not.toContain('panier');
@@ -99,7 +107,27 @@ describe('la semaine dans le temps', () => {
     await relire();
     repondre(q('exclus'), 'poisson');
     composerSemaine(DIMANCHE);
-    expect(lireEtat().semaine!.plats).not.toContain('pave-de-saumon-au-citron-et-herbes');
+    const plats = platsDe(lireEtat().semaine);
+    expect(plats).toHaveLength(7);
+    for (const r of plats) expect(r.contient).not.toContain('poisson');
+  });
+
+  it('ne compose la semaine qu’avec des recettes notées par des cuisiniers', async () => {
+    await relire();
+    repondre(q('objectif'), 'temps');
+    repondre(q('objectif'), 'varier');
+    composerSemaine(DIMANCHE);
+    for (const r of platsDe(lireEtat().semaine)) expect(NIVEAUX_DES_MENUS).toContain(r.preuve);
+  });
+
+  it('sert d’autres plats la semaine suivante', async () => {
+    await relire();
+    composerSemaine(DIMANCHE);
+    const premiere = lireEtat().semaine!.plats;
+    rafraichirSemaine(new Date(2026, 11, 21));
+    const deuxieme = lireEtat().semaine!.plats;
+    for (const id of deuxieme) expect(premiere).not.toContain(id);
+    expect((await garde()).dejaServis).toEqual(expect.arrayContaining(premiere));
   });
 
   it('garde la semaine en cours, et en compose une nouvelle quand elle est finie', async () => {
@@ -120,16 +148,118 @@ describe('la semaine dans le temps', () => {
   });
 });
 
+describe('le nombre de personnes', () => {
+  it('suit la réponse « Tu cuisines pour combien ? »', async () => {
+    await relire();
+    expect(personnesDe(lireEtat())).toBe(2);
+    repondre(q('foyer'), 'solo');
+    expect(personnesDe(lireEtat())).toBe(1);
+    repondre(q('foyer'), 'trois-quatre');
+    expect(personnesDe(lireEtat())).toBe(4);
+  });
+
+  it('se règle à la main, reste entre 1 et 12, et se garde', async () => {
+    await relire();
+    repondre(q('foyer'), 'deux');
+    reglerPersonnes(6);
+    expect(personnesDe(lireEtat())).toBe(6);
+    reglerPersonnes(99);
+    expect(personnesDe(lireEtat())).toBe(12);
+    reglerPersonnes(0);
+    expect(personnesDe(lireEtat())).toBe(1);
+    reglerPersonnes(3);
+    await relire();
+    expect(personnesDe(lireEtat())).toBe(3);
+  });
+
+  it('revient à la réponse quand on répond de nouveau à la question', async () => {
+    await relire();
+    repondre(q('foyer'), 'deux');
+    reglerPersonnes(6);
+    repondre(q('foyer'), 'cinq-plus');
+    expect(lireEtat().personnes).toBeNull();
+    expect(personnesDe(lireEtat())).toBe(5);
+  });
+});
+
+describe('les cases cochées de la liste de courses', () => {
+  const cles = () => listeDeCourses(platsDe(lireEtat().semaine), personnesDe(lireEtat())).flatMap((r) => r.articles.map((a) => a.cle));
+
+  it('se cochent, se décochent et se gardent sur le téléphone', async () => {
+    await relire();
+    composerSemaine(DIMANCHE);
+    const [a, b] = cles();
+    basculerCoche(a);
+    basculerCoche(b);
+    basculerCoche(a);
+    expect(lireEtat().coches).toEqual([b]);
+    expect((await garde()).coches).toEqual([b]);
+    await relire();
+    expect(lireEtat().coches).toEqual([b]);
+    toutDecocher();
+    expect(lireEtat().coches).toEqual([]);
+  });
+
+  it('restent cochées quand on change le nombre de personnes', async () => {
+    await relire();
+    composerSemaine(DIMANCHE);
+    const [a] = cles();
+    basculerCoche(a);
+    reglerPersonnes(5);
+    expect(lireEtat().coches).toEqual([a]);
+    expect(cles()).toContain(a);
+  });
+
+  it('repartent de zéro avec une nouvelle semaine', async () => {
+    await relire();
+    composerSemaine(DIMANCHE);
+    basculerCoche(cles()[0]);
+    composerSemaine(new Date(2026, 11, 21));
+    expect(lireEtat().coches).toEqual([]);
+  });
+
+  it('oublient un article qui disparaît quand on change un plat', async () => {
+    await relire();
+    composerSemaine(DIMANCHE);
+    const semaine = lireEtat().semaine!;
+    const reste = listeDeCourses(platsDe({ ...semaine, plats: semaine.plats.slice(1) }), 2).flatMap((r) => r.articles.map((a) => a.cle));
+    const propre = cles().find((c) => !reste.includes(c))!; // un article que seul le plat du premier jour demande
+    const commun = reste[0];
+    expect(propre).toBeDefined();
+    basculerCoche(propre);
+    basculerCoche(commun);
+    changerPlat(0, semaine.plats[1]);
+    expect(lireEtat().coches).toEqual([commun]);
+  });
+});
+
 describe('le minuteur en cours', () => {
+  it('enchaîne les temps d’une cuisson en plusieurs temps, sans rien écrire sur le téléphone', async () => {
+    await relire();
+    const parmigiana = recette('poulet-parmigiana')!;
+    const phases = parmigiana.phases.map((p) => p.min * 60);
+    expect(phases.length).toBeGreaterThan(1);
+    ouvrirCuisson(parmigiana.id, phases);
+    appuyerCuisson(1000);
+    expect(enMarche(lireEtat().cuisson!.minuteur)).toBe(true);
+    const finDuPremier = 1000 + phases[0] * 1000;
+    expect(resteA(lireEtat().cuisson!.minuteur, finDuPremier)).toBe(0);
+    expect(lireEtat().cuisson!.phase).toBe(0);
+    appuyerCuisson(finDuPremier + 30_000);
+    expect(lireEtat().cuisson!.phase).toBe(1);
+    expect(resteA(lireEtat().cuisson!.minuteur, finDuPremier + 30_000)).toBe(phases[1]);
+    expect(JSON.stringify(await garde())).not.toContain('cuisson');
+  });
+
   it('reste le même quand on revient sur la recette, et n’est pas écrit sur le téléphone', async () => {
     await relire();
-    ouvrirCuisson('mini-tacos-croustillants', 480);
+    ouvrirCuisson('mini-tacos-croustillants', [480]);
     majMinuteur((m) => basculer(m, 1000));
     const lance = lireEtat().cuisson!.minuteur;
-    ouvrirCuisson('mini-tacos-croustillants', 480);
+    ouvrirCuisson('mini-tacos-croustillants', [480]);
     expect(lireEtat().cuisson!.minuteur).toBe(lance);
     expect(JSON.stringify(await garde())).not.toContain('minuteur');
-    ouvrirCuisson('crevettes-ail-et-paprika', 600);
+    ouvrirCuisson('crevettes-ail-et-paprika', [600]);
     expect(lireEtat().cuisson!.minuteur.finA).toBeNull();
   });
 });
