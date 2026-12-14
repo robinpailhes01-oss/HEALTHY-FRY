@@ -214,3 +214,7 @@ Vérifié par le QG : branche `claude/laughing-bardeen-cjiamw` (dernier commit d
 Robin a demandé dans la session au moins 200 recettes, même sans preuve. Treg : 0,05 $ sur 1 $. Usage Claude de la session : environ 51 $.
 Prochaine étape : la session 2 branche `banque_diners.json`, selon la règle d'usage des niveaux que Robin choisit.
 
+
+### 14/12 : test Expo Go
+
+Version de test envoyée par le QG sur le projet Expo @robinpailhes/healthy-fry (branche Expo « apercu », runtime exposdk:58.0.0), à partir du commit 96480cb. La session 2 a repris les réglages Expo dans `app/` (commit a2d197c, vérifié : seulement app.json, package.json, package-lock.json ; 94 tests). Les prochains envois partent de sa branche. Seul le QG envoie sur Expo, avec l'OK de Robin.
