@@ -45,9 +45,24 @@ const maison = lire('recettes.json').map((r) => {
     temps_preparation: null,
     note_cuisson: null,
     preuve: null,
+    note: null,
+    avis: null,
+    site_note: null,
     complete: r.complete === true,
   };
 });
+
+/**
+ * La note d'une recette de la banque : celle de la fiche d'origine, avec le nombre d'avis qui va avec
+ * (`preuve.avis`, pas `preuve.avis_cumules` qui additionne plusieurs sites) et le nom du site où on la lit.
+ * Le site est celui de la source qui porte exactement cette note et ce nombre d'avis.
+ */
+function noteDe(r) {
+  const p = r.preuve ?? {};
+  if (typeof p.note !== 'number' || typeof p.avis !== 'number') return { note: null, avis: null, site_note: null };
+  const source = (r.sources ?? []).find((x) => x.note === p.note && x.avis === p.avis);
+  return { note: p.note, avis: p.avis, site_note: source?.site ?? null };
+}
 
 const banque = lire('banque_diners.json').map((r) => ({
   id: r.id,
@@ -71,6 +86,7 @@ const banque = lire('banque_diners.json').map((r) => ({
   temps_preparation: r.temps_preparation ?? null,
   note_cuisson: r.note_cuisson ?? null,
   preuve: r.preuve?.niveau ?? null,
+  ...noteDe(r),
   complete: r.complete === true,
 }));
 

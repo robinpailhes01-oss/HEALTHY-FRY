@@ -11,6 +11,7 @@ Où on en est, ce qui diffère de la maquette et ce qui reste à faire : voir [`
 | Règle | Comment c'est tenu |
 |---|---|
 | Aucun temps inventé | Les temps et températures viennent tels quels des fiches. Le surgelé affiche « à tester ». Changer le nombre de personnes ne change que les quantités. Des tests le vérifient. |
+| Aucune note inventée | Le badge « 4,7/5 · 12 avis » reprend la note et le nombre d'avis relevés par la banque sur la fiche d'origine, avec le nom du site. Il n'apparaît que sur les recettes « notée par des cuisiniers ». On n'écrit jamais que nous avons testé une recette. |
 | Aucun nom de mode inventé | Le mode affiché par marque vient d'une source officielle, gardée dans `src/donnees/modes-airfryer.json`. Sans source : texte générique. |
 | Pas de compte, pas de base en ligne | Les réponses, la semaine, le nombre de personnes et les cases cochées de la liste de courses sont gardés sur le téléphone, c'est tout (`src/etat/magasin.ts`). |
 | Pas de paiement | Le bouton de l'offre fait seulement entrer dans l'app. L'abonnement est un autre chantier. |
@@ -41,7 +42,7 @@ la feuille qui monte du bas et les vibrations sont celles de l'iPhone, et ne se 
 |---|---|
 | `src/app/` | Les écrans. Un fichier = un écran. |
 | `src/composants/` | Les briques d'écran : cadran, assiette, bouton à glisser, compteur − / +, liste de courses, textes, fond. |
-| `src/logique/` | Les règles, sans affichage : temps, minuteur, questionnaire, semaine, portions, courses, mode par marque, tri de ce qu'un plat contient. |
+| `src/logique/` | Les règles, sans affichage : temps, minuteur, questionnaire, semaine, portions, courses, badge de note, transitions, mode par marque, tri de ce qu'un plat contient. |
 | `src/etat/` | Ce que le téléphone retient, et les vibrations. |
 | `src/donnees/` | La copie des recettes (`recettes.gen.json`, ne pas modifier à la main), les réglages (`reglages.ts`), les titres et photos de la maquette (`curation.ts`) et le mode par marque avec ses sources (`modes-airfryer.json`). |
 | `assets/` | Photos des plats (celles de la maquette), police Newsreader (licence libre OFL), icône provisoire. |
@@ -52,7 +53,7 @@ la feuille qui monte du bas et les vibrations sont celles de l'iPhone, et ne se 
 ## Ce qui se règle, et ce qui est provisoire
 
 `src/donnees/reglages.ts` réunit les décisions qu'on peut changer sans toucher au reste : quels niveaux de preuve
-entrent dans les menus, combien de plats de la même famille par semaine, le nombre de personnes de départ selon la
+entrent dans les menus, lesquels affichent un badge de note, combien de plats de la même famille par semaine, le nombre de personnes de départ selon la
 réponse au questionnaire, ce qu'on suppose dans le placard.
 
 `npm run recettes` copie dans l'app les 72 fiches d'origine (`recettes.json`) et la banque de 206 dîners

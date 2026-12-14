@@ -10,6 +10,14 @@
 export const NIVEAUX_DES_MENUS: string[] = ['notée par des cuisiniers', 'notée, sous la barre'];
 
 /**
+ * Les niveaux de preuve qui affichent un badge avec la note et le nombre d'avis de la fiche d'origine.
+ * Décision de Robin du 14/12/2026 : seulement « notée par des cuisiniers ». Rien sur les autres niveaux,
+ * ni badge ni mention négative. On n'écrit jamais « testée » ni « validée par nous » : personne chez nous
+ * n'a encore cuisiné ces plats.
+ */
+export const NIVEAUX_AVEC_BADGE: string[] = ['notée par des cuisiniers'];
+
+/**
  * Les dîners « maison » (les 72 fiches d'origine, dont les 8 qui ont une photo) dans les menus ?
  * Non pour l'instant : ces fiches ne disent pas pour combien de personnes elles sont écrites, donc
  * ni les portions ni la liste de courses ne peuvent suivre. Elles restent dans l'onglet Recettes.

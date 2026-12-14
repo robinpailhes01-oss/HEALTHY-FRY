@@ -1,6 +1,7 @@
 import brut from '@/donnees/recettes.gen.json';
 import {
-  arrondir, bornerPersonnes, ecrireNombre, ecrireQuantite, personnesDuFoyer, pourPersonnes, precisionPour, type Detail,
+  arrondir, bornerPersonnes, ecrireNombre, ecrireQuantite, notePortions, personnesDuFoyer, pourPersonnes, precisionPour,
+  type Detail,
 } from '@/logique/portions';
 
 const d = (quantite: number | null, unite: string, precision?: string): Detail => ({
@@ -82,6 +83,21 @@ describe('les quantités pour un autre nombre de personnes', () => {
     expect(precisionPour(d(2, 'pièce', 'environ 300 g'), 4, 2)).toBeNull();
     expect(precisionPour(d(2, 'pièce', 'bien mûres'), 4, 2)).toBe('bien mûres');
     expect(precisionPour(d(2, 'pièce'), 4, 2)).toBeNull();
+  });
+});
+
+describe('la note quand on change le nombre de personnes', () => {
+  it('dit pour combien le temps est donné, sans jamais donner un autre temps', () => {
+    expect(notePortions(4, 2)).toBe(
+      'Quantités pour 4 personnes. Temps donné pour 2 personnes. Pour plus, fie-toi aussi aux repères de ton airfryer.',
+    );
+    expect(notePortions(1, 2)).toBe('Quantités pour 1 personne. Temps donné pour 2 personnes.');
+    for (let n = 1; n <= 12; n++) expect(notePortions(n, 2)).not.toMatch(/\d+\s*(?:min|h\b|°)/);
+  });
+
+  it('ne renvoie aux repères de l’airfryer que pour une plus grande quantité', () => {
+    for (let n = 3; n <= 12; n++) expect(notePortions(n, 2)).toContain('repères de ton airfryer');
+    expect(notePortions(1, 2)).not.toContain('repères');
   });
 });
 

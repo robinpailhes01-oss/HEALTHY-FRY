@@ -6,13 +6,14 @@ import Svg, { Circle, Path } from 'react-native-svg';
 import { Affiche } from '@/composants/Affiche';
 import { Apparition } from '@/composants/Apparition';
 import { Assiette } from '@/composants/Assiette';
+import { BadgeNote } from '@/composants/BadgeNote';
+import { PastilleMode } from '@/composants/PastilleMode';
 import { BoutonAction } from '@/composants/BoutonAction';
 import { arc, Graduations, point } from '@/composants/Cadran';
 import { Fond } from '@/composants/Fond';
 import { animationsReduites, useValeur } from '@/composants/mouvement';
 import { Etiquette, Texte, Titre } from '@/composants/Texte';
 import { useEtat } from '@/etat/magasin';
-import { phraseMode } from '@/logique/modes';
 import { recette, resume, titreSurDeuxLignes } from '@/logique/recettes';
 import { NB_JOURS, nomDuJour, numeroDuJour } from '@/logique/semaine';
 import { CREME, creme, DORE, DOUX, NUIT, SERIF } from '@/theme';
@@ -125,12 +126,13 @@ export default function CeSoir() {
           </Texte>
         </Apparition>
         <Apparition delai={0.6} style={{ marginTop: 8 }}>
-          <Texte style={{ fontSize: 15, color: DOUX }} maxFontSizeMultiplier={1}>
-            {resume(plat)}
-          </Texte>
-          <Texte testID="mode" style={{ marginTop: 3, fontSize: 15, color: DOUX }} maxFontSizeMultiplier={1}>
-            {phraseMode(marque)}
-          </Texte>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 12, rowGap: 4 }}>
+            <Texte style={{ fontSize: 15, color: DOUX }} maxFontSizeMultiplier={1}>
+              {resume(plat)}
+            </Texte>
+            <BadgeNote recette={plat} />
+          </View>
+          <PastilleMode marque={marque} style={{ marginTop: 10 }} />
         </Apparition>
         <Apparition delai={0.7} style={{ marginTop: 16 }}>
           <BoutonAction

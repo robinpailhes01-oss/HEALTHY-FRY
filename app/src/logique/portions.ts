@@ -117,3 +117,15 @@ export function precisionPour(d: Detail, personnes: number, base: number): strin
   if (personnes !== base && /\d|[½¼¾]/.test(d.precision)) return null;
   return d.precision;
 }
+
+const gens = (n: number) => `${n} ${n > 1 ? 'personnes' : 'personne'}`;
+
+/**
+ * La note sous « Ingrédients » quand on cuisine pour un autre nombre que celui de la fiche.
+ * Aucun temps n'est recalculé : on dit pour combien le temps est donné, et pour une plus grande quantité
+ * on renvoie aussi aux repères inscrits sur l'airfryer (rappel de Robin du 14/12/2026).
+ */
+export function notePortions(personnes: number, base: number): string {
+  const debut = `Quantités pour ${gens(personnes)}. Temps donné pour ${gens(base)}.`;
+  return personnes > base ? `${debut} Pour plus, fie-toi aussi aux repères de ton airfryer.` : debut;
+}

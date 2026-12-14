@@ -11,6 +11,7 @@ import { creme, DORE, DOUX, sans, SERIF, VERRE } from '@/theme';
 
 import { Apparition } from './Apparition';
 import { Assiette } from './Assiette';
+import { BadgeNote } from './BadgeNote';
 import { Echange } from './Icones';
 import { ListeCourses } from './ListeCourses';
 import { Etiquette, Texte, Titre } from './Texte';
@@ -82,6 +83,7 @@ export function VueSemaine({ liste }: Props) {
             </Texte>
           </Pressable>
           <Texte style={{ marginTop: 6, fontSize: 14, color: DOUX }}>{resume(soir)}</Texte>
+          <BadgeNote recette={soir} style={{ marginTop: 4 }} />
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={`Changer le plat de ${nomDuJour(semaine, aujourdhui).toLowerCase()}`}
@@ -119,6 +121,7 @@ export function VueSemaine({ liste }: Props) {
                 {plat.titre}
               </Texte>
               <Texte style={{ marginTop: 3, fontSize: 13, color: DOUX }}>{resume(plat)}</Texte>
+              <BadgeNote recette={plat} style={{ marginTop: 3 }} />
             </Pressable>
             <Pressable
               accessibilityRole="button"

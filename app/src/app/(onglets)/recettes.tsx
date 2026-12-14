@@ -4,6 +4,7 @@ import { FlatList, Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Assiette } from '@/composants/Assiette';
+import { BadgeNote } from '@/composants/BadgeNote';
 import { Fond } from '@/composants/Fond';
 import { Segments } from '@/composants/Segments';
 import { Etiquette, Texte, Titre } from '@/composants/Texte';
@@ -80,6 +81,7 @@ export default function Recettes() {
                 {r.titre}
               </Texte>
               <Texte style={{ marginTop: 3, fontSize: 13, color: DOUX }}>{resume(r)}</Texte>
+              <BadgeNote recette={r} style={{ marginTop: 3 }} />
             </View>
           </Pressable>
         )}

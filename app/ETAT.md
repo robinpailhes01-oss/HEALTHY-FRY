@@ -1,4 +1,4 @@
-# État du socle de l'app — 14 décembre 2026 (banque de 206 dîners branchée, portions, liste de courses)
+# État du socle de l'app — 14 décembre 2026 (banque de 206 dîners, portions, liste de courses, badge de note, pastille du mode)
 
 Session HF-APP-SOCLE. Ce fichier ne parle que du dossier `app/`. L'état du projet entier reste dans `docs/etat.md`.
 
@@ -6,9 +6,9 @@ Session HF-APP-SOCLE. Ce fichier ne parle que du dossier `app/`. L'état du proj
 
 | Critère | Résultat |
 |---|---|
-| L'app se lance, on va de l'accueil à la fin d'une cuisson sans erreur | Oui, dans l'aperçu navigateur : `npm run parcours`, 17 étapes, aucune erreur. Robin l'a testée une première fois sur son iPhone (Expo Go) le 14/12 ; **les corrections faites depuis ne sont pas encore revues sur iPhone** (voir plus bas). |
-| Des captures de chaque écran sont comparées à la maquette | Oui : 12 images dans `captures/comparaison/`, plus 9 écrans annexes dans `captures/app/`. Refaites le 14/12. |
-| Les tests automatiques passent | Oui : 181 tests (`npm test`). Types, style et `expo-doctor` (20 sur 20) passent aussi. |
+| L'app se lance, on va de l'accueil à la fin d'une cuisson sans erreur | Oui, dans l'aperçu navigateur : `npm run parcours`, 18 étapes, aucune erreur. Robin l'a testée une première fois sur son iPhone (Expo Go) le 14/12 ; **les corrections faites depuis ne sont pas encore revues sur iPhone** (voir plus bas). |
+| Des captures de chaque écran sont comparées à la maquette | Oui : 12 images dans `captures/comparaison/`, plus 10 écrans annexes dans `captures/app/`. Refaites le 14/12. |
+| Les tests automatiques passent | Oui : 196 tests (`npm test`). Types, style et `expo-doctor` (20 sur 20) passent aussi. |
 
 ## Ce qui marche
 
@@ -20,11 +20,13 @@ Session HF-APP-SOCLE. Ce fichier ne parle que du dossier `app/`. L'état du proj
 | Semaine | 7 dîners de la banque à partir d'aujourd'hui, sans les plats écartés, en variant les familles (poulet, poisson, végétarien, porc, bœuf), et un aperçu de la liste de courses. |
 | Changer un plat | Feuille qui monte du bas, avec les plats possibles. La liste de courses suit. |
 | Offre | Affichée comme la maquette, sans la ligne sur l'import TikTok / Insta (il sort après la version 1). Le bouton ne lance aucun paiement, c'est écrit dessous. |
-| Ce soir | Le plat du jour, sa température, son temps, et le mode à choisir sur l'airfryer de la marque donnée. |
-| Recette | Ingrédients et étapes de la fiche, et le mode à choisir. Nombre de personnes réglable avec − et + : les quantités suivent, la température et le temps ne bougent pas. Frais ou surgelé : en surgelé le temps affiche « à tester ». |
+| Ce soir | Le plat du jour, sa température, son temps, sa note quand il en a une, et le mode à choisir sur l'airfryer dans une pastille au contour doré. |
+| Recette | Ingrédients et étapes de la fiche, le mode à choisir dans une pastille au contour doré, et pour les recettes notées par des cuisiniers le badge « 4,7/5 · 12 avis » avec la ligne « Note des cuisiniers sur BBC Good Food ». Nombre de personnes réglable avec − et + : les quantités suivent, la température et le temps ne bougent pas. Frais ou surgelé : en surgelé le temps affiche « à tester ». |
 | Cuisson | Minuteur : lancer, pause, +1 / −1 min, fin avec vibration. Une cuisson en plusieurs temps (« 15 min + 5 à 10 min ») s'enchaîne temps par temps : rien ne repart tout seul. Le mode est rappelé dans le cadran. L'écran reste allumé. |
 | Courses | Une seule liste pour la semaine : quantités additionnées par ingrédient, rangée par rayon, pour le nombre de personnes du foyer (réglable). Cases à cocher gardées sur le téléphone. Bouton « Partager la liste » : la feuille de partage de l'iPhone, avec la liste en texte. |
 | Onglets | Ma semaine, Recettes (260 recettes cuisinables), Courses (barre d'onglets de l'iPhone). |
+| Transitions | Fondu de 250 ms entre les écrans du tunnel, fondu qui monte à l'ouverture d'une recette. Coupées si « Réduire les animations » est actif sur l'iPhone. |
+| Vibrations | Légères : à chaque réponse cochée, au − / +, à chaque article coché, quand le bouton à glisser arrive au bout, à la fin d'un temps de cuisson. |
 | Mémoire | On ferme, on rouvre : réponses, semaine, nombre de personnes et cases cochées sont là. Semaine finie : une nouvelle est composée, avec d'autres plats. |
 
 ## Ce qui diffère de la maquette, et pourquoi
@@ -39,6 +41,8 @@ Session HF-APP-SOCLE. Ce fichier ne parle que du dossier `app/`. L'état du proj
 | Les plats sans photo ont une assiette avec le dessin de leur famille | La banque n'a aucune photo. Poulet, poisson, végétarien, porc, bœuf ont chacun leur dessin ; le reste a des couverts. |
 | Recette : un − / + à côté de « Ingrédients » et une note sous le titre | Demande de Robin du 14/12 : portions modifiables. La note dit que température, temps et étapes sont ceux de la fiche. |
 | Liste de courses : cases à cocher, − / +, bouton « Partager la liste » | Demande de Robin du 14/12. Sur l'écran d'avant l'offre, la liste reste un aperçu par rayon. |
+| Un badge « ★ 4,7/5 · 12 avis » sous les plats notés, et la ligne « Note des cuisiniers sur… » sur la recette | Décision de Robin du 14/12. Seulement sur les 67 recettes « notée par des cuisiniers ». Rien sur les autres. Le badge n'est pas doré : il ne se touche pas. |
+| Le mode de la machine dans une pastille au contour doré | Décision de Robin du 14/12 : en petit texte gris, on le ratait. Contour et icône dorés, pas de fond plein (la pastille ne se touche pas). |
 | 5 questions au lieu de 6 : la question « taille du panier » est retirée | Décision transmise par le QG le 13/12/2026 : elle ne servait plus depuis qu'aucun temps ne change selon le panier. L'accueil dit « 5 questions », la règle et le compteur vont jusqu'à 5. Une ancienne réponse « panier » déjà gardée sur un téléphone est simplement ignorée. |
 | Mention « Version de test : ce bouton ne lance aucun paiement » | Pour que personne ne croie s'abonner. |
 | Offre : la ligne « Tes recettes TikTok et Insta, depuis un lien » est retirée | Décision transmise par le QG le 13/12/2026 : l'import sort après la version 1, l'offre ne promet que ce que l'app fait. |
@@ -105,7 +109,8 @@ Tout ce qui se règle est dans un seul fichier, `src/donnees/reglages.ts` :
 
 | Réglage | Valeur aujourd'hui | À savoir |
 |---|---|---|
-| Niveaux de preuve admis dans les menus | « notée par des cuisiniers », puis « notée, sous la barre » | Règle posée par le QG le 14/12, **à confirmer par Robin**. Les 106 recettes sans avis restent dans l'onglet Recettes. Aucun badge de preuve n'est affiché. |
+| Niveaux de preuve admis dans les menus | « notée par des cuisiniers », puis « notée, sous la barre » | Règle posée par le QG le 14/12, **à confirmer par Robin**. Les 106 recettes sans avis restent dans l'onglet Recettes. |
+| Niveaux de preuve qui affichent un badge | « notée par des cuisiniers » seulement (67 recettes) | Décision de Robin du 14/12. |
 | Fiches d'origine dans les menus | Non | Elles ne disent pas pour combien de personnes elles sont écrites : ni les portions ni la liste de courses ne peuvent suivre. Conséquence : **la semaine n'a plus aucune photo** (les 8 photos sont sur ces fiches). |
 | Plats de la même famille dans une semaine | 2 au plus | Quand le régime le permet. |
 | Personnes au départ | Juste moi : 1 · 2 personnes : 2 · 3 à 4 : 4 · 5 et plus : 5 | Choix de cette session, **à confirmer par Robin**. Réglable ensuite de 1 à 12. |
@@ -113,6 +118,16 @@ Tout ce qui se règle est dans un seul fichier, `src/donnees/reglages.ts` :
 
 Comment la semaine est choisie : d'abord les plats pas encore servis, puis ceux qui ont une photo, puis le niveau de
 preuve, puis, pour qui a coché « Gagner du temps le soir », les plus rapides. Un plat de chaque famille, puis un deuxième.
+
+## Le badge de note
+
+| Question | Réponse |
+|---|---|
+| Quels chiffres ? | La note et le nombre d'avis de la fiche d'origine, tels que la banque les a relevés (champ `preuve`). La note est arrondie à un chiffre après la virgule, le nombre d'avis est exact. |
+| `avis` ou `avis_cumules` ? | `avis`. D'après `BANQUE.md`, `note` et `avis` sont ceux de la source principale ; `avis_cumules` additionne les avis de plusieurs sites, et ne va donc pas avec cette note. C'est aussi ce que le tableau de `BANQUE.md` écrit (« 4,93/5 · 210 avis »). 10 recettes sur 67 sont dans ce cas. |
+| Quel site est cité ? | Celui de la source qui porte exactement cette note et ce nombre d'avis : BBC Good Food (32), Skinnytaste (29), Well Plated (6). |
+| Ce qu'on n'écrit jamais | « testée » ou « validée par nous » : personne chez nous n'a cuisiné ces plats. Aucune mention négative sur les recettes sans badge. |
+| À savoir | 5 recettes notées 4,95 ou plus s'affichent « 5/5 » à cause de l'arrondi. Les notes datent du relevé de la banque (13/12/2026) : elles ne se mettent pas à jour toutes seules. |
 
 ## Les portions et la liste de courses : les arrondis
 
@@ -133,7 +148,7 @@ La température, le temps et les étapes ne changent jamais avec le nombre de pe
 | Ce qui est écrit | La réalité aujourd'hui |
 |---|---|
 | « Plusieurs choix possibles. On choisit tes plats en fonction. » | Tenu pour « Gagner du temps le soir » (les plus rapides d'abord) et « Varier » (familles alternées, autres plats chaque semaine). **Pas tenu pour « Manger plus sain » ni « Dépenser moins en courses »** : la banque n'a ni calories ni prix. |
-| « Quantités pour 4 personnes. La température, le temps et les étapes sont ceux de la fiche, donnés pour 2 personnes. » | C'est honnête, mais un panier deux fois plus rempli ne cuit pas forcément dans le même temps. Aucun temps n'est inventé : à tester en cuisine. Les nombres écrits dans le texte des étapes (« ajoute les 2 œufs ») ne changent pas non plus. |
+| « Quantités pour 4 personnes. Temps donné pour 2 personnes. Pour plus, fie-toi aussi aux repères de ton airfryer. » | C'est honnête : aucun temps n'est recalculé (décision de Robin du 14/12 : les repères sont inscrits sur l'airfryer). Un panier deux fois plus rempli ne cuit pas forcément dans le même temps. Les nombres écrits dans le texte des étapes (« ajoute les 2 œufs ») ne changent pas non plus. |
 | Le mode affiché (« Sur ton Cosori : mode Air Fry ») | Il vaut pour le cas le plus courant de la marque, pas pour chaque modèle : l'app ne connaît pas le modèle. Certains modèles n'ont pas ce mode (voir le tableau). |
 | Plats écartés (allergies, régimes) | Tri automatique par mots-clés sur les ingrédients et la famille (plus sur le titre), large exprès. À faire relire par un humain. |
 
@@ -144,7 +159,10 @@ Corrigé d'après son test du 14/12, mais vu seulement dans l'aperçu navigateur
 | Point | Ce qui a été fait | Ce qui reste à voir |
 |---|---|---|
 | Texte collé en haut des boutons à glisser | Le texte est maintenant dans une boîte qui le centre. Vérifié par un calcul avec le moteur de mise en page de l'iPhone, pas sur un iPhone. | Les trois boutons : « Préparer ma semaine », « Voir ma semaine », « Garder ma semaine », et « Cuisiner », « Lancer la cuisson ». |
-| Arc de « Ta semaine se prépare » en gros pâtés orange | La maquette a déjà des pastilles épaisses ; la cause exacte sur iPhone n'a pas été trouvée. Les 7 segments sont maintenant de simples blocs arrondis, sans dessin vectoriel. | Que les 7 pastilles ressemblent à la capture `captures/app/08-preparation.png`. |
+| Arc de « Ta semaine se prépare » | Ce n'était pas un bug (confirmé par le QG : la maquette a bien des pastilles épaisses). Les 7 segments sont quand même devenus de simples blocs arrondis, sans dessin vectoriel, avec le même rendu. | Que les 7 pastilles ressemblent toujours à la capture `captures/app/08-preparation.png`. |
+| Transitions entre les écrans | Réglées dans la navigation de l'iPhone. **Invisibles dans le navigateur** : rien n'a pu être vu. | Le fondu entre les questions, l'ouverture d'une recette, et qu'elles disparaissent avec « Réduire les animations ». |
+| Vibrations | Branchées, sans effet dans le navigateur. | Qu'on les sente, et qu'il n'y en ait pas trop. |
+| Pastille dorée du mode, badge de note | Vus dans le navigateur. | La lisibilité sur l'écran du téléphone, surtout avec un long nom de mode. |
 | Feuille de partage | Le bouton appelle le partage du système. Dans le navigateur, seul le texte envoyé a pu être vérifié. | Que la feuille s'ouvre bien et que la liste arrive dans Notes ou Messages. |
 | Cases à cocher, − / + | Marchent dans le navigateur. | Le confort au doigt, les vibrations. |
 

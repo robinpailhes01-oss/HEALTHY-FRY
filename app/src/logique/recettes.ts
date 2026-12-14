@@ -24,6 +24,10 @@ export type Recette = {
   famille: Famille | null;
   /** Le niveau de preuve écrit par la banque. Jamais affiché pour l'instant. */
   preuve: string | null;
+  /** La note de la fiche d'origine (sur 5), le nombre d'avis qui va avec, et le site où on la lit. */
+  note: number | null;
+  avis: number | null;
+  siteNote: string | null;
   /** Tel qu'écrit dans la fiche, ou null si la fiche ne le dit pas. */
   portions: string | null;
   /** Pour combien de personnes la fiche est écrite, quand elle le dit (« 2 personnes » → 2). */
@@ -107,6 +111,9 @@ function preparer(r: Brute): Recette {
     categorie: r.categorie,
     famille,
     preuve: r.preuve ?? null,
+    note: r.note ?? null,
+    avis: r.avis ?? null,
+    siteNote: r.site_note ?? null,
     portions: r.portions ?? null,
     personnes: personnes ? Number(personnes[1]) : null,
     ingredients: (r.ingredients as string[]).map(lireIngredient),

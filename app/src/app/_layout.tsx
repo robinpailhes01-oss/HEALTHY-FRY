@@ -5,8 +5,9 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
 import { Platform, View } from 'react-native';
 
-import { lireReglageAnimations } from '@/composants/mouvement';
+import { lireReglageAnimations, useAnimationsReduites } from '@/composants/mouvement';
 import { relire, useEtat } from '@/etat/magasin';
+import { transition } from '@/logique/transitions';
 import { CREME, DORE, NUIT } from '@/theme';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
@@ -34,6 +35,8 @@ export default function Racine() {
   const [polices, erreurPolices] = useFonts(POLICES);
   const pret = useEtat((e) => e.pret);
   const [reglages, setReglages] = useState(false);
+  // « Réduire les animations » actif : les écrans changent sans transition.
+  const reduit = useAnimationsReduites();
 
   useEffect(() => {
     relire();
@@ -53,14 +56,14 @@ export default function Racine() {
       <StatusBar style="light" />
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: NUIT } }}>
         <Stack.Screen name="index" options={{ animation: 'none' }} />
-        <Stack.Screen name="bienvenue" options={{ animation: 'fade' }} />
-        <Stack.Screen name="questions/[etape]" />
-        <Stack.Screen name="preparation" options={{ gestureEnabled: false }} />
-        <Stack.Screen name="semaine" options={{ gestureEnabled: false }} />
-        <Stack.Screen name="offre" options={{ animation: 'slide_from_bottom', gestureEnabled: false }} />
-        <Stack.Screen name="(onglets)" options={{ animation: 'fade', gestureEnabled: false }} />
-        <Stack.Screen name="recette/[id]" />
-        <Stack.Screen name="cuisson/[id]" />
+        <Stack.Screen name="bienvenue" options={transition('fondu', reduit)} />
+        <Stack.Screen name="questions/[etape]" options={transition('tunnel', reduit)} />
+        <Stack.Screen name="preparation" options={{ ...transition('tunnel', reduit), gestureEnabled: false }} />
+        <Stack.Screen name="semaine" options={{ ...transition('tunnel', reduit), gestureEnabled: false }} />
+        <Stack.Screen name="offre" options={{ ...transition('offre', reduit), gestureEnabled: false }} />
+        <Stack.Screen name="(onglets)" options={{ ...transition('fondu', reduit), gestureEnabled: false }} />
+        <Stack.Screen name="recette/[id]" options={transition('recette', reduit)} />
+        <Stack.Screen name="cuisson/[id]" options={transition('recette', reduit)} />
         <Stack.Screen
           name="changer"
           options={{

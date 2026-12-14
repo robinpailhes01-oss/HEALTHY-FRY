@@ -5,18 +5,20 @@ import Svg, { Circle, Path } from 'react-native-svg';
 
 import { Apparition } from '@/composants/Apparition';
 import { Assiette } from '@/composants/Assiette';
+import { BadgeNote } from '@/composants/BadgeNote';
 import { BoutonAction } from '@/composants/BoutonAction';
 import { Compteur } from '@/composants/Compteur';
 import { Fond } from '@/composants/Fond';
 import { Chrono, Flamme, Personne, Retour } from '@/composants/Icones';
 import { retour } from '@/composants/navigation';
 import { Page } from '@/composants/Page';
+import { PastilleMode } from '@/composants/PastilleMode';
 import { Segments } from '@/composants/Segments';
 import { Texte, Titre } from '@/composants/Texte';
 import { PERSONNES_MAX, PERSONNES_MIN } from '@/donnees/reglages';
 import { personnesDe, useEtat } from '@/etat/magasin';
-import { phraseMode } from '@/logique/modes';
-import { ecrireQuantite, pourPersonnes, precisionPour } from '@/logique/portions';
+import { ecrireQuantite, notePortions, pourPersonnes, precisionPour } from '@/logique/portions';
+import { badgeDe } from '@/logique/preuve';
 import { majuscule, recette, titreSurDeuxLignes } from '@/logique/recettes';
 import { ecrirePhases, ecrireTemperature, libelleDuree, type Etat } from '@/logique/temps';
 import { CREME, creme, DORE, DOUX, sans, SERIF, SERIF_ITALIQUE, VERRE } from '@/theme';
@@ -56,6 +58,7 @@ export default function EcranRecette() {
   const base = r.detail && r.personnes ? r.personnes : null;
   const portions = base ? { valeur: String(pour), unite: pour > 1 ? 'portions' : 'portion' } : lirePortions(r.portions);
   const autresTemperatures = r.temperatures.slice(1).map(ecrireTemperature);
+  const badge = badgeDe(r);
 
   return (
     <Page defile bas={30} fond={<Fond x={0.5} y={0.275} rx={0.8} ry={0.356} />}>
@@ -88,6 +91,16 @@ export default function EcranRecette() {
           {titreSurDeuxLignes(r.titre)}
         </Titre>
       </Apparition>
+      {badge ? (
+        <Apparition delai={0.3} style={{ marginTop: 12, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 10, rowGap: 6 }}>
+          <BadgeNote recette={r} forme="pastille" />
+          {badge.origine ? (
+            <Texte testID="origine-note" style={{ fontSize: 13, lineHeight: 18, color: DOUX }}>
+              {badge.origine}
+            </Texte>
+          ) : null}
+        </Apparition>
+      ) : null}
 
       <View style={{ marginTop: 22, flexDirection: 'row', gap: 10 }}>
         {portions ? <Tuile icone={<Personne />} valeur={portions.valeur} unite={portions.unite} testID="tuile-portions" /> : null}
@@ -100,9 +113,7 @@ export default function EcranRecette() {
         </Texte>
       ) : null}
 
-      <Texte testID="mode" style={{ marginTop: r.phases.length > 1 ? 3 : 14, textAlign: 'center', fontSize: 15, lineHeight: 20, color: DOUX }}>
-        {phraseMode(marque)}
-      </Texte>
+      <PastilleMode marque={marque} style={{ marginTop: 14, alignSelf: 'center' }} />
 
       <View style={{ marginTop: 14 }}>
         <Segments
@@ -126,7 +137,7 @@ export default function EcranRecette() {
       </View>
       {base && pour !== base ? (
         <Texte testID="note-portions" style={{ marginTop: 10, fontSize: 13, lineHeight: 18, color: DOUX }}>
-          Quantités pour {personnes(pour)}. La température, le temps et les étapes sont ceux de la fiche, donnés pour {personnes(base)}.
+          {notePortions(pour, base)}
         </Texte>
       ) : null}
       <View style={{ marginTop: 6 }}>

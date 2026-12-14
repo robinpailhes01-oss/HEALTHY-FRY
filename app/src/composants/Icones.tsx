@@ -180,3 +180,23 @@ export function Partage({ couleur = CREME, taille = 20 }: P) {
     </Svg>
   );
 }
+
+/** L'étoile du badge de note. Pleine, pour se lire en tout petit. */
+export function Etoile({ couleur = CREME, taille = 12 }: P) {
+  return (
+    <Svg width={taille} height={taille} viewBox="0 0 12 12">
+      <Path d="M6 .9l1.55 3.2 3.5.48-2.55 2.44.62 3.48L6 8.82 2.88 10.5l.62-3.48L.95 4.58l3.5-.48z" fill={couleur} />
+    </Svg>
+  );
+}
+
+/** Le bouton tournant d'un airfryer : pour la pastille du mode à choisir. */
+export function Molette({ couleur = DORE, taille = 18 }: P) {
+  return (
+    <Svg width={taille} height={taille} viewBox="0 0 18 18">
+      <Circle cx={9} cy={9} r={6.6} stroke={couleur} strokeWidth={1.7} fill="none" />
+      <Path d="M9 9l2.6-3.4" stroke={couleur} strokeWidth={1.7} strokeLinecap="round" />
+      <Circle cx={9} cy={9} r={1.1} fill={couleur} />
+    </Svg>
+  );
+}

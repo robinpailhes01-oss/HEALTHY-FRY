@@ -212,6 +212,18 @@ try {
     assert.equal(pour2.length, duSoir.detail.length);
     await attendre(1600);
     assert.equal(await mode(), MODE.phrase);
+    // Le badge : la vraie note et le vrai nombre d'avis de la fiche d'origine, seulement pour le bon niveau de preuve.
+    const badge = page.getByTestId('badge-note').filter({ visible: true });
+    if (duSoir.preuve === 'notée par des cuisiniers') {
+      assert.equal(await badge.count(), 1);
+      const ecrit = (await badge.first().innerText()).replace(/\s+/g, ' ').trim();
+      assert.ok(ecrit.endsWith(`/5 · ${duSoir.avis} avis`), `badge inattendu : ${ecrit}`);
+      assert.ok(Math.abs(Number(ecrit.split('/')[0].replace(',', '.')) - duSoir.note) <= 0.05, `note inattendue : ${ecrit}`);
+      assert.equal(await page.getByTestId('origine-note').last().innerText(), `Note des cuisiniers sur ${duSoir.site_note}`);
+    } else {
+      assert.equal(await badge.count(), 0, 'pas de badge sous ce niveau de preuve');
+    }
+    assert.equal(await page.getByText(/test[ée]e? par|valid[ée]e? par/i).count(), 0, 'on ne dit jamais que nous avons testé la recette');
     await capture('12-recette', 1700);
 
     // + deux fois : 4 personnes. Les quantités changent, le temps et la température non.
@@ -220,7 +232,10 @@ try {
     await attendre(200);
     assert.equal(await tuile('portions'), '4');
     assert.equal(await tuile('temps'), temps, 'le temps ne change pas avec le nombre de personnes');
-    assert.match(await page.getByTestId('note-portions').last().innerText(), /donnés pour 2 personnes/);
+    assert.equal(
+      await page.getByTestId('note-portions').last().innerText(),
+      'Quantités pour 4 personnes. Temps donné pour 2 personnes. Pour plus, fie-toi aussi aux repères de ton airfryer.',
+    );
     const pour4 = await quantites();
     assert.notDeepEqual(pour4, pour2);
     const i = duSoir.detail.findIndex((d) => d.unite === 'g' && d.quantite >= 50 && d.quantite % 10 === 0);
@@ -375,6 +390,27 @@ try {
     const nombre = Number((await page.getByTestId('nombre-recettes').last().innerText()).match(/^(\d+) recettes/)[1]);
     assert.ok(nombre > 200, `la banque est branchée : ${nombre} recettes`);
     await capture('15-onglet-recettes');
+  });
+
+  await etape('Badge de note : seulement sur les recettes notées par des cuisiniers', async () => {
+    const badges = () => page.getByTestId('badge-note').filter({ visible: true });
+    for (const niveau of ['aucune', 'notée, sous la barre']) {
+      const sans = RECETTES.find((r) => r.origine === 'banque' && r.preuve === niveau && r.complete);
+      await page.goto(`${url}/recette/${sans.id}`);
+      await visible('lancer-la-cuisson');
+      await attendre(900);
+      assert.equal(await badges().count(), 0, `pas de badge pour « ${niveau} » (${sans.id})`);
+      assert.equal(await page.getByTestId('origine-note').count(), 0);
+      assert.equal(await page.getByText(/sans avis|pas encore confirm|non test/i).count(), 0, 'aucune mention négative');
+    }
+    const notee = RECETTES.find((r) => r.preuve === 'notée par des cuisiniers' && r.avis >= 100);
+    await page.goto(`${url}/recette/${notee.id}`);
+    await visible('lancer-la-cuisson');
+    await attendre(1800);
+    assert.equal(await badges().count(), 1);
+    assert.ok((await badges().first().innerText()).includes(`${notee.avis} avis`));
+    assert.equal(await page.getByTestId('origine-note').last().innerText(), `Note des cuisiniers sur ${notee.site_note}`);
+    await capture('12d-recette-badge', 1200);
   });
 
   assert.deepEqual(erreurs, [], 'des erreurs sont apparues pendant le parcours');

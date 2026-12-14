@@ -3,6 +3,7 @@ import { FlatList, Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Assiette } from '@/composants/Assiette';
+import { BadgeNote } from '@/composants/BadgeNote';
 import { retour } from '@/composants/navigation';
 import { Texte, Titre } from '@/composants/Texte';
 import { changerPlat, useEtat } from '@/etat/magasin';
@@ -67,6 +68,7 @@ export default function Changer() {
               {resume(r)}
               {semaine.plats.includes(r.id) ? ' · déjà dans ta semaine' : ''}
             </Texte>
+            <BadgeNote recette={r} style={{ marginTop: 3 }} />
           </View>
         </Pressable>
       )}
