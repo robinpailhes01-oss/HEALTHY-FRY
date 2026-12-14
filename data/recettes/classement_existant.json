@@ -1,0 +1,365 @@
+{
+ "_note": "Classement des 72 recettes d'origine (recettes.json) par type de repas et par famille. Proposé par Claude le 13/12/2026, à valider par Robin. recettes.json n'est pas modifié. « accompagnement » et « autre » n'existent que pour ce classement. « complete » est recopié de recettes.json.",
+ "recettes": {
+  "Cookies moelleux": {
+   "type_repas": "dessert",
+   "famille": null,
+   "complete": true
+  },
+  "Madeleines dorées": {
+   "type_repas": "dessert",
+   "famille": null,
+   "complete": true
+  },
+  "Tartelettes feuilletées aux fruits": {
+   "type_repas": "dessert",
+   "famille": null,
+   "complete": true
+  },
+  "Brownies fondants": {
+   "type_repas": "dessert",
+   "famille": null,
+   "complete": true
+  },
+  "Muffins express": {
+   "type_repas": "dessert",
+   "famille": null,
+   "complete": true
+  },
+  "Sablés de Noël au Airfryer": {
+   "type_repas": "dessert",
+   "famille": null,
+   "complete": true
+  },
+  "Pommes rôties façon Noël": {
+   "type_repas": "dessert",
+   "famille": null,
+   "complete": true
+  },
+  "Brioche perdue de Noël": {
+   "type_repas": "dessert",
+   "famille": null,
+   "complete": true
+  },
+  "Le cookie le plus fondant que tu puisses faire à l'airfryer": {
+   "type_repas": "dessert",
+   "famille": null,
+   "complete": true
+  },
+  "Légumes rôtis miel & romarin": {
+   "type_repas": "accompagnement",
+   "famille": null,
+   "complete": true
+  },
+  "Pavé de saumon au citron & herbes": {
+   "type_repas": "dîner",
+   "famille": "poisson",
+   "complete": true
+  },
+  "Crumble pommes & flocons d'avoine": {
+   "type_repas": "dessert",
+   "famille": null,
+   "complete": true
+  },
+  "Camembert rôti express": {
+   "type_repas": "apéro",
+   "famille": null,
+   "complete": true
+  },
+  "Mini rôtis de poulet miel & thym": {
+   "type_repas": "dîner",
+   "famille": "poulet",
+   "complete": true
+  },
+  "Chaussons de Noël choco-noisette": {
+   "type_repas": "dessert",
+   "famille": null,
+   "complete": true
+  },
+  "Bouchées de camembert rôti": {
+   "type_repas": "apéro",
+   "famille": null,
+   "complete": true
+  },
+  "Pommes dauphines express": {
+   "type_repas": "accompagnement",
+   "famille": null,
+   "complete": true
+  },
+  "Mini tacos croustillants": {
+   "type_repas": "apéro",
+   "famille": null,
+   "complete": true
+  },
+  "Bouchées de brie pané aux cranberries": {
+   "type_repas": "apéro",
+   "famille": null,
+   "complete": true
+  },
+  "Champignons farcis ail & fromage": {
+   "type_repas": "apéro",
+   "famille": null,
+   "complete": true
+  },
+  "Mini croissants feuilletés brie & miel": {
+   "type_repas": "apéro",
+   "famille": null,
+   "complete": true
+  },
+  "Bouchées de pommes de terre bacon & fromage": {
+   "type_repas": "apéro",
+   "famille": null,
+   "complete": true
+  },
+  "Mini toasts chèvre, figue & romarin": {
+   "type_repas": "apéro",
+   "famille": null,
+   "complete": true
+  },
+  "Champignons farcis de Noël": {
+   "type_repas": "apéro",
+   "famille": null,
+   "complete": true
+  },
+  "Crevettes ail & paprika": {
+   "type_repas": "dîner",
+   "famille": "poisson",
+   "complete": true
+  },
+  "Moelleux chocolat & cœur fondant": {
+   "type_repas": "dessert",
+   "famille": null,
+   "complete": true
+  },
+  "Feuilletés saumon & aneth": {
+   "type_repas": "apéro",
+   "famille": null,
+   "complete": true
+  },
+  "Bouchées feuilletées chèvre, miel & romarin": {
+   "type_repas": "apéro",
+   "famille": null,
+   "complete": true
+  },
+  "Lasagnes gourmandes & fondantes au Air Fryer": {
+   "type_repas": "dîner",
+   "famille": "bœuf",
+   "complete": true
+  },
+  "Roulés de saumon & épinards": {
+   "type_repas": "apéro",
+   "famille": null,
+   "complete": true
+  },
+  "Filet mignon miel & romarin": {
+   "type_repas": "dîner",
+   "famille": "porc",
+   "complete": true
+  },
+  "Lasagnes potimarron & ricotta dorées": {
+   "type_repas": "dîner",
+   "famille": "végétarien",
+   "complete": true
+  },
+  "Pommes rôties au miel & cannelle": {
+   "type_repas": "dessert",
+   "famille": null,
+   "complete": true
+  },
+  "Mini fondants au chocolat healthy": {
+   "type_repas": "dessert",
+   "famille": null,
+   "complete": true
+  },
+  "Feuilletés aux fruits rouges": {
+   "type_repas": "dessert",
+   "famille": null,
+   "complete": true
+  },
+  "Cake protéiné": {
+   "type_repas": "dessert",
+   "famille": null,
+   "complete": true
+  },
+  "Churros au Airfryer croustillants & légers": {
+   "type_repas": "dessert",
+   "famille": null,
+   "complete": true
+  },
+  "Feuilletés chèvre, miel & noix": {
+   "type_repas": "apéro",
+   "famille": null,
+   "complete": true
+  },
+  "Moelleux chocolat & cœur fondant praliné": {
+   "type_repas": "dessert",
+   "famille": null,
+   "complete": true
+  },
+  "Légumes rôtis au miel & herbes": {
+   "type_repas": "accompagnement",
+   "famille": null,
+   "complete": true
+  },
+  "Filet de poulet citron & ail": {
+   "type_repas": "dîner",
+   "famille": "poulet",
+   "complete": true
+  },
+  "Bowl de légumes & pois chiches croustillants": {
+   "type_repas": "dîner",
+   "famille": "végétarien",
+   "complete": true
+  },
+  "Frites de patates douces au paprika": {
+   "type_repas": "accompagnement",
+   "famille": null,
+   "complete": true
+  },
+  "Brownie healthy au chocolat": {
+   "type_repas": "dessert",
+   "famille": null,
+   "complete": true
+  },
+  "Gnocchis, féta, poulet & courgette": {
+   "type_repas": "dîner",
+   "famille": "poulet",
+   "complete": true
+  },
+  "Marbré protéiné": {
+   "type_repas": "dessert",
+   "famille": null,
+   "complete": true
+  },
+  "Avocado Egg Boats": {
+   "type_repas": "apéro",
+   "famille": null,
+   "complete": true
+  },
+  "Galette des Rois au Airfryer": {
+   "type_repas": "dessert",
+   "famille": null,
+   "complete": true
+  },
+  "Sweet Potato Toasts": {
+   "type_repas": "apéro",
+   "famille": null,
+   "complete": true
+  },
+  "Frites de patate douces": {
+   "type_repas": "accompagnement",
+   "famille": null,
+   "complete": true
+  },
+  "Mini brioches feuilletées au brie & figues": {
+   "type_repas": "apéro",
+   "famille": null,
+   "complete": true
+  },
+  "Croustillants poire, amande & vanille": {
+   "type_repas": "dessert",
+   "famille": null,
+   "complete": true
+  },
+  "Cucumber Pizza Bites": {
+   "type_repas": "apéro",
+   "famille": null,
+   "complete": true
+  },
+  "Galettes de légumes verts & flocons d’avoine": {
+   "type_repas": "dîner",
+   "famille": "végétarien",
+   "complete": true
+  },
+  "Pavé de saumon miel & citron": {
+   "type_repas": "dîner",
+   "famille": "poisson",
+   "complete": true
+  },
+  "Muffins banane & chocolat": {
+   "type_repas": "dessert",
+   "famille": null,
+   "complete": true
+  },
+  "Brie fondant miel & noix": {
+   "type_repas": "apéro",
+   "famille": null,
+   "complete": false
+  },
+  "Aumônières croustillantes chèvre & miel": {
+   "type_repas": "apéro",
+   "famille": null,
+   "complete": false
+  },
+  "Mini croissants festifs au jambon & fromage": {
+   "type_repas": "apéro",
+   "famille": null,
+   "complete": false
+  },
+  "Mini tartelettes tomates séchées & mozzarella": {
+   "type_repas": "apéro",
+   "famille": null,
+   "complete": false
+  },
+  "Poulet farci aux marrons & champignons": {
+   "type_repas": "dîner",
+   "famille": "poulet",
+   "complete": false
+  },
+  "Mini tatins aux pommes & caramel beurre salé": {
+   "type_repas": "dessert",
+   "famille": null,
+   "complete": false
+  },
+  "Feuilletés brie, poire & miel": {
+   "type_repas": "apéro",
+   "famille": null,
+   "complete": false
+  },
+  "Mini bouchées au crabe & citron": {
+   "type_repas": "apéro",
+   "famille": null,
+   "complete": false
+  },
+  "Petits vol-au-vent aux champignons & parmesan": {
+   "type_repas": "apéro",
+   "famille": null,
+   "complete": false
+  },
+  "Feuilleté de saumon & épinards crémeux": {
+   "type_repas": "dîner",
+   "famille": "poisson",
+   "complete": false
+  },
+  "Brochettes de gambas & ananas caramélisé": {
+   "type_repas": "dîner",
+   "famille": "poisson",
+   "complete": false
+  },
+  "Pavé de veau sauce crémeuse aux morilles": {
+   "type_repas": "dîner",
+   "famille": "autre",
+   "complete": false
+  },
+  "Magret de canard miel & orange": {
+   "type_repas": "dîner",
+   "famille": "autre",
+   "complete": false
+  },
+  "Pavé de saumon & croûte de parmesan": {
+   "type_repas": "dîner",
+   "famille": "poisson",
+   "complete": false
+  },
+  "Millefeuille de chèvre, épinards & miel": {
+   "type_repas": "apéro",
+   "famille": null,
+   "complete": false
+  },
+  "Mini tatins d'oignons caramélisés & parmesan": {
+   "type_repas": "apéro",
+   "famille": null,
+   "complete": false
+  }
+ }
+}
