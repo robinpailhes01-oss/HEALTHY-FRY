@@ -218,3 +218,7 @@ Prochaine étape : la session 2 branche `banque_diners.json`, selon la règle d'
 ### 14/12 : test Expo Go
 
 Version de test envoyée par le QG sur le projet Expo @robinpailhes/healthy-fry (branche Expo « apercu », runtime exposdk:58.0.0), à partir du commit 96480cb. La session 2 a repris les réglages Expo dans `app/` (commit a2d197c, vérifié : seulement app.json, package.json, package-lock.json ; 94 tests). Les prochains envois partent de sa branche. Seul le QG envoie sur Expo, avec l'OK de Robin.
+
+### 14/12 : retours de Robin après le test sur iPhone
+
+« Dans l'ensemble j'aime beaucoup. » Consigne envoyée à la session 2 : trois bugs vus sur iPhone (texte des boutons à glisser pas centré, arc de l'écran de préparation trop épais, assiettes vides), trois demandes (objectif à choix multiples, portions modifiables avec quantités à jour, vraie liste de courses à cocher et à partager) et le branchement de la banque de 206 dîners (menus dans les 100 recettes avec avis, règle réglable). Photos : aucune génération sans plafond écrit par Robin.
