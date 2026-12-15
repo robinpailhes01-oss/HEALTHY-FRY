@@ -1,0 +1,9 @@
+# Photos des plats (36) — générées le 15/12/2026
+
+- Outil : kie.ai, modèle seedream 5 pro, carré, même décor que les 8 photos de la maquette (assiette crème vue du dessus sur fond vert nuit #14281B).
+- Dépense : 518 crédits (37 générations, dont 1 refaite : le saumon piment & citron vert paraissait cru). Solde restant : 18 crédits. Plafond fixé par Robin le 14/12 : « le max de crédit que j'ai ».
+- Format livré : JPEG 760 × 760, cadré sur l'assiette, comme `app/assets/photos/`.
+- Nom du fichier = `id` de la recette dans `data/recettes/banque_diners.json`.
+- Choix des plats : les recettes des menus (« notée par des cuisiniers » puis « notée, sous la barre »), les plus notées de chaque famille : poulet 9, poisson 8, végétarien 7, porc 6, bœuf 6.
+- `consignes.json` : la description du plat envoyée pour chaque photo (le reste du texte est le décor commun, dans `../maquette-tunnel/nuit-verte-doree/photos/consignes.md`).
+- Ce sont des images générées, pas les vrais plats cuisinés. Elles illustrent la recette ; elles ne la prouvent pas.
