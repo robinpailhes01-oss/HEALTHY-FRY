@@ -109,7 +109,7 @@ describe('ce que le choix préfère', () => {
     const plats = [faux('long', { duree: { min: 40, max: 45 } }), faux('court', { duree: { min: 8, max: 8 }, preparation: 5 })];
     expect(dinersPossibles(plats, []).map((r) => r.id)).toEqual(['long', 'court']);
     expect(dinersPossibles(plats, [], { objectifs: ['temps'] }).map((r) => r.id)).toEqual(['court', 'long']);
-    expect(dinersPossibles(plats, [], { objectifs: ['sain', 'varier'] }).map((r) => r.id)).toEqual(['long', 'court']);
+    expect(dinersPossibles(plats, [], { objectifs: ['varier'] }).map((r) => r.id)).toEqual(['long', 'court']);
 
     const total = (objectifs: string[]) =>
       choisirPlats(LES_DINERS, [], { objectifs }).reduce((t, id) => t + minutes(recette(id)!), 0);

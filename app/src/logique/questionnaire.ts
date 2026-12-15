@@ -53,9 +53,9 @@ export const QUESTIONS: Question[] = [
     forme: 'liste',
     plusieurs: true,
     options: [
-      { cle: 'sain', libelle: 'Manger plus sain' },
+      // « Manger plus sain » et « Dépenser moins en courses » ont été retirées le 15/12/2026 (décision de Robin) :
+      // la banque n'a ni calories ni prix, l'app ne pouvait pas tenir ces deux promesses.
       { cle: 'temps', libelle: 'Gagner du temps le soir' },
-      { cle: 'budget', libelle: 'Dépenser moins en courses' },
       { cle: 'varier', libelle: 'Varier, sortir des frites' },
     ],
   },
@@ -136,6 +136,7 @@ export function cocher(q: Question, r: Reponses, cle: string): Reponses {
  * Remet en forme des réponses relues sur le téléphone : on ne garde que les questions qui existent encore
  * (une ancienne réponse « panier » est laissée de côté) et que des valeurs du bon type.
  * Avant le 14/12/2026 la question « objectif » n'avait qu'une réponse : elle est relue comme une liste d'un seul choix.
+ * Une réponse qui n'est plus proposée (« sain », « budget ») est laissée de côté ; s'il ne reste rien, la question est reposée.
  */
 export function reponsesConnues(garde: unknown): Reponses {
   const g = (garde && typeof garde === 'object' ? garde : {}) as Record<string, unknown>;
@@ -156,28 +157,27 @@ export function aRepondu(q: Question, r: Reponses): boolean {
   return choix(q, r).length > 0;
 }
 
+/**
+ * La première question restée sans réponse (1 pour la première), ou null si tout est répondu.
+ * Sert au lancement : quand une réponse gardée sur le téléphone n'existe plus dans l'app
+ * (« Manger plus sain », retirée le 15/12/2026), la question est reposée, seule.
+ */
+export function questionAReposer(r: Reponses): number | null {
+  const i = QUESTIONS.findIndex((q) => !aRepondu(q, r));
+  return i < 0 ? null : i + 1;
+}
+
 const OBJECTIF: Record<string, string> = {
-  sain: 'Des plats plus sains pour tes soirs',
   temps: 'Des plats rapides pour tes soirs',
-  budget: 'Des plats qui ménagent ton budget',
   varier: 'Des plats variés pour tes soirs',
 };
 
-/** Pour réunir deux réponses en une phrase : « Des plats rapides et variés pour tes soirs ». */
-const QUALITE: Record<string, string> = {
-  sain: 'plus sains',
-  temps: 'rapides',
-  budget: 'économiques',
-  varier: 'variés',
-};
-
-/** La ligne « objectif » de l'écran de préparation : une réponse, deux réponses, ou plus. */
+/** La ligne « objectif » de l'écran de préparation : une réponse, ou les deux. */
 export function phraseObjectif(objectifs: string[]): string {
   // Dans l'ordre de la question, pas dans l'ordre des appuis : la phrase ne dépend pas du doigt.
   const connus = Object.keys(OBJECTIF).filter((o) => objectifs.includes(o));
-  if (connus.length <= 1) return OBJECTIF[connus[0] ?? 'temps'];
-  if (connus.length === 2) return `Des plats ${QUALITE[connus[0]]} et ${QUALITE[connus[1]]} pour tes soirs`;
-  return 'Des plats choisis selon tes envies';
+  if (connus.length === 2) return 'Des plats rapides et variés pour tes soirs';
+  return OBJECTIF[connus[0] ?? 'temps'];
 }
 
 function personnes(n: number): string {

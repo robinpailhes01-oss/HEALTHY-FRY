@@ -5,7 +5,7 @@ import { Apparition } from '@/composants/Apparition';
 import { BoutonAction } from '@/composants/BoutonAction';
 import { Fond } from '@/composants/Fond';
 import { Coche, Retour } from '@/composants/Icones';
-import { retour } from '@/composants/navigation';
+import { entrerDansLApp, retour } from '@/composants/navigation';
 import { Page } from '@/composants/Page';
 import { Regle } from '@/composants/Regle';
 import { Texte, Titre } from '@/composants/Texte';
@@ -15,7 +15,8 @@ import { aRepondu, choix, NB_QUESTIONS, QUESTIONS, type Option, type Question } 
 import { CREME, creme, DORE, DOUX, NUIT, sans } from '@/theme';
 
 export default function EcranQuestion() {
-  const { etape } = useLocalSearchParams<{ etape: string }>();
+  // « seule » : la question est reposée à quelqu'un qui a déjà fini le tunnel (une réponse a été retirée de l'app).
+  const { etape, seule } = useLocalSearchParams<{ etape: string; seule?: string }>();
   const n = Number(etape);
   const reponses = useEtat((e) => e.reponses);
   const q = QUESTIONS[n - 1];
@@ -23,13 +24,14 @@ export default function EcranQuestion() {
 
   const coches = choix(q, reponses);
   const suite = () => {
-    if (n < NB_QUESTIONS) router.push({ pathname: '/questions/[etape]', params: { etape: String(n + 1) } });
+    if (seule) entrerDansLApp();
+    else if (n < NB_QUESTIONS) router.push({ pathname: '/questions/[etape]', params: { etape: String(n + 1) } });
     else router.push('/preparation');
   };
 
   return (
     <Page fond={<Fond x={0.86} y={0.04} rx={0.8} ry={0.34} couleur="#24482F" />}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 44, opacity: seule ? 0 : 1 }} pointerEvents={seule ? 'none' : 'auto'} accessibilityElementsHidden={!!seule} importantForAccessibility={seule ? 'no-hide-descendants' : 'auto'}>
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Retour"

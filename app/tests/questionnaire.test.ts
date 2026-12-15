@@ -1,6 +1,6 @@
 import {
-  aRepondu, choix, cocher, lignesPreparation, NB_QUESTIONS, phraseObjectif, phraseSemaine, QUESTIONS, reponsesConnues,
-  REPONSES_VIDES, type Reponses,
+  aRepondu, choix, cocher, lignesPreparation, NB_QUESTIONS, phraseObjectif, phraseSemaine, questionAReposer, QUESTIONS,
+  reponsesConnues, REPONSES_VIDES, type Reponses,
 } from '@/logique/questionnaire';
 
 const q = (cle: string) => QUESTIONS.find((x) => x.cle === cle)!;
@@ -48,11 +48,16 @@ describe('le questionnaire', () => {
     expect(REPONSES_VIDES.objectif).toEqual([]);
   });
 
+  it('ne propose plus que « Gagner du temps le soir » et « Varier »', () => {
+    expect(q('objectif').options.map((o) => o.cle)).toEqual(['temps', 'varier']);
+    expect(JSON.stringify(q('objectif'))).not.toMatch(/sain|budget|dépenser/i);
+  });
+
   it('demande au moins une réponse pour continuer', () => {
     expect(aRepondu(q('objectif'), REPONSES_VIDES)).toBe(false);
-    let r = cocher(q('objectif'), REPONSES_VIDES, 'sain');
+    let r = cocher(q('objectif'), REPONSES_VIDES, 'varier');
     expect(aRepondu(q('objectif'), r)).toBe(true);
-    r = cocher(q('objectif'), r, 'sain');
+    r = cocher(q('objectif'), r, 'varier');
     expect(aRepondu(q('objectif'), r)).toBe(false);
   });
 
@@ -88,13 +93,16 @@ describe('les phrases qui reprennent les réponses', () => {
 
   it('reprend une réponse, ou une formule quand il y en a plusieurs', () => {
     expect(phraseObjectif(['temps'])).toBe('Des plats rapides pour tes soirs');
-    expect(phraseObjectif(['sain'])).toBe('Des plats plus sains pour tes soirs');
+    expect(phraseObjectif(['varier'])).toBe('Des plats variés pour tes soirs');
     expect(phraseObjectif(['temps', 'varier'])).toBe('Des plats rapides et variés pour tes soirs');
     // L'ordre des appuis ne change pas la phrase.
     expect(phraseObjectif(['varier', 'temps'])).toBe('Des plats rapides et variés pour tes soirs');
-    expect(phraseObjectif(['sain', 'budget'])).toBe('Des plats plus sains et économiques pour tes soirs');
-    expect(phraseObjectif(['sain', 'temps', 'varier'])).toBe('Des plats choisis selon tes envies');
-    expect(phraseObjectif(['sain', 'temps', 'budget', 'varier'])).toBe('Des plats choisis selon tes envies');
+    // Les réponses retirées le 15/12/2026 ne donnent plus aucune phrase.
+    for (const objectifs of [['sain'], ['budget'], ['sain', 'budget'], ['sain', 'temps'], ['sain', 'temps', 'budget', 'varier']]) {
+      expect(phraseObjectif(objectifs)).not.toMatch(/sain|budget|économique|envies/i);
+    }
+    expect(phraseObjectif(['sain', 'temps'])).toBe('Des plats rapides pour tes soirs');
+    expect(phraseObjectif(['sain', 'temps', 'budget', 'varier'])).toBe('Des plats rapides et variés pour tes soirs');
     expect(lignesPreparation({ ...r, objectif: ['varier', 'temps'] }, 2)[2]).toBe('Des plats rapides et variés pour tes soirs');
   });
 
@@ -128,6 +136,25 @@ describe('des réponses relues sur le téléphone', () => {
     expect(reponsesConnues({ objectif: ['temps', 'temps', 'inconnu', 3] }).objectif).toEqual(['temps']);
     expect(reponsesConnues({ objectif: 'inconnu' }).objectif).toEqual([]);
     expect(reponsesConnues({ objectif: null }).objectif).toEqual([]);
+  });
+
+  it('laisse de côté « sain » et « budget », retirées de la question, sans rien casser', () => {
+    expect(reponsesConnues({ objectif: ['sain', 'temps'] }).objectif).toEqual(['temps']);
+    expect(reponsesConnues({ objectif: ['budget', 'varier', 'sain'] }).objectif).toEqual(['varier']);
+    expect(reponsesConnues({ objectif: ['sain', 'budget'] }).objectif).toEqual([]);
+    expect(reponsesConnues({ objectif: 'sain' }).objectif).toEqual([]);
+    // Le reste des réponses est gardé tel quel.
+    const garde = reponsesConnues({ foyer: 'deux', marque: 'ninja', objectif: ['sain'], exclus: ['porc'], source: 'tiktok' });
+    expect(garde).toEqual({ foyer: 'deux', marque: 'ninja', objectif: [], exclus: ['porc'], source: 'tiktok' });
+  });
+
+  it('repose la question dont il ne reste aucune réponse', () => {
+    const complet: Reponses = { foyer: 'deux', marque: 'ninja', objectif: ['temps'], exclus: [], source: 'tiktok' };
+    expect(questionAReposer(complet)).toBeNull();
+    expect(questionAReposer(reponsesConnues({ ...complet, objectif: ['sain', 'temps'] }))).toBeNull();
+    expect(questionAReposer(reponsesConnues({ ...complet, objectif: ['sain', 'budget'] }))).toBe(3);
+    expect(QUESTIONS[3 - 1].cle).toBe('objectif');
+    expect(questionAReposer(REPONSES_VIDES)).toBe(1);
   });
 
   it('repart de réponses vides quand ce qui est gardé est absent ou abîmé', () => {

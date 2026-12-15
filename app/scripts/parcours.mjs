@@ -108,6 +108,7 @@ try {
       await visible(texte(`${i + 1}`), `le compteur ${i + 1}/${reponses.length}`);
       assert.equal(await page.getByText(/panier/i).filter({ visible: true }).count(), 0, 'plus de question sur le panier');
       const continuer = page.getByTestId('continuer').last();
+      assert.equal(await page.getByText(/Manger plus sain|Dépenser moins/i).count(), 0, 'réponses retirées le 15/12');
       if (choix) {
         assert.equal(await continuer.getAttribute('aria-disabled'), 'true', 'Continuer doit attendre une réponse');
         for (const c of [choix].flat()) await texte(c).last().click();
@@ -390,6 +391,31 @@ try {
     const nombre = Number((await page.getByTestId('nombre-recettes').last().innerText()).match(/^(\d+) recettes/)[1]);
     assert.ok(nombre > 200, `la banque est branchée : ${nombre} recettes`);
     await capture('15-onglet-recettes');
+  });
+
+  await etape('Une réponse retirée de l’app : la question est reposée, seule, et rien n’est perdu', async () => {
+    const CLE = 'healthyfry.etat.v1';
+    const avant = JSON.parse(await page.evaluate((c) => localStorage.getItem(c), CLE));
+    assert.deepEqual([...avant.reponses.objectif].sort(), ['temps', 'varier']);
+    // Comme un téléphone qui avait gardé les deux réponses retirées le 15/12/2026.
+    await page.evaluate(([c, v]) => localStorage.setItem(c, v), [CLE, JSON.stringify({ ...avant, reponses: { ...avant.reponses, objectif: ['sain', 'budget'] } })]);
+    await page.goto(url);
+    await visible('continuer');
+    assert.match(page.url(), /\/questions\/3\?seule=1$/);
+    assert.equal(await page.getByText(/Manger plus sain|Dépenser moins/i).count(), 0, 'les deux réponses retirées ne sont plus proposées');
+    assert.equal(await page.getByRole('checkbox').filter({ visible: true }).count(), 2, 'il reste deux réponses');
+    const continuer = page.getByTestId('continuer').last();
+    assert.equal(await continuer.getAttribute('aria-disabled'), 'true');
+    await texte('Varier, sortir des frites').last().click();
+    await attendre(1200);
+    await capture('05b-objectif-repose');
+    await continuer.click();
+    await visible('cuisiner');
+    const apres = JSON.parse(await page.evaluate((c) => localStorage.getItem(c), CLE));
+    assert.deepEqual(apres.reponses.objectif, ['varier']);
+    assert.deepEqual(apres.semaine, avant.semaine, 'la semaine en cours est gardée');
+    assert.deepEqual(apres.coches, avant.coches);
+    assert.equal(apres.personnes, avant.personnes);
   });
 
   await etape('Badge de note : seulement sur les recettes notées par des cuisiniers', async () => {

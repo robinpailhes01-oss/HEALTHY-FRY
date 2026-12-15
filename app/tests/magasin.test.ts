@@ -86,6 +86,30 @@ describe('ce que le téléphone retient', () => {
     expect(JSON.stringify(await garde())).not.toContain('panier');
   });
 
+  it('relit sans rien casser une réponse « objectif » qui n’est plus proposée, et garde la semaine', async () => {
+    const ancien = {
+      reponses: { foyer: 'deux', marque: 'ninja', objectif: ['sain', 'budget'], exclus: [], source: 'tiktok' },
+      semaine: { debut: '2026-12-13', plats: Array(7).fill('poulet-parmigiana') },
+      tunnelFini: true,
+      personnes: 4,
+      coches: ['citron'],
+      dejaServis: [],
+    };
+    await AsyncStorage.setItem(CLE_STOCKAGE, JSON.stringify(ancien));
+    await relire();
+    const e = lireEtat();
+    expect(e.reponses.objectif).toEqual([]);
+    expect(e.tunnelFini).toBe(true);
+    expect(e.semaine).toEqual(ancien.semaine);
+    expect(personnesDe(e)).toBe(4);
+    expect(e.coches).toEqual(['citron']);
+    // La question est reposée ; la nouvelle réponse est gardée et ne touche pas à la semaine.
+    repondre(q('objectif'), 'varier');
+    expect(lireEtat().semaine).toEqual(ancien.semaine);
+    expect((await garde()).reponses.objectif).toEqual(['varier']);
+    expect(JSON.stringify(await garde())).not.toMatch(/sain|budget/);
+  });
+
   it('repart de zéro si ce qui est gardé est abîmé', async () => {
     await AsyncStorage.setItem(CLE_STOCKAGE, '{pas du json');
     await relire();
