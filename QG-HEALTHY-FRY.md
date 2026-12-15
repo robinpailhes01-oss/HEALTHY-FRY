@@ -246,3 +246,8 @@ Décisions du 15/12 transmises à la session 2 : objectif à 2 réponses, portio
 ### 15/12 : version 3 du socle vérifiée et envoyée sur Expo
 
 Commits 6c966c7 (objectif à 2 réponses, portions 4 et 5) et 62444d4 (36 photos). Vérifié par le QG : 220 tests et types repassent, 36 photos dans app/assets/photos/banque/, rien hors de app/. Semaine type avec 7 photos pour 11 régimes sur 11 ; replis : végétarien sans lactose 5/7, végétarien sans gluten 6/7 ; végétarien seul : 0 photo la deuxième semaine (7 plats photographiés sur 18). Choix du socle acceptés par le QG : une photo passe avant une famille de plus (toujours 2 plats au plus par famille), deux familles en alternance quand le régime n'en laisse que deux.
+
+### 15/12 : version 4 (correctif photos) vérifiée et envoyée sur Expo
+
+Cause des photos manquantes chez Robin : semaine gardée depuis la version 2. Commit 58ee8a4 : numéro de version des données, semaine refaite au lancement si aucun plat n'a été cuisiné ; lien « Recommencer depuis le début » derrière MODE_TEST = true (à passer à false avant la sortie). Vérifié par le QG : 234 tests et types repassent, rien hors de app/. Canal Expo « apercu » créé : il pointe toujours vers la dernière version.
+À retenir : seules 44 recettes sur 260 ont une photo, l'onglet Recettes n'en aura donc jamais partout.
