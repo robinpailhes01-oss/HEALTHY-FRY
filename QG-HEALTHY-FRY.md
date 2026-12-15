@@ -242,3 +242,7 @@ Fait : boutons à glisser recentrés (pas vu sur iPhone), repli sans photo par f
 Récupération du compte Apple : SMS annoncé par Apple le 27/12/2026. Jusque-là : tests dans Expo Go, photos, finitions de l'app et de la fiche. Après le 27/12 : identifiant de l'app, contrat payant, abonnements (session 3), TestFlight puis envoi (session 5).
 Décisions du 15/12 transmises à la session 2 : objectif à 2 réponses, portions de départ 4 et 5.
 
+
+### 15/12 : version 3 du socle vérifiée et envoyée sur Expo
+
+Commits 6c966c7 (objectif à 2 réponses, portions 4 et 5) et 62444d4 (36 photos). Vérifié par le QG : 220 tests et types repassent, 36 photos dans app/assets/photos/banque/, rien hors de app/. Semaine type avec 7 photos pour 11 régimes sur 11 ; replis : végétarien sans lactose 5/7, végétarien sans gluten 6/7 ; végétarien seul : 0 photo la deuxième semaine (7 plats photographiés sur 18). Choix du socle acceptés par le QG : une photo passe avant une famille de plus (toujours 2 plats au plus par famille), deux familles en alternance quand le régime n'en laisse que deux.
