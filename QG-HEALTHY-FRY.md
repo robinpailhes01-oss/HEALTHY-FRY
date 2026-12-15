@@ -236,3 +236,9 @@ Fait : boutons à glisser recentrés (pas vu sur iPhone), repli sans photo par f
 | « Manger plus sain » et « Dépenser moins » : rien dans les données ne les tient | Les retirer de la question tant qu'on n'a ni calories ni prix |
 | Départ du nombre de personnes : « 3 à 4 » → 4, « 5 et plus » → 5 | Oui |
 | 5 recettes notées 4,95 ou plus s'affichent « 5/5 » | Oui, c'est l'arrondi normal |
+
+### 15/12 : calendrier imposé par Apple
+
+Récupération du compte Apple : SMS annoncé par Apple le 27/12/2026. Jusque-là : tests dans Expo Go, photos, finitions de l'app et de la fiche. Après le 27/12 : identifiant de l'app, contrat payant, abonnements (session 3), TestFlight puis envoi (session 5).
+Décisions du 15/12 transmises à la session 2 : objectif à 2 réponses, portions de départ 4 et 5.
+
