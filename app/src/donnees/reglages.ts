@@ -41,5 +41,11 @@ export const PERSONNES_DU_FOYER: Record<string, number> = {
 export const PERSONNES_MIN = 1;
 export const PERSONNES_MAX = 12;
 
+/**
+ * La période de test : affiche en bas de l'onglet Courses le lien « Recommencer depuis le début », qui efface
+ * tout ce que le téléphone garde et ramène à l'accueil. À passer à false avant la sortie.
+ */
+export const MODE_TEST = true;
+
 /** Ce qu'on suppose déjà dans le placard : jamais dans la liste de courses. */
 export const PLACARD = ['sel', 'poivre', "huile d'olive", 'eau'];

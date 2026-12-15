@@ -6,9 +6,9 @@ Session HF-APP-SOCLE. Ce fichier ne parle que du dossier `app/`. L'état du proj
 
 | Critère | Résultat |
 |---|---|
-| L'app se lance, on va de l'accueil à la fin d'une cuisson sans erreur | Oui, dans l'aperçu navigateur : `npm run parcours`, 19 étapes, aucune erreur. Robin l'a testée une première fois sur son iPhone (Expo Go) le 14/12 ; **les corrections faites depuis ne sont pas encore revues sur iPhone** (voir plus bas). |
+| L'app se lance, on va de l'accueil à la fin d'une cuisson sans erreur | Oui, dans l'aperçu navigateur : `npm run parcours`, 21 étapes, aucune erreur. Robin l'a testée une première fois sur son iPhone (Expo Go) le 14/12 ; **les corrections faites depuis ne sont pas encore revues sur iPhone** (voir plus bas). |
 | Des captures de chaque écran sont comparées à la maquette | Oui : 12 images dans `captures/comparaison/`, plus 11 écrans annexes dans `captures/app/`. Refaites le 15/12. |
-| Les tests automatiques passent | Oui : 220 tests (`npm test`). Types, style et `expo-doctor` (20 sur 20) passent aussi. |
+| Les tests automatiques passent | Oui : 234 tests (`npm test`). Types, style et `expo-doctor` (20 sur 20) passent aussi. |
 
 ## Ce qui marche
 
@@ -116,11 +116,31 @@ Tout ce qui se règle est dans un seul fichier, `src/donnees/reglages.ts` :
 | Plats de la même famille dans une semaine | 2 au plus | Quand le régime le permet. |
 | Personnes au départ | Juste moi : 1 · 2 personnes : 2 · 3 à 4 : 4 · 5 et plus : 5 | Validé par Robin le 15/12. Réglable ensuite de 1 à 12. |
 | Placard (jamais dans la liste de courses) | Sel, poivre, huile d'olive, eau | |
+| Période de test (`MODE_TEST`) | Oui | Affiche en bas de l'onglet Courses le lien « Recommencer depuis le début ». **À passer à non avant la sortie.** |
 
 Comment la semaine est choisie : d'abord les plats pas encore servis, puis ceux qui ont une photo, puis le niveau de
 preuve, puis, pour qui a coché « Gagner du temps le soir », les plus rapides. Un plat de chaque famille, puis un deuxième.
 Depuis le 15/12, une photo passe avant une famille de plus (toujours 2 plats au plus par famille), et quand le régime
 ne laisse que deux familles, elles alternent (4 poissons et 3 végétariens, au lieu de 5 et 2).
+
+## Quand l'app est mise à jour : la semaine gardée sur le téléphone
+
+Le 15/12, Robin a testé la version avec les photos et a vu qu'il en manquait. Cause : sa semaine avait été composée
+la veille, quand aucun plat des menus n'avait de photo, et l'app la relisait telle quelle. Mesuré : une semaine
+composée avant les photos en montre 3 à 6 sur 7 selon les réponses.
+
+| Question | Réponse |
+|---|---|
+| Ce qui a été ajouté | Un numéro de version des données (banque + photos), dans `src/donnees/version.ts`, enregistré avec chaque semaine. Aujourd'hui : 2. |
+| Ce que fait l'app au lancement | Si la semaine gardée porte un numéro plus ancien (ou aucun) **et** qu'aucun de ses plats n'a été cuisiné, elle est recomposée sur les mêmes jours. |
+| Ce qui est gardé | Les réponses, le nombre de personnes, et les cases cochées des articles encore dans la nouvelle liste. |
+| « Cuisiné », ça veut dire quoi | La cuisson d'un plat de la semaine a été lancée (bouton du minuteur). L'app le retient depuis cette version. Pour une semaine plus ancienne elle ne le sait pas : elle la considère comme pas commencée. |
+| Si un plat a déjà été cuisiné | La semaine reste telle quelle jusqu'à sa fin : les courses sont peut-être faites. |
+| À ne pas oublier | Augmenter le numéro d'un à chaque changement de la banque ou des photos. Un test échoue si on oublie. |
+
+Lien « Recommencer depuis le début » (période de test seulement) : en bas de l'onglet Courses. Il demande une
+confirmation, efface tout ce que le téléphone garde (réponses, semaine, courses) et ramène à l'accueil. Il disparaît
+en passant `MODE_TEST` à `false` dans `src/donnees/reglages.ts`.
 
 ## Les photos des plats
 
@@ -200,6 +220,8 @@ Corrigé d'après son test du 14/12, mais vu seulement dans l'aperçu navigateur
 | Pastille dorée du mode, badge de note | Vus dans le navigateur. | La lisibilité sur l'écran du téléphone, surtout avec un long nom de mode. |
 | Feuille de partage | Le bouton appelle le partage du système. Dans le navigateur, seul le texte envoyé a pu être vérifié. | Que la feuille s'ouvre bien et que la liste arrive dans Notes ou Messages. |
 | Cases à cocher, − / + | Marchent dans le navigateur. | Le confort au doigt, les vibrations. |
+| « Recommencer depuis le début » | Vérifié dans le navigateur avec sa boîte de confirmation. Sur l'iPhone, c'est la boîte du système (« Annuler » / « Tout effacer ») : pas testée ici. | Que la boîte s'ouvre et que l'app revient bien à l'accueil. |
+| Semaine refaite au lancement | Vérifié dans le navigateur avec une semaine d'avant les photos. | Que la semaine de Robin a bien ses 7 photos après la mise à jour. |
 
 ## Limites connues
 
@@ -223,7 +245,8 @@ Corrigé d'après son test du 14/12, mais vu seulement dans l'aperçu navigateur
 3. Choisir l'identifiant de l'app chez Apple.
 4. Confirmer la règle des niveaux de preuve dans les menus.
 5. Dire s'il faut remettre dans les menus les 8 plats des fiches d'origine (ils n'ont pas de portions réglables).
-6. Regarder les 36 photos sur l'iPhone et dire si l'une d'elles ne ressemble pas à son plat.
+6. Avant la sortie : passer `MODE_TEST` à non (le lien « Recommencer depuis le début » disparaît).
+7. Regarder les 36 photos sur l'iPhone et dire si l'une d'elles ne ressemble pas à son plat.
 
 ## Chantiers suivants, hors de ce socle
 

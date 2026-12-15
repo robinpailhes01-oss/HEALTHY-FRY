@@ -1,6 +1,7 @@
 // La semaine : 7 dîners, un par jour, à partir du jour où elle est créée.
 
 import { MAISON_DANS_LES_MENUS, MAX_PAR_FAMILLE, NIVEAUX_DES_MENUS } from '@/donnees/reglages';
+import { VERSION_DES_DONNEES } from '@/donnees/version';
 
 import { convient } from './regimes';
 import type { Recette } from './recettes';
@@ -10,6 +11,8 @@ export type Semaine = {
   debut: string;
   /** Les identifiants des 7 plats, dans l'ordre des jours. */
   plats: string[];
+  /** La version des données (banque + photos) qui a servi à la composer. Absente : une semaine d'avant le 15/12/2026. */
+  donnees?: number;
 };
 
 export const NB_JOURS = 7;
@@ -119,7 +122,12 @@ export function choisirPlats(diners: Recette[], exclus: string[], envies: Envies
 }
 
 export function creerSemaine(diners: Recette[], exclus: string[], aujourdhui: Date, envies: Envies = {}): Semaine {
-  return { debut: cleDuJour(aujourdhui), plats: choisirPlats(diners, exclus, envies) };
+  return { debut: cleDuJour(aujourdhui), plats: choisirPlats(diners, exclus, envies), donnees: VERSION_DES_DONNEES };
+}
+
+/** Vrai si la semaine a été composée avec des données plus anciennes que celles de l'app (voir donnees/version). */
+export function estDepassee(s: Semaine): boolean {
+  return (typeof s.donnees === 'number' ? s.donnees : 1) < VERSION_DES_DONNEES;
 }
 
 /** Le numéro du jour dans la semaine (0 = premier jour). Peut dépasser 6 si la semaine est finie. */

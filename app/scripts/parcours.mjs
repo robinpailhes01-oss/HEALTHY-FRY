@@ -2,7 +2,7 @@
 // Il échoue à la moindre erreur, et prend une capture de chaque écran dans captures/app/.
 // Usage : npm run parcours   (construit d'abord la version web avec « npx expo export -p web »)
 import assert from 'node:assert/strict';
-import { mkdirSync, readFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -451,6 +451,76 @@ try {
     assert.ok((await badges().first().innerText()).includes(`${notee.avis} avis`));
     assert.equal(await page.getByTestId('origine-note').last().innerText(), `Note des cuisiniers sur ${notee.site_note}`);
     await capture('12d-recette-badge', 1200);
+  });
+
+  const CLE = 'healthyfry.etat.v1';
+  const garde = async () => JSON.parse(await page.evaluate((c) => localStorage.getItem(c), CLE));
+  const poser = (v) => page.evaluate(([c, t]) => localStorage.setItem(c, t), [CLE, JSON.stringify(v)]);
+  const rouvrirSurCourses = async () => {
+    await page.goto(url);
+    await visible('cuisiner');
+    await page.getByLabel('Courses').last().click();
+    await attendre(1500);
+  };
+
+  await etape('Une semaine gardée par une ancienne version est recomposée au lancement, avec ses photos', async () => {
+    const avant = await garde();
+    // Comme le téléphone de Robin le 15/12 : une semaine composée avant les photos, sans numéro de version.
+    const photographies = new Set(readdirSync(resolve(ici, '../assets/photos/banque')).map((f) => f.replace(/\.jpg$/, '')));
+    const anciens = RECETTES.filter((r) => r.origine === 'banque' && r.preuve === 'notée par des cuisiniers' && r.complete && !photographies.has(r.id))
+      .slice(0, 7)
+      .map((r) => r.id);
+    assert.equal(anciens.length, 7);
+    const ancienne = { debut: avant.semaine.debut, plats: anciens };
+
+    // Un plat de cette semaine a déjà été cuisiné : on n'y touche pas.
+    await poser({ ...avant, semaine: ancienne, cuisines: [anciens[0]] });
+    await rouvrirSurCourses();
+    assert.deepEqual((await garde()).semaine, ancienne, 'une semaine commencée reste telle quelle');
+    assert.equal(await dessins(), 7);
+
+    // Rien n'a été cuisiné : la semaine est refaite au lancement.
+    await poser({ ...avant, semaine: ancienne, cuisines: [] });
+    await rouvrirSurCourses();
+    const apres = await garde();
+    assert.equal(apres.semaine.debut, avant.semaine.debut, 'les jours ne bougent pas');
+    assert.equal(new Set(apres.semaine.plats).size, 7);
+    assert.ok(apres.semaine.plats.every((id) => photographies.has(id)), 'les sept nouveaux plats ont une photo');
+    assert.ok(apres.semaine.donnees >= 2, 'la semaine porte le numéro de version des données');
+    assert.deepEqual(apres.reponses, avant.reponses, 'les réponses sont gardées');
+    assert.equal(apres.personnes, avant.personnes, 'le nombre de personnes est gardé');
+    assert.equal(apres.tunnelFini, true);
+    assert.equal(await dessins(), 0, 'plus aucune assiette dessinée');
+    assert.equal(await photos(), 7, 'les sept photos sont à l’écran');
+  });
+
+  await etape('Période de test : « Recommencer depuis le début » efface tout, après confirmation', async () => {
+    const lien = page.getByTestId('recommencer').last();
+    await lien.scrollIntoViewIfNeeded();
+    await attendre(400);
+    await capture('14c-recommencer');
+    const avant = await garde();
+    let question = '';
+    // Première fois : on répond non. Rien ne change.
+    page.once('dialog', (d) => {
+      question = d.message();
+      d.dismiss();
+    });
+    await lien.click();
+    await attendre(600);
+    assert.match(question, /^Recommencer depuis le début \?/);
+    assert.deepEqual(await garde(), avant, 'sans confirmation, rien n’est effacé');
+    // Deuxième fois : on confirme.
+    page.once('dialog', (d) => d.accept());
+    await lien.click();
+    await attendre(1500);
+    await visible('preparer-ma-semaine');
+    assert.match(page.url(), /\/bienvenue$/);
+    assert.equal(await page.evaluate((c) => localStorage.getItem(c), CLE), null, 'plus rien n’est gardé sur le téléphone');
+    await page.goto(url);
+    await visible('preparer-ma-semaine', 'l’accueil au lancement suivant');
+    assert.match(page.url(), /\/bienvenue$/, 'au lancement suivant, l’app repart de l’accueil');
+    assert.equal(await page.evaluate((c) => localStorage.getItem(c), CLE), null);
   });
 
   assert.deepEqual(erreurs, [], 'des erreurs sont apparues pendant le parcours');

@@ -5,11 +5,11 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useSyncExternalStore } from 'react';
 
 import { cochesValides, listeDeCourses } from '@/logique/courses';
-import { appuyer, creerCuisson, type Cuisson, type Minuteur } from '@/logique/minuteur';
+import { appuyer, creerCuisson, enMarche, type Cuisson, type Minuteur } from '@/logique/minuteur';
 import { bornerPersonnes, personnesDuFoyer } from '@/logique/portions';
 import { cocher, reponsesConnues, REPONSES_VIDES, type Question, type Reponses } from '@/logique/questionnaire';
 import { LES_DINERS, recette, type Recette } from '@/logique/recettes';
-import { creerSemaine, estFinie, remplacer, type Semaine } from '@/logique/semaine';
+import { creerSemaine, estDepassee, estFinie, remplacer, type Semaine } from '@/logique/semaine';
 
 export const CLE_STOCKAGE = 'healthyfry.etat.v1';
 
@@ -26,6 +26,8 @@ type Garde = {
   coches: string[];
   /** Les plats des semaines passées, pour ne pas les resservir tout de suite. */
   dejaServis: string[];
+  /** Les plats de la semaine en cours dont la cuisson a été lancée : une semaine commencée n'est plus recomposée. */
+  cuisines: string[];
 };
 
 export type Etat = Garde & {
@@ -42,6 +44,7 @@ const DEPART: Etat = {
   personnes: null,
   coches: [],
   dejaServis: [],
+  cuisines: [],
   pret: false,
   cuisson: null,
 };
@@ -53,8 +56,8 @@ function publier(suivant: Etat, garder = true) {
   etat = suivant;
   abonnes.forEach((f) => f());
   if (garder && etat.pret) {
-    const { reponses, semaine, tunnelFini, personnes, coches, dejaServis } = etat;
-    const garde: Garde = { reponses, semaine, tunnelFini, personnes, coches, dejaServis };
+    const { reponses, semaine, tunnelFini, personnes, coches, dejaServis, cuisines } = etat;
+    const garde: Garde = { reponses, semaine, tunnelFini, personnes, coches, dejaServis, cuisines };
     AsyncStorage.setItem(CLE_STOCKAGE, JSON.stringify(garde)).catch(() => {});
   }
 }
@@ -94,6 +97,7 @@ export async function relire(): Promise<void> {
       personnes: typeof garde.personnes === 'number' ? bornerPersonnes(garde.personnes) : null,
       coches: textes(garde.coches),
       dejaServis: textes(garde.dejaServis),
+      cuisines: textes(garde.cuisines),
       pret: true,
     },
     false,
@@ -122,8 +126,8 @@ export function platsDe(semaine: Semaine | null): Recette[] {
 
 function composer(aujourdhui: Date, dejaServis: string[]) {
   const semaine = creerSemaine(LES_DINERS, etat.reponses.exclus, aujourdhui, { dejaServis, objectifs: etat.reponses.objectif });
-  // Une nouvelle semaine : une nouvelle liste de courses, plus rien n'est coché.
-  publier({ ...etat, semaine, dejaServis, coches: [] });
+  // Une nouvelle semaine : une nouvelle liste de courses, plus rien n'est coché, aucun plat cuisiné.
+  publier({ ...etat, semaine, dejaServis, coches: [], cuisines: [] });
 }
 
 /** Compose la semaine à partir des réponses. */
@@ -132,14 +136,29 @@ export function composerSemaine(aujourdhui = new Date()) {
 }
 
 /**
+ * La semaine gardée a été composée avec d'anciennes données (avant de nouvelles recettes ou de nouvelles photos)
+ * et aucun de ses plats n'a encore été cuisiné : on la recompose, sur les mêmes jours. Les réponses et le nombre
+ * de personnes ne bougent pas ; les cases cochées restent pour les articles qui sont encore dans la liste.
+ * Si un plat a déjà été cuisiné, on ne touche à rien : les courses sont peut-être faites.
+ */
+function recomposerSiDepassee(s: Semaine, aujourdhui: Date): void {
+  if (!estDepassee(s) || etat.cuisines.some((id) => s.plats.includes(id))) return;
+  const envies = { dejaServis: etat.dejaServis, objectifs: etat.reponses.objectif };
+  const semaine = { ...creerSemaine(LES_DINERS, etat.reponses.exclus, aujourdhui, envies), debut: s.debut };
+  const liste = listeDeCourses(platsDe(semaine), personnesDe(etat));
+  publier({ ...etat, semaine, coches: cochesValides(liste, etat.coches), cuisines: [] });
+}
+
+/**
  * Si la semaine gardée est terminée, on en compose une nouvelle, avec d'autres plats :
  * ceux de la semaine finie passent derrière tous ceux qui n'ont pas encore été servis.
  * (Le renouvellement sera réservé aux abonnés dans le chantier « abonnement ».)
+ * Si elle n'est pas terminée mais date d'anciennes données, voir `recomposerSiDepassee`.
  */
 export function rafraichirSemaine(aujourdhui = new Date()) {
   const s = etat.semaine;
   if (!s || s.plats.length === 0) return composerSemaine(aujourdhui);
-  if (!estFinie(s, aujourdhui)) return;
+  if (!estFinie(s, aujourdhui)) return recomposerSiDepassee(s, aujourdhui);
   const servis = [...new Set([...etat.dejaServis, ...s.plats])];
   // Quand tout a été servi une fois, on repart de zéro en gardant seulement la semaine qui vient de finir.
   const possibles = creerSemaine(LES_DINERS, etat.reponses.exclus, aujourdhui, { dejaServis: servis }).plats;
@@ -183,10 +202,15 @@ export function majMinuteur(f: (m: Minuteur) => Minuteur) {
 /** Le gros bouton de la cuisson : lancer, mettre en pause, passer au temps suivant, recommencer. */
 export function appuyerCuisson(maintenant: number) {
   if (!etat.cuisson) return;
-  publier({ ...etat, cuisson: { recetteId: etat.cuisson.recetteId, ...appuyer(etat.cuisson, maintenant) } }, false);
+  const { recetteId } = etat.cuisson;
+  const cuisson = { recetteId, ...appuyer(etat.cuisson, maintenant) };
+  // La cuisson d'un plat de la semaine démarre : la semaine est commencée, on le retient.
+  const commence = enMarche(cuisson.minuteur) && !!etat.semaine?.plats.includes(recetteId) && !etat.cuisines.includes(recetteId);
+  if (commence) publier({ ...etat, cuisson, cuisines: [...etat.cuisines, recetteId] });
+  else publier({ ...etat, cuisson }, false);
 }
 
-/** Efface tout (bouton caché des réglages de test, et tests automatiques). */
+/** Efface tout : le lien « Recommencer depuis le début » de la période de test, et les tests automatiques. */
 export async function toutEffacer() {
   await AsyncStorage.removeItem(CLE_STOCKAGE).catch(() => {});
   publier({ ...DEPART, pret: true }, false);

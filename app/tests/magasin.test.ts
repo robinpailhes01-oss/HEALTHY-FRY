@@ -57,10 +57,10 @@ describe('ce que le téléphone retient', () => {
     expect(e.tunnelFini).toBe(true);
   });
 
-  it('ne garde que le nécessaire : les réponses, la semaine, le nombre de personnes et les cases cochées', async () => {
+  it('ne garde que le nécessaire : les réponses, la semaine, le nombre de personnes, les cases cochées et les plats cuisinés', async () => {
     await relire();
     repondre(q('source'), 'tiktok');
-    expect(Object.keys(await garde()).sort()).toEqual(['coches', 'dejaServis', 'personnes', 'reponses', 'semaine', 'tunnelFini']);
+    expect(Object.keys(await garde()).sort()).toEqual(['coches', 'cuisines', 'dejaServis', 'personnes', 'reponses', 'semaine', 'tunnelFini']);
     expect(await AsyncStorage.getAllKeys()).toEqual([CLE_STOCKAGE]);
   });
 
