@@ -105,6 +105,28 @@ describe('ce que le choix préfère', () => {
     expect(choisirPlats([faux('sans'), faux('avec', { photo: 3, famille: 'poisson' })], [])[0]).toBe('avec');
   });
 
+  it('préfère un plat avec photo à une famille de plus, sans dépasser deux plats par famille', () => {
+    const avec = ['poulet', 'poisson', 'porc', 'bœuf'].flatMap((f) =>
+      [1, 2, 3].map((n) => faux(`${f}-${n}`, { famille: f as Recette['famille'], photo: 3 })),
+    );
+    const plats = choisirPlats([faux('vegetarien-sans-photo', { famille: 'végétarien' }), ...avec], []);
+    expect(plats).not.toContain('vegetarien-sans-photo');
+    const compte = new Map<string, number>();
+    for (const id of plats) compte.set(id.split('-')[0], (compte.get(id.split('-')[0]) ?? 0) + 1);
+    expect(Math.max(...compte.values())).toBe(MAX_PAR_FAMILLE);
+  });
+
+  it('avec deux familles seulement, alterne au lieu de finir sur la même', () => {
+    const plats = [1, 2, 3, 4, 5, 6, 7].flatMap((n) => [
+      faux(`poisson-${n}`, { famille: 'poisson' }),
+      faux(`vegetarien-${n}`, { famille: 'végétarien' }),
+    ]);
+    const familles = choisirPlats(plats, []).map((id) => id.split('-')[0]);
+    expect(familles.filter((f) => f === 'poisson')).toHaveLength(4);
+    expect(familles.filter((f) => f === 'vegetarien')).toHaveLength(3);
+    for (let i = 1; i < familles.length; i++) expect(familles[i]).not.toBe(familles[i - 1]);
+  });
+
   it('sert d’abord les plus rapides à qui veut gagner du temps le soir', () => {
     const plats = [faux('long', { duree: { min: 40, max: 45 } }), faux('court', { duree: { min: 8, max: 8 }, preparation: 5 })];
     expect(dinersPossibles(plats, []).map((r) => r.id)).toEqual(['long', 'court']);

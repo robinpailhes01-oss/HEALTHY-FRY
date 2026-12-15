@@ -44,8 +44,8 @@ la feuille qui monte du bas et les vibrations sont celles de l'iPhone, et ne se 
 | `src/composants/` | Les briques d'écran : cadran, assiette, bouton à glisser, compteur − / +, liste de courses, textes, fond. |
 | `src/logique/` | Les règles, sans affichage : temps, minuteur, questionnaire, semaine, portions, courses, badge de note, transitions, mode par marque, tri de ce qu'un plat contient. |
 | `src/etat/` | Ce que le téléphone retient, et les vibrations. |
-| `src/donnees/` | La copie des recettes (`recettes.gen.json`, ne pas modifier à la main), les réglages (`reglages.ts`), les titres et photos de la maquette (`curation.ts`) et le mode par marque avec ses sources (`modes-airfryer.json`). |
-| `assets/` | Photos des plats (celles de la maquette), police Newsreader (licence libre OFL), icône provisoire. |
+| `src/donnees/` | La copie des recettes (`recettes.gen.json`, ne pas modifier à la main), les réglages (`reglages.ts`), les titres et photos de la maquette (`curation.ts`), les photos des plats de la banque (`photos-banque.ts`) et le mode par marque avec ses sources (`modes-airfryer.json`). |
+| `assets/` | Photos des plats (`photos/` : les 8 de la maquette ; `photos/banque/` : 36 images générées, une par recette, nommées par l'identifiant de la recette), police Newsreader (licence libre OFL), icône provisoire. |
 | `tests/` | Les tests automatiques de la logique. |
 | `scripts/` | Copie des recettes, parcours de bout en bout, comparaison avec la maquette. |
 | `captures/` | `app/` : chaque écran de l'app. `comparaison/` : la maquette à gauche, l'app à droite. |

@@ -82,6 +82,12 @@ const appuyer = async (id) => {
   await page.getByTestId(id).last().click();
 };
 
+// Les photos des plats : de vraies images chargées (760 points de large), et pas une assiette dessinée à la place.
+const chargees = (zone) =>
+  zone.locator('img').evaluateAll((l) => l.filter((i) => i.complete && i.naturalWidth >= 300 && i.getClientRects().length).length);
+const photos = () => chargees(page.locator('body'));
+const dessins = () => page.getByTestId('assiette-sans-photo').filter({ visible: true }).count();
+
 try {
   await etape('Accueil animé', async () => {
     await page.goto(url);
@@ -150,6 +156,8 @@ try {
     await visible(texte('Fruits et légumes'));
     assert.match(await page.getByTestId('resume-courses').last().innerText(), /^Les sept dîners regroupés : \d+ articles, rangés par rayon\.$/);
     await attendre(1500);
+    assert.equal(await dessins(), 0, 'la semaine type ne montre aucune assiette dessinée');
+    assert.equal(await photos(), 7, 'les sept plats de la semaine ont leur photo');
     await capture('09-semaine', 2100);
   });
 
@@ -160,6 +168,7 @@ try {
     await visible(texte('Un autre plat\npour mardi ?'), 'la feuille pour changer le plat de mardi');
     await capture('09b-changer-un-plat');
     const premier = page.getByTestId(/^choisir-/).first();
+    assert.equal(await chargees(premier), 1, 'le premier plat proposé a sa photo');
     const nouveau = fiche((await premier.getAttribute('data-testid')).replace('choisir-', ''));
     await premier.click();
     await attendre(600);
@@ -193,6 +202,8 @@ try {
     await visible(texte('Ce soir'));
     await attendre(2600);
     assert.equal(await mode(), MODE.phrase);
+    assert.equal(await dessins(), 0, 'le plat du soir a sa photo');
+    assert.ok((await photos()) >= 1, 'la photo du plat du soir est chargée');
     await capture('11-ce-soir');
     await appuyer('cuisiner');
     await attendre(600);
@@ -225,6 +236,8 @@ try {
       assert.equal(await badge.count(), 0, 'pas de badge sous ce niveau de preuve');
     }
     assert.equal(await page.getByText(/test[ée]e? par|valid[ée]e? par/i).count(), 0, 'on ne dit jamais que nous avons testé la recette');
+    assert.equal(await dessins(), 0, 'la fiche du soir a sa photo');
+    assert.ok((await photos()) >= 1, 'la photo de la fiche est chargée');
     await capture('12-recette', 1700);
 
     // + deux fois : 4 personnes. Les quantités changent, le temps et la température non.
@@ -390,6 +403,7 @@ try {
     await visible(texte('Salé'));
     const nombre = Number((await page.getByTestId('nombre-recettes').last().innerText()).match(/^(\d+) recettes/)[1]);
     assert.ok(nombre > 200, `la banque est branchée : ${nombre} recettes`);
+    assert.ok((await photos()) >= 4, 'le carnet montre les photos des plats');
     await capture('15-onglet-recettes');
   });
 

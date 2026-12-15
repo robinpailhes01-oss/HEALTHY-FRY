@@ -1,0 +1,45 @@
+// Les photos des plats de la banque (app/assets/photos/banque/). Le nom du fichier est l'id de la recette
+// dans data/recettes/banque_diners.json. Ce sont des images générées le 15/12/2026 : elles illustrent le plat,
+// elles ne le prouvent pas. Une photo ne sert qu'au plat qu'elle montre.
+//
+// Chaque ligne doit être écrite en entier : l'app n'embarque que les images nommées ici (require statique).
+// Pour ajouter une photo : poser le .jpg dans le dossier, ajouter sa ligne, lancer les tests.
+
+export const PHOTOS_BANQUE: Record<string, number> = {
+  'aiguillettes-de-poulet-panees-au-citron': require('../../assets/photos/banque/aiguillettes-de-poulet-panees-au-citron.jpg'),
+  'b-uf-croustillant-au-piment': require('../../assets/photos/banque/b-uf-croustillant-au-piment.jpg'),
+  'batonnets-de-cabillaud-panes-sauce-tartare-au-yaourt': require('../../assets/photos/banque/batonnets-de-cabillaud-panes-sauce-tartare-au-yaourt.jpg'),
+  'blanc-de-dinde-roti-sur-l-os-epices-a-volaille': require('../../assets/photos/banque/blanc-de-dinde-roti-sur-l-os-epices-a-volaille.jpg'),
+  'blancs-de-poulet-au-paprika-juteux-dores': require('../../assets/photos/banque/blancs-de-poulet-au-paprika-juteux-dores.jpg'),
+  'bol-de-poulet-a-la-mediterraneenne-semoule-perlee-crudites': require('../../assets/photos/banque/bol-de-poulet-a-la-mediterraneenne-semoule-perlee-crudites.jpg'),
+  'bol-de-riz-au-saumon-laque-edamame-concombre': require('../../assets/photos/banque/bol-de-riz-au-saumon-laque-edamame-concombre.jpg'),
+  'bouchees-de-saumon-aux-epices-cajun': require('../../assets/photos/banque/bouchees-de-saumon-aux-epices-cajun.jpg'),
+  'boulettes-de-b-uf-saucisse': require('../../assets/photos/banque/boulettes-de-b-uf-saucisse.jpg'),
+  'burger-de-poulet-croustillant-mayo-sriracha-cornichons': require('../../assets/photos/banque/burger-de-poulet-croustillant-mayo-sriracha-cornichons.jpg'),
+  'cotes-de-porc-miel-moutarde-en-croute-de-panko': require('../../assets/photos/banque/cotes-de-porc-miel-moutarde-en-croute-de-panko.jpg'),
+  'cotes-de-porc-panees-croustillantes': require('../../assets/photos/banque/cotes-de-porc-panees-croustillantes.jpg'),
+  'crevettes-cajun-saucisse-fumee-courgettes': require('../../assets/photos/banque/crevettes-cajun-saucisse-fumee-courgettes.jpg'),
+  'croque-au-jambon-cheddar-moutarde': require('../../assets/photos/banque/croque-au-jambon-cheddar-moutarde.jpg'),
+  'croquettes-de-saumon-a-l-aneth': require('../../assets/photos/banque/croquettes-de-saumon-a-l-aneth.jpg'),
+  'entrecote-grillee': require('../../assets/photos/banque/entrecote-grillee.jpg'),
+  'falafels-aux-herbes': require('../../assets/photos/banque/falafels-aux-herbes.jpg'),
+  'filet-mignon-de-porc-au-balsamique-romarin-ail': require('../../assets/photos/banque/filet-mignon-de-porc-au-balsamique-romarin-ail.jpg'),
+  'filet-mignon-de-porc-larde': require('../../assets/photos/banque/filet-mignon-de-porc-larde.jpg'),
+  'gratin-de-pates-au-thon-mozzarella': require('../../assets/photos/banque/gratin-de-pates-au-thon-mozzarella.jpg'),
+  'halloumi-grille-au-paprika-fume': require('../../assets/photos/banque/halloumi-grille-au-paprika-fume.jpg'),
+  'hauts-de-cuisse-de-poulet-croustillants-citron-epices': require('../../assets/photos/banque/hauts-de-cuisse-de-poulet-croustillants-citron-epices.jpg'),
+  'hauts-de-cuisse-de-poulet-laques-soja-balsamique': require('../../assets/photos/banque/hauts-de-cuisse-de-poulet-laques-soja-balsamique.jpg'),
+  'pilons-de-poulet-au-paprika-fume-cassonade': require('../../assets/photos/banque/pilons-de-poulet-au-paprika-fume-cassonade.jpg'),
+  'poelee-de-patate-douce-rotie-poivron-uf-au-plat': require('../../assets/photos/banque/poelee-de-patate-douce-rotie-poivron-uf-au-plat.jpg'),
+  'pommes-de-terre-au-four-a-la-peau-croustillante': require('../../assets/photos/banque/pommes-de-terre-au-four-a-la-peau-croustillante.jpg'),
+  'poulet-laque-miel-soja-pommes-de-terre-croustillantes': require('../../assets/photos/banque/poulet-laque-miel-soja-pommes-de-terre-croustillantes.jpg'),
+  'roti-de-b-uf-au-thym-moutarde': require('../../assets/photos/banque/roti-de-b-uf-au-thym-moutarde.jpg'),
+  'saucisses-grillees-a-l-airfryer': require('../../assets/photos/banque/saucisses-grillees-a-l-airfryer.jpg'),
+  'saumon-glace-erable-soja': require('../../assets/photos/banque/saumon-glace-erable-soja.jpg'),
+  'saumon-piment-citron-vert': require('../../assets/photos/banque/saumon-piment-citron-vert.jpg'),
+  'smash-burgers-fromage-bacon': require('../../assets/photos/banque/smash-burgers-fromage-bacon.jpg'),
+  'steak-pane-croustillant': require('../../assets/photos/banque/steak-pane-croustillant.jpg'),
+  'tofu-croustillant-au-curry-sauce-cacahuete-riz-de-chou-fleur': require('../../assets/photos/banque/tofu-croustillant-au-curry-sauce-cacahuete-riz-de-chou-fleur.jpg'),
+  'tofu-croustillant-soja-erable': require('../../assets/photos/banque/tofu-croustillant-soja-erable.jpg'),
+  'wraps-de-halloumi-aux-epices-shawarma-chou-rouge-carotte': require('../../assets/photos/banque/wraps-de-halloumi-aux-epices-shawarma-chou-rouge-carotte.jpg'),
+};

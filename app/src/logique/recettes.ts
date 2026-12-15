@@ -2,6 +2,7 @@
 // Deux origines : « maison » (les 72 fiches de départ) et « banque » (les dîners avec quantités pour 2).
 
 import { CURATION } from '@/donnees/curation';
+import { PHOTOS_BANQUE } from '@/donnees/photos-banque';
 import brut from '@/donnees/recettes.gen.json';
 
 import type { Detail } from './portions';
@@ -125,7 +126,7 @@ function preparer(r: Brute): Recette {
     phases,
     duree: phases.length ? dureeTotale(phases) : null,
     preparation: preparation ? Number(preparation[1]) : null,
-    photo: fiche.photo ?? null,
+    photo: fiche.photo ?? PHOTOS_BANQUE[r.id] ?? null,
     contient: detail
       ? contenuDetail(famille, detail.map((i) => (i.precision ? `${i.nom} (${i.precision})` : i.nom)))
       : contenu(r.titre, r.ingredients as string[]),

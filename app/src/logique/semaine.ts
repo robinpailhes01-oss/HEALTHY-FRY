@@ -72,30 +72,48 @@ export function dinersPossibles(diners: Recette[], exclus: string[], envies: Env
 
 /**
  * Choisit les 7 plats en suivant l'ordre de préférence, et en variant les familles (poulet, poisson,
- * végétarien, porc, bœuf) : d'abord un plat de chaque famille, puis un deuxième, sans dépasser le maximum
- * des réglages tant que c'est possible. S'il y a moins de 7 plats possibles, on recommence la liste :
- * un plat peut alors revenir deux fois dans la semaine. Aucun plat écarté n'est jamais servi.
+ * végétarien, porc, bœuf).
+ *
+ * On avance par paliers : d'abord les plats pas encore servis qui ont une photo, puis ceux sans photo, puis
+ * les plats déjà servis. Dans chaque palier : un plat de chaque famille, puis un deuxième, sans dépasser le
+ * maximum des réglages. Une semaine sort donc avec 7 photos dès qu'il y en a assez dans assez de familles.
+ *
+ * Si le maximum par famille ne laisse pas 7 plats (régime strict), on continue les tours sans maximum, toujours
+ * une famille après l'autre. S'il y a moins de 7 plats possibles, on recommence la liste : un plat peut alors
+ * revenir deux fois dans la semaine. Aucun plat écarté n'est jamais servi.
  */
 export function choisirPlats(diners: Recette[], exclus: string[], envies: Envies = {}): string[] {
   const possibles = dinersPossibles(diners, exclus, envies);
   if (!possibles.length) return [];
+  const servis = new Set(envies.dejaServis ?? []);
   const choisis: Recette[] = [];
   const parFamille = new Map<string, number>();
-  for (let tour = 1; tour <= MAX_PAR_FAMILLE && choisis.length < NB_JOURS; tour++) {
-    for (const r of possibles) {
+  /** Un tour : au plus `plafond` plats par famille, en comptant ceux déjà choisis. Dit si un plat a été pris. */
+  const tour = (liste: Recette[], plafond: number): boolean => {
+    let pris = false;
+    for (const r of liste) {
       if (choisis.length === NB_JOURS) break;
       if (choisis.includes(r)) continue;
       const famille = r.famille ?? r.id;
       const n = parFamille.get(famille) ?? 0;
-      if (n >= tour) continue;
+      if (n >= plafond) continue;
       parFamille.set(famille, n + 1);
       choisis.push(r);
+      pris = true;
     }
+    return pris;
+  };
+  const paliers = [
+    possibles.filter((r) => !servis.has(r.id) && r.photo),
+    possibles.filter((r) => !servis.has(r.id) && !r.photo),
+    possibles.filter((r) => servis.has(r.id)),
+  ];
+  for (const palier of paliers) {
+    for (let plafond = 1; plafond <= MAX_PAR_FAMILLE; plafond++) tour(palier, plafond);
   }
-  // Pas assez de familles différentes (régime strict) : on complète avec les suivants de la liste.
-  for (const r of possibles) {
-    if (choisis.length === NB_JOURS) break;
-    if (!choisis.includes(r)) choisis.push(r);
+  // Pas assez de familles différentes (régime strict) : on continue, une famille après l'autre.
+  for (let plafond = MAX_PAR_FAMILLE + 1; choisis.length < NB_JOURS; plafond++) {
+    if (!tour(possibles, plafond) && choisis.length === possibles.length) break;
   }
   return Array.from({ length: NB_JOURS }, (_, i) => choisis[i % choisis.length].id);
 }

@@ -1,0 +1,82 @@
+import { CURATION } from '@/donnees/curation';
+import { PHOTOS_BANQUE } from '@/donnees/photos-banque';
+import { MAISON_DANS_LES_MENUS } from '@/donnees/reglages';
+import { LES_DINERS, recette, RECETTES } from '@/logique/recettes';
+import { choisirPlats, dinersDesMenus, dinersPossibles } from '@/logique/semaine';
+
+// Les outils de fichiers de Node, sans leurs définitions de types (le projet ne les installe pas).
+declare const __dirname: string;
+const { readdirSync } = require('fs') as { readdirSync: (dossier: string) => string[] };
+const { join } = require('path') as { join: (...morceaux: string[]) => string };
+
+const DOSSIER = join(__dirname, '..', 'assets', 'photos', 'banque');
+const FICHIERS = readdirSync(DOSSIER).filter((f) => f.endsWith('.jpg')).map((f) => f.replace(/\.jpg$/, ''));
+const BANQUE = new Set(RECETTES.filter((r) => r.origine === 'banque').map((r) => r.id));
+
+describe('les photos de la banque', () => {
+  it('chaque fichier de photo correspond à un id existant de la banque', () => {
+    expect(FICHIERS.length).toBeGreaterThan(0);
+    for (const id of FICHIERS) expect(BANQUE.has(id)).toBe(true);
+  });
+
+  it('chaque fichier est relié, et rien n’est relié sans fichier', () => {
+    expect(Object.keys(PHOTOS_BANQUE).sort()).toEqual([...FICHIERS].sort());
+  });
+
+  it('la recette porte bien sa photo', () => {
+    for (const id of FICHIERS) expect(recette(id)?.photo).toBeTruthy();
+  });
+
+  it('ne met des photos que sur des plats des menus', () => {
+    const menus = new Set(dinersDesMenus(LES_DINERS).map((r) => r.id));
+    for (const id of FICHIERS) expect(menus.has(id)).toBe(true);
+  });
+
+  it('laisse les 8 photos de la maquette sur leurs fiches d’origine, hors menus', () => {
+    const anciennes = Object.keys(CURATION).filter((id) => CURATION[id].photo);
+    expect(anciennes).toHaveLength(8);
+    expect(MAISON_DANS_LES_MENUS).toBe(false);
+    const menus = new Set(dinersDesMenus(LES_DINERS).map((r) => r.id));
+    for (const id of anciennes) {
+      expect(recette(id)?.origine).toBe('maison');
+      expect(recette(id)?.photo).toBeTruthy();
+      expect(menus.has(id)).toBe(false);
+      expect(PHOTOS_BANQUE[id]).toBeUndefined();
+    }
+  });
+});
+
+describe('la semaine type et ses photos', () => {
+  const photos = (plats: string[]) => plats.filter((id) => recette(id)!.photo).length;
+
+  const REGIMES: string[][] = [
+    [], ['viande'], ['porc'], ['poisson'], ['fruits-de-mer'], ['lactose'], ['gluten'], ['fruits-a-coque'],
+    ['viande', 'poisson', 'fruits-de-mer'], ['lactose', 'gluten'], ['porc', 'fruits-de-mer'],
+  ];
+  it.each(REGIMES.map((c) => [c.join(' + ') || 'mange de tout', c]))('sort avec 7 photos (%s)', (_nom, exclus) => {
+    for (const objectifs of [[], ['temps'], ['varier'], ['temps', 'varier']]) {
+      const plats = choisirPlats(LES_DINERS, exclus as string[], { objectifs });
+      expect(new Set(plats).size).toBe(7);
+      expect(photos(plats)).toBe(7);
+    }
+  });
+
+  it('sans assez de photos, sert toutes celles qui existent et complète avec des plats sans photo', () => {
+    const exclus = ['viande', 'poisson', 'fruits-de-mer', 'lactose'];
+    const possibles = dinersPossibles(LES_DINERS, exclus);
+    const avec = possibles.filter((r) => r.photo).length;
+    expect(avec).toBeLessThan(7);
+    const plats = choisirPlats(LES_DINERS, exclus);
+    expect(plats).toHaveLength(7);
+    expect(photos([...new Set(plats)])).toBe(avec);
+  });
+
+  it('la deuxième semaine garde 7 photos quand il en reste assez', () => {
+    for (const exclus of [[], ['porc'], ['poisson'], ['lactose'], ['gluten']]) {
+      const une = choisirPlats(LES_DINERS, exclus);
+      const deux = choisirPlats(LES_DINERS, exclus, { dejaServis: une });
+      for (const id of deux) expect(une).not.toContain(id);
+      expect(photos(deux)).toBe(7);
+    }
+  });
+});

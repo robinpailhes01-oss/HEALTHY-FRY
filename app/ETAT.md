@@ -8,7 +8,7 @@ Session HF-APP-SOCLE. Ce fichier ne parle que du dossier `app/`. L'état du proj
 |---|---|
 | L'app se lance, on va de l'accueil à la fin d'une cuisson sans erreur | Oui, dans l'aperçu navigateur : `npm run parcours`, 19 étapes, aucune erreur. Robin l'a testée une première fois sur son iPhone (Expo Go) le 14/12 ; **les corrections faites depuis ne sont pas encore revues sur iPhone** (voir plus bas). |
 | Des captures de chaque écran sont comparées à la maquette | Oui : 12 images dans `captures/comparaison/`, plus 11 écrans annexes dans `captures/app/`. Refaites le 15/12. |
-| Les tests automatiques passent | Oui : 200 tests (`npm test`). Types, style et `expo-doctor` (20 sur 20) passent aussi. |
+| Les tests automatiques passent | Oui : 220 tests (`npm test`). Types, style et `expo-doctor` (20 sur 20) passent aussi. |
 
 ## Ce qui marche
 
@@ -38,7 +38,7 @@ Session HF-APP-SOCLE. Ce fichier ne parle que du dossier `app/`. L'état du proj
 | Barre d'onglets de l'iPhone au lieu de la barre flottante | Règle du chantier : composants du système quand ils existent. La barre flottante ne sert que dans l'aperçu navigateur. |
 | Changer un plat ouvre une feuille | Règle du chantier. La maquette échangeait le plat d'un coup. |
 | Ingrédients, étapes et courses viennent des vraies fiches | Les textes de la maquette étaient des exemples. |
-| Les plats sans photo ont une assiette avec le dessin de leur famille | La banque n'a aucune photo. Poulet, poisson, végétarien, porc, bœuf ont chacun leur dessin ; le reste a des couverts. |
+| Les plats sans photo ont une assiette avec le dessin de leur famille | 36 plats de la banque ont une photo (voir « Les photos des plats »), les autres non. Poulet, poisson, végétarien, porc, bœuf ont chacun leur dessin ; le reste a des couverts. |
 | Recette : un − / + à côté de « Ingrédients » et une note sous le titre | Demande de Robin du 14/12 : portions modifiables. La note dit que température, temps et étapes sont ceux de la fiche. |
 | Liste de courses : cases à cocher, − / +, bouton « Partager la liste » | Demande de Robin du 14/12. Sur l'écran d'avant l'offre, la liste reste un aperçu par rayon. |
 | La question objectif n'a plus que deux réponses | Décision de Robin du 15/12 : « Manger plus sain » et « Dépenser moins en courses » sont retirées, la banque n'a ni calories ni prix. Une ancienne réponse gardée sur un téléphone est ignorée ; s'il ne reste rien, la question est reposée seule au lancement, sans toucher à la semaine en cours. |
@@ -112,13 +112,48 @@ Tout ce qui se règle est dans un seul fichier, `src/donnees/reglages.ts` :
 |---|---|---|
 | Niveaux de preuve admis dans les menus | « notée par des cuisiniers », puis « notée, sous la barre » | Règle posée par le QG le 14/12, **à confirmer par Robin**. Les 106 recettes sans avis restent dans l'onglet Recettes. |
 | Niveaux de preuve qui affichent un badge | « notée par des cuisiniers » seulement (67 recettes) | Décision de Robin du 14/12. |
-| Fiches d'origine dans les menus | Non | Elles ne disent pas pour combien de personnes elles sont écrites : ni les portions ni la liste de courses ne peuvent suivre. Conséquence : **la semaine n'a plus aucune photo** (les 8 photos sont sur ces fiches). |
+| Fiches d'origine dans les menus | Non | Elles ne disent pas pour combien de personnes elles sont écrites : ni les portions ni la liste de courses ne peuvent suivre. Leurs 8 photos (celles de la maquette) restent sur ces fiches, visibles dans l'onglet Recettes. |
 | Plats de la même famille dans une semaine | 2 au plus | Quand le régime le permet. |
 | Personnes au départ | Juste moi : 1 · 2 personnes : 2 · 3 à 4 : 4 · 5 et plus : 5 | Validé par Robin le 15/12. Réglable ensuite de 1 à 12. |
 | Placard (jamais dans la liste de courses) | Sel, poivre, huile d'olive, eau | |
 
 Comment la semaine est choisie : d'abord les plats pas encore servis, puis ceux qui ont une photo, puis le niveau de
 preuve, puis, pour qui a coché « Gagner du temps le soir », les plus rapides. Un plat de chaque famille, puis un deuxième.
+Depuis le 15/12, une photo passe avant une famille de plus (toujours 2 plats au plus par famille), et quand le régime
+ne laisse que deux familles, elles alternent (4 poissons et 3 végétariens, au lieu de 5 et 2).
+
+## Les photos des plats
+
+| Question | Réponse |
+|---|---|
+| D'où elles viennent | 36 images générées par le QG le 15/12/2026 (accord de Robin, voir `docs/decisions.md`). Ce ne sont pas les vrais plats cuisinés : elles illustrent la recette, elles ne la prouvent pas. Cette session n'a généré aucune image. |
+| Où elles sont | `assets/photos/banque/`, 36 JPEG de 760 × 760. Le nom du fichier est l'identifiant de la recette dans la banque. |
+| Comment elles sont reliées | `src/donnees/photos-banque.ts` : une ligne par photo. Un test vérifie que chaque fichier correspond à une recette de la banque, et que chaque ligne a son fichier. |
+| Par famille | Poulet 9, poisson 8, végétarien 7, porc 6, bœuf 6. |
+| Où on les voit | La semaine, « Ce soir », la fiche recette, l'onglet Recettes, la feuille « changer un plat ». |
+| Les 8 photos de la maquette | Inchangées, sur les fiches d'origine, hors menus. |
+
+Combien de photos dans la première semaine (mesuré, quel que soit l'objectif coché) :
+
+| Ce que la personne ne mange pas | Plats possibles | Dont avec photo | Photos dans la semaine |
+|---|---|---|---|
+| Rien (mange de tout) | 100 | 36 | 7 sur 7 |
+| Viande | 36 | 14 | 7 sur 7 |
+| Porc | 73 | 27 | 7 sur 7 |
+| Poisson | 82 | 29 | 7 sur 7 |
+| Fruits de mer | 97 | 35 | 7 sur 7 |
+| Lactose | 54 | 26 | 7 sur 7 |
+| Gluten | 40 | 15 | 7 sur 7 |
+| Fruits à coque | 99 | 36 | 7 sur 7 |
+| Viande, poisson, fruits de mer (végétarien) | 18 | 7 | 7 sur 7 |
+| Lactose et gluten | 27 | 14 | 7 sur 7 |
+| Porc et fruits de mer | 71 | 27 | 7 sur 7 |
+| Végétarien sans lactose | 8 | 5 | 5 sur 7 (toutes les photos qui existent) |
+| Végétarien sans gluten | 4 | 3 | 6 sur 7 (4 plats seulement : trois reviennent deux fois) |
+
+La semaine suivante garde 7 photos pour qui mange de tout, sans porc, sans poisson, sans lactose ou sans gluten.
+Pour une personne végétarienne, la deuxième semaine n'a aucune photo : les 7 plats photographiés ont été servis la
+première, et l'app sert d'abord les plats pas encore vus. Les plats sans photo gardent l'assiette dessinée.
 
 ## Le badge de note
 
@@ -168,7 +203,8 @@ Corrigé d'après son test du 14/12, mais vu seulement dans l'aperçu navigateur
 
 ## Limites connues
 
-- Aucune photo dans la semaine (voir les réglages). Ne rien générer : outil payant, pas de plafond écrit.
+- 36 plats des menus sur 100 ont une photo. Une personne végétarienne n'en voit plus la deuxième semaine (11 plats végétariens sans photo). Cette session ne génère aucune image.
+- Les photos sont des images générées, pas les vrais plats : à dire ou non dans l'app, décision de Robin.
 - Les noms d'ingrédients ne s'accordent pas quand la quantité change (« Œuf : 2 »).
 - Les fiches d'origine n'ont pas de portions : pas de − / + sur ces recettes, et pas de quantités dans la liste de courses.
 - Liste de courses : deux écritures proches du même produit restent sur deux lignes (« Pavés de saumon » et « Pavés de saumon avec la peau »).
@@ -186,9 +222,10 @@ Corrigé d'après son test du 14/12, mais vu seulement dans l'aperçu navigateur
 2. L'accès au compte Apple Developer, le jour où on veut une version installable (TestFlight).
 3. Choisir l'identifiant de l'app chez Apple.
 4. Confirmer la règle des niveaux de preuve dans les menus.
-5. Dire s'il faut remettre dans les menus les 8 plats qui ont une photo (ils n'ont pas de portions réglables).
+5. Dire s'il faut remettre dans les menus les 8 plats des fiches d'origine (ils n'ont pas de portions réglables).
+6. Regarder les 36 photos sur l'iPhone et dire si l'une d'elles ne ressemble pas à son plat.
 
 ## Chantiers suivants, hors de ce socle
 
-Abonnement (paiement Apple), photos des recettes de la banque, temps surgelé testés en cuisine, temps pour un panier
+Abonnement (paiement Apple), photos des 64 autres plats des menus, temps surgelé testés en cuisine, temps pour un panier
 plus rempli, notification de fin de cuisson, compte.
