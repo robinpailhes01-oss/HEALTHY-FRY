@@ -109,7 +109,7 @@ Chaque ligne est une promesse écrite plus haut. Si elle n'est pas tenue, on ret
 |---|---|
 | « Sept dîners pour ta semaine » | Pas assez de vrais dîners dans la banque de recettes |
 | « Les quantités pour ta tablée » | Plusieurs recettes sans quantités précises |
-| « Refaite chaque dimanche », « prêts chaque dimanche » | À construire : au commit `959cb60`, l'app ne refait pas la semaine le dimanche. Et sans notification, « prête » veut dire « prête quand tu ouvres l'app », pas « on te prévient ». |
+| « Refaite chaque dimanche », « prêts chaque dimanche » | À construire : au commit `959cb60`, l'app compose une nouvelle semaine quand l'ancienne est finie (d'après `app/ETAT.md`), pas le dimanche. Et sans notification, « prête » veut dire « prête quand tu ouvres l'app », pas « on te prévient ». |
 | Aucun rappel, aucune notification promis | Vérifié le 27/12/2026 dans le nom, le sous-titre, le texte promotionnel, la description, les légendes et la page de confidentialité. L'app vibre à la fin d'une cuisson seulement si elle est ouverte. |
 | « Pavé de saumon en 10 minutes », filet mignon, lasagnes | Recettes présentes dans `data/recettes/recettes.json` |
 | « Si tu dis non, aucune mesure ne nous est envoyée » (page de confidentialité) | Fait dans l'app (commit `3224389`), relu dans le code. À vérifier sur un vrai iPhone. |
