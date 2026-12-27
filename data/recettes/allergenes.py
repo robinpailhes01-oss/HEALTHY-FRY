@@ -105,6 +105,7 @@ R = [
     (r"\b(lard|lard fume|poitrine fumee)\b", {'lait': M, 'sulfites': M}),
     (r"\b(jambon|bacon|lardons|pancetta|prosciutto|coppa|bresaola|pepperoni|salami)\b", {'lait': M, 'sulfites': M}),
     (r"\b(cordon bleu|nuggets?|panes?|panees?|beignets?|croquettes?|galettes? de legumes|palets?)\b", {'gluten': M, 'œufs': M, 'lait': M}),
+    (r"\b(cordon bleu|nuggets?|panes?|panees?|beignets?|croquettes?)\b", {'gluten': P}),   # la panure du commerce est presque toujours de la chapelure de blé
     (r"\bgalettes? de legumes\b", {'céleri': M}),
     (r"\boignons frits\b", {'gluten': M}),
     (r"\b(spaetzle|spatzle)\b", {'gluten': P, 'œufs': P}),

@@ -91,7 +91,7 @@ Chaque fiche porte deux champs, calculés par `allergenes.py` à partir de ses i
 
 | Allergène | Fiches où il est présent | Fiches « selon la marque » seulement |
 |---|---|---|
-| gluten | 117 | 48 |
+| gluten | 118 | 47 |
 | crustacés | 6 | 0 |
 | œufs | 61 | 15 |
 | poisson | 30 | 1 |
