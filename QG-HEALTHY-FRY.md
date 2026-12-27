@@ -251,3 +251,8 @@ Commits 6c966c7 (objectif à 2 réponses, portions 4 et 5) et 62444d4 (36 photos
 
 Cause des photos manquantes chez Robin : semaine gardée depuis la version 2. Commit 58ee8a4 : numéro de version des données, semaine refaite au lancement si aucun plat n'a été cuisiné ; lien « Recommencer depuis le début » derrière MODE_TEST = true (à passer à false avant la sortie). Vérifié par le QG : 234 tests et types repassent, rien hors de app/. Canal Expo « apercu » créé : il pointe toujours vers la dernière version.
 À retenir : seules 44 recettes sur 260 ont une photo, l'onglet Recettes n'en aura donc jamais partout.
+
+## 27/12/2026 — Compte Apple récupéré
+- Robin l'a dit à la session socle : « c'est ok mon compte appl est de nouveau disponible ». Pas vérifié par le QG.
+- Débloque : identifiant de l'app, contrat des apps payantes, abonnements (session 3 + RevenueCat), TestFlight puis envoi (session 5). Rien n'est lancé sans l'OK de Robin.
+- Côté app : rien n'a changé depuis `58ee8a4` (version 4 dans Expo Go).

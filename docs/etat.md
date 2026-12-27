@@ -34,7 +34,7 @@ Travail de contenu révélé par la maquette (avant de construire) :
 Composants iOS à faire directement dans la vraie app (pas dans la maquette), par ordre d'intérêt : le minuteur sur l'écran verrouillé (Live Activity), la feuille qui monte du bas pour changer un plat, la barre d'onglets en verre du système, les vibrations, le widget « Ce soir ».
 
 Ce qui attend Robin (détail dans `QG-HEALTHY-FRY.md`) :
-- Récupérer l'accès à son compte Apple (numéro de téléphone changé le 13/12/2026).
+- ~~Récupérer l'accès à son compte Apple~~ : fait le 27/12/2026 selon Robin. Reste : signer le contrat des apps payantes (banque, impôts) dans App Store Connect.
 - Donner une date de livraison visée et dire oui ou non aux 3 chiffres comme résultat attendu.
 - Import TikTok/Insta : dans la version 1 ou juste après.
 - Tester le socle de l'app sur son iPhone (Expo Go).
