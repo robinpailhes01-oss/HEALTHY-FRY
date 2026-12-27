@@ -28,11 +28,12 @@ describe('le badge de preuve', () => {
       const badge = badgeDe(r)!;
       expect(r.note).toBe(f.note);
       expect(r.avis).toBe(f.avis);
-      const m = badge.texte.match(/^(\d(?:,\d)?)\/5 · ([\d ]+) avis$/);
+      const m = badge.texte.match(/^(\d(?:,\d)?)\/5 · ([\d ]+) avis sur (.+)$/);
       expect(m).not.toBeNull();
       const note = Number(m![1].replace(',', '.'));
       expect(Math.abs(note - f.note!)).toBeLessThanOrEqual(0.05 + 1e-9);
       expect(Number(m![2].replace(/ /g, ''))).toBe(f.avis);
+      expect(m![3]).toBe(f.site_note);
       // La barre de la banque : au moins 4/5 et au moins 10 avis.
       expect(f.note!).toBeGreaterThanOrEqual(4);
       expect(f.avis!).toBeGreaterThanOrEqual(10);
@@ -44,7 +45,7 @@ describe('le badge de preuve', () => {
     for (const r of AVEC) {
       const badge = badgeDe(r)!;
       expect(['BBC Good Food', 'Skinnytaste', 'Well Plated']).toContain(r.siteNote);
-      expect(badge.origine).toBe(`Note des cuisiniers sur ${r.siteNote}`);
+      for (const texte of [badge.texte, badge.court, badge.aLire]) expect(texte.endsWith(` sur ${r.siteNote}`)).toBe(true);
       expect(badge.aLire).toContain(String(r.avis));
     }
   });
@@ -52,14 +53,14 @@ describe('le badge de preuve', () => {
   it('reprend l’exemple du poulet parmigiana : 4,65 et 12 avis sur BBC Good Food', () => {
     const badge = badgeDe(RECETTES.find((r) => r.id === 'poulet-parmigiana')!)!;
     expect(fiche('poulet-parmigiana').note).toBe(4.65);
-    expect(badge.texte).toBe('4,7/5 · 12 avis');
-    expect(badge.origine).toBe('Note des cuisiniers sur BBC Good Food');
+    expect(badge.texte).toBe('4,7/5 · 12 avis sur BBC Good Food');
+    expect(badge.court).toBe('4,7/5 sur BBC Good Food');
   });
 
   it('ne prétend jamais que la recette a été testée ou validée par nous', () => {
     for (const r of AVEC) {
       const badge = badgeDe(r)!;
-      for (const texte of [badge.texte, badge.origine ?? '', badge.aLire]) {
+      for (const texte of [badge.texte, badge.court, badge.aLire]) {
         expect(texte).not.toMatch(/test[ée]|valid[ée]|healthy fry|par nous/i);
       }
     }
@@ -74,8 +75,9 @@ describe('le badge de preuve', () => {
     expect(badgeDe({ ...base, preuve: null })).toBeNull();
     expect(badgeDe({ ...base, preuve: 'notée, sous la barre' })).toBeNull();
     expect(badgeDe({ ...base, preuve: 'aucune' })).toBeNull();
-    // Sans nom de site, le badge reste mais la ligne d'origine disparaît.
-    expect(badgeDe({ ...base, siteNote: null })!.origine).toBeNull();
+    // Jamais de note sans sa source.
+    expect(badgeDe({ ...base, siteNote: null })).toBeNull();
+    expect(badgeDe({ ...base, siteNote: ' ' })).toBeNull();
   });
 });
 

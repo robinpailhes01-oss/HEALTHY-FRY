@@ -266,6 +266,7 @@ végétarien sans lactose 15, végétarien sans gluten ni lactose 6 (un plat rev
 | Quels chiffres ? | La note et le nombre d'avis de la fiche d'origine, tels que la banque les a relevés (champ `preuve`). La note est arrondie à un chiffre après la virgule, le nombre d'avis est exact. |
 | `avis` ou `avis_cumules` ? | `avis`. D'après `BANQUE.md`, `note` et `avis` sont ceux de la source principale ; `avis_cumules` additionne les avis de plusieurs sites, et ne va donc pas avec cette note. C'est aussi ce que le tableau de `BANQUE.md` écrit (« 4,93/5 · 210 avis »). 10 recettes sur 67 sont dans ce cas. |
 | Quel site est cité ? | Celui de la source qui porte exactement cette note et ce nombre d'avis : BBC Good Food (32), Skinnytaste (29), Well Plated (6). |
+| Le site à côté de la note | Toujours (QG, 27/12/2026) : « 4,1/5 · 34 avis sur BBC Good Food », ou « 4,1/5 sur BBC Good Food » dans la semaine, où la place manque. Sans nom de site, pas de badge. Un test le vérifie. |
 | Ce qu'on n'écrit jamais | « testée » ou « validée par nous » : personne chez nous n'a cuisiné ces plats. Aucune mention négative sur les recettes sans badge. |
 | À savoir | 5 recettes notées 4,95 ou plus s'affichent « 5/5 » à cause de l'arrondi. Les notes datent du relevé de la banque (13/12/2026) : elles ne se mettent pas à jour toutes seules. |
 

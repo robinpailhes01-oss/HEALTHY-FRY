@@ -97,13 +97,8 @@ export default function EcranRecette() {
         </Titre>
       </Apparition>
       {badge ? (
-        <Apparition delai={0.3} style={{ marginTop: 12, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 10, rowGap: 6 }}>
+        <Apparition delai={0.3} style={{ marginTop: 12 }}>
           <BadgeNote recette={r} forme="pastille" />
-          {badge.origine ? (
-            <Texte testID="origine-note" style={{ fontSize: 13, lineHeight: 18, color: DOUX }}>
-              {badge.origine}
-            </Texte>
-          ) : null}
         </Apparition>
       ) : null}
 

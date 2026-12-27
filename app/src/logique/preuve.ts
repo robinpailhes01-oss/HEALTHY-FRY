@@ -12,10 +12,10 @@ export type Badge = {
   note: string;
   /** « 12 avis » */
   avis: string;
-  /** « 4,7/5 · 12 avis » */
+  /** « 4,7/5 · 12 avis sur BBC Good Food » */
   texte: string;
-  /** « Note des cuisiniers sur BBC Good Food », ou null si on ne sait pas nommer le site. */
-  origine: string | null;
+  /** Quand la place manque : « 4,7/5 sur BBC Good Food ». Le nom du site reste toujours. */
+  court: string;
   /** Ce que le lecteur d'écran annonce. */
   aLire: string;
 };
@@ -33,17 +33,22 @@ export function ecrireAvis(avis: number): string {
 
 type Notee = Pick<Recette, 'preuve' | 'note' | 'avis' | 'siteNote'>;
 
-/** Le badge d'une recette, ou null : pas le bon niveau, ou pas de chiffres dans la fiche. */
+/**
+ * Le badge d'une recette, ou null : pas le bon niveau, pas de chiffres dans la fiche, ou pas de site à nommer.
+ * Jamais de note sans sa source (QG, 27/12/2026) : on croirait lire les avis des utilisateurs de Healthy Fry.
+ */
 export function badgeDe(r: Notee): Badge | null {
   if (!r.preuve || !NIVEAUX_AVEC_BADGE.includes(r.preuve)) return null;
   if (r.note === null || r.avis === null || r.note <= 0 || r.avis <= 0) return null;
+  const site = r.siteNote?.trim();
+  if (!site) return null;
   const note = `${ecrireNote(r.note)}/5`;
   const avis = ecrireAvis(r.avis);
   return {
     note,
     avis,
-    texte: `${note} · ${avis}`,
-    origine: r.siteNote ? `Note des cuisiniers sur ${r.siteNote}` : null,
-    aLire: `Notée ${ecrireNote(r.note)} sur 5 par ${r.avis} cuisiniers${r.siteNote ? ` sur ${r.siteNote}` : ''}`,
+    texte: `${note} · ${avis} sur ${site}`,
+    court: `${note} sur ${site}`,
+    aLire: `Notée ${ecrireNote(r.note)} sur 5 par ${r.avis} cuisiniers sur ${site}`,
   };
 }

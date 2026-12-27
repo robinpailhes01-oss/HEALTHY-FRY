@@ -86,7 +86,7 @@ export function VueSemaine({ liste }: Props) {
             </Texte>
           </Pressable>
           <Texte style={{ marginTop: 6, fontSize: 14, color: DOUX }}>{resume(soir)}</Texte>
-          <BadgeNote recette={soir} style={{ marginTop: 4 }} />
+          <BadgeNote recette={soir} court style={{ marginTop: 4 }} />
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={`Changer le plat de ${nomDuJour(semaine, aujourdhui).toLowerCase()}`}
@@ -124,7 +124,7 @@ export function VueSemaine({ liste }: Props) {
                 {plat.titre}
               </Texte>
               <Texte style={{ marginTop: 3, fontSize: 13, color: DOUX }}>{resume(plat)}</Texte>
-              <BadgeNote recette={plat} style={{ marginTop: 3 }} />
+              <BadgeNote recette={plat} court style={{ marginTop: 3 }} />
             </Pressable>
             <Pressable
               accessibilityRole="button"

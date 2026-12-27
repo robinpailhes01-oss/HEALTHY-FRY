@@ -169,6 +169,10 @@ try {
     await attendre(1500);
     assert.equal(await dessins(), 0, 'la semaine type ne montre aucune assiette dessinée');
     assert.equal(await photos(), 7, 'les sept plats de la semaine ont leur photo');
+    // Jamais une note sans le nom du site d'où elle vient.
+    const sites = [...new Set(RECETTES.map((r) => r.site_note).filter(Boolean))];
+    const notes = await page.getByTestId('badge-note').filter({ visible: true }).allInnerTexts();
+    assert.ok(notes.length > 0 && notes.every((n) => sites.some((s) => n.trim().endsWith(`sur ${s}`))), `note sans son site : ${notes}`);
     await capture('09-semaine', 2100);
   });
 
@@ -248,9 +252,8 @@ try {
     if (duSoir.preuve === 'notée par des cuisiniers') {
       assert.equal(await badge.count(), 1);
       const ecrit = (await badge.first().innerText()).replace(/\s+/g, ' ').trim();
-      assert.ok(ecrit.endsWith(`/5 · ${duSoir.avis} avis`), `badge inattendu : ${ecrit}`);
+      assert.ok(ecrit.endsWith(`/5 · ${duSoir.avis} avis sur ${duSoir.site_note}`), `badge inattendu : ${ecrit}`);
       assert.ok(Math.abs(Number(ecrit.split('/')[0].replace(',', '.')) - duSoir.note) <= 0.05, `note inattendue : ${ecrit}`);
-      assert.equal(await page.getByTestId('origine-note').last().innerText(), `Note des cuisiniers sur ${duSoir.site_note}`);
     } else {
       assert.equal(await badge.count(), 0, 'pas de badge sous ce niveau de preuve');
     }
@@ -465,7 +468,6 @@ try {
       await visible('lancer-la-cuisson');
       await attendre(900);
       assert.equal(await badges().count(), 0, `pas de badge pour « ${niveau} » (${sans.id})`);
-      assert.equal(await page.getByTestId('origine-note').count(), 0);
       assert.equal(await page.getByText(/sans avis|pas encore confirm|non test/i).count(), 0, 'aucune mention négative');
     }
     const notee = RECETTES.find((r) => r.preuve === 'notée par des cuisiniers' && r.avis >= 100);
@@ -473,8 +475,7 @@ try {
     await visible('lancer-la-cuisson');
     await attendre(1800);
     assert.equal(await badges().count(), 1);
-    assert.ok((await badges().first().innerText()).includes(`${notee.avis} avis`));
-    assert.equal(await page.getByTestId('origine-note').last().innerText(), `Note des cuisiniers sur ${notee.site_note}`);
+    assert.ok((await badges().first().innerText()).includes(`${notee.avis} avis sur ${notee.site_note}`));
     await capture('12d-recette-badge', 1200);
   });
 
