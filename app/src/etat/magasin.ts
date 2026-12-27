@@ -11,6 +11,8 @@ import { cocher, reponsesConnues, REPONSES_VIDES, type Question, type Reponses }
 import { LES_DINERS, recette, type Recette } from '@/logique/recettes';
 import { creerSemaine, estDepassee, estFinie, remplacer, type Semaine } from '@/logique/semaine';
 
+import { suivre } from './mesure';
+
 export const CLE_STOCKAGE = 'healthyfry.etat.v1';
 
 export type Formule = 'annuel' | 'mensuel';
@@ -128,6 +130,7 @@ function composer(aujourdhui: Date, dejaServis: string[]) {
   const semaine = creerSemaine(LES_DINERS, etat.reponses.exclus, aujourdhui, { dejaServis, objectifs: etat.reponses.objectif });
   // Une nouvelle semaine : une nouvelle liste de courses, plus rien n'est coché, aucun plat cuisiné.
   publier({ ...etat, semaine, dejaServis, coches: [], cuisines: [] });
+  suivre({ nom: 'semaine_composee', plats: new Set(semaine.plats).size, photos: platsDe(semaine).filter((r) => r.photo).length });
 }
 
 /** Compose la semaine à partir des réponses. */
@@ -170,6 +173,7 @@ export function changerPlat(jour: number, recetteId: string) {
   const semaine = remplacer(etat.semaine, jour, recetteId);
   const liste = listeDeCourses(platsDe(semaine), personnesDe(etat));
   publier({ ...etat, semaine, coches: cochesValides(liste, etat.coches) });
+  suivre({ nom: 'plat_change' });
 }
 
 /** Coche ou décoche un article de la liste de courses. */
@@ -203,7 +207,10 @@ export function majMinuteur(f: (m: Minuteur) => Minuteur) {
 export function appuyerCuisson(maintenant: number) {
   if (!etat.cuisson) return;
   const { recetteId } = etat.cuisson;
+  const avant = etat.cuisson.minuteur;
   const cuisson = { recetteId, ...appuyer(etat.cuisson, maintenant) };
+  // Premier départ du premier temps : la cuisson est lancée.
+  if (etat.cuisson.phase === 0 && !enMarche(avant) && avant.reste === avant.total && enMarche(cuisson.minuteur)) suivre({ nom: 'cuisson_lancee', recette: recetteId });
   // La cuisson d'un plat de la semaine démarre : la semaine est commencée, on le retient.
   const commence = enMarche(cuisson.minuteur) && !!etat.semaine?.plats.includes(recetteId) && !etat.cuisines.includes(recetteId);
   if (commence) publier({ ...etat, cuisson, cuisines: [...etat.cuisines, recetteId] });

@@ -5,6 +5,7 @@ import { Animated, Easing, StyleSheet, View } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
 
 import { Affiche } from '@/composants/Affiche';
+import { suivre } from '@/etat/mesure';
 import { Apparition } from '@/composants/Apparition';
 import { BoutonAction } from '@/composants/BoutonAction';
 import { Graduations } from '@/composants/Cadran';
@@ -163,7 +164,10 @@ export default function Bienvenue() {
           glisser
           testID="preparer-ma-semaine"
           libelle="Préparer ma semaine"
-          onPress={() => router.push({ pathname: '/questions/[etape]', params: { etape: '1' } })}
+          onPress={() => {
+            suivre({ nom: 'tunnel_commence' });
+            router.push({ pathname: '/questions/[etape]', params: { etape: '1' } });
+          }}
         />
       </Apparition>
       <Apparition genre="fondu" delai={2.5} style={{ position: 'absolute', left: 0, right: 0, top: 742 }}>

@@ -47,3 +47,6 @@ captures/maquette/
 
 # Capture prise quand le parcours automatique échoue
 captures/app/echec.png
+
+# Version web fabriquée avec une fausse clé, pour vérifier les mesures (npm run mesure)
+dist-mesure/

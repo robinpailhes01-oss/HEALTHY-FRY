@@ -2,6 +2,7 @@ import { Pressable, Share, View } from 'react-native';
 
 import { PERSONNES_MAX, PERSONNES_MIN } from '@/donnees/reglages';
 import { basculerCoche, personnesDe, reglerPersonnes, toutDecocher, useEtat } from '@/etat/magasin';
+import { suivre } from '@/etat/mesure';
 import { cran, touche } from '@/etat/vibrations';
 import { nombreArticles, texteDePartage, type Article, type Rayon } from '@/logique/courses';
 import { CREME, creme, DORE, DOUX, sans, VERRE } from '@/theme';
@@ -23,6 +24,7 @@ export function ListeCourses({ rayons, diners }: Props) {
 
   const partager = () => {
     touche();
+    suivre({ nom: 'liste_partagee' });
     // Ouvre la feuille de partage de l'iPhone avec la liste en texte.
     Share.share({ message: texteDePartage(rayons, coches, pour, diners) }).catch(() => {});
   };

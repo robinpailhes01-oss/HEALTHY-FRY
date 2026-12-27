@@ -7,6 +7,7 @@ import { Platform, View } from 'react-native';
 
 import { lireReglageAnimations, useAnimationsReduites } from '@/composants/mouvement';
 import { relire, useEtat } from '@/etat/magasin';
+import { demarrerMesure } from '@/etat/mesure';
 import { transition } from '@/logique/transitions';
 import { CREME, DORE, NUIT } from '@/theme';
 
@@ -40,6 +41,7 @@ export default function Racine() {
 
   useEffect(() => {
     relire();
+    demarrerMesure();
     lireReglageAnimations().finally(() => setReglages(true));
   }, []);
 

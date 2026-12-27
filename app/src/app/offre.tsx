@@ -12,6 +12,7 @@ import { entrerDansLApp } from '@/composants/navigation';
 import { Page } from '@/composants/Page';
 import { Texte, Titre } from '@/composants/Texte';
 import { finirTunnel, type Formule } from '@/etat/magasin';
+import { suivre } from '@/etat/mesure';
 import { cran } from '@/etat/vibrations';
 import { CREME, creme, DORE, DOUX, NUIT, sans, SERIF, SERIF_ITALIQUE } from '@/theme';
 
@@ -40,9 +41,20 @@ export default function Offre() {
     return () => a.stop();
   }, [trace]);
 
+  useEffect(() => suivre({ nom: 'offre_vue' }), []);
+
   const continuer = () => {
     finirTunnel();
     entrerDansLApp();
+  };
+  const fermer = () => {
+    suivre({ nom: 'offre_fermee' });
+    continuer();
+  };
+  // Le paiement n'est pas encore branché : on compte seulement l'intention.
+  const essayer = () => {
+    suivre({ nom: 'essai_demande', formule });
+    continuer();
   };
 
   return (
@@ -52,7 +64,7 @@ export default function Offre() {
           accessibilityRole="button"
           accessibilityLabel="Fermer et continuer en gratuit"
           testID="fermer-offre"
-          onPress={continuer}
+          onPress={fermer}
           style={{ width: 44, height: 44, marginLeft: -10, alignItems: 'center', justifyContent: 'center' }}>
           <Croix couleur={DOUX} />
         </Pressable>
@@ -172,7 +184,7 @@ export default function Offre() {
       </View>
 
       <View style={{ marginTop: 'auto', paddingTop: 12, gap: 8, alignItems: 'center' }}>
-        <BoutonAction testID="commencer-essai" libelle="Commencer l’essai gratuit" onPress={continuer} style={{ alignSelf: 'stretch' }} />
+        <BoutonAction testID="commencer-essai" libelle="Commencer l’essai gratuit" onPress={essayer} style={{ alignSelf: 'stretch' }} />
         <Texte style={{ fontSize: 12, lineHeight: 16.8, textAlign: 'center', color: DOUX }}>
           {FORMULES[formule].legal} Tu annules quand tu veux dans les réglages de ton iPhone.
         </Texte>

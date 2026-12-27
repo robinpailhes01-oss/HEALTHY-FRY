@@ -10,6 +10,8 @@ import { Page } from '@/composants/Page';
 import { Regle } from '@/composants/Regle';
 import { Texte, Titre } from '@/composants/Texte';
 import { repondre, useEtat } from '@/etat/magasin';
+import { suivre } from '@/etat/mesure';
+import { ecrireReponse } from '@/logique/mesure';
 import { cran } from '@/etat/vibrations';
 import { aRepondu, choix, NB_QUESTIONS, QUESTIONS, type Option, type Question } from '@/logique/questionnaire';
 import { CREME, creme, DORE, DOUX, NUIT, sans } from '@/theme';
@@ -24,6 +26,7 @@ export default function EcranQuestion() {
 
   const coches = choix(q, reponses);
   const suite = () => {
+    suivre({ nom: 'question_repondue', etape: n, question: q.cle, reponse: ecrireReponse(coches) });
     if (seule) entrerDansLApp();
     else if (n < NB_QUESTIONS) router.push({ pathname: '/questions/[etape]', params: { etape: String(n + 1) } });
     else router.push('/preparation');

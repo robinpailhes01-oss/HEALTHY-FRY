@@ -46,6 +46,11 @@ await page.addInitScript(() => {
 });
 const erreurs = [];
 page.on('pageerror', (e) => erreurs.push('erreur de page : ' + e.message));
+// Sans clé de mesure (c'est le cas ici), rien ne doit partir vers l'outil de mesure.
+const mesuresParties = [];
+page.on('request', (q) => {
+  if (q.url().includes('posthog')) mesuresParties.push(q.url());
+});
 page.on('console', (m) => {
   if (m.type() === 'error') erreurs.push('console : ' + m.text());
 });
@@ -524,6 +529,7 @@ try {
   });
 
   assert.deepEqual(erreurs, [], 'des erreurs sont apparues pendant le parcours');
+  assert.deepEqual(mesuresParties, [], 'sans clé, aucune mesure ne doit partir');
   console.log(`\nParcours complet : ${etapes.length} étapes, aucune erreur. Captures dans captures/app/.`);
 } catch (e) {
   await page.screenshot({ path: `${CAPTURES}/echec.png` }).catch(() => {});

@@ -11,6 +11,7 @@ import { Lecture, Pause, Retour } from '@/composants/Icones';
 import { retour } from '@/composants/navigation';
 import { Etiquette, Texte, Titre } from '@/composants/Texte';
 import { appuyerCuisson, majMinuteur, ouvrirCuisson, useEtat } from '@/etat/magasin';
+import { suivre } from '@/etat/mesure';
 import { cran, reussite, touche } from '@/etat/vibrations';
 import { ajuster, creerCuisson, enMarche, partRestante, resteA, statutCuisson, TEXTE_STATUT, tic } from '@/logique/minuteur';
 import { modeCourt } from '@/logique/modes';
@@ -59,6 +60,7 @@ export default function Cuisson() {
   const etatCuisson = statutCuisson(c, maintenant);
   const signal = `${c.phase}:${etatCuisson}`;
 
+  const idRecette = r?.id;
   // Une vibration à la fin de chaque temps, trois à la fin de la cuisson.
   useEffect(() => {
     if (etatCuisson !== 'cest-pret' && etatCuisson !== 'temps-fini') {
@@ -69,9 +71,10 @@ export default function Cuisson() {
     dejaSignale.current = signal;
     reussite();
     if (etatCuisson !== 'cest-pret') return;
+    if (idRecette) suivre({ nom: 'cuisson_finie', recette: idRecette });
     const rappels = [setTimeout(reussite, 700), setTimeout(reussite, 1400)];
     return () => rappels.forEach(clearTimeout);
-  }, [signal, etatCuisson]);
+  }, [signal, etatCuisson, idRecette]);
 
   if (!r || !r.phases.length || !r.temperatures.length) {
     return (

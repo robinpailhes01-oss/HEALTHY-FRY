@@ -31,6 +31,7 @@ Où on en est, ce qui diffère de la maquette et ce qui reste à faire : voir [`
 | Vérifier le code (types et style) | `npm run types` et `npm run lint` |
 | Rejouer tout le parcours et refaire les captures | `npm run web:construire` puis `npm run parcours` |
 | Refaire les images « maquette à côté de l'app » | `npm run comparer` (après `npm run parcours`) |
+| Vérifier que les mesures partent dans l'ordre du tunnel | `npm run mesure` (fausse clé, rien n'est envoyé) |
 | Reprendre les recettes après un changement dans `data/recettes/` | `npm run recettes` |
 
 L'aperçu navigateur sert à vérifier et à faire les captures. Ce n'est pas le produit : la barre d'onglets,

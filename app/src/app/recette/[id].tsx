@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
 
@@ -17,6 +17,7 @@ import { Segments } from '@/composants/Segments';
 import { Texte, Titre } from '@/composants/Texte';
 import { PERSONNES_MAX, PERSONNES_MIN } from '@/donnees/reglages';
 import { personnesDe, useEtat } from '@/etat/magasin';
+import { suivre } from '@/etat/mesure';
 import { ecrireQuantite, notePortions, pourPersonnes, precisionPour } from '@/logique/portions';
 import { badgeDe } from '@/logique/preuve';
 import { majuscule, recette, titreSurDeuxLignes } from '@/logique/recettes';
@@ -35,6 +36,9 @@ const personnes = (n: number) => `${n} ${n > 1 ? 'personnes' : 'personne'}`;
 export default function EcranRecette() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const r = recette(id);
+  useEffect(() => {
+    if (id) suivre({ nom: 'recette_ouverte', recette: id });
+  }, [id]);
   const [etat, setEtat] = useState<Etat>('frais');
   const marque = useEtat((e) => e.reponses.marque);
   // Le nombre de personnes part du foyer ; le changer ici ne touche qu'à cette fiche.
