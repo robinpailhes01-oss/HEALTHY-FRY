@@ -11,7 +11,7 @@ import type { Formule } from './magasin';
 export const DROIT = 'abonnement';
 
 type Client = { entitlements: { active: Record<string, unknown> } };
-type Paquet = { product: { priceString: string } };
+type Paquet = { product: { identifier: string; priceString: string } };
 type Offres = { current: { annual: Paquet | null; monthly: Paquet | null } | null };
 
 /** Ce dont l'app se sert dans RevenueCat. Les tests en fournissent un faux. */
@@ -21,6 +21,7 @@ export type Boutique = {
   restorePurchases(): Promise<Client>;
   getCustomerInfo(): Promise<Client>;
   getAppUserID(): Promise<string>;
+  checkTrialOrIntroductoryPriceEligibility(ids: string[]): Promise<Record<string, { status: number }>>;
   addCustomerInfoUpdateListener(f: (c: Client) => void): void;
 };
 
@@ -91,6 +92,27 @@ export async function prixApple(): Promise<Record<Formule, string> | null> {
     return p.annuel && p.mensuel ? { annuel: p.annuel.product.priceString, mensuel: p.mensuel.product.priceString } : null;
   } catch {
     return null;
+  }
+}
+
+/** INTRO_ELIGIBILITY_STATUS_ELIGIBLE chez RevenueCat. */
+const ESSAI_POSSIBLE = 2;
+
+/**
+ * Vrai si Apple donnera bien les 3 jours gratuits : il ne les donne qu'une fois par personne. Au moindre doute
+ * (pas de réseau, réponse inconnue), non : on ne promet pas un essai qui pourrait être payant.
+ */
+export async function essaiPossible(): Promise<boolean> {
+  const b = ouvrir();
+  if (!b) return false;
+  try {
+    const p = await paquets();
+    if (!p.annuel || !p.mensuel) return false;
+    const ids = [p.annuel.product.identifier, p.mensuel.product.identifier];
+    const reponse = await b.checkTrialOrIntroductoryPriceEligibility(ids);
+    return ids.every((id) => reponse[id]?.status === ESSAI_POSSIBLE);
+  } catch {
+    return false;
   }
 }
 

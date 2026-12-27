@@ -14,7 +14,7 @@ import { entrerDansLApp } from '@/composants/navigation';
 import { Page } from '@/composants/Page';
 import { Texte, Titre } from '@/composants/Texte';
 import { PAGE_CONDITIONS, PAGE_CONFIDENTIALITE } from '@/donnees/reglages';
-import { acheter, prixApple, restaurer, venteOuverte, type Issue } from '@/etat/abonnement';
+import { acheter, essaiPossible, prixApple, restaurer, venteOuverte, type Issue } from '@/etat/abonnement';
 import { finirTunnel, noterAbonne, type Formule } from '@/etat/magasin';
 import { suivre } from '@/etat/mesure';
 import { cran } from '@/etat/vibrations';
@@ -23,9 +23,9 @@ import { CREME, creme, DORE, DOUX, NUIT, sans, SERIF, SERIF_ITALIQUE } from '@/t
 const AnimatedPath = Animated.createAnimatedComponent(Path);
 
 // Prix validés par Robin le 13/12/2026 (docs/decisions.md). Quand la vente est ouverte, ceux d'Apple les remplacent.
-const FORMULES: Record<Formule, { nom: string; prix: string; par: string; detail?: string; legal: (prix: string) => string }> = {
-  annuel: { nom: 'Annuel', prix: '29,99 €', par: ' / an', detail: 'soit 2,50 € par mois', legal: (p) => `3 jours gratuits, puis ${p} par an.` },
-  mensuel: { nom: 'Mensuel', prix: '7,99 €', par: ' / mois', legal: (p) => `3 jours gratuits, puis ${p} par mois.` },
+const FORMULES: Record<Formule, { nom: string; prix: string; par: string; detail?: string; legal: (prix: string) => string; sansEssai: (prix: string) => string }> = {
+  annuel: { nom: 'Annuel', prix: '29,99 €', par: ' / an', detail: 'soit 2,50 € par mois', legal: (p) => `3 jours gratuits, puis ${p} par an.`, sansEssai: (p) => `${p} par an, renouvelé chaque année.` },
+  mensuel: { nom: 'Mensuel', prix: '7,99 €', par: ' / mois', legal: (p) => `3 jours gratuits, puis ${p} par mois.`, sansEssai: (p) => `${p} par mois, renouvelé chaque mois.` },
 };
 
 const memePrix = (a: string, b: string) => a.replace(/\s/g, '') === b.replace(/\s/g, '');
@@ -40,6 +40,10 @@ export default function Offre() {
   const [vente] = useState(venteOuverte);
   const [occupe, setOccupe] = useState(false);
   const [apple, setApple] = useState<Record<Formule, string> | null>(null);
+  // null : Apple n'a pas encore répondu, le bouton attend. Sans vente (période de test), l'écran montre l'essai.
+  const [essaiApple, setEssaiApple] = useState<boolean | null>(null);
+  const essai = !vente || essaiApple !== false;
+  const attend = vente && essaiApple === null;
   const prix = (cle: Formule) => apple?.[cle] ?? FORMULES[cle].prix;
   // « −68 % » et « soit 2,50 € par mois » ne sont vrais que pour les prix de l'app.
   const prixConnus = (Object.keys(FORMULES) as Formule[]).every((c) => memePrix(prix(c), FORMULES[c].prix));
@@ -54,7 +58,9 @@ export default function Offre() {
 
   useEffect(() => suivre({ nom: 'offre_vue' }), []);
   useEffect(() => {
-    if (vente) prixApple().then(setApple);
+    if (!vente) return;
+    prixApple().then(setApple);
+    essaiPossible().then(setEssaiApple);
   }, [vente]);
 
   const continuer = () => {
@@ -73,14 +79,14 @@ export default function Offre() {
     direIssue(issue);
   };
   const essayer = async () => {
-    if (occupe) return;
-    suivre({ nom: 'essai_demande', formule });
+    if (occupe || attend) return;
+    if (essai) suivre({ nom: 'essai_demande', formule });
     // Tant que la vente est fermée (pas de clé), le bouton fait entrer dans l'app sans rien payer.
     if (!vente) return continuer();
     setOccupe(true);
     const issue = await acheter(formule);
     setOccupe(false);
-    if (issue === 'abonne') suivre({ nom: 'essai_lance', formule });
+    if (issue === 'abonne' && essai) suivre({ nom: 'essai_lance', formule });
     conclure(issue);
   };
   const retrouver = async () => {
@@ -115,52 +121,55 @@ export default function Offre() {
 
       <Apparition style={{ marginTop: 4 }}>
         <Titre taille={39} interligne={1.02} accessibilityRole="header">
-          {'Ta semaine, prête\nchaque dimanche.'}
+          {'Sept dîners, prêts\nchaque semaine.'}
         </Titre>
       </Apparition>
 
-      <View
-        style={{ marginTop: 22, width: 342, height: 204, alignSelf: 'center' }}
-        accessible
-        accessibilityLabel="Aujourd’hui : 0 euro. Dans 3 jours : début de l’abonnement.">
-        <Svg width={342} height={204} viewBox="0 0 342 204" style={{ position: 'absolute' }}>
-          <Graduations cx={CX} cy={CY} de={180} a={360} n={36} rDedans={97} rDehors={104} rGrand={92} tousLes={12} faible={0.26} fort={0.7} />
-          <Path d={arc(CX, CY, R, 180, 360)} stroke={CREME} strokeOpacity={0.2} strokeWidth={4} fill="none" strokeLinecap="round" />
-          <AnimatedPath
-            d={arc(CX, CY, R, 180, 360)}
-            stroke={DORE}
-            strokeWidth={4}
-            fill="none"
-            strokeLinecap="round"
-            strokeDasharray={[DEMI_TOUR, DEMI_TOUR]}
-            strokeDashoffset={trace.interpolate({ inputRange: [0, 1], outputRange: [DEMI_TOUR, 0] })}
-          />
-          <Circle cx={CX - R} cy={CY} r={7} fill={DORE} />
-          <Circle cx={CX + R} cy={CY} r={6.5} fill={NUIT} stroke={CREME} strokeWidth={3} />
-        </Svg>
-        <Texte style={{ position: 'absolute', left: 0, right: 0, top: 84, textAlign: 'center', fontFamily: SERIF_ITALIQUE, fontSize: 50, lineHeight: 54, letterSpacing: -1.2 }} maxFontSizeMultiplier={1}>
-          3 jours
-        </Texte>
-        <Texte style={{ position: 'absolute', left: 0, right: 0, top: 136, textAlign: 'center', fontSize: 14, color: DOUX }} maxFontSizeMultiplier={1}>
-          offerts
-        </Texte>
-        <View style={{ position: 'absolute', left: 30, top: 167 }}>
-          <Texte style={[{ fontSize: 13 }, sans('600')]} maxFontSizeMultiplier={1}>
-            Aujourd’hui
+      {essai ? (
+        <View
+          testID="cadran-essai"
+          style={{ marginTop: 22, width: 342, height: 204, alignSelf: 'center' }}
+          accessible
+          accessibilityLabel="Aujourd’hui : 0 euro. Dans 3 jours : début de l’abonnement.">
+          <Svg width={342} height={204} viewBox="0 0 342 204" style={{ position: 'absolute' }}>
+            <Graduations cx={CX} cy={CY} de={180} a={360} n={36} rDedans={97} rDehors={104} rGrand={92} tousLes={12} faible={0.26} fort={0.7} />
+            <Path d={arc(CX, CY, R, 180, 360)} stroke={CREME} strokeOpacity={0.2} strokeWidth={4} fill="none" strokeLinecap="round" />
+            <AnimatedPath
+              d={arc(CX, CY, R, 180, 360)}
+              stroke={DORE}
+              strokeWidth={4}
+              fill="none"
+              strokeLinecap="round"
+              strokeDasharray={[DEMI_TOUR, DEMI_TOUR]}
+              strokeDashoffset={trace.interpolate({ inputRange: [0, 1], outputRange: [DEMI_TOUR, 0] })}
+            />
+            <Circle cx={CX - R} cy={CY} r={7} fill={DORE} />
+            <Circle cx={CX + R} cy={CY} r={6.5} fill={NUIT} stroke={CREME} strokeWidth={3} />
+          </Svg>
+          <Texte style={{ position: 'absolute', left: 0, right: 0, top: 84, textAlign: 'center', fontFamily: SERIF_ITALIQUE, fontSize: 50, lineHeight: 54, letterSpacing: -1.2 }} maxFontSizeMultiplier={1}>
+            3 jours
           </Texte>
-          <Texte style={{ fontSize: 12.5, color: DOUX, marginTop: 1 }} maxFontSizeMultiplier={1}>
-            0 €
+          <Texte style={{ position: 'absolute', left: 0, right: 0, top: 136, textAlign: 'center', fontSize: 14, color: DOUX }} maxFontSizeMultiplier={1}>
+            offerts
           </Texte>
+          <View style={{ position: 'absolute', left: 30, top: 167 }}>
+            <Texte style={[{ fontSize: 13 }, sans('600')]} maxFontSizeMultiplier={1}>
+              Aujourd’hui
+            </Texte>
+            <Texte style={{ fontSize: 12.5, color: DOUX, marginTop: 1 }} maxFontSizeMultiplier={1}>
+              0 €
+            </Texte>
+          </View>
+          <View style={{ position: 'absolute', right: 30, top: 167, alignItems: 'flex-end' }}>
+            <Texte style={[{ fontSize: 13 }, sans('600')]} maxFontSizeMultiplier={1}>
+              Dans 3 jours
+            </Texte>
+            <Texte style={{ fontSize: 12.5, color: DOUX, marginTop: 1 }} maxFontSizeMultiplier={1}>
+              abonnement
+            </Texte>
+          </View>
         </View>
-        <View style={{ position: 'absolute', right: 30, top: 167, alignItems: 'flex-end' }}>
-          <Texte style={[{ fontSize: 13 }, sans('600')]} maxFontSizeMultiplier={1}>
-            Dans 3 jours
-          </Texte>
-          <Texte style={{ fontSize: 12.5, color: DOUX, marginTop: 1 }} maxFontSizeMultiplier={1}>
-            abonnement
-          </Texte>
-        </View>
-      </View>
+      ) : null}
 
       <View style={{ marginTop: 20, gap: 10 }}>
         {['Un menu neuf chaque semaine', 'Ta liste de courses, déjà regroupée'].map((b) => (
@@ -219,9 +228,9 @@ export default function Offre() {
       </View>
 
       <View style={{ marginTop: 'auto', paddingTop: 12, gap: 8, alignItems: 'center' }}>
-        <BoutonAction testID="commencer-essai" libelle="Commencer l’essai gratuit" inactif={occupe} onPress={essayer} style={{ alignSelf: 'stretch' }} />
+        <BoutonAction testID="commencer-essai" libelle={essai ? 'Commencer l’essai gratuit' : 'M’abonner'} inactif={occupe || attend} onPress={essayer} style={{ alignSelf: 'stretch' }} />
         <Texte style={{ fontSize: 12, lineHeight: 16.8, textAlign: 'center', color: DOUX }}>
-          {FORMULES[formule].legal(prix(formule))} Tu annules quand tu veux dans les réglages de ton iPhone.
+          {(essai ? FORMULES[formule].legal : FORMULES[formule].sansEssai)(prix(formule))} Tu annules quand tu veux dans les réglages de ton iPhone.
         </Texte>
         {vente ? null : (
           <Texte style={[{ fontSize: 12, textAlign: 'center', color: CREME }, sans('500')]} testID="mention-test">

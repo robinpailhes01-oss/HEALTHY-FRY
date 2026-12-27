@@ -223,9 +223,9 @@ deux formules créées chez Apple avec l'essai de 3 jours, et chez RevenueCat un
 à une offre « annual » et « monthly ».
 
 Reste à faire avant la vente :
-- L'écran promet 3 jours offerts à tout le monde ; Apple ne les donne qu'une fois par personne. À adapter pour
-  quelqu'un qui a déjà eu son essai.
-- Mettre en ligne la page de confidentialité (OK de Robin), puis écrire son adresse dans `PAGE_CONFIDENTIALITE`
+- Fait le 27/12/2026 : Apple ne donne l'essai qu'une fois par personne. L'app le lui demande ; si la réponse est non
+  ou inconnue, l'offre montre « M'abonner » et le prix, sans parler d'essai. Vérifié avec un faux magasin, pas en vrai.
+- Compléter puis mettre en ligne la page de confidentialité, prête en brouillon dans `pages/confidentialite.html` (sept passages surlignés à remplir ; OK de Robin), puis écrire son adresse dans `PAGE_CONFIDENTIALITE`
   (`src/donnees/reglages.ts`). Vide, le lien ne s'affiche pas, et un test échoue si `MODE_TEST` est à non.
   « Conditions d'utilisation » ouvre le contrat standard d'Apple.
 
@@ -326,14 +326,15 @@ Corrigé d'après son test du 14/12, mais vu seulement dans l'aperçu navigateur
    Cette session n'envoie rien sur Expo : c'est le QG qui envoie la version de test, avec l'OK de Robin, sur son
    projet `@robinpailhes/healthy-fry`.
 2. Accès Apple : la clé d'envoi et le certificat sont rangés chez Expo (certificat valable jusqu'au 11/03/2027). Rien dans le dépôt.
-3. TestFlight : première version (0.1.0, build 2) disponible le 27/12/2026, avec l'OK de Robin. Fiche App Store Connect 6852780973, groupe interne « Team (Expo) », Robin seul testeur. `react-native-purchases` reste en version 11 : la 12 ne s'installe plus avec CocoaPods et bloque la fabrication.
+3. TestFlight : version 0.1.0, build 3 (nouvelle icône) installée par Robin le 27/12/2026. Les changements faits après ce build (offre sans essai, « chaque semaine ») n'y sont pas. Fiche App Store Connect 6852780973, groupe interne « Team (Expo) », Robin seul testeur. `react-native-purchases` reste en version 11 : la 12 ne s'installe plus avec CocoaPods et bloque la fabrication.
 4. Confirmer la règle des niveaux de preuve dans les menus.
 5. Dire s'il faut remettre dans les menus les 8 plats des fiches d'origine (ils n'ont pas de portions réglables).
 6. Avant la sortie : passer `MODE_TEST` à non.
 7. Regarder les 144 photos sur l'iPhone et dire si l'une d'elles ne ressemble pas à son plat.
 8. Compte PostHog créé et clé posée chez Expo par Robin le 27/12/2026 (présence vérifiée dans les trois environnements). Reste à couper l'adresse IP dans le projet PostHog, puis à vérifier un envoi réel.
 9. Avant la sortie : vérifier avec l'outil d'auto-évaluation de la CNIL que les totaux anonymes entrent bien dans la dispense d'accord, et les expliquer dans la page de confidentialité.
-10. Faire confirmer par le comptable l'objet social d'Harmonie Group avant de signer le contrat « Apps payantes ».
+10. Fiche App Store : sous-titre, description, mots-clés, texte promotionnel et catégorie remplis en brouillon le 27/12/2026, rien n'est envoyé en vérification. « Chaque dimanche » y est devenu « chaque semaine », comme sur l'offre : l'app compose la semaine suivante quand l'ancienne est finie. Captures à valider par Robin dans `captures/store/` (`node scripts/captures-store.mjs`), pas encore déposées chez Apple.
+11. Faire confirmer par le comptable l'objet social d'Harmonie Group avant de signer le contrat « Apps payantes ».
 
 ## Chantiers suivants, hors de ce socle
 

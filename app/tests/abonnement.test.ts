@@ -1,10 +1,10 @@
 import { lireEtat, noterAbonne, relire, toutEffacer } from '@/etat/magasin';
 import { semaineFermee } from '@/logique/acces';
-import { acheter, DROIT, idAbonnement, prixApple, remplacerBoutique, restaurer, suivreAbonnement, venteOuverte, type Boutique } from '@/etat/abonnement';
+import { acheter, DROIT, essaiPossible, idAbonnement, prixApple, remplacerBoutique, restaurer, suivreAbonnement, venteOuverte, type Boutique } from '@/etat/abonnement';
 
 const client = (actif: boolean) => ({ entitlements: { active: actif ? { [DROIT]: {} } : {} } });
-const annual = { product: { priceString: '29,99 €' } };
-const monthly = { product: { priceString: '7,99 €' } };
+const annual = { product: { identifier: 'healthyfry_annuel', priceString: '29,99 €' } };
+const monthly = { product: { identifier: 'healthyfry_mensuel', priceString: '7,99 €' } };
 
 function fausse(remplace: Partial<Record<keyof Boutique, jest.Mock>> = {}) {
   const b = {
@@ -14,11 +14,14 @@ function fausse(remplace: Partial<Record<keyof Boutique, jest.Mock>> = {}) {
     getCustomerInfo: jest.fn(async () => client(true)),
     addCustomerInfoUpdateListener: jest.fn(),
     getAppUserID: jest.fn(async () => '$RCAnonymousID:abc'),
+    checkTrialOrIntroductoryPriceEligibility: essais(2, 2),
     ...remplace,
   };
   remplacerBoutique(b as unknown as Boutique);
   return b;
 }
+const essais = (annuel: number, mensuel: number) =>
+  jest.fn(async () => ({ healthyfry_annuel: { status: annuel }, healthyfry_mensuel: { status: mensuel } }));
 const echoue = (e: object) => jest.fn(async () => Promise.reject(e));
 
 afterEach(() => remplacerBoutique(undefined));
@@ -31,6 +34,7 @@ describe('sans clé', () => {
     expect(await acheter('annuel')).toBe('erreur');
     expect(await restaurer()).toBe('erreur');
     expect(await idAbonnement()).toBeNull();
+    expect(await essaiPossible()).toBe(false);
   });
 });
 
@@ -51,6 +55,21 @@ describe('avec RevenueCat', () => {
     expect(await prixApple()).toBeNull();
     fausse({ getOfferings: echoue({}) });
     expect(await prixApple()).toBeNull();
+  });
+
+  it('ne promet l’essai gratuit que si Apple le donne', async () => {
+    const b = fausse();
+    expect(await essaiPossible()).toBe(true);
+    expect(b.checkTrialOrIntroductoryPriceEligibility).toHaveBeenCalledWith(['healthyfry_annuel', 'healthyfry_mensuel']);
+    // 1 : déjà utilisé, 0 : inconnu, 3 : pas d'essai sur ce produit.
+    for (const statut of [0, 1, 3]) {
+      fausse({ checkTrialOrIntroductoryPriceEligibility: essais(2, statut) });
+      expect(await essaiPossible()).toBe(false);
+    }
+    fausse({ checkTrialOrIntroductoryPriceEligibility: echoue({}) });
+    expect(await essaiPossible()).toBe(false);
+    fausse({ getOfferings: jest.fn(async () => ({ current: null })) });
+    expect(await essaiPossible()).toBe(false);
   });
 
   it('distingue annulation, attente et panne', async () => {
