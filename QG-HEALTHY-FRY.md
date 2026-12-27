@@ -299,3 +299,4 @@ Cause des photos manquantes chez Robin : semaine gardée depuis la version 2. Co
 - 27/12 : Fiche `e21eddb` : fiche App Store et page de confidentialité alignées sur « Tout effacer » (7dfe878). Rien en ligne.
 - 27/12 : Robin a soumis à Apple la demande de passage en compte société HARMONIE GROUP. En attente de la réponse d'Apple. Avant la vente, il restera : réponse d'Apple, avis du comptable (objet social, TVA), contrat « Apps payantes », abonnements, RevenueCat.
 - 27/12 : **TestFlight** : Healthy Fry 0.1.0 (build 2, `476e01c`) envoyé par le socle avec l'OK de Robin, qui est le seul testeur. Vérifié par le QG : 310 tests, tsc OK, react-native-purchases ~11.1.1 (la 12 ne s'installe pas avec CocoaPods). Paiements éteints. À vérifier : installation sur l'iPhone. Domaine healthyfry.fr proposé, Robin ne l'a pas encore confirmé.
+- 27/12 : icône choisie par Robin (« Icône 2 », socle `bd12d83`, 1024 px RGB, vérifiée). TestFlight build 3. Fiche prévenue.

@@ -47,8 +47,8 @@ Ce qui attend Robin (détail dans `QG-HEALTHY-FRY.md`) :
 Voir `ANALYSE.md` (analyse du 04/11/2026), `montage/` et `motion/` (vidéos recettes), `data/recettes/` (72 recettes, 56 complètes).
 
 ## Point du 27/12/2026 (après-midi)
-- **App** : sur TestFlight depuis le 27/12 (0.1.0 build 2, Robin seul testeur, paiements éteints), et version 6 sur Expo (page Réglages). Branche socle à `7dfe878` : 310 tests. 250 recettes, 144 plats dans les menus, tous avec photo (WebP, 9,5 Mo). Allergènes UE écrits dans chaque fiche et affichés sur la fiche recette.
+- **App** : sur TestFlight depuis le 27/12 (0.1.0 build 3, Robin seul testeur, paiements éteints), et version 6 sur Expo (page Réglages). Branche socle à `7dfe878` : 310 tests. 250 recettes, 144 plats dans les menus, tous avec photo (WebP, 9,5 Mo). Allergènes UE écrits dans chaque fiche et affichés sur la fiche recette.
 - **À relire par un humain avant la sortie** : 106 fiches qui ont un point d'allergène à vérifier.
-- **Logo** : 3 propositions dans `docs/app/icone-propositions/`. Le socle préfère A. Pas encore de choix de Robin.
-- **Crédits Higgsfield** : 10 restants.
+- **Icône** : choisie par Robin le 27/12 (« Icône 2 », panier crème et frites sur fond vert), dans l'app depuis TestFlight build 3.
+- **Crédits Higgsfield** : environ 5,5 restants.
 - **Ouvert côté Robin** : adresse de contact, durée de conservation, âge visé, « prête chaque dimanche », règle Apple 5.1.1(ii) et dispense CNIL, contrat des apps payantes.
