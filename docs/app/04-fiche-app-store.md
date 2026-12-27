@@ -187,18 +187,18 @@ Robin a dit « Oui » aux trois recommandations. À noter par le QG dans `docs/d
 
 | Choix | Ce qui est décidé | Où ça se fait |
 |---|---|---|
-| L'accord avant de mesurer | L'app demande l'accord avant le premier envoi (écran « Nous aider à améliorer l'app ? »). Sans oui, rien ne part. La personne peut changer d'avis ensuite. | Dans l'app |
+| L'accord avant de mesurer | L'app demande l'accord avant le premier envoi. Sans oui, rien ne part. La personne peut changer d'avis ensuite. D'abord une page entière, puis, à la demande de Robin le même jour, une petite fenêtre du système. | Dans l'app |
 | L'estimation de la ville | Coupée. | Dans l'app (`disableGeoip: true`, qui ajoute `$geoip_disable: true` à chaque envoi ; vérifié dans `@posthog/core` 1.74.5, où ce réglage vaut `false` par défaut pour une app) et dans le projet PostHog, par sécurité. |
 | « Ce que tu ne manges pas » | Le contenu de la réponse n'est plus envoyé. L'app envoie seulement que la question a reçu une réponse. | Dans l'app |
 
 Raison : la CNIL demande l'accord pour ce qui n'est pas nécessaire au fonctionnement, et ne dispense que les mesures qui produisent uniquement des statistiques anonymes. Ici on suit un parcours de vente téléphone par téléphone. Ce n'est pas un avis juridique.
 
-Ces trois changements sont dans l'app depuis le commit `3224389` (branche `claude/intelligent-ptolemy-4djozy`). Relu dans le code le 27/12/2026 :
+Ces trois changements sont dans l'app depuis le commit `3224389`, et la fenêtre d'accord depuis le commit `bbb4401` (branche `claude/intelligent-ptolemy-4djozy`). Relu dans le code le 27/12/2026 :
 
 | Ce que le code fait | Où |
 |---|---|
 | L'outil de mesure n'est démarré qu'après un oui. Avant la réponse, et après un non, rien ne part, pas même « application ouverte ». | `app/src/etat/mesure.ts` |
-| L'écran d'accord « Nous aider à améliorer l'app ? » s'affiche après l'accueil, avant la première question. « Oui, d'accord » et « Non merci » ont le même bouton. | `app/src/app/accord.tsx` |
+| Une petite fenêtre du système s'ouvre à l'appui sur « Préparer ma semaine », une seule fois, avant tout envoi. Titre : « Nous aider à améliorer l'app ? ». Texte : « Nous comptons comment elle est utilisée, sans ton nom. Tu peux changer d'avis dans l'onglet Courses. » Boutons : « Non merci » et « Oui ». | `app/src/composants/demanderAccord.ts` |
 | Un interrupteur « Aider à améliorer l'app », en bas de l'onglet Courses, arrête ou reprend la mesure. Après un non, les étapes en attente sont jetées. | `app/src/composants/ReglageMesure.tsx` |
 | L'identifiant de l'installation est affiché sous l'interrupteur et peut être copié. Il n'apparaît qu'après un premier oui, et reste affiché ensuite. | même fichier |
 | La réponse à « ce que tu ne manges pas » n'est jamais envoyée. | `app/src/logique/mesure.ts` |
@@ -206,7 +206,12 @@ Ces trois changements sont dans l'app depuis le commit `3224389` (branche `claud
 
 Pas vérifié : un envoi réel (pas de compte PostHog), donc l'absence de ville et d'adresse IP gardée chez PostHog. La coupure dans le projet PostHog reste à faire à sa création.
 
-À signaler à la session de l'app : l'écran d'accord ne parle ni de l'identifiant ni du modèle du téléphone, et n'a pas de lien vers la page de confidentialité. Un lien « En savoir plus » vers cette page réglerait les deux.
+La fenêtre ne donne plus de détails : c'est la page de confidentialité qui les porte tous. Deux conséquences à signaler :
+
+| Point | Détail |
+|---|---|
+| La page doit se trouver depuis l'app | Une fenêtre du système ne peut pas contenir de lien. Un accord compte mieux quand la personne peut lire le détail avant de répondre. Le plus simple : un lien « Confidentialité » sous l'interrupteur de l'onglet Courses, et la page en ligne avant la sortie. Apple demande de toute façon ce lien dans l'app. |
+| L'abonnement est écrit dans l'app (commit `488a955`), éteint tant que sa clé n'est pas posée | Une nouvelle étape « essai lancé » est comptée. Le paragraphe « L'abonnement » de la page et la ligne « Achats » de la déclaration Apple sont à écrire d'après le code de l'outil d'abonnement (RevenueCat) **avant** de poser la clé. Pas encore lu. |
 
 ### Ce qu'on déclarera à Apple (« Confidentialité de l'app »)
 
@@ -225,7 +230,7 @@ Pas vérifié : un envoi réel (pas de compte PostHog), donc l'absence de ville 
 
 ### Texte de la page de confidentialité (brouillon)
 
-Écrit pour l'app au commit `3224389`. Les passages entre crochets manquent encore. À ne pas mettre en ligne en l'état.
+Écrit pour l'app au commit `bbb4401`. Les passages entre crochets manquent encore. À ne pas mettre en ligne en l'état.
 
 > **Confidentialité de Healthy Fry**
 >
@@ -240,8 +245,10 @@ Pas vérifié : un envoi réel (pas de compte PostHog), donc l'absence de ville 
 > Tes réponses au questionnaire, ta semaine de dîners et ta liste de courses sont gardées sur ton téléphone. Elles servent à composer ta semaine. Ce que tu ne manges pas reste sur ton téléphone : nous ne le recevons jamais. Si tu supprimes l'app, tout est effacé.
 >
 > **Ce que nous mesurons, si tu as dit oui**
-> Après l'écran d'accueil, avant la première question, l'app te demande : « Nous aider à améliorer l'app ? ». Tu réponds « Oui, d'accord » ou « Non merci » : les deux boutons sont identiques, et l'app marche de la même façon dans les deux cas. Si tu dis oui, elle nous envoie :
-> • les étapes de ton parcours : ouverture de l'app, questionnaire, semaine affichée, offre vue ou fermée, essai demandé, plat changé, recette ouverte, cuisson lancée ou terminée, liste partagée ;
+> La première fois que tu touches « Préparer ma semaine », une petite fenêtre s'ouvre : « Nous aider à améliorer l'app ? Nous comptons comment elle est utilisée, sans ton nom. Tu peux changer d'avis dans l'onglet Courses. » Tu réponds « Oui » ou « Non merci ». L'app marche de la même façon dans les deux cas, et la question n'est posée qu'une fois. Avant ta réponse, rien ne nous est envoyé. La fenêtre est courte : le détail est ici.
+>
+> Si tu dis oui, l'app nous envoie :
+> • les étapes de ton parcours : ouverture de l'app, questionnaire, semaine affichée, offre vue ou fermée, essai demandé ou lancé, plat changé, recette ouverte, cuisson lancée ou terminée, liste partagée ;
 > • quatre réponses au questionnaire : la taille de ton foyer, la marque de ton airfryer, ton objectif et comment tu nous as connus ;
 > • un identifiant créé au hasard quand tu installes l'app. Il ne contient ni ton nom ni ton adresse. Il sert à savoir que plusieurs étapes viennent du même téléphone. Il change si tu réinstalles l'app ;
 > • le modèle de ton téléphone, la version d'iOS et celle de l'app, ta langue, ton fuseau horaire et la taille de ton écran.
