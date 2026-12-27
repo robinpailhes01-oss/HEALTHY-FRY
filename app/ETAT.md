@@ -223,7 +223,7 @@ Reste à faire avant la vente :
 | Question | Réponse |
 |---|---|
 | D'où elles viennent | 144 images générées par le QG, 36 le 15/12/2026 et 108 le 27/12/2026 (accord de Robin, voir `docs/decisions.md`). Ce ne sont pas les vrais plats cuisinés : elles illustrent la recette, elles ne la prouvent pas. Cette session n'a généré aucune image. |
-| Où elles sont | `assets/photos/banque/`, 144 JPEG de 760 × 760, 19 Mo en tout. Le nom du fichier est l'identifiant de la recette dans la banque. |
+| Où elles sont | `assets/photos/banque/`, 144 images WebP (qualité 80) de 760 × 760, 9,6 Mo en tout au lieu de 19,2 en JPEG (27/12/2026). Les originaux JPEG restent dans `docs/app/photos-plats/`, chez le QG. Le nom du fichier est l'identifiant de la recette dans la banque. |
 | Comment elles sont reliées | `src/donnees/photos-banque.ts` : une ligne par photo. Un test vérifie que chaque fichier correspond à une recette de la banque, et que chaque ligne a son fichier. Un autre échoue si un plat des menus n'a pas de photo. |
 | Où on les voit | La semaine, « Ce soir », la fiche recette, l'onglet Recettes, la feuille « changer un plat ». |
 | Les 8 photos de la maquette | Inchangées, sur les fiches d'origine, hors menus. |

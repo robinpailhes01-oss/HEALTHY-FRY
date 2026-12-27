@@ -6,17 +6,34 @@ import { choisirPlats, dinersDesMenus, dinersPossibles } from '@/logique/semaine
 
 // Les outils de fichiers de Node, sans leurs définitions de types (le projet ne les installe pas).
 declare const __dirname: string;
-const { readdirSync } = require('fs') as { readdirSync: (dossier: string) => string[] };
+const { readdirSync, readFileSync } = require('fs') as {
+  readdirSync: (dossier: string) => string[];
+  readFileSync: (fichier: string, codage: string) => string;
+};
 const { join } = require('path') as { join: (...morceaux: string[]) => string };
 
 const DOSSIER = join(__dirname, '..', 'assets', 'photos', 'banque');
-const FICHIERS = readdirSync(DOSSIER).filter((f) => f.endsWith('.jpg')).map((f) => f.replace(/\.jpg$/, ''));
+const FICHIERS = readdirSync(DOSSIER).filter((f) => f.endsWith('.webp')).map((f) => f.replace(/\.webp$/, ''));
 const BANQUE = new Set(RECETTES.filter((r) => r.origine === 'banque').map((r) => r.id));
 
 describe('les photos de la banque', () => {
   it('chaque fichier de photo correspond à un id existant de la banque', () => {
     expect(FICHIERS.length).toBeGreaterThan(0);
     for (const id of FICHIERS) expect(BANQUE.has(id)).toBe(true);
+  });
+
+  it('toutes les photos sont de vrais fichiers WebP, deux fois plus légers que les JPEG', () => {
+    expect(readdirSync(DOSSIER).filter((f) => !f.endsWith('.webp'))).toEqual([]);
+    for (const id of FICHIERS) {
+      // On lit la signature du fichier : un JPEG renommé en .webp ne passe pas.
+      const debut = readFileSync(join(DOSSIER, `${id}.webp`), 'latin1').slice(0, 12);
+      expect([id, debut.slice(0, 4), debut.slice(8)]).toEqual([id, 'RIFF', 'WEBP']);
+    }
+  });
+
+  it('chaque plat des menus a son fichier WebP', () => {
+    const fichiers = new Set(FICHIERS);
+    expect(dinersDesMenus(LES_DINERS).filter((r) => !fichiers.has(r.id)).map((r) => r.id)).toEqual([]);
   });
 
   it('chaque fichier est relié, et rien n’est relié sans fichier', () => {
