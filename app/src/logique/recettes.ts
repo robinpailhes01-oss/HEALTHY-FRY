@@ -6,7 +6,7 @@ import { PHOTOS_BANQUE } from '@/donnees/photos-banque';
 import brut from '@/donnees/recettes.gen.json';
 
 import type { Detail } from './portions';
-import { contenu, contenuEcrit, EN_ATTENTE, type Allergene, type Regime } from './regimes';
+import { contenu, contenuEcrit, type Allergene, type Regime } from './regimes';
 import { dureeTotale, ecrireDuree, ecrireTemperatures, lirePhases, lireTemperatures, type Duree } from './temps';
 
 export type Ingredient = { nom: string; quantite: string };
@@ -97,15 +97,13 @@ export function lignesDe(detail: Detail[]): string[] {
   return detail.map((i) => (i.precision ? `${i.nom} (${i.precision})` : i.nom));
 }
 
-/** Les allergènes écrits dans la fiche, plus ceux qu'elle a oubliés (voir EN_ATTENTE). null : pas relevés. */
+/** Les allergènes écrits dans la fiche. null : pas relevés (fiches d'origine). */
 function allergenesDe(r: Brute): Allergene[] | null {
   if (!r.allergenes) {
     if (r.origine === 'banque') throw new Error(`Pas d'allergènes écrits pour ${r.id}`);
     return null;
   }
-  const ecrits = r.allergenes as Allergene[];
-  const oubli = EN_ATTENTE[r.id];
-  return oubli && !ecrits.some((a) => a.allergene === oubli.allergene) ? [...ecrits, oubli] : ecrits;
+  return r.allergenes as Allergene[];
 }
 
 function preparer(r: Brute): Recette {

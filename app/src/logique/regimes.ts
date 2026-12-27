@@ -124,17 +124,6 @@ const PAR_ALLERGENE: Record<string, Regime> = {
 };
 
 /**
- * Les oublis repérés dans le champ des fiches (27/12/2026), signalés à la session Recettes. En attendant sa correction,
- * l'app reste prudente. Un test échoue dès qu'une ligne n'est plus utile, ou s'il en manque une.
- */
-export const EN_ATTENTE: Record<string, Allergene> = {
-  'daurade-grillee-citron-thym': { allergene: 'poisson', statut: 'présent' },
-  // Le guacamole tout prêt peut contenir de la crème : « selon la marque ».
-  'patates-douces-roties-farcies-haricots-rouges-mais-guacamole': { allergene: 'lait', statut: SELON_LA_MARQUE },
-  'tacos-de-champignons-portobello': { allergene: 'lait', statut: SELON_LA_MARQUE },
-};
-
-/**
  * Les fiches de la banque : les allergènes viennent du champ écrit, « selon la marque » compris (on reste prudent).
  * La viande et le porc ne sont pas des allergènes : ils viennent toujours de la famille et des ingrédients.
  */

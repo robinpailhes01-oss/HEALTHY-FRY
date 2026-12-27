@@ -13540,7 +13540,12 @@
     "rayon": "Épices et condiments"
    }
   ],
-  "allergenes": [],
+  "allergenes": [
+   {
+    "allergene": "poisson",
+    "statut": "présent"
+   }
+  ],
   "etapes": [
    "Rince les daurades. Hache l'ail et coupe le citron en tranches fines.",
    "Glisse dans le ventre de chaque poisson de l'ail, un peu de thym et une ou deux tranches de citron. Entaille la peau et glisses-y d'autres tranches.",
@@ -20248,7 +20253,12 @@
     "rayon": "Épices et condiments"
    }
   ],
-  "allergenes": [],
+  "allergenes": [
+   {
+    "allergene": "lait",
+    "statut": "selon la marque"
+   }
+  ],
   "etapes": [
    "Lave les patates douces et pique-les partout avec une fourchette.",
    "Pose-les sur la grille du panier avec un filet d'huile. Airfryer 200°C — 30 à 35 min, en les retournant à mi-cuisson.",
@@ -23161,6 +23171,10 @@
    {
     "allergene": "soja",
     "statut": "présent"
+   },
+   {
+    "allergene": "lait",
+    "statut": "selon la marque"
    }
   ],
   "etapes": [

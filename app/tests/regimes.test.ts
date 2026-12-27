@@ -1,5 +1,5 @@
-import { LES_DINERS, lignesDe, recette, RECETTES } from '@/logique/recettes';
-import { contenu, contenuDetail, contenuEcrit, convient, EN_ATTENTE, type Allergene, type Regime } from '@/logique/regimes';
+import { LES_DINERS, lignesDe, RECETTES } from '@/logique/recettes';
+import { contenu, contenuDetail, contenuEcrit, convient, type Allergene, type Regime } from '@/logique/regimes';
 import { dinersPossibles } from '@/logique/semaine';
 
 describe('ce qu’un plat contient', () => {
@@ -122,8 +122,8 @@ describe('les allergènes écrits dans les fiches de la banque', () => {
   });
 
   it('contrôle : les mots-clés ne trouvent rien que le champ aurait oublié', () => {
-    // Si ce test échoue : soit la fiche a un oubli (le signaler à la session Recettes, l'ajouter à EN_ATTENTE), soit
-    // le mot-clé se trompe (l'ajouter ici, avec la raison), soit un oubli est corrigé (l'enlever d'EN_ATTENTE).
+    // Si ce test échoue : soit la fiche a un oubli (le faire corriger par la session Recettes avant d'envoyer une
+    // version), soit le mot-clé se trompe (l'ajouter ici, avec la raison).
     const FAUSSES_ALERTES: Record<string, Regime> = {
       'po-boys-aux-crevettes-epicees-remoulade-de-celeri': 'poisson', // « mélange d'épices pour poisson »
       'quenelles-gratinees-a-la-bechamel': 'poisson', // « sans viande ni poisson »
@@ -134,15 +134,7 @@ describe('les allergènes écrits dans les fiches de la banque', () => {
       const champ = contenuEcrit(r.famille, lignes, ecrits.get(r.id)!);
       for (const x of contenuDetail(r.famille, lignes)) if (!champ.includes(x)) oublis[r.id] = x;
     }
-    const attendus = Object.entries(EN_ATTENTE).map(([id, a]) => [id, contenuEcrit(null, [], [a])[0]]);
-    expect(oublis).toEqual({ ...Object.fromEntries(attendus), ...FAUSSES_ALERTES });
-  });
-
-  it('l’app reste prudente sur les oublis signalés', () => {
-    for (const [id, a] of Object.entries(EN_ATTENTE)) {
-      expect(recette(id)!.contient).toEqual(expect.arrayContaining(contenuEcrit(null, [], [a])));
-      expect(recette(id)!.allergenes).toContainEqual(a);
-    }
+    expect(oublis).toEqual(FAUSSES_ALERTES);
   });
 
   it('ne sont pas inventés pour les fiches d’origine, où personne ne les a relevés', () => {
