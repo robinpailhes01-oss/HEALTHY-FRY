@@ -202,6 +202,7 @@ Le code RevenueCat est dans `src/etat/abonnement.ts` et branché sur l'écran d'
 
 **Ce qui est payant** (Robin, 12/12/2026) : le menu de la semaine et la liste de courses. La recette et la cuisson
 restent gratuites. Sans abonnement, « Ma semaine » et « Courses » montrent un écran qui mène à l'offre ou aux recettes.
+Son identifiant d'abonnement s'affiche et se copie en bas de Courses, à côté de l'identifiant de mesure.
 Rien n'est fermé tant que `MODE_TEST` est à oui, ni sans clé RevenueCat. La semaine reste montrée avant l'offre, à la
 fin du questionnaire. Sans réseau, l'app garde le dernier état connu de l'abonnement.
 

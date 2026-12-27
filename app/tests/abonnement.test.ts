@@ -1,6 +1,6 @@
 import { lireEtat, noterAbonne, relire, toutEffacer } from '@/etat/magasin';
 import { semaineFermee } from '@/logique/acces';
-import { acheter, DROIT, prixApple, remplacerBoutique, restaurer, suivreAbonnement, venteOuverte, type Boutique } from '@/etat/abonnement';
+import { acheter, DROIT, idAbonnement, prixApple, remplacerBoutique, restaurer, suivreAbonnement, venteOuverte, type Boutique } from '@/etat/abonnement';
 
 const client = (actif: boolean) => ({ entitlements: { active: actif ? { [DROIT]: {} } : {} } });
 const annual = { product: { priceString: '29,99 €' } };
@@ -13,6 +13,7 @@ function fausse(remplace: Partial<Record<keyof Boutique, jest.Mock>> = {}) {
     restorePurchases: jest.fn(async () => client(true)),
     getCustomerInfo: jest.fn(async () => client(true)),
     addCustomerInfoUpdateListener: jest.fn(),
+    getAppUserID: jest.fn(async () => '$RCAnonymousID:abc'),
     ...remplace,
   };
   remplacerBoutique(b as unknown as Boutique);
@@ -29,6 +30,7 @@ describe('sans clé', () => {
     expect(await prixApple()).toBeNull();
     expect(await acheter('annuel')).toBe('erreur');
     expect(await restaurer()).toBe('erreur');
+    expect(await idAbonnement()).toBeNull();
   });
 });
 
@@ -64,6 +66,13 @@ describe('avec RevenueCat', () => {
     fausse({ purchasePackage: jest.fn(async () => ({ customerInfo: client(false) })), restorePurchases: jest.fn(async () => client(false)) });
     expect(await acheter('annuel')).toBe('erreur');
     expect(await restaurer()).toBe('rien');
+  });
+
+  it('donne l’identifiant à fournir pour effacer ses données', async () => {
+    fausse();
+    expect(await idAbonnement()).toBe('$RCAnonymousID:abc');
+    fausse({ getAppUserID: echoue({}) });
+    expect(await idAbonnement()).toBeNull();
   });
 
   it('restaure un abonnement déjà payé', async () => {

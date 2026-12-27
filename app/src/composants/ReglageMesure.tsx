@@ -1,8 +1,9 @@
 import * as Clipboard from 'expo-clipboard';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Pressable, Switch, View } from 'react-native';
 
 import { PAGE_CONFIDENTIALITE } from '@/donnees/reglages';
+import { idAbonnement } from '@/etat/abonnement';
 import { choisirMesure, useEtat } from '@/etat/magasin';
 import { touche } from '@/etat/vibrations';
 import { CREME, creme, DORE, DOUX, sans } from '@/theme';
@@ -17,15 +18,11 @@ import { Texte } from './Texte';
 export function ReglageMesure() {
   const actif = useEtat((e) => e.mesure === 'oui');
   const identifiant = useEtat((e) => e.idMesure);
-  const [copie, setCopie] = useState(false);
+  const [abonnement, setAbonnement] = useState<string | null>(null);
 
-  const copier = () => {
-    if (!identifiant) return;
-    touche();
-    Clipboard.setStringAsync(identifiant)
-      .then(() => setCopie(true))
-      .catch(() => {});
-  };
+  useEffect(() => {
+    idAbonnement().then(setAbonnement);
+  }, []);
 
   return (
     <View style={{ marginTop: 40, paddingTop: 20, borderTopWidth: 1, borderTopColor: creme(0.14) }}>
@@ -33,7 +30,7 @@ export function ReglageMesure() {
         <View style={{ flex: 1 }}>
           <Texte style={[{ fontSize: 15, lineHeight: 21, color: CREME }, sans('500')]}>Aider à améliorer l’app</Texte>
           <Texte style={{ marginTop: 2, fontSize: 13, lineHeight: 18, color: DOUX }}>
-            {actif ? 'Nous comptons comment l’app est utilisée.' : 'Rien ne nous est envoyé.'}
+            {actif ? 'Nous comptons comment l’app est utilisée.' : 'Aucune mesure n’est envoyée.'}
           </Texte>
         </View>
         <Switch
@@ -45,22 +42,38 @@ export function ReglageMesure() {
         />
       </View>
       <LienPage testID="lien-confidentialite-courses" libelle="Confidentialité" adresse={PAGE_CONFIDENTIALITE} />
-      {identifiant ? (
-        <Pressable
-          testID="copier-identifiant"
-          accessibilityRole="button"
-          accessibilityLabel="Copier mon identifiant"
-          onPress={copier}
-          style={{ marginTop: 12, minHeight: 44, justifyContent: 'center' }}>
-          <Texte style={{ fontSize: 13, lineHeight: 18, color: DOUX }}>
-            Pour voir ou effacer tes données, donne-nous cet identifiant :
-          </Texte>
-          <Texte testID="identifiant-mesure" style={{ marginTop: 2, fontSize: 13, lineHeight: 18, color: CREME }}>
-            {identifiant}
-          </Texte>
-          <Texte style={{ marginTop: 2, fontSize: 13, lineHeight: 18, color: DORE }}>{copie ? 'Copié' : 'Copier'}</Texte>
-        </Pressable>
+      {identifiant || abonnement ? (
+        <Texte style={{ marginTop: 12, fontSize: 13, lineHeight: 18, color: DOUX }}>
+          Pour voir ou effacer tes données, donne-nous :
+        </Texte>
       ) : null}
+      {identifiant ? <Identifiant testID="identifiant-mesure" titre="Identifiant de mesure" valeur={identifiant} /> : null}
+      {abonnement ? <Identifiant testID="identifiant-abonnement" titre="Identifiant d’abonnement" valeur={abonnement} /> : null}
     </View>
+  );
+}
+
+function Identifiant({ titre, valeur, testID }: { titre: string; valeur: string; testID: string }) {
+  const [copie, setCopie] = useState(false);
+  const copier = () => {
+    touche();
+    Clipboard.setStringAsync(valeur)
+      .then(() => setCopie(true))
+      .catch(() => {});
+  };
+  return (
+    <Pressable
+      testID={`copier-${testID}`}
+      accessibilityRole="button"
+      accessibilityLabel={`Copier : ${titre}`}
+      onPress={copier}
+      style={{ marginTop: 8, minHeight: 44, justifyContent: 'center' }}>
+      <Texte style={{ fontSize: 13, lineHeight: 18, color: DOUX }}>
+        {titre} · <Texte style={{ fontSize: 13, color: DORE }}>{copie ? 'Copié' : 'Copier'}</Texte>
+      </Texte>
+      <Texte testID={testID} style={{ marginTop: 2, fontSize: 13, lineHeight: 18, color: CREME }}>
+        {valeur}
+      </Texte>
+    </Pressable>
   );
 }

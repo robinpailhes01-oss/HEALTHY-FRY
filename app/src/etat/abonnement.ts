@@ -20,6 +20,7 @@ export type Boutique = {
   purchasePackage(p: never): Promise<{ customerInfo: Client }>;
   restorePurchases(): Promise<Client>;
   getCustomerInfo(): Promise<Client>;
+  getAppUserID(): Promise<string>;
   addCustomerInfoUpdateListener(f: (c: Client) => void): void;
 };
 
@@ -64,6 +65,17 @@ export function suivreAbonnement(noter: (abonne: boolean) => void) {
   b.getCustomerInfo()
     .then((c) => noter(abonne(c)))
     .catch(() => {});
+}
+
+/** L'identifiant anonyme chez RevenueCat, à donner pour faire effacer ses données d'abonnement. null sans clé. */
+export async function idAbonnement(): Promise<string | null> {
+  const b = ouvrir();
+  if (!b) return null;
+  try {
+    return (await b.getAppUserID()) || null;
+  } catch {
+    return null;
+  }
 }
 
 async function paquets(): Promise<Record<Formule, Paquet | null>> {
