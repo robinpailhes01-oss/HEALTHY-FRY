@@ -145,6 +145,28 @@ try {
   assert.equal(toutes.length, nb, 'plus aucun appel après le refus');
   assert.deepEqual(ailleurs, [], 'aucun total ne porte de détail');
   console.log('4. Après avoir changé d’avis : l’étape en attente est jetée, plus aucun détail envoyé.');
+
+  // 5. « Tout effacer », même après un refus et une relance : l'identifiant est montré, puis oublié pour de bon.
+  await page.goto(url);
+  await appuyer('ouvrir-reglages');
+  let question = '';
+  page.once('dialog', (d) => {
+    question = d.message();
+    d.accept();
+  });
+  await appuyer('tout-effacer');
+  await page.getByTestId('preparer-ma-semaine').last().waitFor({ state: 'visible', timeout: 15000 });
+  assert.ok(question.includes(identifiant), 'la confirmation montre l’identifiant');
+  await page.waitForTimeout(1000);
+  const reste = await page.evaluate(() => JSON.stringify({ ...localStorage }));
+  assert.ok(!reste.includes(identifiant), 'l’ancien identifiant n’est plus sur le téléphone');
+  assert.equal(toutes.length, nb, 'effacer n’envoie rien');
+  page.once('dialog', (d) => d.accept());
+  await appuyer('preparer-ma-semaine');
+  for (let i = 0; i < 100 && identifiants.size < 2; i++) await page.waitForTimeout(500);
+  assert.equal(identifiants.size, 2, 'un nouvel accord part avec un nouvel identifiant');
+  assert.ok(recus.slice(avant).some((e) => e.nom === 'tunnel_commence'));
+  console.log('5. Après « Tout effacer » : ancien identifiant oublié, un nouvel accord repart de zéro.');
 } catch (e) {
   console.error('La vérification de la mesure a échoué.');
   console.error(e.message);

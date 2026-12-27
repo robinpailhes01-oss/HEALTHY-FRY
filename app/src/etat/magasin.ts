@@ -11,7 +11,7 @@ import { cocher, reponsesConnues, REPONSES_VIDES, type Question, type Reponses }
 import { LES_DINERS, recette, type Recette } from '@/logique/recettes';
 import { corriger, creerSemaine, estDepassee, estFinie, remplacer, type Semaine } from '@/logique/semaine';
 
-import { reglerMesure, suivre, type Accord } from './mesure';
+import { oublierMesure, reglerMesure, suivre, type Accord } from './mesure';
 
 export const CLE_STOCKAGE = 'healthyfry.etat.v1';
 
@@ -260,8 +260,9 @@ export function appuyerCuisson(maintenant: number) {
 
 /** Efface tout ce que le téléphone garde : « Tout effacer » dans les Réglages, et les tests automatiques. */
 export async function toutEffacer() {
+  const mesureConnue = etat.idMesure !== null;
   await AsyncStorage.removeItem(CLE_STOCKAGE).catch(() => {});
   publier({ ...DEPART, pret: true }, false);
-  // L'accord est effacé avec le reste : la mesure s'arrête jusqu'à une nouvelle réponse.
-  reglerMesure(null);
+  // L'accord est effacé avec le reste : la mesure s'arrête, et l'outil oublie son identifiant.
+  await oublierMesure(mesureConnue);
 }

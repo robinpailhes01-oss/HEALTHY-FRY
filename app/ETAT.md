@@ -8,7 +8,7 @@ Session HF-APP-SOCLE. Ce fichier ne parle que du dossier `app/`. L'état du proj
 |---|---|
 | L'app se lance, on va de l'accueil à la fin d'une cuisson sans erreur | Oui, dans l'aperçu navigateur : `npm run parcours`, 22 étapes, aucune erreur. Robin l'a testée une première fois sur son iPhone (Expo Go) le 14/12 ; **les corrections faites depuis ne sont pas encore revues sur iPhone** (voir plus bas). |
 | Des captures de chaque écran sont comparées à la maquette | Oui : 12 images dans `captures/comparaison/`, plus 11 écrans annexes dans `captures/app/`. Refaites le 15/12. |
-| Les tests automatiques passent | Oui : 306 tests (`npm test`). Types, style et `expo-doctor` (20 sur 20) passent aussi. |
+| Les tests automatiques passent | Oui : 310 tests (`npm test`). Types, style et `expo-doctor` (20 sur 20) passent aussi. |
 
 ## Ce qui marche
 
@@ -149,7 +149,7 @@ Robin, le 27/12/2026 : « Oui, construis la page Réglages ». Pas de compte ni 
 | Ma cuisine | Changer son airfryer, le nombre de personnes, ce qu'on ne mange pas. Rien n'est enregistré avant « Enregistrer ». |
 | Mon abonnement | Voir s'il est actif, l'arrêter chez Apple, le restaurer. Sans la clé RevenueCat : « L'abonnement n'est pas encore ouvert. », sans bouton. |
 | Confidentialité | L'interrupteur « Aider à améliorer l'app », les identifiants à copier, les liens vers les pages. |
-| Mes données | Tout effacer, après confirmation, et repartir de l'accueil. Remplace le lien de test « Recommencer depuis le début ». Un abonnement n'est pas perdu. |
+| Mes données | Tout effacer, après confirmation, et repartir de l'accueil. La confirmation montre les identifiants de mesure et d'abonnement, à copier : ils servent à demander l'effacement de ce que nous avons déjà reçu. PostHog oublie son identifiant (remise à zéro). Remplace le lien de test « Recommencer depuis le début ». Un abonnement n'est pas perdu. |
 
 Quand on écarte un aliment, les plats de la semaine qui ne conviennent plus sont remplacés tout de suite, même si la
 semaine est commencée ; les autres restent à leur jour et la liste de courses suit (`corriger` dans `src/logique/semaine.ts`).

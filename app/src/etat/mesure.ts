@@ -24,7 +24,8 @@ let accord: Accord = null;
 let client: Client | null = null;
 let envoi: Envoi | null | undefined;
 
-function brancher(noter: (identifiant: string) => void): Envoi | null {
+/** `accorde` à faux : l'outil est ouvert seulement pour effacer ce qu'il garde, il ne compte rien. */
+function brancher(noter: (identifiant: string) => void, accorde = true): Envoi | null {
   if (!CLE) return null;
   try {
     // Chargé seulement quand une clé existe et que la personne a dit oui.
@@ -38,17 +39,24 @@ function brancher(noter: (identifiant: string) => void): Envoi | null {
       personProfiles: 'identified_only',
       // Pas d'estimation de la ville à partir de la connexion.
       disableGeoip: true,
-      // On ne s'en sert pas : pas d'appel inutile vers l'outil.
+      defaultOptIn: accorde,
+      // On ne s'en sert pas : pas d'appel inutile vers l'outil, même après une remise à zéro.
+      disableRemoteFeatureFlags: true,
       preloadFeatureFlags: false,
       disableSurveys: true,
     });
     client = c;
+    if (accorde) {
     // Un accord redonné après un refus : l'outil se souvient du refus, on le lève.
     c.optIn().catch(() => {});
     // L'identifiant de cette installation : il sert à retrouver ses données sans compte.
     c.ready()
-      .then(() => noter(c.getDistinctId()))
+      .then(() => {
+        // Effacé entre-temps : l'ancien identifiant ne doit pas revenir.
+        if (accord === 'oui') noter(c.getDistinctId());
+      })
       .catch(() => {});
+    }
     return (nom, details) => c.capture(nom, details);
   } catch {
     return null;
@@ -72,11 +80,36 @@ export function reglerMesure(choix: Accord, noter: (identifiant: string) => void
   // Refus, ou pas encore de réponse : on arrête l'outil s'il tournait.
   if (!client) return;
   client.optOut().catch(() => {});
+  jeterAttente(client);
+}
+
+/** Les étapes déjà comptées mais pas encore parties : on les jette, sinon elles partiraient après le refus. */
+function jeterAttente(c: Client) {
   try {
-    // Les étapes déjà comptées mais pas encore parties : on les jette, sinon elles partiraient après le refus.
-    client.setPersistedProperty('queue' as Parameters<Client['setPersistedProperty']>[0], null);
+    c.setPersistedProperty('queue' as Parameters<Client['setPersistedProperty']>[0], null);
   } catch {
     // Rien à jeter.
+  }
+}
+
+/**
+ * « Tout effacer » : arrête la mesure et oublie l'identifiant que l'outil garde sur le téléphone. Un accord redonné
+ * plus tard part avec un nouvel identifiant. `connu` : la personne a dit oui un jour, donc un identifiant existe,
+ * même si l'outil ne tourne pas (refus depuis, app relancée).
+ */
+export async function oublierMesure(connu: boolean): Promise<void> {
+  accord = null;
+  if (!client && connu) envoi = brancher(() => {}, false);
+  const c = client;
+  if (!c) return;
+  try {
+    await c.ready();
+    jeterAttente(c);
+    c.reset();
+    // La remise à zéro oublie aussi le refus : on arrête de nouveau l'outil, sauf si un oui vient d'arriver.
+    if (accord !== 'oui') await c.optOut();
+  } catch {
+    // L'effacement du reste ne doit pas en dépendre.
   }
 }
 
