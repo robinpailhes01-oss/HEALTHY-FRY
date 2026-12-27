@@ -10,15 +10,15 @@ _Mis à jour le 13/12/2026._
 | 2. Recherche Reddit / X / forums : tunnel, structure, parcours, design | Fait → `docs/app/02-recherche-communaute-tunnel.md` |
 | 3. Concept | Tranché le 12/12/2026 : un ensemble des familles gagnantes, ultra simple (`docs/decisions.md`) |
 | 4. Offre : gratuit ou bloqué, prix, durée de l'essai | Tranché le 12/12/2026 (`docs/decisions.md`) |
-| 5. Maquette cliquable du tunnel | 13 écrans dans le style « Nuit verte » doré (13/12/2026) : page d'accueil animée, questionnaire de 6 questions avec la marque de l'airfryer, règle de progression, boutons à glisser, photos réalistes provisoires. Robin : « dans l'ensemble c'est vraiment cool ». → https://claude.ai/artifact/KwMhUAYNLxBE5UTDiyf4Gd#page-nuit3 (copie dans `docs/app/maquette-tunnel/nuit-verte-doree/`). Vérifié dans un navigateur local ; le glisser du bouton n'est pas encore vérifié dans le canvas en ligne. |
-| 6. Fiche App Store | Premier jet des textes fait le 13/12/2026 → `docs/app/04-fiche-app-store.md`. Rien n'est publié. |
+| 5. Maquette cliquable du tunnel | 13 écrans dans le style « Nuit verte » doré (13/12/2026) : page d'accueil animée, questionnaire de 6 questions avec la marque de l'airfryer, règle de progression, boutons à glisser, photos réalistes provisoires. Robin : « dans l'ensemble c'est vraiment cool ». → https://claude.ai/artifact/KwMhUAYNLxBE5UTDiyf4Gd#page-nuit3 (copie dans `docs/app/maquette-tunnel/nuit-verte-doree/`). Vérifié dans un navigateur local ; le glisser du bouton n'est pas encore vérifié dans le canvas en ligne. L'app a depuis 5 questions (taille du panier retirée le 13/12) : la maquette n'est plus mise à jour, l'app fait foi. |
+| 6. Fiche App Store | Textes relus et mis à jour le 13/12/2026 avec les choix de Robin : nom « Healthy Fry: Recette Air Fryer », import retiré (après la version 1), conditions d'utilisation d'Apple. Sur la branche `claude/intelligent-archimedes-w88kn7` → `docs/app/04-fiche-app-store.md`. Rien n'est publié. |
 | 7. Construction de l'app | Go de Robin le 13/12/2026. Découpée en 5 sessions dans `QG-HEALTHY-FRY.md`. **Socle de l'app** : rendu le 13/12 sur la branche `claude/intelligent-ptolemy-4djozy`, tout le parcours marche dans l'aperçu navigateur, 77 tests, pas encore vu sur un vrai iPhone, sans paiement. **Banque de recettes** : 51 nouveaux dîners pour 2 sur la branche `claude/laughing-bardeen-cjiamw` ; deuxième passe en cours (recettes dont les temps sont prouvés par plusieurs sources). Rien n'est fusionné ni envoyé à Apple. |
 
 Choix faits dans la maquette, à confirmer par Robin :
 - Nom de la formule payante : « Healthy Fry+ » (provisoire).
 - L'essai de 3 jours s'applique aux deux formules.
 - Tailles d'airfryer proposées : moins de 4 L, 4 à 6 L, plus de 6 L, double tiroir.
-- La marque et la taille sont deux questions séparées (6 questions au total).
+- Questionnaire : 5 questions depuis le 13/12/2026 (la taille du panier est retirée). L'app dit le mode à choisir selon la marque.
 - Style : A « Nuit verte » allégée (fond vert nuit, titres en italique, une seule chose par écran, cadran rond en signature), plus le doré `#F4A259` en troisième couleur. Détail dans `docs/app/maquette-tunnel/README.md`.
 - Troisième couleur : le doré, validé par Robin le 13/12/2026.
 - Liste des marques d'airfryer : provisoire (Ninja, Philips, Moulinex, Cosori, Xiaomi, Silvercrest). À remplacer par les marques que la communauté cite le plus.
@@ -34,12 +34,10 @@ Travail de contenu révélé par la maquette (avant de construire) :
 Composants iOS à faire directement dans la vraie app (pas dans la maquette), par ordre d'intérêt : le minuteur sur l'écran verrouillé (Live Activity), la feuille qui monte du bas pour changer un plat, la barre d'onglets en verre du système, les vibrations, le widget « Ce soir ».
 
 Ce qui attend Robin (détail dans `QG-HEALTHY-FRY.md`) :
-- Récupérer l'accès à son compte Apple (numéro de téléphone changé le 13/12/2026).
-- Donner une date de livraison visée et dire oui ou non aux 3 chiffres comme résultat attendu.
+- ~~Récupérer l'accès à son compte Apple~~ : fait le 27/12/2026 selon Robin. Vendeur choisi le 27/12 : Harmonie Group. Reste : faire confirmer l'objet social par le comptable, obtenir le numéro D-U-N-S, passer le compte Apple en « organisation », puis signer le contrat des apps payantes. TestFlight en pause en attendant l'audit « 10 000 €/mois » de la session socle.
+- Donner une date de livraison visée. (Objectif fixé le 27/12 : 1 000 €/mois au bout de 3 mois.)
 - Import TikTok/Insta : dans la version 1 ou juste après.
-- Tester le socle de l'app sur son iPhone (Expo Go) et dire oui ou non aux 5 écarts avec la maquette.
-- Garder ou changer les phrases « réglé pour ton Ninja » et « temps calés sur ton panier » : aucun temps par machine n'existe.
-- Les trois choix de la fiche App Store : nom en deux mots, import après la version 1, conditions d'utilisation.
+- Tester le socle de l'app sur son iPhone (Expo Go).
 - Les marques d'airfryer que sa communauté cite.
 - Le compte TikTok (10 000 abonnés) a-t-il repris les publications ?
 - Combien d'e-books vendus à ce jour, et à quel prix ?
