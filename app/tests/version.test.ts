@@ -11,8 +11,8 @@ import { REPONSES_VIDES } from '@/logique/questionnaire';
 import { LES_DINERS, recette, RECETTES } from '@/logique/recettes';
 import { choisirPlats, estDepassee } from '@/logique/semaine';
 
-/** L'empreinte des données de la version 2 (voir le premier test). */
-const EMPREINTE = 3093857522;
+/** L'empreinte des données (voir le premier test). 27/12/2026 : 64 photos de plus, version inchangée. */
+const EMPREINTE = 298628274;
 
 const garde = async () => JSON.parse((await AsyncStorage.getItem(CLE_STOCKAGE)) ?? 'null');
 const LUNDI = new Date(2026, 11, 14, 12, 0);
@@ -21,9 +21,9 @@ const photos = (plats: string[]) => plats.filter((id) => recette(id)!.photo).len
 const cles = (plats: string[], personnes: number) =>
   listeDeCourses(platsDe({ debut: '2026-12-14', plats }), personnes).flatMap((r) => r.articles.map((a) => a.cle));
 
-/** La semaine qu'un téléphone a gardée avant les photos : les mêmes règles, mais aucun plat n'avait de photo. */
-const SANS_PHOTO = LES_DINERS.map((r) => ({ ...r, photo: null }));
-const ANCIENS = choisirPlats(SANS_PHOTO, [], { objectifs: ['temps'] });
+/** Une semaine gardée par une ancienne version : d'autres plats que ceux que l'app choisirait aujourd'hui. */
+const NOUVEAUX = choisirPlats(LES_DINERS, [], { objectifs: ['temps'] });
+const ANCIENS = choisirPlats(LES_DINERS, [], { objectifs: ['temps'], dejaServis: NOUVEAUX });
 
 /** Pose sur le téléphone ce qu'une ancienne version y a laissé, puis relance l'app. */
 async function telephoneAvec(plus: Record<string, unknown> = {}) {
@@ -50,9 +50,16 @@ describe('le numéro de version des données', () => {
     // L'empreinte des données : chaque recette, et si elle a une photo.
     let h = 5381;
     for (const c of RECETTES.map((r) => r.id + (r.photo ? '+photo' : '')).sort().join('|')) h = (h * 33 + c.charCodeAt(0)) >>> 0;
-    // Si ce test échoue : la banque ou les photos ont changé. Augmente VERSION_DES_DONNEES d'un (donnees/version.ts),
-    // puis écris ici le nouveau numéro et la nouvelle empreinte.
+    // Si ce test échoue : la banque ou les photos ont changé. Décide si les semaines déjà composées doivent être
+    // refaites (donnees/version.ts dit quand), puis écris ici le numéro et la nouvelle empreinte.
     expect({ version: VERSION_DES_DONNEES, empreinte: h }).toEqual({ version: 2, empreinte: EMPREINTE });
+  });
+
+  it('une semaine de la version actuelle garde ses plats, et leurs photos apparaissent', async () => {
+    await telephoneAvec({ semaine: { debut: '2026-12-14', plats: ANCIENS, donnees: VERSION_DES_DONNEES } });
+    rafraichirSemaine(MARDI);
+    expect(lireEtat().semaine!.plats).toEqual(ANCIENS);
+    expect(photos(ANCIENS)).toBe(7);
   });
 
   it('est enregistré avec la semaine', async () => {
@@ -70,9 +77,9 @@ describe('le numéro de version des données', () => {
 });
 
 describe('une semaine composée par une ancienne version (le cas du test de Robin du 15/12)', () => {
-  it('avait peu de photos : c’est ce qu’on voyait sur le téléphone', () => {
+  it('n’a aucun plat en commun avec celle d’aujourd’hui', () => {
     expect(ANCIENS).toHaveLength(7);
-    expect(photos(ANCIENS)).toBeLessThan(7);
+    for (const id of ANCIENS) expect(NOUVEAUX).not.toContain(id);
   });
 
   it('est recomposée au lancement, sur les mêmes jours, avec ses 7 photos', async () => {
@@ -99,7 +106,7 @@ describe('une semaine composée par une ancienne version (le cas du test de Robi
   });
 
   it('garde les cases cochées des articles encore dans la liste, et retire les autres', async () => {
-    const nouveaux = choisirPlats(LES_DINERS, [], { objectifs: ['temps'] });
+    const nouveaux = NOUVEAUX;
     const avant = cles(ANCIENS, 3);
     const apres = cles(nouveaux, 3);
     const reste = avant.find((c) => apres.includes(c))!;
@@ -113,7 +120,7 @@ describe('une semaine composée par une ancienne version (le cas du test de Robi
   });
 
   it('respecte toujours ce que la personne ne mange pas', async () => {
-    const sansPorc = choisirPlats(SANS_PHOTO, ['porc']);
+    const sansPorc = choisirPlats(LES_DINERS, ['porc']);
     await telephoneAvec({
       reponses: { ...REPONSES_VIDES, foyer: 'deux', objectif: ['varier'], exclus: ['porc'] },
       semaine: { debut: '2026-12-14', plats: sansPorc },

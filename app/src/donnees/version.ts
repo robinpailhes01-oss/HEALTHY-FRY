@@ -5,9 +5,12 @@
 // lancement : sans ça, le téléphone garde ses anciens plats et ne profite ni des nouvelles recettes ni des
 // nouvelles photos.
 //
-// À augmenter d'un à chaque fois que la banque ou les photos changent. Un test (tests/version.test.ts) échoue
-// si les données changent sans que ce numéro bouge.
+// À augmenter d'un quand une semaine déjà composée doit être refaite : des plats sortent des menus, ou y entrent
+// et méritent d'être vus. Pas pour une simple nouvelle photo : elle est retrouvée par l'identifiant du plat, donc
+// elle apparaît toute seule dans la semaine gardée, sans changer les plats ni les courses de la personne.
+// Un test (tests/version.test.ts) échoue dès que les données changent, pour qu'on se pose la question.
 //
 // 1 : la banque de 206 dîners, sans photo (jusqu'au 15/12/2026 au matin).
 // 2 : 36 photos de plats (15/12/2026).
+//     Le 27/12/2026, 64 photos de plus (100 en tout, une par plat des menus) : le numéro ne bouge pas.
 export const VERSION_DES_DONNEES = 2;

@@ -39,7 +39,7 @@ Session HF-APP-SOCLE. Ce fichier ne parle que du dossier `app/`. L'état du proj
 | Barre d'onglets de l'iPhone au lieu de la barre flottante | Règle du chantier : composants du système quand ils existent. La barre flottante ne sert que dans l'aperçu navigateur. |
 | Changer un plat ouvre une feuille | Règle du chantier. La maquette échangeait le plat d'un coup. |
 | Ingrédients, étapes et courses viennent des vraies fiches | Les textes de la maquette étaient des exemples. |
-| Les plats sans photo ont une assiette avec le dessin de leur famille | 36 plats de la banque ont une photo (voir « Les photos des plats »), les autres non. Poulet, poisson, végétarien, porc, bœuf ont chacun leur dessin ; le reste a des couverts. |
+| Les plats sans photo ont une assiette avec le dessin de leur famille | Les 100 plats des menus ont leur photo (voir « Les photos des plats ») ; les autres recettes de la banque, visibles dans l'onglet Recettes, n'en ont pas. Poulet, poisson, végétarien, porc, bœuf ont chacun leur dessin ; le reste a des couverts. |
 | Recette : un − / + à côté de « Ingrédients » et une note sous le titre | Demande de Robin du 14/12 : portions modifiables. La note dit que température, temps et étapes sont ceux de la fiche. |
 | Liste de courses : cases à cocher, − / +, bouton « Partager la liste » | Demande de Robin du 14/12. Sur l'écran d'avant l'offre, la liste reste un aperçu par rayon. |
 | La question objectif n'a plus que deux réponses | Décision de Robin du 15/12 : « Manger plus sain » et « Dépenser moins en courses » sont retirées, la banque n'a ni calories ni prix. Une ancienne réponse gardée sur un téléphone est ignorée ; s'il ne reste rien, la question est reposée seule au lancement, sans toucher à la semaine en cours. |
@@ -222,34 +222,16 @@ Reste à faire avant la vente :
 
 | Question | Réponse |
 |---|---|
-| D'où elles viennent | 36 images générées par le QG le 15/12/2026 (accord de Robin, voir `docs/decisions.md`). Ce ne sont pas les vrais plats cuisinés : elles illustrent la recette, elles ne la prouvent pas. Cette session n'a généré aucune image. |
-| Où elles sont | `assets/photos/banque/`, 36 JPEG de 760 × 760. Le nom du fichier est l'identifiant de la recette dans la banque. |
-| Comment elles sont reliées | `src/donnees/photos-banque.ts` : une ligne par photo. Un test vérifie que chaque fichier correspond à une recette de la banque, et que chaque ligne a son fichier. |
-| Par famille | Poulet 9, poisson 8, végétarien 7, porc 6, bœuf 6. |
+| D'où elles viennent | 100 images générées par le QG, 36 le 15/12/2026 et 64 le 27/12/2026 (accord de Robin, voir `docs/decisions.md`). Ce ne sont pas les vrais plats cuisinés : elles illustrent la recette, elles ne la prouvent pas. Cette session n'a généré aucune image. |
+| Où elles sont | `assets/photos/banque/`, 100 JPEG de 760 × 760, 13 Mo en tout. Le nom du fichier est l'identifiant de la recette dans la banque. |
+| Comment elles sont reliées | `src/donnees/photos-banque.ts` : une ligne par photo. Un test vérifie que chaque fichier correspond à une recette de la banque, et que chaque ligne a son fichier. Un autre échoue si un plat des menus n'a pas de photo. |
 | Où on les voit | La semaine, « Ce soir », la fiche recette, l'onglet Recettes, la feuille « changer un plat ». |
 | Les 8 photos de la maquette | Inchangées, sur les fiches d'origine, hors menus. |
 
-Combien de photos dans la première semaine (mesuré, quel que soit l'objectif coché) :
-
-| Ce que la personne ne mange pas | Plats possibles | Dont avec photo | Photos dans la semaine |
-|---|---|---|---|
-| Rien (mange de tout) | 100 | 36 | 7 sur 7 |
-| Viande | 36 | 14 | 7 sur 7 |
-| Porc | 73 | 27 | 7 sur 7 |
-| Poisson | 82 | 29 | 7 sur 7 |
-| Fruits de mer | 97 | 35 | 7 sur 7 |
-| Lactose | 54 | 26 | 7 sur 7 |
-| Gluten | 40 | 15 | 7 sur 7 |
-| Fruits à coque | 99 | 36 | 7 sur 7 |
-| Viande, poisson, fruits de mer (végétarien) | 18 | 7 | 7 sur 7 |
-| Lactose et gluten | 27 | 14 | 7 sur 7 |
-| Porc et fruits de mer | 71 | 27 | 7 sur 7 |
-| Végétarien sans lactose | 8 | 5 | 5 sur 7 (toutes les photos qui existent) |
-| Végétarien sans gluten | 4 | 3 | 6 sur 7 (4 plats seulement : trois reviennent deux fois) |
-
-La semaine suivante garde 7 photos pour qui mange de tout, sans porc, sans poisson, sans lactose ou sans gluten.
-Pour une personne végétarienne, la deuxième semaine n'a aucune photo : les 7 plats photographiés ont été servis la
-première, et l'app sert d'abord les plats pas encore vus. Les plats sans photo gardent l'assiette dessinée.
+Tous les plats des menus ont une photo : une semaine montre toujours 7 photos, quoi que la personne ne mange pas.
+Une semaine déjà composée garde ses plats : les nouvelles photos y apparaissent toutes seules (`VERSION_DES_DONNEES`
+n'a pas bougé). Peu de choix pour certains : végétarien 18 plats, végétarien sans lactose 8, végétarien sans gluten 4
+(trois plats reviennent alors deux fois dans la semaine).
 
 ## Le badge de note
 
@@ -301,7 +283,6 @@ Corrigé d'après son test du 14/12, mais vu seulement dans l'aperçu navigateur
 
 ## Limites connues
 
-- 36 plats des menus sur 100 ont une photo. Une personne végétarienne n'en voit plus la deuxième semaine (11 plats végétariens sans photo). Cette session ne génère aucune image.
 - Les photos sont des images générées, pas les vrais plats : à dire ou non dans l'app, décision de Robin.
 - Les noms d'ingrédients ne s'accordent pas quand la quantité change (« Œuf : 2 »).
 - Les fiches d'origine n'ont pas de portions : pas de − / + sur ces recettes, et pas de quantités dans la liste de courses.
@@ -322,12 +303,12 @@ Corrigé d'après son test du 14/12, mais vu seulement dans l'aperçu navigateur
 4. Confirmer la règle des niveaux de preuve dans les menus.
 5. Dire s'il faut remettre dans les menus les 8 plats des fiches d'origine (ils n'ont pas de portions réglables).
 6. Avant la sortie : passer `MODE_TEST` à non (le lien « Recommencer depuis le début » disparaît).
-7. Regarder les 36 photos sur l'iPhone et dire si l'une d'elles ne ressemble pas à son plat.
+7. Regarder les 100 photos sur l'iPhone et dire si l'une d'elles ne ressemble pas à son plat.
 8. Compte PostHog créé et clé posée chez Expo par Robin le 27/12/2026 (présence vérifiée dans les trois environnements). Reste à couper l'adresse IP dans le projet PostHog, puis à vérifier un envoi réel.
 9. Avant la sortie : vérifier avec l'outil d'auto-évaluation de la CNIL que les totaux anonymes entrent bien dans la dispense d'accord, et les expliquer dans la page de confidentialité.
 10. Faire confirmer par le comptable l'objet social d'Harmonie Group avant de signer le contrat « Apps payantes ».
 
 ## Chantiers suivants, hors de ce socle
 
-Abonnement (paiement Apple), photos des 64 autres plats des menus, temps surgelé testés en cuisine, temps pour un panier
+Abonnement (paiement Apple), temps surgelé testés en cuisine, temps pour un panier
 plus rempli, notification de fin de cuisson, compte.

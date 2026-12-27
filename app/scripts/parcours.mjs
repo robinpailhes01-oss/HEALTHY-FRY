@@ -484,9 +484,9 @@ try {
 
   await etape('Une semaine gardée par une ancienne version est recomposée au lancement, avec ses photos', async () => {
     const avant = await garde();
-    // Comme le téléphone de Robin le 15/12 : une semaine composée avant les photos, sans numéro de version.
+    // Une semaine sans numéro de version, avec des plats de la banque qui ne sont pas dans les menus d'aujourd'hui.
     const photographies = new Set(readdirSync(resolve(ici, '../assets/photos/banque')).map((f) => f.replace(/\.jpg$/, '')));
-    const anciens = RECETTES.filter((r) => r.origine === 'banque' && r.preuve === 'notée par des cuisiniers' && r.complete && !photographies.has(r.id))
+    const anciens = RECETTES.filter((r) => r.origine === 'banque' && !photographies.has(r.id))
       .slice(0, 7)
       .map((r) => r.id);
     assert.equal(anciens.length, 7);

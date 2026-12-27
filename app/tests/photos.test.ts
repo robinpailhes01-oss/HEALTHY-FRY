@@ -32,6 +32,13 @@ describe('les photos de la banque', () => {
     for (const id of FICHIERS) expect(menus.has(id)).toBe(true);
   });
 
+  it('chaque plat qui peut entrer dans un menu a sa photo', () => {
+    // Si ce test échoue : une recette est entrée dans les menus sans photo. Il faut la lui faire, ou la sortir des menus.
+    const menus = dinersDesMenus(LES_DINERS);
+    expect(menus.length).toBeGreaterThan(0);
+    expect(menus.filter((r) => !r.photo).map((r) => r.id)).toEqual([]);
+  });
+
   it('laisse les 8 photos de la maquette sur leurs fiches d’origine, hors menus', () => {
     const anciennes = Object.keys(CURATION).filter((id) => CURATION[id].photo);
     expect(anciennes).toHaveLength(8);
@@ -62,13 +69,13 @@ describe('la semaine type et ses photos', () => {
   });
 
   it('sans assez de photos, sert toutes celles qui existent et complète avec des plats sans photo', () => {
+    // Toutes les recettes des menus ont une photo : on en retire pour vérifier que la règle tient encore.
     const exclus = ['viande', 'poisson', 'fruits-de-mer', 'lactose'];
-    const possibles = dinersPossibles(LES_DINERS, exclus);
-    const avec = possibles.filter((r) => r.photo).length;
-    expect(avec).toBeLessThan(7);
-    const plats = choisirPlats(LES_DINERS, exclus);
+    const gardees = new Set(dinersPossibles(LES_DINERS, exclus).slice(0, 3).map((r) => r.id));
+    const diners = LES_DINERS.map((r) => (gardees.has(r.id) ? r : { ...r, photo: null }));
+    const plats = choisirPlats(diners, exclus);
     expect(plats).toHaveLength(7);
-    expect(photos([...new Set(plats)])).toBe(avec);
+    for (const id of gardees) expect(plats).toContain(id);
   });
 
   it('la deuxième semaine garde 7 photos quand il en reste assez', () => {
