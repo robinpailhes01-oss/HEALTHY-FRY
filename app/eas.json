@@ -8,5 +8,14 @@
       "autoIncrement": true,
       "channel": "testflight"
     }
+  },
+  "submit": {
+    "testflight": {
+      "ios": {
+        "appName": "Healthy Fry: Recette Air Fryer",
+        "language": "fr-FR",
+        "sku": "healthy-fry"
+      }
+    }
   }
 }
