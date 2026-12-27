@@ -3,7 +3,7 @@ import { Alert, type AlertButton } from 'react-native';
 
 const faux = { ready: jest.fn(async () => {}), reset: jest.fn(), optIn: jest.fn(async () => {}), optOut: jest.fn(async () => {}), setPersistedProperty: jest.fn(), getDistinctId: jest.fn(() => 'ancien'), capture: jest.fn() };
 const mockCreer = jest.fn((..._: unknown[]) => faux);
-jest.mock('posthog-react-native', () => ({ PostHog: function (...a: unknown[]) { return mockCreer(...a); } }));
+jest.mock('posthog-react-native', () => ({ PostHogPersistedProperty: { AnonymousId: 'anonymous_id', DistinctId: 'distinct_id', Queue: 'queue' }, PostHog: function (...a: unknown[]) { return mockCreer(...a); } }));
 jest.mock('expo-clipboard', () => ({ setStringAsync: jest.fn(async () => true) }));
 jest.mock('expo-router', () => ({ router: { canDismiss: () => false, dismissAll: jest.fn(), replace: jest.fn() } }));
 jest.mock('@/etat/abonnement', () => ({ idAbonnement: jest.fn(async () => 'abo-1') }));
@@ -38,7 +38,7 @@ describe('l’outil de mesure oublie son identifiant', () => {
       await m.oublierMesure(true);
       expect(mockCreer.mock.calls[0][1]).toMatchObject({ defaultOptIn: false, disabled: true });
       expect(faux.optIn).not.toHaveBeenCalled();
-      expect(faux.reset).toHaveBeenCalledTimes(1);
+      for (const c of ['anonymous_id', 'distinct_id', 'queue']) expect(faux.setPersistedProperty).toHaveBeenCalledWith(c, null);
       // Un oui donné ensuite ouvre un outil qui compte vraiment.
       m.reglerMesure('oui');
       expect(mockCreer.mock.calls[1][1]).toMatchObject({ disabled: false });

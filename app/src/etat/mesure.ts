@@ -109,6 +109,13 @@ export async function oublierMesure(connu: boolean): Promise<void> {
   if (!c) return;
   try {
     await c.ready();
+    if (jetable) {
+      // Un outil coupé ignore reset() : on vide une à une les cases qu'il garde sur le téléphone.
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
+      const { PostHogPersistedProperty: cases } = require('posthog-react-native') as typeof import('posthog-react-native');
+      for (const nom of Object.values(cases)) c.setPersistedProperty(nom, null);
+      return;
+    }
     jeterAttente(c);
     c.reset();
     // La remise à zéro oublie aussi le refus : on arrête de nouveau l'outil, sauf si un oui vient d'arriver.

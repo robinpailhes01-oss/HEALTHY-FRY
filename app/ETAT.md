@@ -192,8 +192,8 @@ elle se pose chez Expo, dans les variables du projet, sous le nom `EXPO_PUBLIC_P
 (tests, aperçu navigateur, version actuelle), l'app ne contacte pas PostHog : le parcours le vérifie.
 
 Vérifié : `npm run mesure` fabrique une version web avec une fausse clé, intercepte les envois et contrôle
-quatre cas : seulement des totaux avant l'accord et après un refus (même au lancement suivant), les 10 étapes
-dans l'ordre après un oui, plus aucun détail après un changement d'avis. Il dure environ deux minutes et demie. Pas vérifié : un envoi réel vers PostHog (pas de compte
+cinq cas : seulement des totaux avant l'accord et après un refus (même au lancement suivant), les 10 étapes
+dans l'ordre après un oui, plus aucun détail après un changement d'avis, et un nouvel identifiant après « Tout effacer ». Il dure environ deux minutes et demie. Pas vérifié : un envoi réel vers PostHog (pas de compte
 encore), ni le comptage sur un vrai iPhone. Les étapes partent par paquets, environ toutes les 30 secondes.
 
 À faire ensuite : dire dans la page de confidentialité et dans la fiche App Store (« Confidentialité de
