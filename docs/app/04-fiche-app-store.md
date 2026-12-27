@@ -115,13 +115,14 @@ Chaque ligne est une promesse écrite plus haut. Si elle n'est pas tenue, on ret
 | « Si tu dis non, nous comptons seulement des totaux anonymes » (page de confidentialité) | Fait dans l'app (commit `52dcc9d`), relu dans le code. À vérifier sur un vrai iPhone. |
 | « Rien ne relie un total à ton téléphone » | Vrai dans ce que l'app envoie. Reste à vérifier chez PostHog, sur le projet de Robin : le réglage qui jette l'adresse IP est bien actif, et un total reçu ne porte ni adresse IP ni ville ni signature du téléphone. |
 | Compter des totaux sans accord est permis | À vérifier avant la sortie avec l'outil d'auto-évaluation de la CNIL (dispense pour la mesure d'audience). Apple l'accepte seulement si la loi européenne est respectée. |
-| « Tu peux arrêter la mesure à tout moment », interrupteur en bas de l'onglet Courses | Fait dans l'app, relu dans le code |
-| « Donne-nous ton identifiant », affiché sous l'interrupteur | Fait dans l'app, relu dans le code |
+| « Tu peux arrêter le suivi de ton parcours à tout moment », interrupteur dans les Réglages, rubrique « Confidentialité » | Fait dans l'app (commit `6198892`), relu dans le code. Les Réglages s'ouvrent aussi sans abonnement. |
+| « Donne-nous ton identifiant », affiché sous l'interrupteur, dans les Réglages | Fait dans l'app, relu dans le code. Après « Tout effacer », l'identifiant de mesure n'est plus affiché : voir « Les Réglages ». |
+| « Tout effacer et recommencer » efface du téléphone les réponses, la semaine, la liste et le choix sur la mesure | Fait dans l'app (commit `6198892`), relu dans le code. Sur iPhone, la boîte de confirmation n'a pas été testée (d'après `app/ETAT.md`). |
 | « Ce que tu ne manges pas reste sur ton téléphone » | Fait dans l'app, relu dans le code |
 | « Nous n'enregistrons ni ta position ni ta ville » | Réglé dans l'app. Reste : le réglage dans le projet PostHog, puis la vérification sur un envoi réel (ville absente, adresse IP non gardée). |
 | « L'app interroge RevenueCat à chaque ouverture » et la liste de ce qu'il reçoit | Vrai dans le code de l'app, éteint sans clé. Ce que RevenueCat reçoit vient de ses pages, pas d'un envoi observé : à vérifier sur un achat de test. |
 | « Écris-nous pour effacer tes données d'abonnement », identifiant d'abonnement affiché | Fait dans l'app (commit `325fbbc`), relu dans le code. S'affiche seulement avec la clé RevenueCat. |
-| Lien « Confidentialité » dans l'app | Prévu dans l'app (commit `959cb60`), sous l'interrupteur. Il ne s'affiche pas tant que la page n'a pas d'adresse ; un test empêche de sortir l'app sans elle. |
+| Lien « Confidentialité » dans l'app | Prévu dans l'app, dans les Réglages (rubrique « Confidentialité ») et sur l'écran d'offre. Il ne s'affiche pas tant que la page n'a pas d'adresse ; un test empêche de sortir l'app sans elle. |
 | « Healthy Fry+ ouvre Ma semaine et Courses, les recettes et la cuisson restent gratuites » | Fait dans l'app (commit `cde972e`), relu dans le code. Inactif pendant la période de test et sans clé. |
 | Prix et essai | Décidés (voir `docs/decisions.md`). Les montants ne sont plus écrits dans la description : ils s'affichent sur l'écran d'offre de l'app. |
 
@@ -210,7 +211,7 @@ Ces trois changements sont dans l'app depuis le commit `3224389`, et la fenêtre
 |---|---|
 | L'outil de mesure n'est démarré qu'après un oui. Avant la réponse, et après un non, rien ne part, pas même « application ouverte ». | `app/src/etat/mesure.ts` |
 | Une petite fenêtre du système s'ouvre à l'appui sur « Préparer ma semaine », une seule fois, avant tout envoi. Titre : « Nous aider à améliorer l'app ? ». Texte : « Nous comptons comment elle est utilisée, sans ton nom. Tu peux changer d'avis dans l'onglet Courses. » Boutons : « Non merci » et « Oui ». | `app/src/composants/demanderAccord.ts` |
-| Un interrupteur « Aider à améliorer l'app », en bas de l'onglet Courses, arrête ou reprend la mesure. Après un non, les étapes en attente sont jetées. | `app/src/composants/ReglageMesure.tsx` |
+| Un interrupteur « Aider à améliorer l'app » arrête ou reprend la mesure. Après un non, les étapes en attente sont jetées. D'abord en bas de l'onglet Courses ; depuis le commit `6198892`, dans les Réglages, rubrique « Confidentialité ». | `app/src/composants/ReglageMesure.tsx` |
 | L'identifiant de l'installation est affiché sous l'interrupteur et peut être copié. Il n'apparaît qu'après un premier oui, et reste affiché ensuite. Depuis le commit `325fbbc`, l'identifiant d'abonnement est affiché au même endroit quand la clé RevenueCat est posée. | même fichier |
 | La réponse à « ce que tu ne manges pas » n'est jamais envoyée. | `app/src/logique/mesure.ts` |
 | L'estimation de la ville est coupée côté app (`disableGeoip: true`). | `app/src/etat/mesure.ts` |
@@ -221,7 +222,7 @@ La fenêtre ne donne plus de détails : c'est la page de confidentialité qui le
 
 | Point | Détail |
 |---|---|
-| La page doit se trouver depuis l'app | Une fenêtre du système ne peut pas contenir de lien. Un accord compte mieux quand la personne peut lire le détail avant de répondre. Le lien « Confidentialité » est prévu sous l'interrupteur de l'onglet Courses et sur l'écran d'offre (commit `959cb60`) ; il attend l'adresse de la page. Apple demande ce lien dans l'app. |
+| La page doit se trouver depuis l'app | Une fenêtre du système ne peut pas contenir de lien. Un accord compte mieux quand la personne peut lire le détail avant de répondre. Le lien « Confidentialité » est prévu dans les Réglages (rubrique « Confidentialité ») et sur l'écran d'offre ; il attend l'adresse de la page. Apple demande ce lien dans l'app. |
 | L'abonnement est écrit dans l'app (commit `488a955`), éteint tant que sa clé n'est pas posée | Une nouvelle étape « essai lancé » est comptée. Voir « L'abonnement (RevenueCat) » plus bas. |
 
 ### Mesure en deux niveaux (choix de Robin du 27/12/2026, après les trois premiers)
@@ -242,7 +243,7 @@ Relu dans le code le 27/12/2026 (commit `52dcc9d`, `app/src/logique/mesure.ts` e
 | L'ouverture est comptée une fois par lancement | Dès le lancement, donc avant que la fenêtre d'accord ait été vue. |
 | Les personnes qui ont dit oui envoient aussi les totaux | En plus du détail. |
 | Éteint sans clé | Sans la clé PostHog chez Expo, rien ne part. C'est l'état actuel. |
-| Nouveau texte de la fenêtre | « Oui : nous voyons ton parcours dans l'app, sans ton nom. Non : seulement des totaux anonymes. Tu peux changer d'avis dans l'onglet Courses. » |
+| Nouveau texte de la fenêtre | « Oui : nous voyons ton parcours dans l'app, sans ton nom. Non : seulement des totaux anonymes. Tu peux changer d'avis dans les Réglages. » (fin de phrase changée au commit `6198892`) |
 | Nouveau texte sous l'interrupteur | Allumé : « Nous voyons ton parcours, sans ton nom. » Éteint : « Seulement des totaux anonymes. » |
 
 Ce que le code ne peut pas garantir seul :
@@ -289,7 +290,7 @@ Deux règles à connaître. Ce n'est pas un avis juridique.
 | Aucun compte | L'app ne donne à RevenueCat ni nom, ni e-mail, ni identifiant choisi par nous. RevenueCat crée alors son propre identifiant au hasard, gardé sur le téléphone, différent de celui de la mesure. |
 | Quatre actions | Savoir si la personne est abonnée, lire les prix, acheter une formule, restaurer un achat. Rien d'autre. |
 | Ce qui est fermé sans abonnement | « Ma semaine » et « Courses ». Les recettes et la cuisson restent ouvertes. Rien n'est fermé pendant la période de test ni sans clé. |
-| L'interrupteur de mesure reste accessible sans abonnement | Il est affiché en bas de l'écran fermé de l'onglet Courses. |
+| L'interrupteur de mesure reste accessible sans abonnement | Il est dans les Réglages. Le bouton des Réglages est aussi sur l'écran fermé de « Ce soir » et de « Courses ». |
 | Une étape de mesure en plus | « essai lancé », avec la formule, après un achat réussi. Elle part chez PostHog seulement si la personne a dit oui à la mesure. |
 
 | Ce que RevenueCat dit recevoir et faire | Source |
@@ -306,13 +307,40 @@ Trois points à passer :
 | Point | Détail |
 |---|---|
 | Les données d'abonnement partent aux États-Unis | La mesure reste en Europe, pas l'abonnement. La page le dit. Le contrat de traitement des données de RevenueCat est à accepter à la création du compte. |
-| Effacer les données d'abonnement d'une personne | Il faut l'identifiant RevenueCat de son téléphone. Fait dans l'app (commit `325fbbc`) : « Identifiant d'abonnement », à copier, sous l'interrupteur de l'onglet Courses. |
+| Effacer les données d'abonnement d'une personne | Il faut l'identifiant RevenueCat de son téléphone. Fait dans l'app (commit `325fbbc`) : « Identifiant d'abonnement », à copier, sous l'interrupteur, dans les Réglages. |
 | Le texte de l'interrupteur dans l'app | Corrigé dans l'app. Éteint, il affiche maintenant « Seulement des totaux anonymes. » (commit `52dcc9d`). |
 | Pas vérifié | Un vrai achat ; ce que le code de RevenueCat envoie réellement ; s'il lit un identifiant de l'appareil sans qu'on le demande (rien trouvé dans ses pages). |
 
+### Les Réglages (commits `6198892` et `e8a828a`)
+
+Relu dans le code le 27/12/2026 (`app/src/app/reglages/index.tsx`, `app/src/composants/effacerTout.ts`, `app/src/etat/magasin.ts`). D'après `app/ETAT.md`, Robin a dit « Oui, construis la page Réglages ».
+
+| Ce que le code fait | Détail |
+|---|---|
+| Un bouton rond ouvre les Réglages | En haut à droite de « Ce soir » et de « Courses », y compris sur leur écran fermé sans abonnement. |
+| Quatre rubriques | Ma cuisine, Mon abonnement, Confidentialité, Mes données. |
+| Confidentialité | L'interrupteur « Aider à améliorer l'app », les deux identifiants à copier, les liens « Confidentialité » et « Conditions d'utilisation ». Plus rien de tout ça dans l'onglet Courses. |
+| Mon abonnement | Pour un abonné : « Gérer ou arrêter chez Apple », qui ouvre la page des abonnements d'Apple. Sinon : « Voir l'offre » et « Restaurer mon abonnement ». |
+| Mes données | « Tout effacer et recommencer », après une confirmation : « Tes réponses, ta semaine et ta liste de courses seront effacées de ce téléphone. Tu repartiras du début. » |
+
+Ce que « Tout effacer » fait exactement :
+
+| Effacé du téléphone | Pas effacé |
+|---|---|
+| Les réponses au questionnaire, dont « ce que je ne mange pas » | L'abonnement : il tient au compte Apple |
+| La semaine, la liste de courses et ses cases cochées, les plats cuisinés, le nombre de personnes | Ce que PostHog a déjà reçu : le parcours détaillé d'une personne qui avait dit oui, et les totaux |
+| Le choix oui ou non sur la mesure : le parcours détaillé s'arrête, et la question sera reposée | Ce que RevenueCat a déjà reçu, et son identifiant sur le téléphone |
+| L'identifiant de mesure affiché dans les Réglages | L'identifiant que l'outil PostHog garde de son côté sur le téléphone : je n'ai trouvé aucune remise à zéro dans le code. Après un nouveau oui, le même identifiant devrait revenir. Pas vérifié sur un téléphone. |
+
+Les totaux anonymes continuent après « Tout effacer ».
+
+Un point à passer à la session de l'app : après « Tout effacer », l'identifiant de mesure disparaît des Réglages, alors que le parcours déjà reçu reste chez PostHog. La personne n'a alors plus le moyen de nous dire quelles données effacer, sauf à redire oui. La page de confidentialité conseille donc de copier ses identifiants avant d'effacer. Le plus propre serait que l'app le dise elle-même dans la confirmation, ou garde l'identifiant affiché.
+
+Captures prévues : aucune des cinq ne montrait l'interrupteur. La capture 1 (« Ce soir ») et la capture 3 (liste de courses) montreront maintenant le bouton rond des Réglages, en haut à droite. Rien à changer dans les légendes.
+
 ### Texte de la page de confidentialité (brouillon)
 
-Écrit pour l'app au commit `52dcc9d`, clés PostHog et RevenueCat posées et période de test terminée. Les passages entre crochets manquent encore. À ne pas mettre en ligne en l'état.
+Écrit pour l'app au commit `e8a828a`, clés PostHog et RevenueCat posées et période de test terminée. Les passages entre crochets manquent encore. À ne pas mettre en ligne en l'état.
 
 > **Confidentialité de Healthy Fry**
 >
@@ -324,13 +352,13 @@ Trois points à passer :
 > Pas de compte, pas de nom, pas d'adresse e-mail. Pas de publicité, et nous ne vendons aucune donnée. Pour tout le monde, nous comptons six totaux anonymes, par exemple combien de fois l'app est ouverte. Si tu es d'accord, nous voyons en plus ton parcours dans l'app, sans ton nom, pour l'améliorer. Enfin, l'app vérifie si tu es abonné.
 >
 > **Ce qui reste sur ton téléphone**
-> Tes réponses au questionnaire, ta semaine de dîners et ta liste de courses sont gardées sur ton téléphone. Elles servent à composer ta semaine. Ce que tu ne manges pas reste sur ton téléphone : nous ne le recevons jamais. Si tu supprimes l'app, tout est effacé.
+> Tes réponses au questionnaire, ta semaine de dîners et ta liste de courses sont gardées sur ton téléphone. Elles servent à composer ta semaine. Ce que tu ne manges pas reste sur ton téléphone : nous ne le recevons jamais. Tu peux tout effacer depuis les Réglages de l'app (voir « Effacer ce que ton téléphone garde »). Si tu supprimes l'app, tout est effacé aussi.
 >
 > **Ce que nous comptons chez tout le monde**
-> Six totaux, que tu aies dit oui ou non, et dès la première ouverture : l'app a été ouverte, le questionnaire a été commencé, la semaine a été vue, l'offre a été vue, un essai a été demandé, un essai a été lancé. Chaque total dit seulement « cette étape a eu lieu une fois de plus ». Il ne contient ni identifiant, ni réponse, ni information sur ton téléphone, et l'app ne lit ni n'écrit rien sur ton téléphone pour l'envoyer. Rien ne relie un total à toi, ni deux totaux entre eux. Ton adresse IP sert à acheminer l'envoi, comme pour toute connexion : elle n'est pas gardée. Ces totaux servent uniquement à savoir combien de personnes utilisent l'app et où elles s'arrêtent. L'interrupteur de l'onglet Courses ne les arrête pas.
+> Six totaux, que tu aies dit oui ou non, et dès la première ouverture : l'app a été ouverte, le questionnaire a été commencé, la semaine a été vue, l'offre a été vue, un essai a été demandé, un essai a été lancé. Chaque total dit seulement « cette étape a eu lieu une fois de plus ». Il ne contient ni identifiant, ni réponse, ni information sur ton téléphone, et l'app ne lit ni n'écrit rien sur ton téléphone pour l'envoyer. Rien ne relie un total à toi, ni deux totaux entre eux. Ton adresse IP sert à acheminer l'envoi, comme pour toute connexion : elle n'est pas gardée. Ces totaux servent uniquement à savoir combien de personnes utilisent l'app et où elles s'arrêtent. L'interrupteur des Réglages ne les arrête pas.
 >
 > **Ce que nous mesurons en plus, si tu as dit oui**
-> La première fois que tu touches « Préparer ma semaine », une petite fenêtre s'ouvre : « Nous aider à améliorer l'app ? Oui : nous voyons ton parcours dans l'app, sans ton nom. Non : seulement des totaux anonymes. Tu peux changer d'avis dans l'onglet Courses. » Tu réponds « Oui » ou « Non merci ». L'app marche de la même façon dans les deux cas, et la question n'est posée qu'une fois. La fenêtre est courte : le détail est ici.
+> La première fois que tu touches « Préparer ma semaine », une petite fenêtre s'ouvre : « Nous aider à améliorer l'app ? Oui : nous voyons ton parcours dans l'app, sans ton nom. Non : seulement des totaux anonymes. Tu peux changer d'avis dans les Réglages. » Tu réponds « Oui » ou « Non merci ». L'app marche de la même façon dans les deux cas, et la question n'est posée qu'une fois. La fenêtre est courte : le détail est ici.
 >
 > Si tu dis oui, l'app nous envoie :
 > • les étapes de ton parcours : ouverture de l'app, questionnaire, semaine affichée, offre vue ou fermée, essai demandé ou lancé, plat changé, recette ouverte, cuisson lancée ou terminée, liste partagée ;
@@ -344,7 +372,10 @@ Trois points à passer :
 > À comprendre où l'app est claire et où elle ne l'est pas, quelles recettes sont cuisinées, et si l'offre est comprise. À rien d'autre : pas de publicité, pas de profil vendu ou partagé.
 >
 > **Changer d'avis**
-> Tu peux arrêter ou reprendre le suivi de ton parcours à tout moment, avec ou sans abonnement : ouvre l'onglet Courses, descends tout en bas, et touche l'interrupteur « Aider à améliorer l'app ». Dès que tu l'éteins, seuls les totaux anonymes continuent.
+> Tu peux arrêter ou reprendre le suivi de ton parcours à tout moment, avec ou sans abonnement : ouvre les Réglages de l'app (le bouton rond en haut à droite de « Ce soir » ou de « Courses »), va à « Confidentialité », et touche l'interrupteur « Aider à améliorer l'app ». Dès que tu l'éteins, seuls les totaux anonymes continuent.
+>
+> **Effacer ce que ton téléphone garde**
+> Dans les Réglages de l'app, sous « Mes données », le bouton « Tout effacer et recommencer » efface de ton téléphone tes réponses, ta semaine, ta liste de courses et ton choix sur la mesure. L'app repart du début et te reposera la question. Ce bouton n'efface pas ce que nous avons déjà reçu : si tu avais dit oui, ton parcours reste chez PostHog, et tes données d'abonnement restent chez RevenueCat. Pour les faire effacer, copie d'abord tes identifiants (Réglages, « Confidentialité »), puis écris-nous : voir « Tes droits ». Ce bouton n'arrête pas non plus ton abonnement.
 >
 > **Qui reçoit ces données**
 > Les totaux et les mesures vont chez PostHog, notre outil de mesure, qui les héberge pour nous sur des serveurs situés dans l'Union européenne (Francfort, en Allemagne). PostHog les traite pour notre compte et ne les utilise pas pour de la publicité. Les données d'abonnement vont chez RevenueCat : voir « L'abonnement » plus bas.
@@ -353,7 +384,7 @@ Trois points à passer :
 > [Durée à fixer et à régler dans PostHog. Repère de la CNIL pour une mesure d'audience : 25 mois au plus.]
 >
 > **L'abonnement**
-> Healthy Fry+ ouvre « Ma semaine » et « Courses ». Les recettes et la cuisson restent gratuites. Le paiement passe par ton compte Apple : nous ne voyons ni ta carte ni tes coordonnées bancaires. Ton abonnement se gère et s'annule dans les réglages de ton iPhone : Réglages, ton nom, puis Abonnements.
+> Healthy Fry+ ouvre ta semaine de dîners et ta liste de courses. Les recettes et la cuisson restent gratuites. Le paiement passe par ton compte Apple : nous ne voyons ni ta carte ni tes coordonnées bancaires. Ton abonnement se gère et s'annule chez Apple. Depuis l'app : Réglages, « Mon abonnement », puis « Gérer ou arrêter chez Apple ». Ou depuis ton iPhone : l'app Réglages, ton nom, puis Abonnements.
 >
 > Pour savoir si tu es abonné et pour afficher les prix, l'app utilise RevenueCat. Elle l'interroge à chaque ouverture, que tu sois abonné ou non, et quel que soit ton choix sur la mesure : sans lui, l'app ne peut pas savoir ce qu'elle doit t'ouvrir. RevenueCat reçoit :
 > • un identifiant créé au hasard pour ton installation, différent de celui de la mesure. Il ne contient ni ton nom ni ton adresse ;
@@ -363,10 +394,10 @@ Trois points à passer :
 >
 > RevenueCat est une entreprise américaine. Ces données sont hébergées aux États-Unis, dans le cadre des clauses contractuelles types de la Commission européenne. RevenueCat les traite pour notre compte et ne s'en sert pas pour de la publicité. Elles sont gardées [durée à fixer ; au plus tard jusqu'à la fin de notre contrat avec RevenueCat].
 >
-> Pour effacer tes données d'abonnement, écris-nous à [adresse de contact] en nous donnant ton « Identifiant d'abonnement » : il est affiché sous l'interrupteur « Aider à améliorer l'app », en bas de l'onglet Courses, et tu peux le copier d'un geste. Effacer ces données n'arrête pas ton abonnement : lui se résilie dans les réglages de ton iPhone.
+> Pour effacer tes données d'abonnement, écris-nous à [adresse de contact] en nous donnant ton « Identifiant d'abonnement » : il est affiché dans les Réglages de l'app, rubrique « Confidentialité », et tu peux le copier d'un geste. Effacer ces données n'arrête pas ton abonnement : lui se résilie dans les réglages de ton iPhone.
 >
 > **Tes droits**
-> Tu peux demander à voir, corriger ou effacer les données qui te concernent en écrivant à [adresse de contact]. Comme il n'y a pas de compte, nous ne savons pas quelles mesures viennent de ton téléphone. Pour que nous les retrouvions, donne-nous ton « Identifiant de mesure » : il est affiché sous l'interrupteur « Aider à améliorer l'app », en bas de l'onglet Courses, et tu peux le copier d'un geste. Il n'apparaît que si tu as dit oui au moins une fois. S'il n'y est pas, c'est que nous n'avons reçu de ton téléphone que des totaux anonymes : rien ne les relie à toi, nous ne pouvons donc ni les retrouver ni les effacer un par un. Si tu estimes que tes droits ne sont pas respectés, tu peux saisir la CNIL (cnil.fr).
+> Tu peux demander à voir, corriger ou effacer les données qui te concernent en écrivant à [adresse de contact]. Comme il n'y a pas de compte, nous ne savons pas quelles mesures viennent de ton téléphone. Pour que nous les retrouvions, donne-nous ton « Identifiant de mesure » : il est affiché dans les Réglages de l'app, rubrique « Confidentialité », et tu peux le copier d'un geste. Il n'apparaît que si tu as dit oui au moins une fois, et il disparaît si tu touches « Tout effacer ». S'il n'y est pas et que tu n'as jamais dit oui, c'est que nous n'avons reçu de ton téléphone que des totaux anonymes : rien ne les relie à toi, nous ne pouvons donc ni les retrouver ni les effacer un par un. Si tu estimes que tes droits ne sont pas respectés, tu peux saisir la CNIL (cnil.fr).
 >
 > **Enfants**
 > Healthy Fry ne s'adresse pas aux enfants. [Âge à fixer avec la classification choisie chez Apple.]
