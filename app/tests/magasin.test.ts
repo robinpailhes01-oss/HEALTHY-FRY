@@ -206,6 +206,35 @@ describe('le nombre de personnes', () => {
   });
 });
 
+describe('une fiche dont les allergènes sont corrigés par une mise à jour', () => {
+  // Le bol de riz au saumon (nori) contient peut-être des crustacés depuis le 27/12/2026.
+  const BOL = 'bol-de-riz-au-saumon-laque-edamame-concombre';
+  const semaineAvecLeBol = async (cuisines: string[]) => {
+    await relire();
+    repondre(q('exclus'), 'fruits-de-mer');
+    composerSemaine(DIMANCHE);
+    const e = await garde();
+    const plats = [e.semaine.plats[0], BOL, ...e.semaine.plats.filter((id: string) => id !== BOL).slice(2)].slice(0, 7);
+    await AsyncStorage.setItem(CLE_STOCKAGE, JSON.stringify({ ...e, semaine: { ...e.semaine, plats }, cuisines: [plats[0], ...cuisines] }));
+    await relire();
+    rafraichirSemaine(new Date(2026, 11, 15));
+    return { avant: plats, apres: lireEtat().semaine!.plats };
+  };
+
+  it('quitte la semaine commencée de quelqu’un qui n’en mange pas, sans toucher aux autres plats', async () => {
+    const { avant, apres } = await semaineAvecLeBol([]);
+    expect(apres).toHaveLength(avant.length);
+    expect(apres).not.toContain(BOL);
+    expect(apres.filter((_, i) => i !== 1)).toEqual(avant.filter((_: string, i: number) => i !== 1));
+    expect(recette(apres[1])!.contient).not.toContain('fruits-de-mer');
+  });
+
+  it('reste si le plat est déjà cuisiné', async () => {
+    const { avant, apres } = await semaineAvecLeBol([BOL]);
+    expect(apres).toEqual(avant);
+  });
+});
+
 describe('les cases cochées de la liste de courses', () => {
   const cles = () => listeDeCourses(platsDe(lireEtat().semaine), personnesDe(lireEtat())).flatMap((r) => r.articles.map((a) => a.cle));
 

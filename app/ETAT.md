@@ -255,7 +255,7 @@ L'ancien projet « Airfry Pro » du même compte ne se touche pas.
 Tous les plats des menus ont une photo : une semaine montre toujours 7 photos, quoi que la personne ne mange pas.
 Une nouvelle photo seule apparaît dans une semaine déjà composée sans la refaire. L'arrivée des 44 dîners végétariens,
 elle, a fait passer `VERSION_DES_DONNEES` à 3 : une semaine pas encore commencée est recomposée au lancement.
-Plats possibles : tout 144, sans viande 80, sans porc 117, sans poisson 126, sans fruits de mer 141, sans lactose 51,
+Plats possibles : tout 144, sans viande 80, sans porc 117, sans poisson 125, sans fruits de mer 140, sans lactose 51,
 sans gluten 45, sans fruits à coque 133, sans lactose ni gluten 24, végétarien 62, végétarien sans gluten 17,
 végétarien sans lactose 15, végétarien sans gluten ni lactose 6 (un plat revient alors une deuxième fois).
 
@@ -290,7 +290,7 @@ La température, le temps et les étapes ne changent jamais avec le nombre de pe
 | « Quantités pour 4 personnes. Temps donné pour 2 personnes. Pour plus, fie-toi aussi aux repères de ton airfryer. » | C'est honnête : aucun temps n'est recalculé (décision de Robin du 14/12 : les repères sont inscrits sur l'airfryer). Un panier deux fois plus rempli ne cuit pas forcément dans le même temps. Les nombres écrits dans le texte des étapes (« ajoute les 2 œufs ») ne changent pas non plus. |
 | Le mode affiché (« Sur ton Cosori : mode Air Fry ») | Il vaut pour le cas le plus courant de la marque, pas pour chaque modèle : l'app ne connaît pas le modèle. Certains modèles n'ont pas ce mode (voir le tableau). |
 | Allergènes affichés | Sur la fiche recette, sous les ingrédients (27/12, décision du QG) : la liste écrite, « Selon la marque, vérifie l'étiquette » quand ça dépend du produit, et « Cette liste t'aide, mais ne remplace pas la lecture des étiquettes. » Fiches d'origine : « Pas encore relevés pour cette recette. » Le questionnaire ne change pas. |
-| Plats écartés (allergies, régimes) | Depuis le 27/12, les 250 fiches de la banque portent leurs allergènes (champ `allergenes`, écrit par la session Recettes) : l'app lit ce champ, « selon la marque » compris. La viande et le porc viennent toujours de la famille et des ingrédients. Les 72 fiches d'origine n'ont pas ce champ : mots-clés, mais elles ne sont pas dans les menus. Un test échoue si les mots-clés trouvent un allergène absent du champ. Ce contrôle a trouvé trois oublis le 27/12 (daurade, deux guacamoles), corrigés dans les fiches. **À faire relire par un humain avant la sortie** (103 fiches ont un point à relire). |
+| Plats écartés (allergies, régimes) | Depuis le 27/12, les 250 fiches de la banque portent leurs allergènes (champ `allergenes`, écrit par la session Recettes) : l'app lit ce champ, « selon la marque » compris. La viande et le porc viennent toujours de la famille et des ingrédients. Les 72 fiches d'origine n'ont pas ce champ : mots-clés, mais elles ne sont pas dans les menus. Un test échoue si les mots-clés trouvent un allergène absent du champ. Ce contrôle a trouvé trois oublis le 27/12 (daurade, deux guacamoles), corrigés dans les fiches. **À faire relire par un humain avant la sortie** (110 fiches ont un point à relire). Relecture d'appoint de cette session le 27/12 : 10 points de plus corrigés côté Recettes (commit e998364). Au lancement, un plat dont la fiche vient d'être corrigée quitte la semaine en cours si la personne n'en mange pas, sauf s'il est déjà cuisiné. |
 
 ## À vérifier sur l'iPhone de Robin
 

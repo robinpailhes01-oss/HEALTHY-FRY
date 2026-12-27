@@ -9,6 +9,7 @@ import { appuyer, creerCuisson, enMarche, type Cuisson, type Minuteur } from '@/
 import { bornerPersonnes, personnesDuFoyer } from '@/logique/portions';
 import { cocher, reponsesConnues, REPONSES_VIDES, type Question, type Reponses } from '@/logique/questionnaire';
 import { LES_DINERS, recette, type Recette } from '@/logique/recettes';
+import { convient } from '@/logique/regimes';
 import { corriger, creerSemaine, estDepassee, estFinie, remplacer, type Semaine } from '@/logique/semaine';
 
 import { oublierMesure, reglerMesure, suivre, type Accord } from './mesure';
@@ -194,6 +195,24 @@ function recomposerSiDepassee(s: Semaine, aujourdhui: Date): void {
 }
 
 /**
+ * Une mise à jour de l'app peut corriger les allergènes d'une fiche : un plat déjà dans la semaine contient alors ce que
+ * la personne ne mange pas. On remplace ce plat-là, même dans une semaine commencée. Un plat déjà cuisiné reste.
+ */
+function retirerPlatsEcartes(): void {
+  const s = etat.semaine;
+  const { exclus, objectif } = etat.reponses;
+  const ecarte = (id: string) => {
+    const r = recette(id);
+    return !!r && !convient(r.contient, exclus) && !etat.cuisines.includes(id);
+  };
+  if (!s || !s.plats.some(ecarte)) return;
+  const corrigee = corriger(LES_DINERS, exclus, s, { dejaServis: etat.dejaServis, objectifs: objectif });
+  const semaine = corrigee.plats.length ? { ...s, plats: s.plats.map((id, i) => (ecarte(id) ? corrigee.plats[i] : id)) } : corrigee;
+  const liste = listeDeCourses(platsDe(semaine), personnesDe(etat));
+  publier({ ...etat, semaine, coches: cochesValides(liste, etat.coches) });
+}
+
+/**
  * Si la semaine gardée est terminée, on en compose une nouvelle, avec d'autres plats :
  * ceux de la semaine finie passent derrière tous ceux qui n'ont pas encore été servis.
  * (Le renouvellement sera réservé aux abonnés dans le chantier « abonnement ».)
@@ -202,7 +221,10 @@ function recomposerSiDepassee(s: Semaine, aujourdhui: Date): void {
 export function rafraichirSemaine(aujourdhui = new Date()) {
   const s = etat.semaine;
   if (!s || s.plats.length === 0) return composerSemaine(aujourdhui);
-  if (!estFinie(s, aujourdhui)) return recomposerSiDepassee(s, aujourdhui);
+  if (!estFinie(s, aujourdhui)) {
+    recomposerSiDepassee(s, aujourdhui);
+    return retirerPlatsEcartes();
+  }
   const servis = [...new Set([...etat.dejaServis, ...s.plats])];
   // Quand tout a été servi une fois, on repart de zéro en gardant seulement la semaine qui vient de finir.
   const possibles = creerSemaine(LES_DINERS, etat.reponses.exclus, aujourdhui, { dejaServis: servis }).plats;

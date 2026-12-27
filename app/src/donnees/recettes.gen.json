@@ -5527,6 +5527,10 @@
     "statut": "selon la marque"
    },
    {
+    "allergene": "crustacés",
+    "statut": "selon la marque"
+   },
+   {
     "allergene": "poisson",
     "statut": "présent"
    },
@@ -5540,6 +5544,10 @@
    },
    {
     "allergene": "sulfites",
+    "statut": "selon la marque"
+   },
+   {
+    "allergene": "mollusques",
     "statut": "selon la marque"
    }
   ],
@@ -10066,6 +10074,14 @@
     "statut": "selon la marque"
    },
    {
+    "allergene": "crustacés",
+    "statut": "selon la marque"
+   },
+   {
+    "allergene": "poisson",
+    "statut": "selon la marque"
+   },
+   {
     "allergene": "soja",
     "statut": "présent"
    },
@@ -12030,6 +12046,10 @@
     "statut": "présent"
    },
    {
+    "allergene": "lait",
+    "statut": "selon la marque"
+   },
+   {
     "allergene": "moutarde",
     "statut": "selon la marque"
    },
@@ -13844,6 +13864,10 @@
    {
     "allergene": "crustacés",
     "statut": "présent"
+   },
+   {
+    "allergene": "poisson",
+    "statut": "selon la marque"
    },
    {
     "allergene": "céleri",
@@ -18882,6 +18906,10 @@
    },
    {
     "allergene": "moutarde",
+    "statut": "selon la marque"
+   },
+   {
+    "allergene": "sulfites",
     "statut": "selon la marque"
    }
   ],
@@ -24627,6 +24655,10 @@
     "statut": "présent"
    },
    {
+    "allergene": "œufs",
+    "statut": "selon la marque"
+   },
+   {
     "allergene": "lait",
     "statut": "présent"
    },
@@ -25101,6 +25133,10 @@
     "statut": "présent"
    },
    {
+    "allergene": "céleri",
+    "statut": "selon la marque"
+   },
+   {
     "allergene": "moutarde",
     "statut": "selon la marque"
    },
@@ -25223,6 +25259,10 @@
   "allergenes": [
    {
     "allergene": "gluten",
+    "statut": "selon la marque"
+   },
+   {
+    "allergene": "œufs",
     "statut": "selon la marque"
    },
    {
@@ -27681,6 +27721,10 @@
    {
     "allergene": "gluten",
     "statut": "présent"
+   },
+   {
+    "allergene": "œufs",
+    "statut": "selon la marque"
    },
    {
     "allergene": "lait",
