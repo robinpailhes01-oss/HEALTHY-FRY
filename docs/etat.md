@@ -34,7 +34,7 @@ Travail de contenu révélé par la maquette (avant de construire) :
 Composants iOS à faire directement dans la vraie app (pas dans la maquette), par ordre d'intérêt : le minuteur sur l'écran verrouillé (Live Activity), la feuille qui monte du bas pour changer un plat, la barre d'onglets en verre du système, les vibrations, le widget « Ce soir ».
 
 Ce qui attend Robin (détail dans `QG-HEALTHY-FRY.md`) :
-- ~~Récupérer l'accès à son compte Apple~~ : fait le 27/12/2026 selon Robin. Vendeur choisi le 27/12 : Harmonie Group. Reste : faire confirmer l'objet social par le comptable, obtenir le numéro D-U-N-S, passer le compte Apple en « organisation », puis signer le contrat des apps payantes. TestFlight en pause en attendant l'audit « 10 000 €/mois » de la session socle.
+- ~~Récupérer l'accès à son compte Apple~~ : fait le 27/12/2026 selon Robin. Vendeur choisi le 27/12 : Harmonie Group. Numéro D-U-N-S obtenu le 27/12. Passage du compte Apple en « organisation » en cours avec le socle. Restent : signer le contrat des apps payantes, et l'avis du comptable sur l'objet social, que Robin a repoussé à « plus tard ». TestFlight en pause en attendant l'audit « 10 000 €/mois » de la session socle.
 - Donner une date de livraison visée. (Objectif fixé le 27/12 : 1 000 €/mois au bout de 3 mois.)
 - Import TikTok/Insta : dans la version 1 ou juste après.
 - Tester le socle de l'app sur son iPhone (Expo Go).
@@ -45,3 +45,10 @@ Ce qui attend Robin (détail dans `QG-HEALTHY-FRY.md`) :
 ## Contenu TikTok
 
 Voir `ANALYSE.md` (analyse du 04/11/2026), `montage/` et `motion/` (vidéos recettes), `data/recettes/` (72 recettes, 56 complètes).
+
+## Point du 27/12/2026 (après-midi)
+- **App** : version 6 sur Expo (page Réglages). Branche socle à `7dfe878` : 310 tests. 250 recettes, 144 plats dans les menus, tous avec photo (WebP, 9,5 Mo). Allergènes UE écrits dans chaque fiche et affichés sur la fiche recette.
+- **À relire par un humain avant la sortie** : 106 fiches qui ont un point d'allergène à vérifier.
+- **Logo** : 3 propositions dans `docs/app/icone-propositions/`. Le socle préfère A. Pas encore de choix de Robin.
+- **Crédits Higgsfield** : 10 restants.
+- **Ouvert côté Robin** : adresse de contact, durée de conservation, âge visé, « prête chaque dimanche », règle Apple 5.1.1(ii) et dispense CNIL, contrat des apps payantes.
