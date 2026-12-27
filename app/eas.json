@@ -1,0 +1,12 @@
+{
+  "cli": {
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "testflight": {
+      "distribution": "store",
+      "autoIncrement": true,
+      "channel": "testflight"
+    }
+  }
+}

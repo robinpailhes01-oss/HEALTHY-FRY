@@ -10,7 +10,11 @@
     "userInterfaceStyle": "dark",
     "backgroundColor": "#14281B",
     "ios": {
-      "supportsTablet": false
+      "supportsTablet": false,
+      "bundleIdentifier": "com.healthyfry.app",
+      "config": {
+        "usesNonExemptEncryption": false
+      }
     },
     "web": {
       "output": "single",

@@ -234,7 +234,7 @@ Corrigé d'après son test du 14/12, mais vu seulement dans l'aperçu navigateur
 - Le partage n'envoie pas les articles déjà cochés (il envoie ce qui reste à acheter).
 - Le minuteur ne sonne pas si l'app est fermée ou le téléphone verrouillé (pas de notification).
 - Une nouvelle semaine est composée gratuitement quand l'ancienne est finie : à brancher sur l'abonnement.
-- Icône provisoire. L'identifiant de l'app chez Apple n'est pas choisi.
+- Icône provisoire. L'identifiant `com.healthyfry.app` est dans `app.json`, mais pas encore réservé chez Apple : on ne sait pas s'il est libre.
 
 ## Ce qui attend Robin
 
@@ -242,7 +242,7 @@ Corrigé d'après son test du 14/12, mais vu seulement dans l'aperçu navigateur
    Cette session n'envoie rien sur Expo : c'est le QG qui envoie la version de test, avec l'OK de Robin, sur son
    projet `@robinpailhes/healthy-fry`.
 2. L'accès au compte Apple Developer, le jour où on veut une version installable (TestFlight).
-3. Choisir l'identifiant de l'app chez Apple.
+3. TestFlight : les réglages sont prêts (`app.json`, `eas.json`, profil « testflight »), identifiant choisi avec Robin le 27/12/2026. Rien n'est fabriqué ni envoyé : il faut l'accès Apple (clé dans les secrets, jamais dans un fichier) et l'OK de Robin.
 4. Confirmer la règle des niveaux de preuve dans les menus.
 5. Dire s'il faut remettre dans les menus les 8 plats des fiches d'origine (ils n'ont pas de portions réglables).
 6. Avant la sortie : passer `MODE_TEST` à non (le lien « Recommencer depuis le début » disparaît).
