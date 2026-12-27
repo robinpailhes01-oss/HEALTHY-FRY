@@ -35,7 +35,7 @@ Composants iOS à faire directement dans la vraie app (pas dans la maquette), pa
 
 Ce qui attend Robin (détail dans `QG-HEALTHY-FRY.md`) :
 - ~~Récupérer l'accès à son compte Apple~~ : fait le 27/12/2026 selon Robin. Vendeur choisi le 27/12 : Harmonie Group. Reste : faire confirmer l'objet social par le comptable, obtenir le numéro D-U-N-S, passer le compte Apple en « organisation », puis signer le contrat des apps payantes. TestFlight en pause en attendant l'audit « 10 000 €/mois » de la session socle.
-- Donner une date de livraison visée et dire oui ou non aux 3 chiffres comme résultat attendu.
+- Donner une date de livraison visée. (Objectif fixé le 27/12 : 1 000 €/mois au bout de 3 mois.)
 - Import TikTok/Insta : dans la version 1 ou juste après.
 - Tester le socle de l'app sur son iPhone (Expo Go).
 - Les marques d'airfryer que sa communauté cite.
