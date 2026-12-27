@@ -17151,6 +17151,4042 @@
   "complete": true
  },
  {
+  "id": "tortellini-cremeux-au-curry-coco-epinards",
+  "origine": "banque",
+  "titre": "Tortellini crémeux au curry, coco & épinards",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "végétarien",
+  "portions": "2 personnes",
+  "ingredients": [
+   "200 g de tortellini ricotta-épinards",
+   "300 g d'épinards surgelés",
+   "200 ml de lait de coco",
+   "2 c. à c. de curry en poudre",
+   "100 ml d'eau (la source dit 50 à 60 ml par personne, donc 100 à 120 ml)",
+   "Sel, poivre"
+  ],
+  "detail": [
+   {
+    "nom": "tortellini ricotta-épinards",
+    "quantite": 200,
+    "unite": "g",
+    "rayon": "Rayon frais"
+   },
+   {
+    "nom": "épinards surgelés",
+    "quantite": 300,
+    "unite": "g",
+    "rayon": "Surgelés"
+   },
+   {
+    "nom": "lait de coco",
+    "quantite": 200,
+    "unite": "ml",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "curry en poudre",
+    "quantite": 2,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "eau",
+    "quantite": 100,
+    "unite": "ml",
+    "rayon": "Boissons",
+    "precision": "la source dit 50 à 60 ml par personne, donc 100 à 120 ml"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments"
+   }
+  ],
+  "etapes": [
+   "Mets directement dans la cuve de l'airfryer (sans la grille) les tortellini, les épinards encore surgelés, le curry et le lait de coco.",
+   "Ajoute l'eau et mélange bien pour que les tortellini baignent dans la sauce.",
+   "Airfryer 200°C — 15 à 20 min, en mélangeant à mi-cuisson.",
+   "Quand les pâtes sont tendres et les épinards fondus, mélange une dernière fois, goûte, sale et poivre, puis sers dans des assiettes creuses."
+  ],
+  "temperature": "200°C",
+  "temps_cuisson": "15 à 20 min",
+  "temps_preparation": "4 min",
+  "note_cuisson": "Il y a du liquide : utilise la cuve sans grille, ou un plat qui va au four posé dans le panier.",
+  "preuve": "notée, sous la barre",
+  "note": 4.1,
+  "avis": 137,
+  "site_note": "Jow",
+  "complete": true
+ },
+ {
+  "id": "patate-douce-garnie-au-pesto-uf-cocotte-feta",
+  "origine": "banque",
+  "titre": "Patate douce garnie au pesto, œuf cocotte & feta",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "végétarien",
+  "portions": "2 personnes",
+  "ingredients": [
+   "500 g de patates douces (2 patates douces de 250 g environ)",
+   "2 œufs",
+   "60 g de feta",
+   "2 c. à s. de sauce pesto",
+   "2 poignées de salade mélangée",
+   "2 c. à c. de vinaigre de cidre",
+   "2 brins de persil frais",
+   "2 c. à s. d'huile d'olive (pour la vinaigrette, plus un filet pour les patates douces)",
+   "Sel, poivre"
+  ],
+  "detail": [
+   {
+    "nom": "patates douces",
+    "quantite": 500,
+    "unite": "g",
+    "rayon": "Fruits et légumes",
+    "precision": "2 patates douces de 250 g environ"
+   },
+   {
+    "nom": "œufs",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "feta",
+    "quantite": 60,
+    "unite": "g",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "sauce pesto",
+    "quantite": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "salade mélangée",
+    "quantite": 2,
+    "unite": "poignées",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "vinaigre de cidre",
+    "quantite": 2,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "persil frais",
+    "quantite": 2,
+    "unite": "brins",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée",
+    "precision": "pour la vinaigrette, plus un filet pour les patates douces"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments"
+   }
+  ],
+  "etapes": [
+   "Lave les patates douces et pique-les partout avec une fourchette.",
+   "Pose-les sur la grille du panier avec un filet d'huile. Airfryer 200°C — 30 à 35 min, en les retournant à mi-cuisson.",
+   "Sors-les, coupe-les en deux dans la longueur et creuse un peu la chair pour faire un petit creux.",
+   "Étale du pesto dans les creux, remets les moitiés dans le panier, casse un œuf au centre et émiette la feta dessus. Sale, poivre.",
+   "Airfryer 180°C — 5 à 6 min, jusqu'à ce que le blanc soit pris et la feta fondue.",
+   "Pendant ce temps, mélange le vinaigre, l'huile, le persil ciselé, du sel et du poivre.",
+   "Sers la salade avec la moitié de la vinaigrette, pose la patate douce dessus et verse le reste de la sauce."
+  ],
+  "temperature": "200°C puis 180°C",
+  "temps_cuisson": "30 à 35 min + 5 à 6 min",
+  "temps_preparation": "5 min",
+  "note_cuisson": null,
+  "preuve": "notée, sous la barre",
+  "note": 4.2,
+  "avis": 88,
+  "site_note": "Jow",
+  "complete": true
+ },
+ {
+  "id": "ramequins-d-ufs-a-la-creme-pesto-tomates-sechees",
+  "origine": "banque",
+  "titre": "Ramequins d'œufs à la crème, pesto & tomates séchées",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "végétarien",
+  "portions": "2 personnes",
+  "ingredients": [
+   "4 œufs",
+   "4 c. à s. de crème fraîche",
+   "4 c. à c. de sauce pesto",
+   "40 g de tomates séchées",
+   "40 g de mozzarella râpée",
+   "2 tranches de pain de mie",
+   "2 poignées de salade mélangée",
+   "Beurre pour les ramequins",
+   "Sel, poivre"
+  ],
+  "detail": [
+   {
+    "nom": "œufs",
+    "quantite": 4,
+    "unite": "pièce",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "crème fraîche",
+    "quantite": 4,
+    "unite": "c. à s.",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "sauce pesto",
+    "quantite": 4,
+    "unite": "c. à c.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "tomates séchées",
+    "quantite": 40,
+    "unite": "g",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "mozzarella râpée",
+    "quantite": 40,
+    "unite": "g",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "pain de mie",
+    "quantite": 2,
+    "unite": "tranches",
+    "rayon": "Boulangerie"
+   },
+   {
+    "nom": "salade mélangée",
+    "quantite": 2,
+    "unite": "poignées",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "beurre pour les ramequins",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments"
+   }
+  ],
+  "etapes": [
+   "Égoutte les tomates séchées et coupe-les en fines lamelles.",
+   "Beurre 4 ramequins. Mets dans chacun 1 c. à s. de crème, des lamelles de tomates séchées et 1 c. à c. de pesto.",
+   "Parsème de mozzarella, puis casse délicatement un œuf dans chaque ramequin et poivre.",
+   "Airfryer 200°C — 6 min.",
+   "Pendant ce temps, fais griller le pain de mie au grille-pain.",
+   "Sers 2 ramequins par personne avec le pain grillé et la salade assaisonnée à ton goût."
+  ],
+  "temperature": "200°C",
+  "temps_cuisson": "6 min",
+  "temps_preparation": "6 min",
+  "note_cuisson": null,
+  "preuve": "notée, sous la barre",
+  "note": 4.6,
+  "avis": 80,
+  "site_note": "Jow",
+  "complete": true
+ },
+ {
+  "id": "ravioles-dorees-creme-de-feta-salade-concombre-tomate",
+  "origine": "banque",
+  "titre": "Ravioles dorées, crème de feta & salade concombre-tomate",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "végétarien",
+  "portions": "2 personnes",
+  "ingredients": [
+   "200 g de ravioles du Dauphiné",
+   "200 g de concombre",
+   "200 g de tomates cerises",
+   "2 c. à s. de yaourt à la grecque",
+   "80 g de feta",
+   "2 brins de basilic frais",
+   "Huile d'olive (un filet, la source ne donne pas de quantité)",
+   "Sel, poivre"
+  ],
+  "detail": [
+   {
+    "nom": "ravioles du Dauphiné",
+    "quantite": 200,
+    "unite": "g",
+    "rayon": "Rayon frais"
+   },
+   {
+    "nom": "concombre",
+    "quantite": 200,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "tomates cerises",
+    "quantite": 200,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "yaourt à la grecque",
+    "quantite": 2,
+    "unite": "c. à s.",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "feta",
+    "quantite": 80,
+    "unite": "g",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "basilic frais",
+    "quantite": 2,
+    "unite": "brins",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épicerie salée",
+    "precision": "un filet, la source ne donne pas de quantité"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments"
+   }
+  ],
+  "etapes": [
+   "Mets les plaques de ravioles 10 min au congélateur : elles se détachent ensuite facilement, comme des carrés de chocolat.",
+   "Étale les ravioles dans le panier. Airfryer 200°C — 6 à 8 min, en les remuant plusieurs fois, jusqu'à ce qu'elles soient dorées et croustillantes.",
+   "Pendant ce temps, coupe les tomates cerises en deux et le concombre en dés. Mélange-les avec quelques feuilles de basilic, un filet d'huile, du sel et du poivre.",
+   "Écrase la feta avec le yaourt à la fourchette, ajoute un filet d'huile, sale (peu, la feta l'est déjà) et poivre.",
+   "Étale la crème de feta dans les assiettes, ajoute la salade de crudités puis les ravioles croustillantes et un peu de basilic."
+  ],
+  "temperature": "200°C",
+  "temps_cuisson": "6 à 8 min",
+  "temps_preparation": "4 min (+ 10 min au congélateur)",
+  "note_cuisson": null,
+  "preuve": "notée, sous la barre",
+  "note": 4.1,
+  "avis": 71,
+  "site_note": "Jow",
+  "complete": true
+ },
+ {
+  "id": "pommes-de-terre-roties-aux-tomates-cerises-parmesan-uf-mollet",
+  "origine": "banque",
+  "titre": "Pommes de terre rôties aux tomates cerises & parmesan, œuf mollet",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "végétarien",
+  "portions": "2 personnes",
+  "ingredients": [
+   "400 g de pommes de terre",
+   "300 g de tomates cerises",
+   "1/2 gousse d'ail",
+   "40 g de copeaux de parmesan",
+   "2 œufs",
+   "2 brins de basilic frais",
+   "Huile d'olive (un filet, la source ne donne pas de quantité)",
+   "Sel, poivre"
+  ],
+  "detail": [
+   {
+    "nom": "pommes de terre",
+    "quantite": 400,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "tomates cerises",
+    "quantite": 300,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "gousse d'ail",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "copeaux de parmesan",
+    "quantite": 40,
+    "unite": "g",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "œufs",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "basilic frais",
+    "quantite": 2,
+    "unite": "brins",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épicerie salée",
+    "precision": "un filet, la source ne donne pas de quantité"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments"
+   }
+  ],
+  "etapes": [
+   "Lave les pommes de terre et coupe-les en petits dés. Coupe les tomates cerises en deux.",
+   "Mets-les sur la grille du panier avec l'ail râpé et un filet d'huile. Sale, poivre et mélange.",
+   "Airfryer 200°C — 15 à 20 min, en remuant à mi-cuisson.",
+   "Ajoute les copeaux de parmesan sur les légumes. Airfryer 200°C — 10 min.",
+   "Pendant ce temps, plonge les œufs 6 min dans une casserole d'eau bouillante, puis dans de l'eau froide, et écale-les doucement.",
+   "Sers les pommes de terre avec les œufs mollets coupés en deux et quelques feuilles de basilic."
+  ],
+  "temperature": "200°C",
+  "temps_cuisson": "15 à 20 min + 10 min",
+  "temps_preparation": "9 min",
+  "note_cuisson": "Les œufs cuisent à la casserole, pas dans l'airfryer.",
+  "preuve": "notée, sous la barre",
+  "note": 4.2,
+  "avis": 70,
+  "site_note": "Jow",
+  "complete": true
+ },
+ {
+  "id": "petit-fromage-cremeux-pane-grenailles-roties",
+  "origine": "banque",
+  "titre": "Petit fromage crémeux pané & grenailles rôties",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "végétarien",
+  "portions": "2 personnes",
+  "ingredients": [
+   "200 g de fromage ovale à pâte crémeuse (type Caprice des Dieux)",
+   "300 g de pommes de terre grenaille (ou primeur)",
+   "1 c. à s. de farine",
+   "1 œuf",
+   "2 c. à s. de chapelure",
+   "2 poignées de salade mélangée",
+   "Huile d'olive (un filet, la source ne donne pas de quantité)",
+   "Sel, poivre"
+  ],
+  "detail": [
+   {
+    "nom": "fromage ovale à pâte crémeuse",
+    "quantite": 200,
+    "unite": "g",
+    "rayon": "Crèmerie et œufs",
+    "precision": "type Caprice des Dieux"
+   },
+   {
+    "nom": "pommes de terre grenaille",
+    "quantite": 300,
+    "unite": "g",
+    "rayon": "Fruits et légumes",
+    "precision": "ou primeur"
+   },
+   {
+    "nom": "farine",
+    "quantite": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie sucrée"
+   },
+   {
+    "nom": "œuf",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "chapelure",
+    "quantite": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "salade mélangée",
+    "quantite": 2,
+    "unite": "poignées",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épicerie salée",
+    "precision": "un filet, la source ne donne pas de quantité"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments"
+   }
+  ],
+  "etapes": [
+   "Mets les pommes de terre entières sur la grille du panier, badigeonne-les d'un filet d'huile, sale et poivre.",
+   "Airfryer 200°C — 20 min, en mélangeant à mi-cuisson. Sors-les et garde-les au chaud.",
+   "Pendant ce temps, prépare trois assiettes creuses : la farine, l'œuf battu avec sel et poivre, la chapelure.",
+   "Passe le fromage entier dans la farine, puis dans l'œuf, puis dans la chapelure. Pour une croûte plus épaisse, refais un passage œuf puis chapelure.",
+   "Pose le fromage pané sur la grille. Airfryer 200°C — 15 à 17 min, jusqu'à ce qu'il soit bien doré.",
+   "Sers le fromage coulant avec les grenailles et la salade assaisonnée à ton goût."
+  ],
+  "temperature": "200°C",
+  "temps_cuisson": "20 min + 15 à 17 min",
+  "temps_preparation": "6 min",
+  "note_cuisson": "La source n'est pas claire sur l'enchaînement : elle cuit les pommes de terre 20 min puis le fromage 15 à 17 min, et les sort « ensemble ». Si ton panier est grand, tu peux laisser les pommes de terre à côté du fromage pendant sa cuisson.",
+  "preuve": "notée, sous la barre",
+  "note": 4.8,
+  "avis": 67,
+  "site_note": "Jow",
+  "complete": true
+ },
+ {
+  "id": "gnocchis-gratines-a-l-aubergine-tomate-capres",
+  "origine": "banque",
+  "titre": "Gnocchis gratinés à l'aubergine, tomate & câpres",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "végétarien",
+  "portions": "2 personnes",
+  "ingredients": [
+   "300 g de gnocchis",
+   "200 g d'aubergine",
+   "200 g de sauce tomate au basilic",
+   "60 g de parmesan râpé",
+   "2 pincées d'origan séché",
+   "1/2 c. à s. de câpres",
+   "2 brins de basilic frais",
+   "Huile d'olive (un filet, la source ne donne pas de quantité)",
+   "Sel, poivre"
+  ],
+  "detail": [
+   {
+    "nom": "gnocchis",
+    "quantite": 300,
+    "unite": "g",
+    "rayon": "Rayon frais"
+   },
+   {
+    "nom": "aubergine",
+    "quantite": 200,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "sauce tomate au basilic",
+    "quantite": 200,
+    "unite": "g",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "parmesan râpé",
+    "quantite": 60,
+    "unite": "g",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "origan séché",
+    "quantite": 2,
+    "unite": "pincées",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "câpres",
+    "quantite": 0.5,
+    "unite": "c. à s.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "basilic frais",
+    "quantite": 2,
+    "unite": "brins",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épicerie salée",
+    "precision": "un filet, la source ne donne pas de quantité"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments"
+   }
+  ],
+  "etapes": [
+   "Lave l'aubergine et coupe-la en petits cubes.",
+   "Mets les cubes dans l'airfryer avec un bon filet d'huile, du sel et du poivre, et mélange. Airfryer 200°C — 10 à 12 min, jusqu'à ce qu'ils soient fondants.",
+   "Ajoute les gnocchis crus, la sauce tomate, l'origan et les câpres, et mélange tout.",
+   "Parsème de parmesan (garde-en un peu pour servir). Airfryer 200°C — 7 à 8 min, jusqu'à ce que le fromage soit doré.",
+   "Sers dans des assiettes creuses avec le reste de parmesan et quelques feuilles de basilic."
+  ],
+  "temperature": "200°C",
+  "temps_cuisson": "10 à 12 min + 7 à 8 min",
+  "temps_preparation": "4 min",
+  "note_cuisson": "La source ne redonne pas la température pour la deuxième cuisson : on reste à 200°C.",
+  "preuve": "notée, sous la barre",
+  "note": 4.1,
+  "avis": 49,
+  "site_note": "Jow",
+  "complete": true
+ },
+ {
+  "id": "potimarron-pommes-de-terre-rotis-salade-balsamique-uf-mollet",
+  "origine": "banque",
+  "titre": "Potimarron & pommes de terre rôtis, salade balsamique & œuf mollet",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "végétarien",
+  "portions": "2 personnes",
+  "ingredients": [
+   "160 g de potimarron",
+   "160 g de pommes de terre",
+   "1/2 oignon rouge",
+   "1/2 gousse d'ail",
+   "2 œufs",
+   "4 poignées de salade mélangée",
+   "2 c. à c. de vinaigre balsamique",
+   "2 c. à s. d'huile d'olive (pour la vinaigrette, plus un filet pour les légumes)",
+   "Sel, poivre"
+  ],
+  "detail": [
+   {
+    "nom": "potimarron",
+    "quantite": 160,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "pommes de terre",
+    "quantite": 160,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "oignon rouge",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "gousse d'ail",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "œufs",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "salade mélangée",
+    "quantite": 4,
+    "unite": "poignées",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "vinaigre balsamique",
+    "quantite": 2,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée",
+    "precision": "pour la vinaigrette, plus un filet pour les légumes"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments"
+   }
+  ],
+  "etapes": [
+   "Coupe le potimarron en deux, retire les graines (tu peux garder la peau) et coupe-le en cubes.",
+   "Épluche les pommes de terre et l'oignon, et coupe-les aussi en cubes.",
+   "Mets les légumes sur la grille du panier avec l'ail râpé, un filet d'huile, du sel et du poivre, et mélange.",
+   "Airfryer 200°C — 15 min. Remue bien, puis Airfryer 200°C — 10 à 15 min, jusqu'à ce qu'ils soient dorés.",
+   "Pendant ce temps, plonge les œufs 6 min dans l'eau bouillante, puis dans l'eau froide, et écale-les.",
+   "Mélange l'huile, le vinaigre balsamique, du sel et du poivre.",
+   "Sers la salade avec les légumes rôtis, arrose de vinaigrette et ajoute l'œuf mollet coupé en deux."
+  ],
+  "temperature": "200°C",
+  "temps_cuisson": "15 min + 10 à 15 min",
+  "temps_preparation": "14 min",
+  "note_cuisson": "Les œufs cuisent à la casserole, pas dans l'airfryer.",
+  "preuve": "notée, sous la barre",
+  "note": 4.5,
+  "avis": 42,
+  "site_note": "Jow",
+  "complete": true
+ },
+ {
+  "id": "patates-douces-roties-farcies-haricots-rouges-mais-guacamole",
+  "origine": "banque",
+  "titre": "Patates douces rôties farcies haricots rouges, maïs & guacamole",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "végétarien",
+  "portions": "2 personnes",
+  "ingredients": [
+   "500 g de patates douces (2 patates douces de 250 g environ)",
+   "200 g de haricots rouges cuits (égouttés)",
+   "200 g de maïs en conserve (égoutté)",
+   "2 c. à s. de guacamole",
+   "2 pincées de paprika fumé",
+   "2 brins de persil frais",
+   "4 poignées de salade mélangée",
+   "2 c. à c. d'huile d'olive (pour la garniture, plus un filet pour les patates douces)",
+   "Sel, poivre"
+  ],
+  "detail": [
+   {
+    "nom": "patates douces",
+    "quantite": 500,
+    "unite": "g",
+    "rayon": "Fruits et légumes",
+    "precision": "2 patates douces de 250 g environ"
+   },
+   {
+    "nom": "haricots rouges cuits",
+    "quantite": 200,
+    "unite": "g",
+    "rayon": "Épicerie salée",
+    "precision": "égouttés"
+   },
+   {
+    "nom": "maïs en conserve",
+    "quantite": 200,
+    "unite": "g",
+    "rayon": "Épicerie salée",
+    "precision": "égoutté"
+   },
+   {
+    "nom": "guacamole",
+    "quantite": 2,
+    "unite": "c. à s.",
+    "rayon": "Rayon frais"
+   },
+   {
+    "nom": "paprika fumé",
+    "quantite": 2,
+    "unite": "pincées",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "persil frais",
+    "quantite": 2,
+    "unite": "brins",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "salade mélangée",
+    "quantite": 4,
+    "unite": "poignées",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": 2,
+    "unite": "c. à c.",
+    "rayon": "Épicerie salée",
+    "precision": "pour la garniture, plus un filet pour les patates douces"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments"
+   }
+  ],
+  "etapes": [
+   "Lave les patates douces et pique-les partout avec une fourchette.",
+   "Pose-les sur la grille du panier avec un filet d'huile. Airfryer 200°C — 30 à 35 min, en les retournant à mi-cuisson.",
+   "Pendant ce temps, mélange les haricots rouges, le maïs, le paprika fumé, le persil haché, l'huile, du sel et du poivre.",
+   "Mets la salade dans les assiettes, pose une patate douce dessus et ouvre-la en deux dans la longueur.",
+   "Garnis avec le mélange haricots-maïs et une cuillère de guacamole."
+  ],
+  "temperature": "200°C",
+  "temps_cuisson": "30 à 35 min",
+  "temps_preparation": "3 min",
+  "note_cuisson": null,
+  "preuve": "notée, sous la barre",
+  "note": 4.2,
+  "avis": 34,
+  "site_note": "Jow",
+  "complete": true
+ },
+ {
+  "id": "rigatoni-a-la-sicilienne-aubergine-rotie-ricotta",
+  "origine": "banque",
+  "titre": "Rigatoni à la sicilienne, aubergine rôtie & ricotta",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "végétarien",
+  "portions": "2 personnes",
+  "ingredients": [
+   "200 g de rigatoni",
+   "1 aubergine",
+   "200 g de chair de tomate",
+   "1 gousse d'ail",
+   "60 g de ricotta",
+   "2 brins de basilic frais",
+   "Huile d'olive",
+   "Sel, poivre"
+  ],
+  "detail": [
+   {
+    "nom": "rigatoni",
+    "quantite": 200,
+    "unite": "g",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "aubergine",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "chair de tomate",
+    "quantite": 200,
+    "unite": "g",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "gousse d'ail",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "ricotta",
+    "quantite": 60,
+    "unite": "g",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "brins de basilic frais",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments"
+   }
+  ],
+  "etapes": [
+   "Lave l'aubergine et coupe-la en cubes.",
+   "Mets les cubes dans le panier avec la grille, arrose d'un bon filet d'huile d'olive, sale, poivre et mélange. Airfryer 200°C — 10 à 12 min.",
+   "Pendant ce temps, fais cuire les rigatoni dans une grande casserole d'eau salée, comme indiqué sur le paquet. Garde une petite louche d'eau de cuisson avant d'égoutter.",
+   "Sors le panier, remue les aubergines et relance 5 min à 200°C, jusqu'à ce qu'elles soient dorées et fondantes.",
+   "Dans une poêle sur feu moyen, chauffe la chair de tomate avec l'ail râpé, du sel et du poivre, 2 à 3 min.",
+   "Ajoute les aubergines dans la sauce, laisse 2 min, puis verse les pâtes. Mélange, avec un peu d'eau de cuisson si c'est trop sec.",
+   "Sers avec la ricotta sur le dessus et quelques feuilles de basilic."
+  ],
+  "temperature": "200°C",
+  "temps_cuisson": "10 à 12 min + 5 min",
+  "temps_preparation": "7 min",
+  "note_cuisson": null,
+  "preuve": "notée, sous la barre",
+  "note": 4.5,
+  "avis": 33,
+  "site_note": "Jow",
+  "complete": true
+ },
+ {
+  "id": "tortilla-croustillante-aux-trois-fromages",
+  "origine": "banque",
+  "titre": "Tortilla croustillante aux trois fromages",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "végétarien",
+  "portions": "2 personnes",
+  "ingredients": [
+   "2 tortillas de blé",
+   "2 c. à s. de sauce tomate au basilic",
+   "60 g de mozzarella râpée",
+   "20 g de roquefort",
+   "20 g de bûche de chèvre",
+   "2 pincées d'origan séché"
+  ],
+  "detail": [
+   {
+    "nom": "tortillas de blé",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Boulangerie"
+   },
+   {
+    "nom": "sauce tomate au basilic",
+    "quantite": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "mozzarella râpée",
+    "quantite": 60,
+    "unite": "g",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "roquefort",
+    "quantite": 20,
+    "unite": "g",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "bûche de chèvre",
+    "quantite": 20,
+    "unite": "g",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "origan séché",
+    "quantite": 2,
+    "unite": "pincées",
+    "rayon": "Épices et condiments"
+   }
+  ],
+  "etapes": [
+   "Coupe le chèvre en rondelles.",
+   "Étale la sauce tomate sur chaque tortilla.",
+   "Répartis la mozzarella, le roquefort émietté, les rondelles de chèvre et l'origan.",
+   "Pose une tortilla dans le panier avec la grille (une à la fois si ton panier est petit). Airfryer 180°C — 5 min, jusqu'à ce que les fromages soient fondus et dorés.",
+   "Sers tout de suite avec une salade verte assaisonnée."
+  ],
+  "temperature": "180°C",
+  "temps_cuisson": "5 min",
+  "temps_preparation": "3 min",
+  "note_cuisson": "5 min par tortilla : si une seule tient dans le panier, compte 2 cuissons.",
+  "preuve": "notée, sous la barre",
+  "note": 4.9,
+  "avis": 31,
+  "site_note": "Jow",
+  "complete": true
+ },
+ {
+  "id": "bouchees-de-feta-panee-tomates-cerises-concombre",
+  "origine": "banque",
+  "titre": "Bouchées de feta panée, tomates cerises & concombre",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "végétarien",
+  "portions": "2 personnes",
+  "ingredients": [
+   "100 g de feta",
+   "200 g de tomates cerises",
+   "200 g de concombre",
+   "2 poignées de mélange de salade",
+   "2 c. à s. de farine",
+   "2 œufs",
+   "2 c. à s. de chapelure",
+   "Huile d'olive",
+   "Sel, poivre"
+  ],
+  "detail": [
+   {
+    "nom": "feta",
+    "quantite": 100,
+    "unite": "g",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "tomates cerises",
+    "quantite": 200,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "concombre",
+    "quantite": 200,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "mélange de salade",
+    "quantite": 2,
+    "unite": "poignées",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "farine",
+    "quantite": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie sucrée"
+   },
+   {
+    "nom": "œufs",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "chapelure",
+    "quantite": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments"
+   }
+  ],
+  "etapes": [
+   "Égoutte la feta et sèche-la avec du papier absorbant, puis coupe-la en cubes.",
+   "Prépare trois assiettes creuses : la farine dans la première, les œufs battus avec sel et poivre dans la deuxième, la chapelure dans la troisième.",
+   "Passe chaque cube dans la farine, puis dans l'œuf, puis dans la chapelure.",
+   "Pose les cubes dans le panier avec la grille. Airfryer 190°C — 10 min, en les retournant à mi-cuisson.",
+   "Pendant la cuisson, coupe le concombre en demi-lunes et les tomates cerises en deux.",
+   "Dresse la salade, le concombre et les tomates, pose la feta bien dorée dessus et assaisonne (huile d'olive, sel, poivre)."
+  ],
+  "temperature": "190°C",
+  "temps_cuisson": "10 min",
+  "temps_preparation": "7 min",
+  "note_cuisson": null,
+  "preuve": "notée, sous la barre",
+  "note": 4.6,
+  "avis": 27,
+  "site_note": "Jow",
+  "complete": true
+ },
+ {
+  "id": "feta-en-croute-de-brick-au-miel-salade-balsamique",
+  "origine": "banque",
+  "titre": "Feta en croûte de brick au miel & salade balsamique",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "végétarien",
+  "portions": "2 personnes",
+  "ingredients": [
+   "1/2 bloc de feta (la source ne donne pas le poids)",
+   "2 feuilles de brick",
+   "2 c. à c. de miel liquide",
+   "2 c. à s. d'huile d'olive",
+   "200 g de tomates cerises",
+   "2 poignées de mélange de salade",
+   "2 c. à c. de vinaigre balsamique",
+   "Huile d'olive pour la salade",
+   "Sel, poivre"
+  ],
+  "detail": [
+   {
+    "nom": "bloc de feta",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Crèmerie et œufs",
+    "precision": "la source ne donne pas le poids"
+   },
+   {
+    "nom": "feuilles de brick",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Rayon frais"
+   },
+   {
+    "nom": "miel liquide",
+    "quantite": 2,
+    "unite": "c. à c.",
+    "rayon": "Épicerie sucrée"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "tomates cerises",
+    "quantite": 200,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "mélange de salade",
+    "quantite": 2,
+    "unite": "poignées",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "vinaigre balsamique",
+    "quantite": 2,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "huile d'olive pour la salade",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments"
+   }
+  ],
+  "etapes": [
+   "Égoutte la feta. Coupe le demi-bloc en deux dans l'épaisseur, puis chaque morceau en deux dans la longueur.",
+   "Dans un bol, mélange les 2 c. à s. d'huile d'olive avec une partie du miel (garde-en un peu pour la fin).",
+   "Décolle les feuilles de brick de leur papier et badigeonne-les du mélange huile-miel (une feuille par personne, ou deux superposées pour plus de croustillant).",
+   "Pose la feta sur le bord d'une feuille, rabats la feuille dessus, puis replie les côtés pour bien l'enfermer en carré.",
+   "Mets les croustillants dans le panier avec la grille et du papier cuisson. Airfryer 200°C — 8 à 10 min.",
+   "Assaisonne la salade et les tomates cerises d'huile d'olive, de vinaigre balsamique, de sel et de poivre. Pose les croustillants chauds dessus et termine par un filet de miel."
+  ],
+  "temperature": "200°C",
+  "temps_cuisson": "8 à 10 min",
+  "temps_preparation": "8 min",
+  "note_cuisson": null,
+  "preuve": "notée, sous la barre",
+  "note": 4.2,
+  "avis": 26,
+  "site_note": "Jow",
+  "complete": true
+ },
+ {
+  "id": "brochettes-de-legumes-au-paprika-fume-salade-verte",
+  "origine": "banque",
+  "titre": "Brochettes de légumes au paprika fumé & salade verte",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "végétarien",
+  "portions": "2 personnes",
+  "ingredients": [
+   "160 g de champignons de Paris",
+   "1 poivron",
+   "100 g de tomates cerises",
+   "100 g de courgette",
+   "1/2 oignon rouge",
+   "1 gousse d'ail",
+   "1 c. à c. de paprika fumé",
+   "2 c. à s. d'huile d'olive",
+   "4 poignées de mélange de salade",
+   "Sel, poivre"
+  ],
+  "detail": [
+   {
+    "nom": "champignons de Paris",
+    "quantite": 160,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "poivron",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "tomates cerises",
+    "quantite": 100,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "courgette",
+    "quantite": 100,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "oignon rouge",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "gousse d'ail",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "paprika fumé",
+    "quantite": 1,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "mélange de salade",
+    "quantite": 4,
+    "unite": "poignées",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments"
+   }
+  ],
+  "etapes": [
+   "Si tes piques sont en bois, fais-les tremper 30 min dans l'eau pour qu'elles ne brûlent pas.",
+   "Lave le poivron, retire le cœur et les pépins, coupe-le en morceaux. Coupe la courgette en demi-lunes et les champignons en deux.",
+   "Épluche l'oignon, coupe-le en quartiers et sépare les pétales.",
+   "Dans un saladier, mélange tous les légumes avec l'ail râpé, le paprika, l'huile, du sel et du poivre.",
+   "Enfile sur chaque pique un champignon, un poivron, un oignon, une courgette et une tomate cerise ; recommence 2 ou 3 fois selon la longueur.",
+   "Pose les brochettes dans le panier avec la grille. Airfryer 200°C — 8 à 10 min.",
+   "Sers avec la salade assaisonnée."
+  ],
+  "temperature": "200°C",
+  "temps_cuisson": "8 à 10 min",
+  "temps_preparation": "7 min",
+  "note_cuisson": null,
+  "preuve": "notée, sous la barre",
+  "note": 4.8,
+  "avis": 23,
+  "site_note": "Jow",
+  "complete": true
+ },
+ {
+  "id": "tartes-rustiques-oignon-rouge-chevre-confiture-de-figue",
+  "origine": "banque",
+  "titre": "Tartes rustiques oignon rouge, chèvre & confiture de figue",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "végétarien",
+  "portions": "2 personnes",
+  "ingredients": [
+   "1/2 pâte feuilletée",
+   "1/2 oignon rouge",
+   "50 g de bûche de chèvre",
+   "1 c. à s. de confiture de figues",
+   "1/2 c. à c. de feuilles de thym",
+   "2 poignées de mélange de salade",
+   "Huile d'olive",
+   "Sel, poivre"
+  ],
+  "detail": [
+   {
+    "nom": "pâte feuilletée",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Rayon frais"
+   },
+   {
+    "nom": "oignon rouge",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "bûche de chèvre",
+    "quantite": 50,
+    "unite": "g",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "confiture de figues",
+    "quantite": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie sucrée"
+   },
+   {
+    "nom": "feuilles de thym",
+    "quantite": 0.5,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "mélange de salade",
+    "quantite": 2,
+    "unite": "poignées",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments"
+   }
+  ],
+  "etapes": [
+   "Épluche l'oignon et taille-le en lamelles très fines. Coupe le chèvre en rondelles.",
+   "Déroule la pâte feuilletée et coupe la moitié en 2 morceaux (ou coupe la pâte entière en 4 et garde 2 morceaux).",
+   "Au centre de chaque morceau, étale la confiture de figues puis ajoute l'oignon.",
+   "Pose le chèvre dessus, sale, poivre, arrose d'un filet d'huile d'olive et parsème de thym.",
+   "Replie les bords de la pâte vers le centre pour former des tartelettes rustiques.",
+   "Mets-les dans le panier avec la grille et du papier cuisson. Airfryer 180°C — 15 à 20 min, jusqu'à ce qu'elles soient dorées.",
+   "Sers avec la salade assaisonnée."
+  ],
+  "temperature": "180°C",
+  "temps_cuisson": "15 à 20 min",
+  "temps_preparation": "11 min",
+  "note_cuisson": null,
+  "preuve": "notée, sous la barre",
+  "note": 5,
+  "avis": 19,
+  "site_note": "Jow",
+  "complete": true
+ },
+ {
+  "id": "ratatouille-rotie-cereales-uf-mollet",
+  "origine": "banque",
+  "titre": "Ratatouille rôtie, céréales & œuf mollet",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "végétarien",
+  "portions": "2 personnes",
+  "ingredients": [
+   "2 œufs",
+   "140 g de mélange de céréales cuites",
+   "100 g de poivron",
+   "100 g d'aubergine",
+   "100 g de courgette",
+   "100 g de tomate",
+   "1 oignon jaune",
+   "1 gousse d'ail",
+   "2 pincées d'herbes de Provence",
+   "Huile d'olive",
+   "Sel, poivre"
+  ],
+  "detail": [
+   {
+    "nom": "œufs",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "mélange de céréales cuites",
+    "quantite": 140,
+    "unite": "g",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "poivron",
+    "quantite": 100,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "aubergine",
+    "quantite": 100,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "courgette",
+    "quantite": 100,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "tomate",
+    "quantite": 100,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "oignon jaune",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "gousse d'ail",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "herbes de Provence",
+    "quantite": 2,
+    "unite": "pincées",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments"
+   }
+  ],
+  "etapes": [
+   "Coupe l'aubergine, la courgette et le poivron (sans le cœur ni les pépins) en petits dés. Coupe la tomate en dés à part.",
+   "Épluche et émince finement l'oignon et l'ail.",
+   "Mets dans le panier avec la grille l'oignon, l'ail, la courgette, le poivron et l'aubergine. Ajoute les herbes de Provence, un filet d'huile d'olive, du sel et du poivre, et mélange. Airfryer 180°C — 20 min.",
+   "Sors le panier, mélange, ajoute la tomate et relance 10 min à 180°C.",
+   "Pendant ce temps, plonge les œufs 6 min dans l'eau bouillante, puis dans l'eau froide. Écale-les doucement.",
+   "Réchauffe les céréales comme indiqué sur le paquet et sers-les avec la ratatouille et un œuf mollet par assiette."
+  ],
+  "temperature": "180°C",
+  "temps_cuisson": "20 min + 10 min",
+  "temps_preparation": "12 min",
+  "note_cuisson": "Hors saison, Jow conseille une ratatouille en conserve à la place des légumes frais.",
+  "preuve": "notée, sous la barre",
+  "note": 4.2,
+  "avis": 18,
+  "site_note": "Jow",
+  "complete": true
+ },
+ {
+  "id": "patates-douces-entieres-gratinees-au-roquefort-noix",
+  "origine": "banque",
+  "titre": "Patates douces entières gratinées au roquefort & noix",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "végétarien",
+  "portions": "2 personnes",
+  "ingredients": [
+   "400 g de patates douces",
+   "60 g de roquefort",
+   "2 c. à c. de crème fraîche",
+   "20 g de cerneaux de noix",
+   "2 poignées de roquette",
+   "Huile d'olive",
+   "Sel, poivre"
+  ],
+  "detail": [
+   {
+    "nom": "patates douces",
+    "quantite": 400,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "roquefort",
+    "quantite": 60,
+    "unite": "g",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "crème fraîche",
+    "quantite": 2,
+    "unite": "c. à c.",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "cerneaux de noix",
+    "quantite": 20,
+    "unite": "g",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "roquette",
+    "quantite": 2,
+    "unite": "poignées",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments"
+   }
+  ],
+  "etapes": [
+   "Lave les patates douces et pique-les plusieurs fois avec une fourchette.",
+   "Pose-les dans le panier avec la grille et arrose d'un filet d'huile d'olive. Airfryer 200°C — 30 à 35 min, en les retournant à mi-cuisson.",
+   "Sors-les et coupe-les en deux dans la longueur.",
+   "Garnis-les de crème fraîche, de roquefort en morceaux et de noix concassées. Sale, poivre et relance 10 min à 200°C, jusqu'à ce que le fromage soit fondu et doré.",
+   "Sers avec la roquette."
+  ],
+  "temperature": "200°C",
+  "temps_cuisson": "30 à 35 min + 10 min",
+  "temps_preparation": "3 min",
+  "note_cuisson": null,
+  "preuve": "notée, sous la barre",
+  "note": 4.7,
+  "avis": 18,
+  "site_note": "Jow",
+  "complete": true
+ },
+ {
+  "id": "rondelles-de-patate-douce-au-chevre-miel-romarin",
+  "origine": "banque",
+  "titre": "Rondelles de patate douce au chèvre, miel & romarin",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "végétarien",
+  "portions": "2 personnes",
+  "ingredients": [
+   "300 g de patate douce",
+   "80 g de bûche de chèvre",
+   "2 c. à c. de miel liquide",
+   "2 poignées de cœur de laitue",
+   "60 g de cerneaux de noix",
+   "2 pincées de romarin séché",
+   "Huile d'olive",
+   "Sel, poivre"
+  ],
+  "detail": [
+   {
+    "nom": "patate douce",
+    "quantite": 300,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "bûche de chèvre",
+    "quantite": 80,
+    "unite": "g",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "miel liquide",
+    "quantite": 2,
+    "unite": "c. à c.",
+    "rayon": "Épicerie sucrée"
+   },
+   {
+    "nom": "cœur de laitue",
+    "quantite": 2,
+    "unite": "poignées",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "cerneaux de noix",
+    "quantite": 60,
+    "unite": "g",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "romarin séché",
+    "quantite": 2,
+    "unite": "pincées",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments"
+   }
+  ],
+  "etapes": [
+   "Lave la patate douce et coupe-la en rondelles épaisses. Coupe le chèvre en rondelles.",
+   "Pose les rondelles de patate douce dans le panier avec la grille et du papier cuisson. Arrose d'huile d'olive, sale et poivre. Airfryer 200°C — 20 min.",
+   "Ajoute une rondelle de chèvre sur chaque morceau, un filet de miel, le romarin et les noix. Relance 10 min à 200°C.",
+   "Quand le fromage a fondu et que la patate douce est dorée, sers sur la laitue."
+  ],
+  "temperature": "200°C",
+  "temps_cuisson": "20 min + 10 min",
+  "temps_preparation": "4 min",
+  "note_cuisson": null,
+  "preuve": "notée, sous la barre",
+  "note": 4.5,
+  "avis": 17,
+  "site_note": "Jow",
+  "complete": true
+ },
+ {
+  "id": "semoule-carottes-roties-chevres-panes-au-tzatziki",
+  "origine": "banque",
+  "titre": "Semoule, carottes rôties & chèvres panés au tzatziki",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "végétarien",
+  "portions": "2 personnes",
+  "ingredients": [
+   "6 chèvres panés (tout prêts, au rayon frais)",
+   "140 g de semoule",
+   "200 g de carottes",
+   "200 g de concombre",
+   "2 c. à s. de tzatziki",
+   "2 quartiers de citron",
+   "Huile d'olive",
+   "Sel, poivre"
+  ],
+  "detail": [
+   {
+    "nom": "chèvres panés",
+    "quantite": 6,
+    "unite": "pièce",
+    "rayon": "Rayon frais",
+    "precision": "tout prêts, au rayon frais"
+   },
+   {
+    "nom": "semoule",
+    "quantite": 140,
+    "unite": "g",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "carottes",
+    "quantite": 200,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "concombre",
+    "quantite": 200,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "tzatziki",
+    "quantite": 2,
+    "unite": "c. à s.",
+    "rayon": "Rayon frais"
+   },
+   {
+    "nom": "quartiers de citron",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments"
+   }
+  ],
+  "etapes": [
+   "Épluche les carottes et coupe-les en demi-lunes.",
+   "Mets-les dans le panier avec la grille, arrose d'huile d'olive, sale et poivre. Airfryer 200°C — 15 à 20 min.",
+   "Fais cuire les chèvres panés à l'airfryer aussi, en suivant le temps indiqué sur leur paquet, et retourne-les à mi-cuisson.",
+   "Pendant ce temps, mélange la semoule avec un filet d'huile, du sel et du poivre. Verse dessus le même volume d'eau bouillante, couvre 5 min, puis égrène à la fourchette.",
+   "Coupe le concombre en petits cubes.",
+   "Sers la semoule avec les carottes, le concombre, le tzatziki, les chèvres panés et un quartier de citron."
+  ],
+  "temperature": "200°C",
+  "temps_cuisson": "15 à 20 min",
+  "temps_preparation": "4 min",
+  "note_cuisson": "Jow ne donne pas le temps des chèvres panés : suis le paquet (souvent une cuisson à part, ou à glisser à côté des carottes en fin de cuisson).",
+  "preuve": "notée, sous la barre",
+  "note": 4.9,
+  "avis": 15,
+  "site_note": "Jow",
+  "complete": true
+ },
+ {
+  "id": "quinoa-concombre-tofu-croustillant-sauce-cacahuete-soja",
+  "origine": "banque",
+  "titre": "Quinoa, concombre & tofu croustillant, sauce cacahuète-soja",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "végétarien",
+  "portions": "2 personnes",
+  "ingredients": [
+   "160 g de tofu nature",
+   "140 g de quinoa (poids cru)",
+   "200 g de concombre",
+   "4 c. à s. de farine",
+   "2 c. à s. de beurre de cacahuète",
+   "2 c. à s. de sauce soja sucrée",
+   "1/2 gousse d'ail",
+   "2 c. à c. de graines de sésame",
+   "Sel, poivre"
+  ],
+  "detail": [
+   {
+    "nom": "tofu nature",
+    "quantite": 160,
+    "unite": "g",
+    "rayon": "Rayon frais"
+   },
+   {
+    "nom": "quinoa",
+    "quantite": 140,
+    "unite": "g",
+    "rayon": "Épicerie salée",
+    "precision": "poids cru"
+   },
+   {
+    "nom": "concombre",
+    "quantite": 200,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "farine",
+    "quantite": 4,
+    "unite": "c. à s.",
+    "rayon": "Épicerie sucrée"
+   },
+   {
+    "nom": "beurre de cacahuète",
+    "quantite": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie sucrée"
+   },
+   {
+    "nom": "sauce soja sucrée",
+    "quantite": 2,
+    "unite": "c. à s.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "gousse d'ail",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "graines de sésame",
+    "quantite": 2,
+    "unite": "c. à c.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments"
+   }
+  ],
+  "etapes": [
+   "Fais cuire le quinoa dans une casserole d'eau bouillante salée, comme indiqué sur le paquet, puis égoutte-le.",
+   "Coupe le concombre en rondelles et le tofu en petits cubes.",
+   "Roule les cubes de tofu dans la farine : la sauce accrochera mieux.",
+   "Mets le tofu dans le panier avec la grille. Airfryer 200°C — 10 à 12 min, en remuant à mi-cuisson.",
+   "Pendant ce temps, mélange le beurre de cacahuète, la sauce soja sucrée et l'ail râpé. Ajoute un filet d'eau si la sauce est trop épaisse.",
+   "Verse le tofu doré dans la sauce et mélange bien.",
+   "Sers sur le quinoa avec le concombre et parsème de sésame."
+  ],
+  "temperature": "200°C",
+  "temps_cuisson": "10 à 12 min",
+  "temps_preparation": "6 min",
+  "note_cuisson": "Jow suggère d'ajouter du gingembre râpé et des cébettes émincées dans la sauce, si tu en as.",
+  "preuve": "notée, sous la barre",
+  "note": 3.9,
+  "avis": 15,
+  "site_note": "Jow",
+  "complete": true
+ },
+ {
+  "id": "ufs-cocotte-aux-epinards-feta-mouillettes",
+  "origine": "banque",
+  "titre": "Œufs cocotte aux épinards, feta & mouillettes",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "végétarien",
+  "portions": "2 personnes",
+  "ingredients": [
+   "4 œufs",
+   "2 c. à s. de crème fraîche",
+   "120 g d'épinards surgelés",
+   "40 g de feta",
+   "4 tranches de pain de mie",
+   "2 poignées de mélange de salade",
+   "Beurre ou huile pour les ramequins",
+   "Sel, poivre"
+  ],
+  "detail": [
+   {
+    "nom": "œufs",
+    "quantite": 4,
+    "unite": "pièce",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "crème fraîche",
+    "quantite": 2,
+    "unite": "c. à s.",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "épinards surgelés",
+    "quantite": 120,
+    "unite": "g",
+    "rayon": "Surgelés"
+   },
+   {
+    "nom": "feta",
+    "quantite": 40,
+    "unite": "g",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "tranches de pain de mie",
+    "quantite": 4,
+    "unite": "pièce",
+    "rayon": "Boulangerie"
+   },
+   {
+    "nom": "mélange de salade",
+    "quantite": 2,
+    "unite": "poignées",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "beurre ou huile pour les ramequins",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments"
+   }
+  ],
+  "etapes": [
+   "Décongèle les épinards à la poêle ou au micro-ondes, comme indiqué sur le paquet, puis mélange-les avec la crème. Sale et poivre.",
+   "Beurre ou huile 4 ramequins qui vont au four et mets une cuillère à soupe du mélange au fond de chacun.",
+   "Casse un œuf par ramequin par-dessus, sale et poivre. Airfryer 200°C — 6 min.",
+   "Fais griller le pain (grille-pain ou airfryer) et coupe-le en mouillettes.",
+   "Sors les œufs et émiette la feta dessus. Sers avec les mouillettes et la salade assaisonnée."
+  ],
+  "temperature": "200°C",
+  "temps_cuisson": "6 min",
+  "temps_preparation": "3 min",
+  "note_cuisson": "Jow ne donne pas le temps pour griller le pain : fais-le à ta façon.",
+  "preuve": "notée, sous la barre",
+  "note": 4.4,
+  "avis": 12,
+  "site_note": "Jow",
+  "complete": true
+ },
+ {
+  "id": "nouilles-sautees-brocoli-carotte-tofu-croustillant",
+  "origine": "banque",
+  "titre": "Nouilles sautées brocoli-carotte & tofu croustillant",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "végétarien",
+  "portions": "2 personnes",
+  "ingredients": [
+   "140 g de nouilles chinoises aux œufs",
+   "200 g de tofu nature",
+   "200 g de brocoli",
+   "200 g de carotte",
+   "2 c. à s. de sauce soja sucrée",
+   "1/2 gousse d'ail",
+   "2 c. à s. de fécule de maïs (pour enrober le tofu (Maïzena))",
+   "2 c. à c. de fécule de maïs (pour la sauce, délayée dans 2 c. à s. d'eau)",
+   "Huile d'olive",
+   "Sel, poivre"
+  ],
+  "detail": [
+   {
+    "nom": "nouilles chinoises aux œufs",
+    "quantite": 140,
+    "unite": "g",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "tofu nature",
+    "quantite": 200,
+    "unite": "g",
+    "rayon": "Rayon frais"
+   },
+   {
+    "nom": "brocoli",
+    "quantite": 200,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "carotte",
+    "quantite": 200,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "sauce soja sucrée",
+    "quantite": 2,
+    "unite": "c. à s.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "ail",
+    "quantite": 0.5,
+    "unite": "gousses",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "fécule de maïs",
+    "quantite": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie sucrée",
+    "precision": "pour enrober le tofu (Maïzena)"
+   },
+   {
+    "nom": "fécule de maïs",
+    "quantite": 2,
+    "unite": "c. à c.",
+    "rayon": "Épicerie sucrée",
+    "precision": "pour la sauce, délayée dans 2 c. à s. d'eau"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments"
+   }
+  ],
+  "etapes": [
+   "Éponge le tofu avec du papier absorbant et coupe-le en cubes. Roule les cubes dans la fécule de maïs pour qu'ils soient bien enrobés.",
+   "Mets les cubes dans le panier avec la grille et arrose-les d'un petit filet d'huile d'olive. Airfryer 200°C — 10 à 12 min, en remuant à mi-cuisson.",
+   "Pendant ce temps, coupe le brocoli en petits bouquets (en deux ou en quatre s'ils sont gros). Épluche les carottes puis taille-les en longs rubans avec l'économe.",
+   "Plonge le brocoli 2 min dans une casserole d'eau bouillante salée, ajoute les nouilles et laisse cuire encore 4 min. Égoutte et garde au chaud.",
+   "Prépare la sauce dans un bol : sauce soja sucrée, ail râpé, et la fécule délayée dans l'eau.",
+   "Dans une poêle chaude avec un filet d'huile, fais revenir les rubans de carotte 1 min, puis ajoute le brocoli et les nouilles et mélange 1 à 2 min.",
+   "Verse la sauce, ajoute le tofu croustillant et fais sauter le tout 1 min à feu vif avant de servir."
+  ],
+  "temperature": "200°C",
+  "temps_cuisson": "10 à 12 min",
+  "temps_preparation": "7 min",
+  "note_cuisson": null,
+  "preuve": "notée, sous la barre",
+  "note": 4.2,
+  "avis": 11,
+  "site_note": "Jow",
+  "complete": true
+ },
+ {
+  "id": "buddha-bowl-au-chevre-pane-patate-douce-quinoa",
+  "origine": "banque",
+  "titre": "Buddha bowl au chèvre pané, patate douce & quinoa",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "végétarien",
+  "portions": "2 personnes",
+  "ingredients": [
+   "6 chèvres panés (du commerce)",
+   "300 g de patate douce",
+   "150 g de quinoa cuit",
+   "1/2 gousse d'ail",
+   "2 c. à s. de skyr",
+   "2 quartiers de citron jaune",
+   "1 c. à c. de paprika fumé",
+   "2 poignées de salade mélangée",
+   "2 brins de persil frais",
+   "Huile d'olive",
+   "Sel, poivre"
+  ],
+  "detail": [
+   {
+    "nom": "chèvres panés",
+    "quantite": 6,
+    "unite": "pièce",
+    "rayon": "Rayon frais",
+    "precision": "du commerce"
+   },
+   {
+    "nom": "patate douce",
+    "quantite": 300,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "quinoa cuit",
+    "quantite": 150,
+    "unite": "g",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "ail",
+    "quantite": 0.5,
+    "unite": "gousses",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "skyr",
+    "quantite": 2,
+    "unite": "c. à s.",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "citron jaune",
+    "quantite": 2,
+    "unite": "quartiers",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "paprika fumé",
+    "quantite": 1,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "salade mélangée",
+    "quantite": 2,
+    "unite": "poignées",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "persil frais",
+    "quantite": 2,
+    "unite": "brins",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments"
+   }
+  ],
+  "etapes": [
+   "Épluche la patate douce et coupe-la en cubes.",
+   "Mets les cubes dans le panier avec la grille, sale, poivre, saupoudre de paprika et arrose d'un filet d'huile d'olive. Mélange. Airfryer 200°C — 20 min, en remuant à mi-cuisson.",
+   "Ajoute les chèvres panés dans le panier et cuis-les selon le temps indiqué sur leur paquet, en les retournant à mi-cuisson.",
+   "Pendant la cuisson, mélange le skyr avec l'ail râpé et le jus des quartiers de citron. Sale, poivre et garde au frais.",
+   "Réchauffe le quinoa. Dans deux bols, dépose le quinoa, la patate douce rôtie, la salade, les chèvres panés et la sauce au skyr. Termine avec quelques feuilles de persil."
+  ],
+  "temperature": "200°C",
+  "temps_cuisson": "20 min",
+  "temps_preparation": "4 min",
+  "note_cuisson": "Jow ne donne pas de temps pour les chèvres panés : suis celui du paquet.",
+  "preuve": "notée, sous la barre",
+  "note": 4.3,
+  "avis": 10,
+  "site_note": "Jow",
+  "complete": true
+ },
+ {
+  "id": "potimarron-gratine-a-la-fourme-d-ambert",
+  "origine": "banque",
+  "titre": "Potimarron gratiné à la fourme d'Ambert",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "végétarien",
+  "portions": "2 personnes",
+  "ingredients": [
+   "1/2 potimarron",
+   "1/2 fourme d'Ambert (la source ne donne pas le poids)",
+   "2 c. à s. de crème fraîche",
+   "Sel, poivre"
+  ],
+  "detail": [
+   {
+    "nom": "potimarron",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "fourme d'Ambert",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Crèmerie et œufs",
+    "precision": "la source ne donne pas le poids"
+   },
+   {
+    "nom": "crème fraîche",
+    "quantite": 2,
+    "unite": "c. à s.",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments"
+   }
+  ],
+  "etapes": [
+   "Lave le potimarron (pas besoin de l'éplucher), coupe-le en deux et retire les graines. Taille-le en lamelles très fines.",
+   "Coupe la fourme d'Ambert en lamelles.",
+   "Dans le panier, alterne une couche de potimarron et une couche de fourme, jusqu'à tout utiliser.",
+   "Nappe le dessus de crème fraîche, sale légèrement et poivre. Airfryer 200°C — 25 à 30 min, jusqu'à ce que le potimarron soit fondant."
+  ],
+  "temperature": "200°C",
+  "temps_cuisson": "25 à 30 min",
+  "temps_preparation": "8 min",
+  "note_cuisson": "Si ton panier n'a pas de fond plein, utilise un petit plat adapté à l'airfryer pour garder la crème.",
+  "preuve": "notée, sous la barre",
+  "note": 3.7,
+  "avis": 10,
+  "site_note": "Jow",
+  "complete": true
+ },
+ {
+  "id": "salade-tiede-de-patate-douce-feta-noix-de-pecan",
+  "origine": "banque",
+  "titre": "Salade tiède de patate douce, feta & noix de pécan",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "végétarien",
+  "portions": "2 personnes",
+  "ingredients": [
+   "400 g de patate douce",
+   "80 g de feta",
+   "2 poignées de roquette",
+   "40 g de noix de pécan",
+   "1 c. à c. de moutarde à l'ancienne",
+   "1 c. à s. de vinaigre balsamique",
+   "2 c. à s. d'huile d'olive (pour la vinaigrette, plus un filet pour la cuisson)",
+   "Sel, poivre"
+  ],
+  "detail": [
+   {
+    "nom": "patate douce",
+    "quantite": 400,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "feta",
+    "quantite": 80,
+    "unite": "g",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "roquette",
+    "quantite": 2,
+    "unite": "poignées",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "noix de pécan",
+    "quantite": 40,
+    "unite": "g",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "moutarde à l'ancienne",
+    "quantite": 1,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "vinaigre balsamique",
+    "quantite": 1,
+    "unite": "c. à s.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée",
+    "precision": "pour la vinaigrette, plus un filet pour la cuisson"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments"
+   }
+  ],
+  "etapes": [
+   "Épluche la patate douce et coupe-la en petits cubes.",
+   "Mets-les dans le panier avec la grille, arrose d'un filet d'huile d'olive, sale, poivre et mélange. Airfryer 200°C — 20 min, en mélangeant à mi-cuisson.",
+   "Pendant ce temps, concasse grossièrement les noix de pécan.",
+   "Fouette le vinaigre balsamique, la moutarde et 2 c. à s. d'huile d'olive. Sale et poivre.",
+   "Dispose la roquette dans les assiettes, ajoute la patate douce dorée, la feta émiettée et les noix. Verse la vinaigrette juste avant de servir."
+  ],
+  "temperature": "200°C",
+  "temps_cuisson": "20 min",
+  "temps_preparation": "4 min",
+  "note_cuisson": null,
+  "preuve": "notée, sous la barre",
+  "note": 4.8,
+  "avis": 10,
+  "site_note": "Jow",
+  "complete": true
+ },
+ {
+  "id": "palets-de-legumes-croustillants-salade-mozzarella-pesto",
+  "origine": "banque",
+  "titre": "Palets de légumes croustillants, salade mozzarella & pesto",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "végétarien",
+  "portions": "2 personnes",
+  "ingredients": [
+   "200 g de galettes de légumes (du commerce)",
+   "4 poignées de salade mélangée",
+   "60 g de tomates séchées",
+   "120 g de mozzarella (en boule)",
+   "2 c. à c. de pesto",
+   "2 quartiers de citron jaune",
+   "2 c. à s. d'huile d'olive",
+   "Sel, poivre"
+  ],
+  "detail": [
+   {
+    "nom": "galettes de légumes",
+    "quantite": 200,
+    "unite": "g",
+    "rayon": "Rayon frais",
+    "precision": "du commerce"
+   },
+   {
+    "nom": "salade mélangée",
+    "quantite": 4,
+    "unite": "poignées",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "tomates séchées",
+    "quantite": 60,
+    "unite": "g",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "mozzarella",
+    "quantite": 120,
+    "unite": "g",
+    "rayon": "Crèmerie et œufs",
+    "precision": "en boule"
+   },
+   {
+    "nom": "pesto",
+    "quantite": 2,
+    "unite": "c. à c.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "citron jaune",
+    "quantite": 2,
+    "unite": "quartiers",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments"
+   }
+  ],
+  "etapes": [
+   "Pose les galettes de légumes dans le panier avec la grille. Airfryer 200°C — 10 min, en les retournant à mi-cuisson.",
+   "Pendant ce temps, émince les tomates séchées et coupe la mozzarella en morceaux.",
+   "Mélange le pesto avec le jus des quartiers de citron et l'huile d'olive. Poivre.",
+   "Sers les galettes bien dorées sur la salade avec la mozzarella et les tomates séchées, arrosé de sauce au pesto."
+  ],
+  "temperature": "200°C",
+  "temps_cuisson": "10 min",
+  "temps_preparation": "3 min",
+  "note_cuisson": null,
+  "preuve": "notée, sous la barre",
+  "note": 4.7,
+  "avis": 9,
+  "site_note": "Jow",
+  "complete": true
+ },
+ {
+  "id": "assiette-taboule-falafels-carottes-roties-au-cumin",
+  "origine": "banque",
+  "titre": "Assiette taboulé, falafels & carottes rôties au cumin",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "végétarien",
+  "portions": "2 personnes",
+  "ingredients": [
+   "140 g de taboulé (préparation à préparer selon le paquet)",
+   "10 falafels frais (du commerce)",
+   "200 g de carotte",
+   "200 g de concombre",
+   "2 c. à s. de yaourt à la grecque",
+   "1 c. à c. de cumin moulu",
+   "2 brins de menthe",
+   "Huile d'olive",
+   "Sel, poivre"
+  ],
+  "detail": [
+   {
+    "nom": "taboulé",
+    "quantite": 140,
+    "unite": "g",
+    "rayon": "Épicerie salée",
+    "precision": "préparation à préparer selon le paquet"
+   },
+   {
+    "nom": "falafels frais",
+    "quantite": 10,
+    "unite": "pièce",
+    "rayon": "Rayon frais",
+    "precision": "du commerce"
+   },
+   {
+    "nom": "carotte",
+    "quantite": 200,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "concombre",
+    "quantite": 200,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "yaourt à la grecque",
+    "quantite": 2,
+    "unite": "c. à s.",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "cumin moulu",
+    "quantite": 1,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "menthe",
+    "quantite": 2,
+    "unite": "brins",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments"
+   }
+  ],
+  "etapes": [
+   "Prépare le taboulé comme indiqué sur le paquet et mets-le au frais.",
+   "Épluche les carottes et coupe-les en biseaux. Mets-les dans le panier avec la grille, ajoute un filet d'huile d'olive et le cumin, sale, poivre et mélange. Airfryer 200°C — 15 à 20 min.",
+   "Réchauffe ensuite les falafels dans le panier en suivant le temps du paquet.",
+   "Coupe le concombre en petits dés. Cisèle la menthe et mélange-la au yaourt avec un filet d'huile, du sel et du poivre.",
+   "Égrène le taboulé à la fourchette et sers-le avec les falafels, les carottes rôties, le concombre et la sauce au yaourt."
+  ],
+  "temperature": "200°C",
+  "temps_cuisson": "15 à 20 min",
+  "temps_preparation": "4 min",
+  "note_cuisson": "Jow ne donne pas de temps pour les falafels du commerce : suis celui du paquet.",
+  "preuve": "notée, sous la barre",
+  "note": 4.8,
+  "avis": 9,
+  "site_note": "Jow",
+  "complete": true
+ },
+ {
+  "id": "brick-croustillante-chevre-poire-pistaches",
+  "origine": "banque",
+  "titre": "Brick croustillante chèvre, poire & pistaches",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "végétarien",
+  "portions": "2 personnes",
+  "ingredients": [
+   "2 feuilles de brick",
+   "1 poire",
+   "80 g de chèvre frais",
+   "4 poignées de salade mélangée",
+   "1 c. à c. de miel liquide",
+   "30 g de pistaches grillées",
+   "2 pincées de romarin séché",
+   "Huile d'olive",
+   "Sel, poivre"
+  ],
+  "detail": [
+   {
+    "nom": "feuilles de brick",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Rayon frais"
+   },
+   {
+    "nom": "poire",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "chèvre frais",
+    "quantite": 80,
+    "unite": "g",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "salade mélangée",
+    "quantite": 4,
+    "unite": "poignées",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "miel liquide",
+    "quantite": 1,
+    "unite": "c. à c.",
+    "rayon": "Épicerie sucrée"
+   },
+   {
+    "nom": "pistaches grillées",
+    "quantite": 30,
+    "unite": "g",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "romarin séché",
+    "quantite": 2,
+    "unite": "pincées",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments"
+   }
+  ],
+  "etapes": [
+   "Lave la poire et coupe-la en fines lamelles. Décortique les pistaches et concasse-les grossièrement.",
+   "Mélange le chèvre avec le romarin, un peu de sel et du poivre.",
+   "Décolle les feuilles de brick de leur papier. Au centre de chacune, mets la poire, le chèvre et une partie des pistaches, puis replie les bords pour former un carré.",
+   "Pose les bricks dans le panier avec la grille et badigeonne-les d'un petit filet d'huile. Airfryer 180°C — 10 min, jusqu'à ce qu'elles soient dorées.",
+   "Sers avec la salade assaisonnée, un filet de miel et le reste des pistaches."
+  ],
+  "temperature": "180°C",
+  "temps_cuisson": "10 min",
+  "temps_preparation": "6 min",
+  "note_cuisson": null,
+  "preuve": "notée, sous la barre",
+  "note": 4.9,
+  "avis": 8,
+  "site_note": "Jow",
+  "complete": true
+ },
+ {
+  "id": "bowl-patate-douce-pois-chiches-croustillants-houmous",
+  "origine": "banque",
+  "titre": "Bowl patate douce, pois chiches croustillants & houmous",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "végétarien",
+  "portions": "2 personnes",
+  "ingredients": [
+   "400 g de patate douce",
+   "160 g de pois chiches cuits (égouttés)",
+   "2 c. à s. de houmous",
+   "2 poignées de mâche et roquette",
+   "2 c. à c. de paprika",
+   "2 brins de coriandre fraîche",
+   "Huile d'olive",
+   "Sel, poivre"
+  ],
+  "detail": [
+   {
+    "nom": "patate douce",
+    "quantite": 400,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "pois chiches cuits",
+    "quantite": 160,
+    "unite": "g",
+    "rayon": "Épicerie salée",
+    "precision": "égouttés"
+   },
+   {
+    "nom": "houmous",
+    "quantite": 2,
+    "unite": "c. à s.",
+    "rayon": "Rayon frais"
+   },
+   {
+    "nom": "mâche et roquette",
+    "quantite": 2,
+    "unite": "poignées",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "paprika",
+    "quantite": 2,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "coriandre fraîche",
+    "quantite": 2,
+    "unite": "brins",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments"
+   }
+  ],
+  "etapes": [
+   "Épluche la patate douce et coupe-la en petits cubes. Égoutte les pois chiches.",
+   "Mets la patate douce et les pois chiches dans le panier avec la grille, ajoute le paprika et un filet d'huile d'olive, sale, poivre et mélange.",
+   "Airfryer 200°C — 20 à 25 min, jusqu'à ce que la patate douce soit tendre et les pois chiches croustillants.",
+   "Sers dans des bols avec le houmous et la salade, puis parsème de feuilles de coriandre."
+  ],
+  "temperature": "200°C",
+  "temps_cuisson": "20 à 25 min",
+  "temps_preparation": "4 min",
+  "note_cuisson": null,
+  "preuve": "notée, sous la barre",
+  "note": 4.1,
+  "avis": 7,
+  "site_note": "Jow",
+  "complete": true
+ },
+ {
+  "id": "samoussas-chevre-frais-tomates-sechees-miel",
+  "origine": "banque",
+  "titre": "Samoussas chèvre frais, tomates séchées & miel",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "végétarien",
+  "portions": "2 personnes",
+  "ingredients": [
+   "3 feuilles de brick",
+   "60 g de chèvre frais",
+   "60 g de fromage frais",
+   "20 g de tomates séchées",
+   "2 c. à c. de miel liquide",
+   "4 poignées de roquette",
+   "Huile d'olive",
+   "Sel, poivre"
+  ],
+  "detail": [
+   {
+    "nom": "feuilles de brick",
+    "quantite": 3,
+    "unite": "pièce",
+    "rayon": "Rayon frais"
+   },
+   {
+    "nom": "chèvre frais",
+    "quantite": 60,
+    "unite": "g",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "fromage frais",
+    "quantite": 60,
+    "unite": "g",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "tomates séchées",
+    "quantite": 20,
+    "unite": "g",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "miel liquide",
+    "quantite": 2,
+    "unite": "c. à c.",
+    "rayon": "Épicerie sucrée"
+   },
+   {
+    "nom": "roquette",
+    "quantite": 4,
+    "unite": "poignées",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments"
+   }
+  ],
+  "etapes": [
+   "Égoutte les tomates séchées (garde leur huile) et coupe-les en fines lamelles.",
+   "Mélange le chèvre, le fromage frais, les tomates séchées et le miel. Sale un peu et poivre.",
+   "Coupe chaque feuille de brick en deux : tu obtiens 6 demi-feuilles, une par samoussa (3 chacun).",
+   "Huile légèrement une demi-feuille (l'huile des tomates fait l'affaire), plie-la en deux dans la longueur, mets un peu de farce dans un coin et replie en triangle, d'un côté puis de l'autre, jusqu'au bout. Recommence avec les autres.",
+   "Pose les samoussas dans le panier avec la grille. Airfryer 200°C — 7 min, jusqu'à ce qu'ils soient dorés.",
+   "Sers-les avec la roquette."
+  ],
+  "temperature": "200°C",
+  "temps_cuisson": "7 min",
+  "temps_preparation": "7 min",
+  "note_cuisson": null,
+  "preuve": "notée, sous la barre",
+  "note": 4.7,
+  "avis": 7,
+  "site_note": "Jow",
+  "complete": true
+ },
+ {
+  "id": "tartelettes-feuilletees-courgette-pesto-cabecou",
+  "origine": "banque",
+  "titre": "Tartelettes feuilletées courgette, pesto & cabécou",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "végétarien",
+  "portions": "2 personnes",
+  "ingredients": [
+   "1/2 pâte feuilletée (la moitié d'un rouleau)",
+   "2 c. à s. de pesto",
+   "1/2 courgette",
+   "2 cabécous",
+   "2 poignées de salade mélangée",
+   "Huile d'olive",
+   "Sel, poivre"
+  ],
+  "detail": [
+   {
+    "nom": "pâte feuilletée",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Rayon frais",
+    "precision": "la moitié d'un rouleau"
+   },
+   {
+    "nom": "pesto",
+    "quantite": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "courgette",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "cabécous",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "salade mélangée",
+    "quantite": 2,
+    "unite": "poignées",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments"
+   }
+  ],
+  "etapes": [
+   "Lave la courgette et coupe-la en fines rondelles.",
+   "Déroule la pâte et coupe la moitié du rouleau en deux carrés, un par tartelette.",
+   "Étale le pesto au centre de chaque morceau, puis couvre de rondelles de courgette. Arrose d'un filet d'huile, sale, poivre et pose un cabécou par-dessus.",
+   "Replie les bords de pâte vers le centre pour former des tartelettes.",
+   "Pose-les dans le panier avec la grille et une feuille de papier cuisson. Airfryer 180°C — 15 à 20 min, jusqu'à ce que la pâte soit bien dorée.",
+   "Sers avec la salade."
+  ],
+  "temperature": "180°C",
+  "temps_cuisson": "15 à 20 min",
+  "temps_preparation": "8 min",
+  "note_cuisson": null,
+  "preuve": "notée, sous la barre",
+  "note": 4.7,
+  "avis": 6,
+  "site_note": "Jow",
+  "complete": true
+ },
+ {
+  "id": "tartelettes-rustiques-tomates-cerises-pesto-feta",
+  "origine": "banque",
+  "titre": "Tartelettes rustiques tomates cerises, pesto & feta",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "végétarien",
+  "portions": "2 personnes",
+  "ingredients": [
+   "1/2 pâte feuilletée (la moitié d'un rouleau)",
+   "2 c. à c. de pesto",
+   "200 g de tomates cerises",
+   "60 g de feta",
+   "4 poignées de salade mélangée"
+  ],
+  "detail": [
+   {
+    "nom": "pâte feuilletée",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Rayon frais",
+    "precision": "la moitié d'un rouleau"
+   },
+   {
+    "nom": "pesto",
+    "quantite": 2,
+    "unite": "c. à c.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "tomates cerises",
+    "quantite": 200,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "feta",
+    "quantite": 60,
+    "unite": "g",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "salade mélangée",
+    "quantite": 4,
+    "unite": "poignées",
+    "rayon": "Fruits et légumes"
+   }
+  ],
+  "etapes": [
+   "Déroule la pâte feuilletée et coupe la moitié du rouleau en deux morceaux.",
+   "Étale le pesto au centre de chaque morceau.",
+   "Coupe les tomates cerises en deux et répartis-les sur le pesto avec la feta émiettée.",
+   "Replie les bords de pâte pour former deux tartelettes, puis pose-les dans le panier avec la grille et du papier cuisson. Airfryer 180°C — 15 à 20 min, jusqu'à ce que la pâte soit gonflée et dorée.",
+   "Sers avec la salade."
+  ],
+  "temperature": "180°C",
+  "temps_cuisson": "15 à 20 min",
+  "temps_preparation": "7 min",
+  "note_cuisson": null,
+  "preuve": "notée, sous la barre",
+  "note": 4.8,
+  "avis": 6,
+  "site_note": "Jow",
+  "complete": true
+ },
+ {
+  "id": "salade-de-feta-panee-salmorejo",
+  "origine": "banque",
+  "titre": "Salade de feta panée & salmorejo",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "végétarien",
+  "portions": "2 personnes",
+  "ingredients": [
+   "600 ml de salmorejo (gazpacho épais en brique)",
+   "100 g de feta",
+   "2 c. à s. de farine",
+   "4 œufs (2 pour la panure, 2 à cuire durs)",
+   "2 c. à s. de chapelure",
+   "20 g d'olives noires dénoyautées",
+   "2 poignées de salade mélangée",
+   "Huile d'olive",
+   "Sel, poivre"
+  ],
+  "detail": [
+   {
+    "nom": "salmorejo",
+    "quantite": 600,
+    "unite": "ml",
+    "rayon": "Rayon frais",
+    "precision": "gazpacho épais en brique"
+   },
+   {
+    "nom": "feta",
+    "quantite": 100,
+    "unite": "g",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "farine",
+    "quantite": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie sucrée"
+   },
+   {
+    "nom": "œufs",
+    "quantite": 4,
+    "unite": "pièce",
+    "rayon": "Crèmerie et œufs",
+    "precision": "2 pour la panure, 2 à cuire durs"
+   },
+   {
+    "nom": "chapelure",
+    "quantite": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "olives noires dénoyautées",
+    "quantite": 20,
+    "unite": "g",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "salade mélangée",
+    "quantite": 2,
+    "unite": "poignées",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments"
+   }
+  ],
+  "etapes": [
+   "Égoutte la feta, sèche-la avec du papier absorbant et coupe-la en cubes.",
+   "Prépare trois assiettes creuses : la farine, puis 2 œufs battus avec sel et poivre, puis la chapelure. Passe chaque cube dans la farine, l'œuf, puis la chapelure.",
+   "Pose les cubes dans le panier avec la grille et arrose-les d'un filet d'huile d'olive. Airfryer 190°C — 10 min, en les retournant à mi-cuisson.",
+   "Pendant ce temps, fais cuire les 2 autres œufs 9 min dans l'eau bouillante, passe-les sous l'eau froide, écale-les et coupe-les en morceaux.",
+   "Sers la salade avec la feta panée, les œufs durs et les olives, et le salmorejo bien frais dans un bol à côté."
+  ],
+  "temperature": "190°C",
+  "temps_cuisson": "10 min",
+  "temps_preparation": "5 min",
+  "note_cuisson": null,
+  "preuve": "notée, sous la barre",
+  "note": 4.2,
+  "avis": 11,
+  "site_note": "Jow",
+  "complete": true
+ },
+ {
+  "id": "nachos-gratines-aux-haricots-noirs-salsa-de-tomate-fraiche",
+  "origine": "banque",
+  "titre": "Nachos gratinés aux haricots noirs & salsa de tomate fraîche",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "végétarien",
+  "portions": "2 personnes",
+  "ingredients": [
+   "1 grosse tomate (bien mûre mais ferme)",
+   "1/2 petit oignon rouge",
+   "1/2 c. à c. d'huile d'olive",
+   "1/2 citron vert (moitié pour la salsa, moitié pour les haricots)",
+   "Piment en poudre (facultatif)",
+   "200 g de haricots noirs en conserve (½ boîte de 400 g, égouttés et rincés)",
+   "1/2 c. à c. d'épices cajun (ou épices à fajitas)",
+   "100 g de chips de maïs salées (tortilla chips)",
+   "38 g de cheddar affiné râpé",
+   "50 g de mozzarella râpée",
+   "Coriandre fraîche (facultatif)",
+   "Sel, poivre"
+  ],
+  "detail": [
+   {
+    "nom": "grosse tomate",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes",
+    "precision": "bien mûre mais ferme"
+   },
+   {
+    "nom": "petit oignon rouge",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": 0.5,
+    "unite": "c. à c.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "citron vert",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes",
+    "precision": "moitié pour la salsa, moitié pour les haricots"
+   },
+   {
+    "nom": "piment en poudre (facultatif)",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "haricots noirs en conserve",
+    "quantite": 200,
+    "unite": "g",
+    "rayon": "Épicerie salée",
+    "precision": "½ boîte de 400 g, égouttés et rincés"
+   },
+   {
+    "nom": "épices cajun",
+    "quantite": 0.5,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments",
+    "precision": "ou épices à fajitas"
+   },
+   {
+    "nom": "chips de maïs salées (tortilla chips)",
+    "quantite": 100,
+    "unite": "g",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "cheddar affiné râpé",
+    "quantite": 38,
+    "unite": "g",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "mozzarella râpée",
+    "quantite": 50,
+    "unite": "g",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "coriandre fraîche (facultatif)",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments"
+   }
+  ],
+  "etapes": [
+   "La salsa : râpe grossièrement la tomate au-dessus d'un bol (jette la peau qui reste dans ta main), puis râpe l'oignon rouge par-dessus. Ajoute l'huile, le jus d'un quart de citron vert, une pincée de piment si tu veux et une pincée de sel. Mets de côté.",
+   "Verse les haricots noirs dans un autre bol avec les épices cajun et le reste du jus de citron vert. Écrase-les grossièrement à la fourchette ou au presse-purée.",
+   "Tapisse le panier de papier cuisson. Fais une couche avec la moitié des chips, la moitié des haricots et la moitié des fromages, puis recommence une seconde couche.",
+   "Airfryer 200°C — 8 à 10 min, jusqu'à ce que le fromage soit fondu, doré et qu'il bouillonne.",
+   "Soulève les nachos avec les bords du papier pour les poser sur un plat. Mets la moitié de la salsa dessus, parsème de coriandre et sers le reste de salsa à côté."
+  ],
+  "temperature": "200°C",
+  "temps_cuisson": "8 à 10 min",
+  "temps_preparation": "10 min",
+  "note_cuisson": "BBC Good Food classe ce plat en « Dinner ». La salsa peut se préparer la veille et se garder au frais.",
+  "preuve": "notée, sous la barre",
+  "note": 4.6,
+  "avis": 5,
+  "site_note": "BBC Good Food",
+  "complete": true
+ },
+ {
+  "id": "pizza-express-a-la-pate-au-yaourt-sauce-tomate-deux-fromages",
+  "origine": "banque",
+  "titre": "Pizza express à la pâte au yaourt, sauce tomate & deux fromages",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "végétarien",
+  "portions": "2 personnes",
+  "ingredients": [
+   "300 g de passata (coulis de tomate)",
+   "1/2 c. à c. d'ail en poudre",
+   "1 c. à c. d'herbes séchées",
+   "250 g de farine à levure incorporée (ou farine + un peu de levure chimique en plus)",
+   "1/2 c. à c. de levure chimique",
+   "250 g de yaourt à la grecque",
+   "1 c. à s. d'huile d'olive",
+   "150 g de mozzarella râpée (mozzarella ferme, pour pizza)",
+   "100 g de cheddar râpé",
+   "Garnitures végétariennes au choix (câpres, poivron, champignons…)"
+  ],
+  "detail": [
+   {
+    "nom": "passata (coulis de tomate)",
+    "quantite": 300,
+    "unite": "g",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "ail en poudre",
+    "quantite": 0.5,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "herbes séchées",
+    "quantite": 1,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "farine à levure incorporée",
+    "quantite": 250,
+    "unite": "g",
+    "rayon": "Épicerie sucrée",
+    "precision": "ou farine + un peu de levure chimique en plus"
+   },
+   {
+    "nom": "levure chimique",
+    "quantite": 0.5,
+    "unite": "c. à c.",
+    "rayon": "Épicerie sucrée"
+   },
+   {
+    "nom": "yaourt à la grecque",
+    "quantite": 250,
+    "unite": "g",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "mozzarella râpée",
+    "quantite": 150,
+    "unite": "g",
+    "rayon": "Crèmerie et œufs",
+    "precision": "mozzarella ferme, pour pizza"
+   },
+   {
+    "nom": "cheddar râpé",
+    "quantite": 100,
+    "unite": "g",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "garnitures végétariennes au choix (câpres, poivron, champignons…)",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Fruits et légumes"
+   }
+  ],
+  "etapes": [
+   "Mélange la passata, l'ail en poudre et les herbes séchées dans un petit bol : c'est ta sauce.",
+   "Dans un saladier, mélange la farine et la levure, puis ajoute le yaourt grec et l'huile. Mélange jusqu'à obtenir une pâte souple, et pétris-la quelques minutes sur le plan de travail fariné.",
+   "Étale la pâte à environ 3 mm d'épaisseur, à la taille de ton panier : coupe-la en 2 ou 3 morceaux si besoin. Pose un morceau sur du papier cuisson découpé à la taille du panier.",
+   "Airfryer 210°C — 4 à 6 min, jusqu'à ce que le dessus soit doré. Sors la pâte.",
+   "Retourne-la et remets 1 min. Sors-la de nouveau.",
+   "Étale la sauce en laissant 1 cm de bord, ajoute une partie des fromages et tes garnitures. Airfryer 210°C — 6 à 8 min, jusqu'à ce que le fromage soit doré.",
+   "Recommence avec les autres morceaux de pâte."
+  ],
+  "temperature": "210°C",
+  "temps_cuisson": "4 à 6 min + 1 min + 6 à 8 min",
+  "temps_preparation": "10 min",
+  "note_cuisson": "La source préchauffe l'airfryer à 210°C. Une pizza à la fois.",
+  "preuve": "notée, sous la barre",
+  "note": 4.5,
+  "avis": 2,
+  "site_note": "BBC Good Food",
+  "complete": true
+ },
+ {
+  "id": "aubergines-panees-au-parmesan-pates-sauce-tomate",
+  "origine": "banque",
+  "titre": "Aubergines panées au parmesan, pâtes & sauce tomate",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "végétarien",
+  "portions": "2 personnes",
+  "ingredients": [
+   "1/2 grosse aubergine (en rondelles de 6 mm)",
+   "1 œuf",
+   "4 c. à s. de chapelure panko",
+   "4 c. à s. de poudre d'amande",
+   "2 c. à s. de parmesan râpé (ou pecorino)",
+   "1/4 c. à c. de sel (plus un peu pour faire dégorger)",
+   "Huile d'olive (un filet)",
+   "Pâtes cuites (la source ne donne pas la quantité)",
+   "Sauce tomate (la source ne donne pas la quantité)",
+   "Crème de cajou (facultatif, recette à part chez la source)",
+   "Basilic frais ou persil",
+   "Piment en flocons",
+   "Poivre"
+  ],
+  "detail": [
+   {
+    "nom": "grosse aubergine",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes",
+    "precision": "en rondelles de 6 mm"
+   },
+   {
+    "nom": "œuf",
+    "quantite": 1,
+    "unite": "pièce",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "chapelure panko",
+    "quantite": 4,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "poudre d'amande",
+    "quantite": 4,
+    "unite": "c. à s.",
+    "rayon": "Épicerie sucrée"
+   },
+   {
+    "nom": "parmesan râpé",
+    "quantite": 2,
+    "unite": "c. à s.",
+    "rayon": "Crèmerie et œufs",
+    "precision": "ou pecorino"
+   },
+   {
+    "nom": "sel",
+    "quantite": 0.25,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments",
+    "precision": "plus un peu pour faire dégorger"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épicerie salée",
+    "precision": "un filet"
+   },
+   {
+    "nom": "pâtes cuites",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épicerie salée",
+    "precision": "la source ne donne pas la quantité"
+   },
+   {
+    "nom": "sauce tomate",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épicerie salée",
+    "precision": "la source ne donne pas la quantité"
+   },
+   {
+    "nom": "crème de cajou",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Rayon frais",
+    "precision": "facultatif, recette à part chez la source"
+   },
+   {
+    "nom": "basilic frais ou persil",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "piment en flocons",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments"
+   }
+  ],
+  "etapes": [
+   "Sale les rondelles d'aubergine des deux côtés et laisse-les dégorger 30 min dans une passoire.",
+   "Bats l'œuf dans une assiette creuse. Dans une autre, mélange le panko, la poudre d'amande, le parmesan, le sel et du poivre.",
+   "Sèche les rondelles avec du papier absorbant, passe-les dans l'œuf puis dans la panure. Arrose-les d'un filet d'huile.",
+   "Pose-les en une seule couche dans le panier. Airfryer 190°C — 17 à 20 min, en les retournant à mi-cuisson, jusqu'à ce qu'elles soient dorées et croustillantes. Fais plusieurs fournées si besoin.",
+   "Sers sur des pâtes avec de la sauce tomate, un peu de crème de cajou si tu en as, du basilic, une pincée de piment et un filet d'huile."
+  ],
+  "temperature": "190°C",
+  "temps_cuisson": "17 à 20 min",
+  "temps_preparation": "10 min (+ 30 min pour dégorger)",
+  "note_cuisson": "La source préchauffe l'airfryer à 370°F (190°C). Ce n'est pas une parmigiana : les rondelles sont panées et servies sur des pâtes, sans gratiner.",
+  "preuve": "notée, sous la barre",
+  "note": 4.87,
+  "avis": 73,
+  "site_note": "Love and Lemons",
+  "complete": true
+ },
+ {
+  "id": "tacos-de-champignons-portobello",
+  "origine": "banque",
+  "titre": "Tacos de champignons portobello",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "végétarien",
+  "portions": "2 personnes",
+  "ingredients": [
+   "4 petites tortillas",
+   "2 gros champignons portobello",
+   "1/2 c. à s. de sauce soja (la source utilise des coconut aminos, plus douces)",
+   "1/2 c. à s. d'huile",
+   "1 pincée de sel à l'ail (ou sel + ail en poudre)",
+   "Chou rouge émincé",
+   "Guacamole",
+   "Salsa d'ananas (la source ne chiffre pas les garnitures)"
+  ],
+  "detail": [
+   {
+    "nom": "petites tortillas",
+    "quantite": 4,
+    "unite": "pièce",
+    "rayon": "Boulangerie"
+   },
+   {
+    "nom": "gros champignons portobello",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "sauce soja",
+    "quantite": 0.5,
+    "unite": "c. à s.",
+    "rayon": "Épices et condiments",
+    "precision": "la source utilise des coconut aminos, plus douces"
+   },
+   {
+    "nom": "huile",
+    "quantite": 0.5,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "sel à l'ail",
+    "quantite": 1,
+    "unite": "pincées",
+    "rayon": "Épices et condiments",
+    "precision": "ou sel + ail en poudre"
+   },
+   {
+    "nom": "chou rouge émincé",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "guacamole",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Rayon frais"
+   },
+   {
+    "nom": "salsa d'ananas",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Rayon frais",
+    "precision": "la source ne chiffre pas les garnitures"
+   }
+  ],
+  "etapes": [
+   "Nettoie les champignons sous un mince filet d'eau en frottant doucement les chapeaux.",
+   "Mets-les dans un bol avec la sauce soja, l'huile et le sel à l'ail, et balance le bol pour bien les enrober.",
+   "Pose-les dans le panier, côté lamelles vers le haut. Airfryer 180°C — 9 à 11 min, en les retournant 2 min avant la fin.",
+   "Laisse-les reposer 2 min, puis coupe-les en longues lanières.",
+   "Répartis-les dans les tortillas et ajoute le chou rouge, le guacamole et la salsa d'ananas."
+  ],
+  "temperature": "180°C",
+  "temps_cuisson": "9 à 11 min",
+  "temps_preparation": "10 min",
+  "note_cuisson": "Les coconut aminos sont rares en France : la sauce soja fait l'affaire, en plus salée.",
+  "preuve": "notée, sous la barre",
+  "note": 5,
+  "avis": 5,
+  "site_note": "Air Fryer Eats",
+  "complete": true
+ },
+ {
+  "id": "bowl-de-chou-fleur-epice-riz-mais-sauce-cremeuse-au-citron-vert",
+  "origine": "banque",
+  "titre": "Bowl de chou-fleur épicé, riz, maïs & sauce crémeuse au citron vert",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "végétarien",
+  "portions": "2 personnes",
+  "ingredients": [
+   "1/2 chou-fleur (en petits bouquets)",
+   "1/2 c. à s. d'huile",
+   "1/2 c. à s. de piment doux en poudre (la source utilise le chili powder américain, un mélange d'épices)",
+   "1/2 c. à c. de sel à l'ail",
+   "1/2 c. à c. de cumin en poudre",
+   "1/4 c. à c. d'origan séché",
+   "Piment de Cayenne (facultatif)",
+   "4 c. à s. de mayonnaise",
+   "4 c. à s. de crème fraîche épaisse (la source utilise de la sour cream)",
+   "1/2 citron vert (pressé, pour la sauce)",
+   "1/4 c. à c. d'ail en poudre",
+   "1 c. à s. de coriandre hachée",
+   "240 ml de riz cuit (1 tasse)",
+   "120 ml de maïs doux (½ tasse, cuit)",
+   "120 ml de tomates cerises (½ tasse, coupées en deux)",
+   "1/2 citron vert (en quartiers, pour servir)",
+   "Coriandre et oignon nouveau émincé, pour servir"
+  ],
+  "detail": [
+   {
+    "nom": "chou-fleur",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes",
+    "precision": "en petits bouquets"
+   },
+   {
+    "nom": "huile",
+    "quantite": 0.5,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "piment doux en poudre",
+    "quantite": 0.5,
+    "unite": "c. à s.",
+    "rayon": "Épices et condiments",
+    "precision": "la source utilise le chili powder américain, un mélange d'épices"
+   },
+   {
+    "nom": "sel à l'ail",
+    "quantite": 0.5,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "cumin en poudre",
+    "quantite": 0.5,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "origan séché",
+    "quantite": 0.25,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "piment de Cayenne (facultatif)",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "mayonnaise",
+    "quantite": 4,
+    "unite": "c. à s.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "crème fraîche épaisse",
+    "quantite": 4,
+    "unite": "c. à s.",
+    "rayon": "Crèmerie et œufs",
+    "precision": "la source utilise de la sour cream"
+   },
+   {
+    "nom": "citron vert",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes",
+    "precision": "pressé, pour la sauce"
+   },
+   {
+    "nom": "ail en poudre",
+    "quantite": 0.25,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "coriandre hachée",
+    "quantite": 1,
+    "unite": "c. à s.",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "riz cuit",
+    "quantite": 240,
+    "unite": "ml",
+    "rayon": "Épicerie salée",
+    "precision": "1 tasse"
+   },
+   {
+    "nom": "maïs doux",
+    "quantite": 120,
+    "unite": "ml",
+    "rayon": "Épicerie salée",
+    "precision": "½ tasse, cuit"
+   },
+   {
+    "nom": "tomates cerises",
+    "quantite": 120,
+    "unite": "ml",
+    "rayon": "Fruits et légumes",
+    "precision": "½ tasse, coupées en deux"
+   },
+   {
+    "nom": "citron vert",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes",
+    "precision": "en quartiers, pour servir"
+   },
+   {
+    "nom": "coriandre et oignon nouveau émincé, pour servir",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Fruits et légumes"
+   }
+  ],
+  "etapes": [
+   "La sauce : fouette la mayonnaise, la crème, le jus d'un demi-citron vert, l'ail en poudre et la coriandre hachée dans un petit bol. Mets de côté.",
+   "Enlève la tige et les feuilles du chou-fleur et coupe-le en bouchées.",
+   "Mélange le chou-fleur avec l'huile, puis avec le piment doux, le sel à l'ail, le cumin, l'origan et un peu de Cayenne si tu aimes, pour bien l'enrober.",
+   "Airfryer 190°C — 12 à 14 min, jusqu'à ce que le chou-fleur soit tendre sous la fourchette.",
+   "Répartis le riz, le maïs, les tomates cerises et le chou-fleur dans deux bols. Arrose de sauce, ajoute les quartiers de citron vert, la coriandre et l'oignon nouveau."
+  ],
+  "temperature": "190°C",
+  "temps_cuisson": "12 à 14 min",
+  "temps_preparation": "10 min",
+  "note_cuisson": "La source indique 380°F (193°C).",
+  "preuve": "notée, sous la barre",
+  "note": 5,
+  "avis": 6,
+  "site_note": "Air Fryer Eats",
+  "complete": true
+ },
+ {
+  "id": "patates-douces-farcies-a-la-salsa-de-haricots-noirs-mais",
+  "origine": "banque",
+  "titre": "Patates douces farcies à la salsa de haricots noirs & maïs",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "végétarien",
+  "portions": "2 personnes",
+  "ingredients": [
+   "2 patates douces (moyennes)",
+   "1/2 c. à s. d'huile d'olive (la source utilise de l'huile d'avocat)",
+   "120 ml de tomate en dés (½ tasse)",
+   "120 ml de haricots noirs en conserve (½ tasse, égouttés et rincés)",
+   "4 c. à s. de maïs surgelé",
+   "2 c. à s. d'oignon rouge haché",
+   "1/2 piment vert (jalapeño, épépiné et haché)",
+   "1 c. à s. de coriandre hachée",
+   "1/4 c. à c. de sel (gros sel fin type kasher)",
+   "1/2 citron vert (pressé)",
+   "Sauce piquante"
+  ],
+  "detail": [
+   {
+    "nom": "patates douces",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes",
+    "precision": "moyennes"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": 0.5,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée",
+    "precision": "la source utilise de l'huile d'avocat"
+   },
+   {
+    "nom": "tomate en dés",
+    "quantite": 120,
+    "unite": "ml",
+    "rayon": "Fruits et légumes",
+    "precision": "½ tasse"
+   },
+   {
+    "nom": "haricots noirs en conserve",
+    "quantite": 120,
+    "unite": "ml",
+    "rayon": "Épicerie salée",
+    "precision": "½ tasse, égouttés et rincés"
+   },
+   {
+    "nom": "maïs surgelé",
+    "quantite": 4,
+    "unite": "c. à s.",
+    "rayon": "Surgelés"
+   },
+   {
+    "nom": "oignon rouge haché",
+    "quantite": 2,
+    "unite": "c. à s.",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "piment vert",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes",
+    "precision": "jalapeño, épépiné et haché"
+   },
+   {
+    "nom": "coriandre hachée",
+    "quantite": 1,
+    "unite": "c. à s.",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "sel",
+    "quantite": 0.25,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments",
+    "precision": "gros sel fin type kasher"
+   },
+   {
+    "nom": "citron vert",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes",
+    "precision": "pressé"
+   },
+   {
+    "nom": "sauce piquante",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments"
+   }
+  ],
+  "etapes": [
+   "Pique les patates douces plusieurs fois à la fourchette, pose-les dans le panier et frotte-les d'huile.",
+   "Airfryer 200°C — 35 à 40 min, jusqu'à ce qu'elles soient tendres.",
+   "Pendant la cuisson, la salsa : mélange la tomate, les haricots noirs, le maïs, l'oignon, le piment, la coriandre, le jus de citron vert et le sel. Couvre et garde au frais.",
+   "Ouvre les patates douces en deux et garnis-les de salsa. Ajoute de la sauce piquante si tu aimes."
+  ],
+  "temperature": "200°C",
+  "temps_cuisson": "35 à 40 min",
+  "temps_preparation": "5 min",
+  "note_cuisson": null,
+  "preuve": "notée, sous la barre",
+  "note": 5,
+  "avis": 2,
+  "site_note": "Air Fryer Eats",
+  "complete": true
+ },
+ {
+  "id": "tostadas-croustillantes-aux-haricots-noirs-fromage-fondu",
+  "origine": "banque",
+  "titre": "Tostadas croustillantes aux haricots noirs & fromage fondu",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "végétarien",
+  "portions": "2 personnes",
+  "ingredients": [
+   "2 tortillas (de blé ou de maïs)",
+   "120 ml de haricots noirs en conserve (½ tasse, égouttés)",
+   "120 ml de laitue émincée (½ tasse)",
+   "4 c. à s. d'olives noires en rondelles",
+   "4 c. à s. de tomates en dés",
+   "4 c. à s. de fromage râpé",
+   "Guacamole (facultatif)",
+   "Crème fraîche (facultatif) (la source utilise de la sour cream)"
+  ],
+  "detail": [
+   {
+    "nom": "tortillas",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Boulangerie",
+    "precision": "de blé ou de maïs"
+   },
+   {
+    "nom": "haricots noirs en conserve",
+    "quantite": 120,
+    "unite": "ml",
+    "rayon": "Épicerie salée",
+    "precision": "½ tasse, égouttés"
+   },
+   {
+    "nom": "laitue émincée",
+    "quantite": 120,
+    "unite": "ml",
+    "rayon": "Fruits et légumes",
+    "precision": "½ tasse"
+   },
+   {
+    "nom": "olives noires en rondelles",
+    "quantite": 4,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "tomates en dés",
+    "quantite": 4,
+    "unite": "c. à s.",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "fromage râpé",
+    "quantite": 4,
+    "unite": "c. à s.",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "guacamole (facultatif)",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Rayon frais"
+   },
+   {
+    "nom": "crème fraîche (facultatif)",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Crèmerie et œufs",
+    "precision": "la source utilise de la sour cream"
+   }
+  ],
+  "etapes": [
+   "Mets une tortilla dans le panier et pose un poids dessus (une grille d'airfryer, par exemple) pour qu'elle reste à plat. Airfryer 200°C — 4 min, en la retournant à mi-cuisson.",
+   "Étale dessus la moitié des haricots et la moitié du fromage. Airfryer 200°C — encore 1 à 2 min.",
+   "Sors la tostada avec précaution et garnis-la de laitue, d'olives et de tomates.",
+   "Recommence avec la deuxième tortilla et sers chaud, avec du guacamole et de la crème si tu veux."
+  ],
+  "temperature": "200°C",
+  "temps_cuisson": "4 min + 1 à 2 min",
+  "temps_preparation": "5 min",
+  "note_cuisson": "La source indique 390°F (198°C). Une tortilla à la fois.",
+  "preuve": "notée, sous la barre",
+  "note": 5,
+  "avis": 4,
+  "site_note": "Air Fryer Eats",
+  "complete": true
+ },
+ {
+  "id": "burritos-riz-haricots-frits-fromage",
+  "origine": "banque",
+  "titre": "Burritos riz, haricots frits & fromage",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "végétarien",
+  "portions": "2 personnes",
+  "ingredients": [
+   "1/2 sachet de riz précuit à la mexicaine (la source ne donne pas le poids du sachet)",
+   "1/2 boîte de haricots frits (frijoles refritos) (la source ne donne pas le poids de la boîte)",
+   "240 ml de fromage râpé au choix (1 tasse)",
+   "2 grandes tortillas de blé"
+  ],
+  "detail": [
+   {
+    "nom": "sachet de riz précuit à la mexicaine",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Épicerie salée",
+    "precision": "la source ne donne pas le poids du sachet"
+   },
+   {
+    "nom": "boîte de haricots frits (frijoles refritos)",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Épicerie salée",
+    "precision": "la source ne donne pas le poids de la boîte"
+   },
+   {
+    "nom": "fromage râpé au choix",
+    "quantite": 240,
+    "unite": "ml",
+    "rayon": "Crèmerie et œufs",
+    "precision": "1 tasse"
+   },
+   {
+    "nom": "grandes tortillas de blé",
+    "quantite": 2,
+    "unite": "pièce",
+    "rayon": "Boulangerie"
+   }
+  ],
+  "etapes": [
+   "Prépare le riz comme indiqué sur le sachet.",
+   "Étale environ 4 c. à s. de haricots frits sur une grande tortilla.",
+   "Ajoute environ 4 c. à s. de riz sur une moitié des haricots, puis environ 8 c. à s. de fromage râpé.",
+   "Roule le burrito : rabats les côtés vers l'intérieur, puis enroule-le bien serré. Fais pareil avec la deuxième tortilla.",
+   "Airfryer 200°C — 5 à 8 min, en retournant les burritos à mi-cuisson."
+  ],
+  "temperature": "200°C",
+  "temps_cuisson": "5 à 8 min",
+  "temps_preparation": "7 min",
+  "note_cuisson": null,
+  "preuve": "notée, sous la barre",
+  "note": 5,
+  "avis": 5,
+  "site_note": "Air Fryer Eats",
+  "complete": true
+ },
+ {
+  "id": "salade-grecque-au-halloumi-grille-roquette",
+  "origine": "banque",
+  "titre": "Salade grecque au halloumi grillé & roquette",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "végétarien",
+  "portions": "2 personnes",
+  "ingredients": [
+   "225 g de halloumi",
+   "2 c. à c. d'origan séché",
+   "200 g de roquette",
+   "Concombre en rondelles (la source ne donne pas la quantité)",
+   "Tomates cerises coupées en deux (la source ne donne pas la quantité)",
+   "150 g d'olives mélangées",
+   "1/2 oignon rouge (moyen, en dés)",
+   "Huile d'olive en spray",
+   "4 c. à c. d'huile d'olive (pour arroser)"
+  ],
+  "detail": [
+   {
+    "nom": "halloumi",
+    "quantite": 225,
+    "unite": "g",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "origan séché",
+    "quantite": 2,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "roquette",
+    "quantite": 200,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "concombre en rondelles",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Fruits et légumes",
+    "precision": "la source ne donne pas la quantité"
+   },
+   {
+    "nom": "tomates cerises coupées en deux",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Fruits et légumes",
+    "precision": "la source ne donne pas la quantité"
+   },
+   {
+    "nom": "olives mélangées",
+    "quantite": 150,
+    "unite": "g",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "oignon rouge",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Fruits et légumes",
+    "precision": "moyen, en dés"
+   },
+   {
+    "nom": "huile d'olive en spray",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épicerie salée"
+   },
+   {
+    "nom": "huile d'olive",
+    "quantite": 4,
+    "unite": "c. à c.",
+    "rayon": "Épicerie salée",
+    "precision": "pour arroser"
+   }
+  ],
+  "etapes": [
+   "Coupe le halloumi en cubes et saupoudre-le d'origan.",
+   "Mets les cubes dans le panier. Airfryer 180°C — 6 min.",
+   "Pendant ce temps, monte la salade : la roquette au fond, les rondelles de concombre autour, puis les tomates cerises, les olives et l'oignon rouge au milieu.",
+   "Arrose d'huile d'olive, pose le halloumi chaud par-dessus et sers tout de suite."
+  ],
+  "temperature": "180°C",
+  "temps_cuisson": "6 min",
+  "temps_preparation": "5 min",
+  "note_cuisson": "La source liste l'huile en spray sans dire quand l'utiliser : un léger voile sur le halloumi avant la cuisson suffit.",
+  "preuve": "notée, sous la barre",
+  "note": 5,
+  "avis": 1,
+  "site_note": "Recipe This",
+  "complete": true
+ },
+ {
+  "id": "galette-de-puree-chou-au-cheddar-bubble-squeak",
+  "origine": "banque",
+  "titre": "Galette de purée & chou au cheddar (bubble & squeak)",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "végétarien",
+  "portions": "2 personnes",
+  "ingredients": [
+   "500 g de purée de pommes de terre (un reste de purée)",
+   "200 g de chou cuit (un reste de chou)",
+   "30 g de cheddar râpé",
+   "2 c. à c. de thym séché",
+   "Sel, poivre"
+  ],
+  "detail": [
+   {
+    "nom": "purée de pommes de terre",
+    "quantite": 500,
+    "unite": "g",
+    "rayon": "Fruits et légumes",
+    "precision": "un reste de purée"
+   },
+   {
+    "nom": "chou cuit",
+    "quantite": 200,
+    "unite": "g",
+    "rayon": "Fruits et légumes",
+    "precision": "un reste de chou"
+   },
+   {
+    "nom": "cheddar râpé",
+    "quantite": 30,
+    "unite": "g",
+    "rayon": "Crèmerie et œufs"
+   },
+   {
+    "nom": "thym séché",
+    "quantite": 2,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "sel, poivre",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épices et condiments"
+   }
+  ],
+  "etapes": [
+   "Mets la purée, le chou, le cheddar, le thym, du sel et du poivre dans un saladier.",
+   "Mélange bien avec les mains et forme une grosse boule.",
+   "Tasse-la dans un moule à gâteau ou un plat qui rentre dans l'airfryer. Airfryer 180°C — 8 min.",
+   "Monte à 200°C et remets 4 min pour bien dorer le dessus, puis sers."
+  ],
+  "temperature": "180°C puis 200°C",
+  "temps_cuisson": "8 min + 4 min",
+  "temps_preparation": "5 min",
+  "note_cuisson": null,
+  "preuve": "notée, sous la barre",
+  "note": 4.6,
+  "avis": 5,
+  "site_note": "Recipe This",
+  "complete": true
+ },
+ {
+  "id": "quesadillas-haricots-noirs-mais-cheddar",
+  "origine": "banque",
+  "titre": "Quesadillas haricots noirs, maïs & cheddar",
+  "categorie": "salé",
+  "type_repas": "dîner",
+  "famille": "végétarien",
+  "portions": "2 personnes",
+  "ingredients": [
+   "4 tortillas de blé",
+   "1/2 boîte de haricots noirs (égouttés ; la source ne donne pas le poids de la boîte)",
+   "8 c. à s. de maïs doux surgelé (½ tasse)",
+   "125 g de cheddar râpé (la source le râpe surgelé)",
+   "1 c. à s. de crème fraîche épaisse (la source utilise de la sour cream)",
+   "1 c. à c. d'ail en poudre",
+   "1/2 c. à s. d'épices à fajitas (la source utilise un mélange d'épices mexicaines)",
+   "50 g de mélange de fromages râpés (la source utilise un fromage râpé « mexicain »)",
+   "1,5 c. à s. de salsa (plus un peu pour servir)",
+   "Œuf battu pour dorer (la source ne chiffre pas)",
+   "Cure-dents"
+  ],
+  "detail": [
+   {
+    "nom": "tortillas de blé",
+    "quantite": 4,
+    "unite": "pièce",
+    "rayon": "Boulangerie"
+   },
+   {
+    "nom": "boîte de haricots noirs",
+    "quantite": 0.5,
+    "unite": "pièce",
+    "rayon": "Épicerie salée",
+    "precision": "égouttés ; la source ne donne pas le poids de la boîte"
+   },
+   {
+    "nom": "maïs doux surgelé",
+    "quantite": 8,
+    "unite": "c. à s.",
+    "rayon": "Surgelés",
+    "precision": "½ tasse"
+   },
+   {
+    "nom": "cheddar râpé",
+    "quantite": 125,
+    "unite": "g",
+    "rayon": "Crèmerie et œufs",
+    "precision": "la source le râpe surgelé"
+   },
+   {
+    "nom": "crème fraîche épaisse",
+    "quantite": 1,
+    "unite": "c. à s.",
+    "rayon": "Crèmerie et œufs",
+    "precision": "la source utilise de la sour cream"
+   },
+   {
+    "nom": "ail en poudre",
+    "quantite": 1,
+    "unite": "c. à c.",
+    "rayon": "Épices et condiments"
+   },
+   {
+    "nom": "épices à fajitas",
+    "quantite": 0.5,
+    "unite": "c. à s.",
+    "rayon": "Épices et condiments",
+    "precision": "la source utilise un mélange d'épices mexicaines"
+   },
+   {
+    "nom": "mélange de fromages râpés",
+    "quantite": 50,
+    "unite": "g",
+    "rayon": "Crèmerie et œufs",
+    "precision": "la source utilise un fromage râpé « mexicain »"
+   },
+   {
+    "nom": "salsa",
+    "quantite": 1.5,
+    "unite": "c. à s.",
+    "rayon": "Épicerie salée",
+    "precision": "plus un peu pour servir"
+   },
+   {
+    "nom": "œuf battu pour dorer",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Crèmerie et œufs",
+    "precision": "la source ne chiffre pas"
+   },
+   {
+    "nom": "cure-dents",
+    "quantite": null,
+    "unite": "au goût",
+    "rayon": "Épicerie salée"
+   }
+  ],
+  "etapes": [
+   "Dans un saladier, mélange à la fourchette les haricots noirs, le maïs, le cheddar, la crème, l'ail en poudre et les épices.",
+   "Étale la moitié de cette garniture sur une tortilla et parsème de fromage râpé.",
+   "Tartine une deuxième tortilla de salsa et pose-la, salsa vers le bas, sur le fromage pour faire un sandwich.",
+   "Badigeonne le dessus d'œuf battu et pique quelques cure-dents pour que tout tienne. Airfryer 180°C — 4 min.",
+   "Retire les cure-dents, retourne la quesadilla et badigeonne encore d'œuf. Airfryer 200°C — 2 min.",
+   "Coupe en parts et sers avec un peu de salsa. Recommence avec les deux autres tortillas."
+  ],
+  "temperature": "180°C puis 200°C",
+  "temps_cuisson": "4 min + 2 min",
+  "temps_preparation": "4 min",
+  "note_cuisson": null,
+  "preuve": "notée, sous la barre",
+  "note": 5,
+  "avis": 3,
+  "site_note": "Recipe This",
+  "complete": true
+ },
+ {
   "id": "cotes-de-porc-a-la-moutarde-grenailles-au-paprika-fume",
   "origine": "banque",
   "titre": "Côtes de porc à la moutarde & grenailles au paprika fumé",

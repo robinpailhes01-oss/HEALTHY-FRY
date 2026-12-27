@@ -32,9 +32,11 @@ const MOTS: Record<Regime, string[]> = {
     'beurre', 'fromage', 'ricotta', 'feta', 'lait', 'creme', 'camembert', 'brie', 'chevre', 'mozzarella',
     'parmesan', 'yaourt', 'emmental', 'comte', 'raclette', 'mascarpone', 'cheddar', 'skyr', 'babeurre', 'halloumi',
     'gruyere', 'burrata', 'gouda', 'reblochon', 'roquefort', 'gorgonzola', 'pecorino', 'paneer', 'labneh', 'tzatziki',
-    'ghee', 'kefir',
+    'ghee', 'kefir', 'cabecou', 'fourme', 'bleu', 'raviole', 'ravioli', 'tortellini',
     // Presque toujours faits avec du beurre ou du fromage :
     'feuillete', 'brioche', 'croissant', 'pesto', 'chocolat', 'naan',
+    // Tout prêt, il contient souvent de la crème :
+    'guacamole',
   ],
   gluten: [
     'farine', 'tortilla', 'pate', 'lasagne', 'gnocchi', 'gnochi', 'pain', 'brioche', 'croissant', 'chapelure',
@@ -42,8 +44,10 @@ const MOTS: Record<Regime, string[]> = {
     'ble', 'orge', 'epeautre', 'seigle', 'spaetzle', 'nouille', 'ramen', 'udon', 'biere', 'baguette', 'ciabatta',
     'bun', 'galette', 'brick', 'filo', 'raviole', 'ravioli', 'spaghetti', 'penne', 'macaroni', 'linguine',
     'tagliatelle', 'crouton', 'biscotte', 'cracker', 'batbout', 'muffin', 'sandwich', 'burger',
-    // Presque toujours faite avec du blé :
-    'sauce soja',
+    'tortellini', 'tortelloni', 'rigatoni', 'fusilli', 'farfalle', 'cannelloni', 'fettuccine', 'vermicelle', 'coquillette',
+    'orzo', 'cereale', 'taboule',
+    // Un produit pané, ou presque toujours fait avec du blé ou du pain :
+    'pane', 'panee', 'saucisse vegetale', 'saucisses vegetales', 'falafel', 'salmorejo', 'sauce soja',
   ],
   'fruits-a-coque': [
     'noix', 'noisette', 'amande', 'pistache', 'cajou', 'pecan', 'praline', 'pesto', 'marron', 'frangipane', 'pignon',

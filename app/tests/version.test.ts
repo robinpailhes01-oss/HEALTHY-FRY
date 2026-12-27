@@ -11,8 +11,8 @@ import { REPONSES_VIDES } from '@/logique/questionnaire';
 import { LES_DINERS, recette, RECETTES } from '@/logique/recettes';
 import { choisirPlats, estDepassee } from '@/logique/semaine';
 
-/** L'empreinte des données (voir le premier test). 27/12/2026 : 64 photos de plus, version inchangée. */
-const EMPREINTE = 298628274;
+/** L'empreinte des données (voir le premier test). Version 3, 27/12/2026 : 44 dîners de plus, avec leur photo. */
+const EMPREINTE = 1783695596;
 
 const garde = async () => JSON.parse((await AsyncStorage.getItem(CLE_STOCKAGE)) ?? 'null');
 const LUNDI = new Date(2026, 11, 14, 12, 0);
@@ -52,7 +52,7 @@ describe('le numéro de version des données', () => {
     for (const c of RECETTES.map((r) => r.id + (r.photo ? '+photo' : '')).sort().join('|')) h = (h * 33 + c.charCodeAt(0)) >>> 0;
     // Si ce test échoue : la banque ou les photos ont changé. Décide si les semaines déjà composées doivent être
     // refaites (donnees/version.ts dit quand), puis écris ici le numéro et la nouvelle empreinte.
-    expect({ version: VERSION_DES_DONNEES, empreinte: h }).toEqual({ version: 2, empreinte: EMPREINTE });
+    expect({ version: VERSION_DES_DONNEES, empreinte: h }).toEqual({ version: 3, empreinte: EMPREINTE });
   });
 
   it('une semaine de la version actuelle garde ses plats, et leurs photos apparaissent', async () => {

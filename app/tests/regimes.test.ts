@@ -60,6 +60,20 @@ describe('ce qu’un plat de la banque contient : on lit les ingrédients et la 
     expect(contenuDetail('végétarien', ['1 pincée de noix de muscade', 'patate douce'])).toEqual([]);
   });
 
+  it.each([
+    'tortellini ricotta-épinards', 'rigatoni', 'mélange de céréales cuites', 'chèvres panés', 'taboulé',
+    'falafels frais', 'salmorejo', 'nouilles chinoises aux œufs', 'saucisses végétales',
+  ])('voit le gluten dans « %s »', (ingredient) => {
+    expect(contenuDetail('végétarien', [ingredient])).toContain('gluten');
+  });
+
+  it.each(['tortellini ricotta-épinards', 'ravioles du Dauphiné', 'cabécous', 'fourme d’Ambert', 'guacamole'])(
+    'voit le lactose dans « %s »',
+    (ingredient) => {
+      expect(contenuDetail('végétarien', [ingredient])).toContain('lactose');
+    },
+  );
+
   it('reste large : dans la banque, tout plat de viande ou de poisson est bien marqué', () => {
     for (const r of RECETTES.filter((x) => x.origine === 'banque')) {
       if (r.famille === 'poulet' || r.famille === 'bœuf' || r.famille === 'porc') expect(r.contient).toContain('viande');

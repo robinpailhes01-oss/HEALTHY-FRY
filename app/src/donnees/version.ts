@@ -13,4 +13,5 @@
 // 1 : la banque de 206 dîners, sans photo (jusqu'au 15/12/2026 au matin).
 // 2 : 36 photos de plats (15/12/2026).
 //     Le 27/12/2026, 64 photos de plus (100 en tout, une par plat des menus) : le numéro ne bouge pas.
-export const VERSION_DES_DONNEES = 2;
+// 3 : 44 dîners végétariens de plus dans les menus (250 dîners en banque), et un tri du gluten plus sévère (27/12/2026).
+export const VERSION_DES_DONNEES = 3;
