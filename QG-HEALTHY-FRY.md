@@ -256,3 +256,6 @@ Cause des photos manquantes chez Robin : semaine gardée depuis la version 2. Co
 - Robin l'a dit à la session socle : « c'est ok mon compte appl est de nouveau disponible ». Pas vérifié par le QG.
 - Débloque : identifiant de l'app, contrat des apps payantes, abonnements (session 3 + RevenueCat), TestFlight puis envoi (session 5). Rien n'est lancé sans l'OK de Robin.
 - Côté app : rien n'a changé depuis `58ee8a4` (version 4 dans Expo Go).
+- 27/12, rapport socle : identifiant `com.healthyfry.app` validé par Robin (pas réservé chez Apple). Réglages TestFlight prêts sur la branche socle, rien fabriqué. Règles développeur Apple acceptées.
+- **Pas tranché : qui vend l'app.** Harmonie Group (SAS, objet social qui ne couvre pas la vente d'une app selon Robin) ou sa micro-entreprise. Le socle conseille la micro-entreprise, à faire confirmer par le comptable. Point du QG : le compte Apple doit correspondre au vendeur. Un compte à son nom va avec la micro-entreprise ; vendre au nom de la SAS demande un compte « organisation » (numéro D-U-N-S), donc plus de délai.
+- expo-doctor 19/20 : 7 mises à jour de paquets Expo à prendre avant la première version (chantier du socle).
