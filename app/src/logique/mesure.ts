@@ -29,6 +29,32 @@ export function decrire(m: Mesure): { nom: string; details: Record<string, strin
   return { nom, details };
 }
 
+/**
+ * Les totaux anonymes, comptés chez tout le monde (Robin, 27/12/2026). Seulement ces étapes, sans aucun détail :
+ * ni réponse, ni formule, ni recette, ni identifiant.
+ */
+export const TOTAUX: Partial<Record<Mesure['nom'], string>> = {
+  tunnel_commence: 'total_tunnel_commence',
+  semaine_vue: 'total_semaine_vue',
+  offre_vue: 'total_offre_vue',
+  essai_demande: 'total_essai_demande',
+  essai_lance: 'total_essai_lance',
+};
+export const TOTAL_OUVERTURE = 'total_ouverture';
+
+/**
+ * Ce qui part pour un total. L'outil exige un identifiant : on met le même mot pour tout le monde, donc rien ne
+ * relie deux envois entre eux ni à un téléphone.
+ */
+export function envoiDuTotal(cle: string, nom: string, test: boolean) {
+  return {
+    api_key: cle,
+    event: nom,
+    distinct_id: 'total-anonyme',
+    properties: { $process_person_profile: false, $geoip_disable: true, version_test: test },
+  };
+}
+
 /** Les questions dont la réponse ne quitte jamais le téléphone : ce que la personne ne mange pas. */
 export const QUESTIONS_GARDEES = ['exclus'];
 

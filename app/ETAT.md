@@ -166,22 +166,23 @@ prix. Objectif de départ : 1 000 € par mois, trois mois après la sortie.
 
 | Règle | Dans l'app |
 |---|---|
-| Rien ne part sans un oui | Petite fenêtre du système « Nous aider à améliorer l'app ? » à l'appui sur « Préparer ma semaine » (`demanderAccord.ts`). Robin n'a pas voulu d'une page entière (27/12/2026). Avant la réponse, ou après un non, l'outil n'est pas démarré, même pas pour compter l'ouverture. L'app marche pareil. |
+| Des totaux anonymes chez tout le monde | Robin, « Oui » le 27/12/2026. Six compteurs : ouverture, tunnel commencé, semaine vue, offre vue, essai demandé, essai lancé (`total_…`). Aucun détail, le même mot à la place de l'identifiant, rien de gardé sur le téléphone. Ils partent même après un non. `version_test` sépare les essais de Robin. |
+| Le détail ne part pas sans un oui | Petite fenêtre du système « Nous aider à améliorer l'app ? » à l'appui sur « Préparer ma semaine » (`demanderAccord.ts`). Robin n'a pas voulu d'une page entière (27/12/2026). Avant la réponse, ou après un non, l'outil n'est pas démarré, il ne reste que les totaux ci-dessus. L'app marche pareil. |
 | On peut changer d'avis | Interrupteur « Aider à améliorer l'app » en bas de l'onglet Courses. Après un refus, les étapes en attente sont jetées. |
 | Pas de ville | `disableGeoip` : chaque envoi porte `$geoip_disable`. À couper aussi dans le projet PostHog. |
 | Ce que la personne ne mange pas reste sur le téléphone | Pour cette question, l'app envoie seulement qu'elle a reçu une réponse. Les quatre autres réponses partent. |
 | Exercer ses droits sans compte | Après un oui, l'identifiant de l'installation s'affiche sous l'interrupteur et se copie. |
 
 Pas de nom, pas d'adresse, pas de compte, pas de fiche par personne. Un téléphone qui avait déjà passé le
-questionnaire ne revoit pas la demande d'accord : rien n'est envoyé tant que l'interrupteur n'est pas activé.
+questionnaire ne revoit pas la demande d'accord : seuls les totaux partent tant que l'interrupteur n'est pas activé.
 
 **Tant que la clé n'est pas posée, rien n'est envoyé.** La clé du projet PostHog n'est jamais dans le dépôt :
 elle se pose chez Expo, dans les variables du projet, sous le nom `EXPO_PUBLIC_POSTHOG_KEY`. Sans elle
 (tests, aperçu navigateur, version actuelle), l'app ne contacte pas PostHog : le parcours le vérifie.
 
 Vérifié : `npm run mesure` fabrique une version web avec une fausse clé, intercepte les envois et contrôle
-quatre cas : rien avant l'accord, rien après un refus (même au lancement suivant), les 10 étapes dans l'ordre
-après un oui, plus rien après un changement d'avis. Il dure environ deux minutes et demie. Pas vérifié : un envoi réel vers PostHog (pas de compte
+quatre cas : seulement des totaux avant l'accord et après un refus (même au lancement suivant), les 10 étapes
+dans l'ordre après un oui, plus aucun détail après un changement d'avis. Il dure environ deux minutes et demie. Pas vérifié : un envoi réel vers PostHog (pas de compte
 encore), ni le comptage sur un vrai iPhone. Les étapes partent par paquets, environ toutes les 30 secondes.
 
 À faire ensuite : dire dans la page de confidentialité et dans la fiche App Store (« Confidentialité de
@@ -323,7 +324,7 @@ Corrigé d'après son test du 14/12, mais vu seulement dans l'aperçu navigateur
 6. Avant la sortie : passer `MODE_TEST` à non (le lien « Recommencer depuis le début » disparaît).
 7. Regarder les 36 photos sur l'iPhone et dire si l'une d'elles ne ressemble pas à son plat.
 8. Compte PostHog créé et clé posée chez Expo par Robin le 27/12/2026 (présence vérifiée dans les trois environnements). Reste à couper l'adresse IP dans le projet PostHog, puis à vérifier un envoi réel.
-9. Trancher la mesure de ceux qui refusent (demande de Robin du 27/12/2026 : recueillir des données « dans tous les cas »).
+9. Avant la sortie : vérifier avec l'outil d'auto-évaluation de la CNIL que les totaux anonymes entrent bien dans la dispense d'accord, et les expliquer dans la page de confidentialité.
 10. Faire confirmer par le comptable l'objet social d'Harmonie Group avant de signer le contrat « Apps payantes ».
 
 ## Chantiers suivants, hors de ce socle

@@ -1,8 +1,8 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { appuyerCuisson, changerPlat, choisirMesure, composerSemaine, lireEtat, ouvrirCuisson, relire, toutEffacer } from '@/etat/magasin';
-import { remplacerEnvoi, suivre } from '@/etat/mesure';
-import { decrire, ecrireReponse, ETAPES_DU_TUNNEL, mesureQuestion } from '@/logique/mesure';
+import { compterOuverture, remplacerEnvoi, remplacerTotal, suivre } from '@/etat/mesure';
+import { decrire, ecrireReponse, envoiDuTotal, ETAPES_DU_TUNNEL, mesureQuestion } from '@/logique/mesure';
 import { LES_DINERS } from '@/logique/recettes';
 
 let recus: { nom: string; details: Record<string, string | number> }[] = [];
@@ -135,5 +135,50 @@ describe('ce que la personne ne mange pas', () => {
   it('les autres réponses partent comme avant', () => {
     suivre(mesureQuestion(2, 'marque', ['ninja']));
     expect(recus[0].details).toEqual({ etape: 2, question: 'marque', reponse: 'ninja' });
+  });
+});
+
+describe('les totaux anonymes, chez tout le monde', () => {
+  let totaux: string[] = [];
+  beforeEach(() => {
+    totaux = [];
+    remplacerTotal((nom) => totaux.push(nom));
+  });
+  afterAll(() => remplacerTotal(null));
+
+  it.each(['oui', 'non'] as const)('comptent les mêmes étapes après un « %s »', (choix) => {
+    choisirMesure(choix);
+    compterOuverture();
+    suivre({ nom: 'tunnel_commence' });
+    suivre({ nom: 'semaine_vue' });
+    suivre({ nom: 'offre_vue' });
+    suivre({ nom: 'essai_demande', formule: 'annuel' });
+    expect(totaux).toEqual(['total_ouverture', 'total_tunnel_commence', 'total_semaine_vue', 'total_offre_vue', 'total_essai_demande']);
+  });
+
+  it('ne comptent ni les réponses, ni les recettes, ni les courses', () => {
+    choisirMesure('non');
+    suivre(mesureQuestion(2, 'marque', ['ninja']));
+    suivre({ nom: 'recette_ouverte', recette: 'x' });
+    suivre({ nom: 'liste_partagee' });
+    composerSemaine(new Date(2026, 11, 14));
+    expect(totaux).toEqual([]);
+  });
+
+  it('comptent l’ouverture une seule fois par lancement', () => {
+    compterOuverture();
+    compterOuverture();
+    expect(totaux).toEqual(['total_ouverture']);
+  });
+
+  it('ne contiennent rien qui distingue une personne ou un téléphone', () => {
+    const a = envoiDuTotal('cle', 'total_offre_vue', false);
+    expect(a).toEqual({
+      api_key: 'cle',
+      event: 'total_offre_vue',
+      distinct_id: 'total-anonyme',
+      properties: { $process_person_profile: false, $geoip_disable: true, version_test: false },
+    });
+    expect(envoiDuTotal('cle', 'total_offre_vue', false)).toEqual(a);
   });
 });

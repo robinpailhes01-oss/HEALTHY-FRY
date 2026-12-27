@@ -1,5 +1,5 @@
-// Vérifie la mesure de bout en bout : rien avant l'accord, rien après un refus, et les étapes du tunnel
-// dans l'ordre après un oui.
+// Vérifie la mesure de bout en bout : sans accord, seulement des totaux anonymes ; après un oui, les
+// étapes du tunnel dans l'ordre.
 // Usage : npm run mesure   (construit une version web avec une fausse clé, dans dist-mesure/, et intercepte
 // les envois : rien ne part chez PostHog).
 import assert from 'node:assert/strict';
@@ -17,11 +17,17 @@ const navigateur = await chromium.launch();
 const page = await (await navigateur.newContext({ viewport: { width: 390, height: 844 }, locale: 'fr-FR' })).newPage();
 
 const recus = [];
+const totaux = [];
 const identifiants = new Set();
 const ailleurs = [];
 await page.route(/posthog\.com/, async (route) => {
   const requete = route.request();
-  if (requete.url().includes('/events')) {
+  if (requete.url().endsWith('/i/v0/e/')) {
+    const corps = requete.postDataJSON();
+    totaux.push(corps.event);
+    assert.deepEqual(Object.keys(corps).sort(), ['api_key', 'distinct_id', 'event', 'properties']);
+    if (corps.distinct_id !== 'total-anonyme' || Object.keys(corps.properties).sort().join() !== '$geoip_disable,$process_person_profile,version_test') ailleurs.push('total avec un détail');
+  } else if (requete.url().includes('/events')) {
     // Les étapes partent par paquets compressés ; la clé voyage dans l'en-tête.
     const brut = requete.postDataBuffer();
     let texte;
@@ -52,7 +58,8 @@ const texte = (t) => page.getByText(t, { exact: true }).last();
 
 const toutes = [];
 page.on('request', (q) => {
-  if (q.url().includes('posthog')) toutes.push(q.url());
+  // Les totaux anonymes partent chez tout le monde : on les compte à part.
+  if (q.url().includes('posthog') && !q.url().endsWith('/i/v0/e/')) toutes.push(q.url());
 });
 // L'outil envoie ses paquets environ toutes les 30 secondes : on attend plus longtemps que ça.
 const UN_ENVOI = 36000;
@@ -70,8 +77,9 @@ try {
   await page.goto(url);
   await page.getByTestId('preparer-ma-semaine').last().waitFor({ state: 'visible' });
   await page.waitForTimeout(UN_ENVOI);
-  assert.deepEqual(toutes, [], 'rien ne part avant l’accord');
-  console.log('1. Avant l’accord : aucun envoi.');
+  assert.deepEqual(toutes, [], 'aucun détail ne part avant l’accord');
+  assert.deepEqual(totaux, ['total_ouverture']);
+  console.log('1. Avant l’accord : seulement le total des ouvertures.');
 
   // 2. Refus : rien ne part, ni maintenant ni au lancement suivant.
   page.once('dialog', (d) => d.dismiss());
@@ -80,8 +88,12 @@ try {
   await page.waitForTimeout(UN_ENVOI);
   await page.goto(url);
   await page.waitForTimeout(5000);
-  assert.deepEqual(toutes, [], 'rien ne part après un refus');
-  console.log('2. Après un refus : aucun envoi, même au lancement suivant.');
+  assert.deepEqual(toutes, [], 'aucun détail ne part après un refus');
+  assert.deepEqual(totaux, ['total_ouverture', 'total_tunnel_commence', 'total_ouverture']);
+  assert.deepEqual(await page.evaluate(() => Object.keys(localStorage)), ['healthyfry.etat.v1'], 'la mesure ne garde rien sur le téléphone');
+  assert.equal(JSON.parse(await page.evaluate(() => localStorage.getItem('healthyfry.etat.v1'))).idMesure, null);
+  totaux.length = 0;
+  console.log('2. Après un refus : seulement des totaux anonymes, même au lancement suivant.');
 
   // 3. Accord : les étapes arrivent, dans l'ordre.
   await page.evaluate(() => localStorage.clear());
@@ -108,6 +120,7 @@ try {
   assert.deepEqual(lues, ['1:foyer=deux', '2:marque=ninja', '3:objectif=temps', '4:exclus=undefined', '5:source=tiktok']);
   assert.ok(!/porc/i.test(JSON.stringify(recus)), 'ce que la personne ne mange pas n’est jamais envoyé');
   assert.ok(recus.every((e) => e.details.$geoip_disable === true), 'chaque envoi demande de ne pas estimer la ville');
+  assert.deepEqual(totaux, ['total_ouverture', 'total_tunnel_commence', 'total_semaine_vue', 'total_offre_vue', 'total_essai_demande']);
   assert.equal(recus.find((e) => e.nom === 'essai_demande').details.formule, 'mensuel');
   console.log(`3. Après un oui : ${metier().length} étapes dans l’ordre, sans les aliments écartés ni la ville.`);
 
@@ -127,7 +140,8 @@ try {
   await page.waitForTimeout(UN_ENVOI);
   assert.equal(recus.length, avant, 'l’étape en attente n’est pas partie');
   assert.equal(toutes.length, nb, 'plus aucun appel après le refus');
-  console.log('4. Après avoir changé d’avis : l’étape en attente est jetée, plus aucun envoi.');
+  assert.deepEqual(ailleurs, [], 'aucun total ne porte de détail');
+  console.log('4. Après avoir changé d’avis : l’étape en attente est jetée, plus aucun détail envoyé.');
 } catch (e) {
   console.error('La vérification de la mesure a échoué.');
   console.error(e.message);

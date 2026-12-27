@@ -8,6 +8,7 @@ import { Platform, View } from 'react-native';
 import { lireReglageAnimations, useAnimationsReduites } from '@/composants/mouvement';
 import { demarrerAcces } from '@/etat/acces';
 import { relire, useEtat } from '@/etat/magasin';
+import { compterOuverture } from '@/etat/mesure';
 import { transition } from '@/logique/transitions';
 import { CREME, DORE, NUIT } from '@/theme';
 
@@ -42,6 +43,7 @@ export default function Racine() {
   useEffect(() => {
     // L'abonnement est relu après ce que le téléphone garde, pour ne pas être écrasé.
     relire().then(demarrerAcces);
+    compterOuverture();
     lireReglageAnimations().finally(() => setReglages(true));
   }, []);
 

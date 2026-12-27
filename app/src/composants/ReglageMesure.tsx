@@ -30,7 +30,7 @@ export function ReglageMesure() {
         <View style={{ flex: 1 }}>
           <Texte style={[{ fontSize: 15, lineHeight: 21, color: CREME }, sans('500')]}>Aider à améliorer l’app</Texte>
           <Texte style={{ marginTop: 2, fontSize: 13, lineHeight: 18, color: DOUX }}>
-            {actif ? 'Nous comptons comment l’app est utilisée.' : 'Aucune mesure n’est envoyée.'}
+            {actif ? 'Nous voyons ton parcours, sans ton nom.' : 'Seulement des totaux anonymes.'}
           </Texte>
         </View>
         <Switch

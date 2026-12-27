@@ -1,15 +1,16 @@
 // L'envoi des mesures à PostHog (outil choisi avec Robin le 27/12/2026, hébergé en Europe).
 //
 // Trois règles, décidées avec Robin le 27/12/2026 :
-//  1. Rien ne part sans accord. Tant que la personne n'a pas dit oui, l'outil n'est même pas démarré :
-//     ni « application ouverte », ni rien d'autre. Après un non, plus rien ne part.
+//  1. Le détail ne part qu'après un oui. Sans oui, l'outil n'est même pas démarré. Chez tout le monde, l'app
+//     compte seulement des totaux anonymes : rien n'est lu ni gardé sur le téléphone pour ça, aucun identifiant.
 //  2. Pas d'estimation de la ville.
 //  3. Ce que la personne ne mange pas n'est jamais envoyé (voir logique/mesure).
 //
 // La clé du projet n'est jamais dans le dépôt : elle vient de la variable EXPO_PUBLIC_POSTHOG_KEY, posée
 // dans les réglages du projet chez Expo. Sans clé (tests, aperçu navigateur), rien n'est envoyé.
 
-import { decrire, type Mesure } from '@/logique/mesure';
+import { MODE_TEST } from '@/donnees/reglages';
+import { decrire, envoiDuTotal, TOTAL_OUVERTURE, TOTAUX, type Mesure } from '@/logique/mesure';
 
 export type Accord = 'oui' | 'non' | null;
 
@@ -79,8 +80,31 @@ export function reglerMesure(choix: Accord, noter: (identifiant: string) => void
   }
 }
 
-/** Compte une étape, seulement si la personne a dit oui. Ne fait jamais planter l'app. */
+type Total = (nom: string) => void;
+
+const envoyerTotal: Total = (nom) => {
+  if (!CLE) return;
+  // Envoi direct, sans l'outil : il créerait un identifiant et le garderait sur le téléphone.
+  fetch(`${ADRESSE}/i/v0/e/`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(envoiDuTotal(CLE, nom, MODE_TEST)),
+  }).catch(() => {});
+};
+let total: Total = envoyerTotal;
+let ouvertureComptee = false;
+
+/** Compte l'ouverture de l'app, une fois par lancement. */
+export function compterOuverture() {
+  if (ouvertureComptee) return;
+  ouvertureComptee = true;
+  total(TOTAL_OUVERTURE);
+}
+
+/** Compte une étape : un total anonyme chez tout le monde, le détail seulement après un oui. Ne plante jamais. */
 export function suivre(m: Mesure) {
+  const nomDuTotal = TOTAUX[m.nom];
+  if (nomDuTotal) total(nomDuTotal);
   if (accord !== 'oui' || !envoi) return;
   try {
     const { nom, details } = decrire(m);
@@ -88,6 +112,12 @@ export function suivre(m: Mesure) {
   } catch {
     // Une mesure perdue ne doit rien casser.
   }
+}
+
+/** Pour les tests : remplace l'envoi des totaux (null : l'envoi normal). */
+export function remplacerTotal(f: Total | null) {
+  total = f ?? envoyerTotal;
+  ouvertureComptee = false;
 }
 
 /** Pour les tests : remplace l'envoi (null : plus rien n'est envoyé). */
