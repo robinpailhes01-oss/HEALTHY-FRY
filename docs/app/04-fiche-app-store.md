@@ -37,7 +37,7 @@ Aucune app nommée « Healthy Fry » n'est sortie dans cette recherche. Ce n'est
 | Sous-titre | 30 | > Menu de la semaine et courses | 29 |
 | Mots-clés | 100 | > friteuse,sans,huile,diner,repas,rapide,facile,liste,minuteur,cuisson,sain,poulet,soir,idee,planning | 99 |
 | Texte promotionnel | 170 | voir ci-dessous | 159 |
-| Description | 4 000 | voir ci-dessous | 1417 |
+| Description | 4 000 | voir ci-dessous | 1416 |
 
 Texte promotionnel :
 
@@ -57,7 +57,7 @@ Description (les trois premières lignes sont les seules visibles avant « plus 
 > • Le mode cuisson : un cadran, un minuteur, l'écran qui reste allumé
 >
 > CE QUE HEALTHY FRY+ AJOUTE
-> • Ta semaine de dîners, refaite chaque dimanche pour ton foyer, sans ce que tu ne manges pas
+> • Ta semaine de dîners, refaite chaque semaine pour ton foyer, sans ce que tu ne manges pas
 > • La liste de courses de la semaine, regroupée et rangée par rayon
 > • Un plat ne te dit rien ? Tu le changes d'un geste
 >
@@ -75,12 +75,36 @@ La capture est la publicité ; la légende dit ce que l'image ne peut pas dire.
 | N° | Écran | Légende | Mots |
 |---|---|---|---|
 | 1 | Accueil « Ce soir » | > Ce soir, c'est déjà choisi. | 5 |
-| 2 | Sa semaine | > Sept dîners, prêts chaque dimanche. | 5 |
+| 2 | Sa semaine | > Sept dîners, prêts chaque semaine. | 5 |
 | 3 | Liste de courses | > Une seule liste, rangée par rayon. | 6 |
 | 4 | Cuisson (cadran) | > 180 °C, 10 minutes. L'écran reste allumé. | 7 |
 | 5 | Recette | > La recette reste gratuite. | 4 |
 
 Aucune capture ne doit montrer ni promettre un rappel ou une notification : l'app n'en envoie pas (choix de Robin du 27/12/2026, la phrase « Dans 2 jours : rappel » est retirée de l'offre). Les captures se feront sur la vraie app, pas sur la maquette. Cinq captures : celle de l'import d'un lien est retirée, l'import sort après la version 1.
+
+### Les captures aux tailles d'Apple (commit `737a32a`)
+
+La session de l'app a fabriqué les cinq captures dans `app/captures/store/`. Je les ai ouvertes le 27/12/2026. Elles ne sont pas déposées chez Apple : Robin doit d'abord les valider.
+
+| Point | Résultat |
+|---|---|
+| Tailles | Deux jeux de cinq images : 1320 × 2868 et 1206 × 2622 pixels. Je n'ai pas revérifié ces tailles sur la page d'Apple. |
+| Titres | Les cinq titres sont mot pour mot les légendes de cette fiche. |
+| Fond | Un vert dans la famille de l'icône, plus clair en haut. Cohérent. |
+| Rappel ou notification | Aucun, sur aucune capture. |
+| Interrupteur de mesure | Sur aucune capture. Le bouton rond des Réglages se voit sur la capture 1. |
+
+Chaque titre, comparé au code :
+
+| N° | Titre | Ce que l'écran montre | Tenu par le code ? |
+|---|---|---|---|
+| 1 | Ce soir, c'est déjà choisi. | Une entrecôte grillée, 200 °C, 8 min | Oui. Un vrai dîner, comme demandé pour aller avec l'icône. |
+| 2 | Sept dîners, prêts chaque semaine. | « Sept dîners, tout est réglé. », pour 2 personnes | Oui : une nouvelle semaine tous les sept jours, à l'ouverture de l'app. |
+| 3 | Une seule liste, rangée par rayon. | « 32 articles pour tes 7 dîners, rangés par rayon. » | Oui. |
+| 4 | 180 °C, 10 minutes. L'écran reste allumé. | Pavé de saumon, 09:55 restantes à 180 °C, « L'écran reste allumé pendant la cuisson. » | Oui : l'app empêche la mise en veille pendant la cuisson (`expo-keep-awake`). |
+| 5 | La recette reste gratuite. | Pavé de saumon, citron et herbes, 180 °C, 10 min | Oui : les recettes et la cuisson ne sont pas derrière l'abonnement. |
+
+Un point à trancher, sur les captures 1 et 2 : on y lit « ★ 4,1/5 · 34 avis » sous un plat. Dans le code, cette note vient d'un autre site (pour l'entrecôte : BBC Good Food, champ `site_note`). Sur une capture de l'App Store, sans le nom du site, on peut croire que ce sont les avis des utilisateurs de Healthy Fry. Deux façons de l'éviter : prendre les captures sans cette note, ou afficher le nom du site à côté. Je n'ai pas vérifié si l'app a le droit de reprendre ces notes.
 
 ## Variantes
 
@@ -143,7 +167,7 @@ Chaque ligne est une promesse écrite plus haut. Si elle n'est pas tenue, on ret
 |---|---|
 | « Sept dîners pour ta semaine » | Pas assez de vrais dîners dans la banque de recettes |
 | « Les quantités pour ta tablée » | Plusieurs recettes sans quantités précises |
-| « Refaite chaque dimanche », « prêts chaque dimanche » | À construire : au commit `959cb60`, l'app compose une nouvelle semaine quand l'ancienne est finie (d'après `app/ETAT.md`), pas le dimanche. Et sans notification, « prête » veut dire « prête quand tu ouvres l'app », pas « on te prévient ». |
+| « Refaite chaque semaine », « prêts chaque semaine » | Fait dans l'app, relu dans le code (commit `737a32a`) : une nouvelle semaine est composée sept jours après le début de la précédente, à l'ouverture de l'app. Il n'y a pas de notification : « prête » veut dire « prête quand tu ouvres l'app ». D'après le code, ce renouvellement doit encore être réservé aux abonnés. |
 | Aucun rappel, aucune notification promis | Vérifié le 27/12/2026 dans le nom, le sous-titre, le texte promotionnel, la description, les légendes et la page de confidentialité. L'app vibre à la fin d'une cuisson seulement si elle est ouverte. |
 | « Pavé de saumon en 10 minutes », filet mignon, lasagnes | Recettes présentes dans `data/recettes/recettes.json` |
 | « Si tu dis non, nous comptons seulement des totaux anonymes » (page de confidentialité) | Fait dans l'app (commit `52dcc9d`), relu dans le code. À vérifier sur un vrai iPhone. |
@@ -343,6 +367,8 @@ Trois points à passer :
 | Les données d'abonnement partent aux États-Unis | La mesure reste en Europe, pas l'abonnement. La page le dit. Le contrat de traitement des données de RevenueCat est à accepter à la création du compte. |
 | Effacer les données d'abonnement d'une personne | Il faut l'identifiant RevenueCat de son téléphone. Fait dans l'app (commit `325fbbc`) : « Identifiant d'abonnement », à copier, sous l'interrupteur, dans les Réglages. |
 | Le texte de l'interrupteur dans l'app | Corrigé dans l'app. Éteint, il affiche maintenant « Seulement des totaux anonymes. » (commit `52dcc9d`). |
+| L'essai gratuit | Depuis le commit `737a32a`, l'offre ne promet plus l'essai à quelqu'un qui l'a déjà eu : Apple ne le donne qu'une fois. L'app pose la question à RevenueCat à l'ouverture de l'offre ; dans le doute, elle affiche « M'abonner » et le prix. « Essai demandé » et « essai lancé » ne sont alors pas comptés. Vérifié par la session de l'app avec un faux magasin, pas en vrai. |
+| Version de l'outil RevenueCat | L'app utilise maintenant la version 11 (la 12 ne s'installait plus, d'après `app/ETAT.md`). Ce que cette fiche dit de RevenueCat vient de ses pages, pas d'une version précise. |
 | Pas vérifié | Un vrai achat ; ce que le code de RevenueCat envoie réellement ; s'il lit un identifiant de l'appareil sans qu'on le demande (rien trouvé dans ses pages). |
 
 ### Les Réglages (commits `6198892` à `7dfe878`)
@@ -374,7 +400,7 @@ Captures prévues : aucune des cinq ne montrait l'interrupteur. La capture 1 («
 
 ### Texte de la page de confidentialité (brouillon)
 
-Écrit pour l'app au commit `7dfe878`, clés PostHog et RevenueCat posées et période de test terminée. Les passages entre crochets manquent encore. À ne pas mettre en ligne en l'état.
+Écrit pour l'app au commit `737a32a`, clés PostHog et RevenueCat posées et période de test terminée. Les passages entre crochets manquent encore. À ne pas mettre en ligne en l'état.
 
 > **Confidentialité de Healthy Fry**
 >
@@ -397,7 +423,7 @@ Captures prévues : aucune des cinq ne montrait l'interrupteur. La capture 1 («
 > Si tu dis oui, l'app nous envoie :
 > • les étapes de ton parcours : ouverture de l'app, questionnaire, semaine affichée, offre vue ou fermée, essai demandé ou lancé, plat changé, recette ouverte, cuisson lancée ou terminée, liste partagée ;
 > • quatre réponses au questionnaire : la taille de ton foyer, la marque de ton airfryer, ton objectif et comment tu nous as connus ;
-> • un identifiant créé au hasard quand tu installes l'app. Il ne contient ni ton nom ni ton adresse. Il sert à savoir que plusieurs étapes viennent du même téléphone. Il change si tu réinstalles l'app ;
+> • un identifiant créé au hasard la première fois que tu dis oui. Il ne contient ni ton nom ni ton adresse. Il sert à savoir que plusieurs étapes viennent du même téléphone. Il change si tu réinstalles l'app ou si tu touches « Tout effacer » ;
 > • le modèle de ton téléphone, la version d'iOS et celle de l'app, ta langue, ton fuseau horaire et la taille de ton écran.
 >
 > Pour la mesure, nous n'enregistrons ni ta position ni ta ville.
@@ -438,6 +464,8 @@ Captures prévues : aucune des cinq ne montrait l'interrupteur. La capture 1 («
 >
 > **Changements**
 > Si cette page change, la date en haut change aussi.
+
+La session de l'app a recopié ce texte dans `app/pages/confidentialite.html` (commit `737a32a`). Comparé le 27/12/2026 : même texte, avec sept passages à compléter. Un seul écart, corrigé ici après coup : la phrase sur l'identifiant de mesure, qui disait « créé quand tu installes l'app » alors qu'il est créé au premier oui et change aussi après « Tout effacer ». À reporter dans le fichier de l'app.
 
 Ce que le texte ne dit pas encore, faute de vérification : ce que le service de mise à jour de l'app (Expo) reçoit quand l'app cherche une nouvelle version.
 
