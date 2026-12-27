@@ -111,6 +111,7 @@ export function contenuDetail(famille: string | null, ingredients: string[]): Re
 
 /** Un allergène écrit dans la fiche. « selon la marque » : à lire sur l'étiquette du produit acheté. */
 export type Allergene = { allergene: string; statut: string };
+export const SELON_LA_MARQUE = 'selon la marque';
 
 /** Les allergènes de la fiche qui correspondent à une réponse du questionnaire. */
 const PAR_ALLERGENE: Record<string, Regime> = {
@@ -126,11 +127,11 @@ const PAR_ALLERGENE: Record<string, Regime> = {
  * Les oublis repérés dans le champ des fiches (27/12/2026), signalés à la session Recettes. En attendant sa correction,
  * l'app reste prudente. Un test échoue dès qu'une ligne n'est plus utile, ou s'il en manque une.
  */
-export const EN_ATTENTE: Record<string, Regime> = {
-  'daurade-grillee-citron-thym': 'poisson',
+export const EN_ATTENTE: Record<string, Allergene> = {
+  'daurade-grillee-citron-thym': { allergene: 'poisson', statut: 'présent' },
   // Le guacamole tout prêt peut contenir de la crème : « selon la marque ».
-  'patates-douces-roties-farcies-haricots-rouges-mais-guacamole': 'lactose',
-  'tacos-de-champignons-portobello': 'lactose',
+  'patates-douces-roties-farcies-haricots-rouges-mais-guacamole': { allergene: 'lait', statut: SELON_LA_MARQUE },
+  'tacos-de-champignons-portobello': { allergene: 'lait', statut: SELON_LA_MARQUE },
 };
 
 /**

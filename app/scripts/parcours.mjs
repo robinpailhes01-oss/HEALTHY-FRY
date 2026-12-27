@@ -257,6 +257,12 @@ try {
     assert.equal(await page.getByText(/test[ée]e? par|valid[ée]e? par/i).count(), 0, 'on ne dit jamais que nous avons testé la recette');
     assert.equal(await dessins(), 0, 'la fiche du soir a sa photo');
     assert.ok((await photos()) >= 1, 'la photo de la fiche est chargée');
+    // Les allergènes : ceux de la fiche, tous, avec la mention quand ça dépend de la marque. Aucune promesse.
+    const lus = (await page.getByTestId('allergene').filter({ visible: true }).allInnerTexts()).map((t) => t.replace(/\s+/g, ' ').trim().toLowerCase());
+    const attendus = duSoir.allergenes.map((a) => (a.statut === 'selon la marque' ? `${a.allergene} selon la marque, vérifie l’étiquette` : a.allergene));
+    assert.deepEqual([...lus].sort(), attendus.map((t) => t.toLowerCase()).sort());
+    assert.match(await page.getByTestId('allergenes-note').last().innerText(), /ne remplace pas la lecture des étiquettes/);
+    assert.equal(await page.getByText(/garanti|sans allergène/i).count(), 0, 'on ne promet rien sur les allergènes');
     await capture('12-recette', 1700);
 
     // + deux fois : 4 personnes. Les quantités changent, le temps et la température non.

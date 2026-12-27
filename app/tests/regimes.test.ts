@@ -134,11 +134,19 @@ describe('les allergènes écrits dans les fiches de la banque', () => {
       const champ = contenuEcrit(r.famille, lignes, ecrits.get(r.id)!);
       for (const x of contenuDetail(r.famille, lignes)) if (!champ.includes(x)) oublis[r.id] = x;
     }
-    expect(oublis).toEqual({ ...EN_ATTENTE, ...FAUSSES_ALERTES });
+    const attendus = Object.entries(EN_ATTENTE).map(([id, a]) => [id, contenuEcrit(null, [], [a])[0]]);
+    expect(oublis).toEqual({ ...Object.fromEntries(attendus), ...FAUSSES_ALERTES });
   });
 
   it('l’app reste prudente sur les oublis signalés', () => {
-    for (const [id, regime] of Object.entries(EN_ATTENTE)) expect(recette(id)!.contient).toContain(regime);
+    for (const [id, a] of Object.entries(EN_ATTENTE)) {
+      expect(recette(id)!.contient).toEqual(expect.arrayContaining(contenuEcrit(null, [], [a])));
+      expect(recette(id)!.allergenes).toContainEqual(a);
+    }
+  });
+
+  it('ne sont pas inventés pour les fiches d’origine, où personne ne les a relevés', () => {
+    for (const r of RECETTES.filter((x) => x.origine === 'maison')) expect(r.allergenes).toBeNull();
   });
 
   it('aucun plat proposé ne porte un allergène écarté', () => {

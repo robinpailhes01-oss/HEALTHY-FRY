@@ -3,6 +3,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
 
+import { Allergenes } from '@/composants/Allergenes';
 import { Apparition } from '@/composants/Apparition';
 import { Assiette } from '@/composants/Assiette';
 import { BadgeNote } from '@/composants/BadgeNote';
@@ -165,6 +166,8 @@ export default function EcranRecette() {
               </View>
             ))}
       </View>
+
+      <Allergenes liste={r.allergenes} />
 
       <Titre taille={28} style={[styles.rubrique, { letterSpacing: -0.56 }]} accessibilityRole="header">
         Préparation

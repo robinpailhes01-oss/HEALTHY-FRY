@@ -37,6 +37,8 @@ export type Recette = {
   ingredients: Ingredient[];
   /** Les ingrédients avec leur quantité chiffrée et leur rayon (fiches de la banque), sinon null. */
   detail: Detail[] | null;
+  /** Les allergènes écrits dans la fiche, ou null s'ils n'ont pas été relevés (fiches d'origine). */
+  allergenes: Allergene[] | null;
   etapes: string[];
   /** Les remarques de la fiche : « Résultat : … », ou ce qu'il faut savoir sur la cuisson. */
   notes: string[];
@@ -95,15 +97,15 @@ export function lignesDe(detail: Detail[]): string[] {
   return detail.map((i) => (i.precision ? `${i.nom} (${i.precision})` : i.nom));
 }
 
-function allergenesDe(r: Brute): Allergene[] {
-  if (!r.allergenes) throw new Error(`Pas d'allergènes écrits pour ${r.id}`);
-  return r.allergenes as Allergene[];
-}
-
-/** Ajoute ce que le champ de la fiche a oublié (voir EN_ATTENTE). */
-function avecOublis(id: string, contient: Regime[]): Regime[] {
-  const oubli = EN_ATTENTE[id];
-  return oubli && !contient.includes(oubli) ? [...contient, oubli] : contient;
+/** Les allergènes écrits dans la fiche, plus ceux qu'elle a oubliés (voir EN_ATTENTE). null : pas relevés. */
+function allergenesDe(r: Brute): Allergene[] | null {
+  if (!r.allergenes) {
+    if (r.origine === 'banque') throw new Error(`Pas d'allergènes écrits pour ${r.id}`);
+    return null;
+  }
+  const ecrits = r.allergenes as Allergene[];
+  const oubli = EN_ATTENTE[r.id];
+  return oubli && !ecrits.some((a) => a.allergene === oubli.allergene) ? [...ecrits, oubli] : ecrits;
 }
 
 function preparer(r: Brute): Recette {
@@ -116,6 +118,7 @@ function preparer(r: Brute): Recette {
   const cuisinable = r.complete && temperatures.length > 0 && phases.length > 0 && etapesBrutes.length > 0;
   const detail = (r.detail as Detail[] | null) ?? null;
   const famille = FAMILLES.includes(r.famille as Famille) ? (r.famille as Famille) : null;
+  const allergenes = allergenesDe(r);
   const personnes = r.portions?.match(/^(\d+)\s+personnes?$/i);
   const preparation = r.temps_preparation?.match(/^(\d+)\s*min/i);
   const notes = etapesBrutes.filter(estNote).map((e) => e.replace(/^résultat\s*:\s*/i, '').trim());
@@ -135,6 +138,7 @@ function preparer(r: Brute): Recette {
     personnes: personnes ? Number(personnes[1]) : null,
     ingredients: (r.ingredients as string[]).map(lireIngredient),
     detail,
+    allergenes,
     etapes: etapesBrutes.filter((e) => !estNote(e)).map(typo),
     notes,
     temperature: temperatures[0] ?? null,
@@ -144,7 +148,7 @@ function preparer(r: Brute): Recette {
     preparation: preparation ? Number(preparation[1]) : null,
     photo: fiche.photo ?? PHOTOS_BANQUE[r.id] ?? null,
     contient: detail
-      ? avecOublis(r.id, contenuEcrit(famille, lignesDe(detail), allergenesDe(r)))
+      ? contenuEcrit(famille, lignesDe(detail), allergenes ?? [])
       : contenu(r.titre, r.ingredients as string[]),
     diner: /^d[iî]ner$/i.test(r.type_repas ?? '') && cuisinable,
     cuisinable,
