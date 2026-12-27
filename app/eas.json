@@ -15,7 +15,8 @@
       "ios": {
         "appName": "Healthy Fry: Recette Air Fryer",
         "language": "fr-FR",
-        "sku": "healthy-fry"
+        "sku": "healthy-fry",
+        "ascAppId": "6852780973"
       }
     }
   }
