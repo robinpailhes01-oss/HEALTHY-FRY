@@ -2,10 +2,12 @@ import * as Clipboard from 'expo-clipboard';
 import { useState } from 'react';
 import { Pressable, Switch, View } from 'react-native';
 
+import { PAGE_CONFIDENTIALITE } from '@/donnees/reglages';
 import { choisirMesure, useEtat } from '@/etat/magasin';
 import { touche } from '@/etat/vibrations';
 import { CREME, creme, DORE, DOUX, sans } from '@/theme';
 
+import { LienPage } from './LienPage';
 import { Texte } from './Texte';
 
 /**
@@ -42,6 +44,7 @@ export function ReglageMesure() {
           trackColor={{ true: DORE, false: creme(0.2) }}
         />
       </View>
+      <LienPage testID="lien-confidentialite-courses" libelle="Confidentialité" adresse={PAGE_CONFIDENTIALITE} />
       {identifiant ? (
         <Pressable
           testID="copier-identifiant"

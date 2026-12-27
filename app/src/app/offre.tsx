@@ -4,13 +4,15 @@ import Svg, { Circle, Path } from 'react-native-svg';
 
 import { Apparition } from '@/composants/Apparition';
 import { BoutonAction } from '@/composants/BoutonAction';
-import { arc, Graduations, point } from '@/composants/Cadran';
+import { arc, Graduations } from '@/composants/Cadran';
 import { Fond } from '@/composants/Fond';
 import { CocheFine, Croix } from '@/composants/Icones';
+import { LienPage } from '@/composants/LienPage';
 import { animationsReduites, useValeur } from '@/composants/mouvement';
 import { entrerDansLApp } from '@/composants/navigation';
 import { Page } from '@/composants/Page';
 import { Texte, Titre } from '@/composants/Texte';
+import { PAGE_CONDITIONS, PAGE_CONFIDENTIALITE } from '@/donnees/reglages';
 import { acheter, prixApple, restaurer, venteOuverte, type Issue } from '@/etat/abonnement';
 import { finirTunnel, noterAbonne, type Formule } from '@/etat/magasin';
 import { suivre } from '@/etat/mesure';
@@ -38,7 +40,6 @@ const CX = 171;
 const CY = 150;
 const R = 120;
 const DEMI_TOUR = Math.PI * R;
-const [RAPPEL_X, RAPPEL_Y] = point(CX, CY, R, 300);
 
 export default function Offre() {
   const [formule, setFormule] = useState<Formule>('annuel');
@@ -128,7 +129,7 @@ export default function Offre() {
       <View
         style={{ marginTop: 22, width: 342, height: 204, alignSelf: 'center' }}
         accessible
-        accessibilityLabel="Aujourd’hui : 0 euro. Dans 2 jours : un rappel. Dans 3 jours : début de l’abonnement.">
+        accessibilityLabel="Aujourd’hui : 0 euro. Dans 3 jours : début de l’abonnement.">
         <Svg width={342} height={204} viewBox="0 0 342 204" style={{ position: 'absolute' }}>
           <Graduations cx={CX} cy={CY} de={180} a={360} n={36} rDedans={97} rDehors={104} rGrand={92} tousLes={12} faible={0.26} fort={0.7} />
           <Path d={arc(CX, CY, R, 180, 360)} stroke={CREME} strokeOpacity={0.2} strokeWidth={4} fill="none" strokeLinecap="round" />
@@ -142,7 +143,6 @@ export default function Offre() {
             strokeDashoffset={trace.interpolate({ inputRange: [0, 1], outputRange: [DEMI_TOUR, 0] })}
           />
           <Circle cx={CX - R} cy={CY} r={7} fill={DORE} />
-          <Circle cx={RAPPEL_X} cy={RAPPEL_Y} r={6.5} fill={NUIT} stroke={CREME} strokeWidth={3} />
           <Circle cx={CX + R} cy={CY} r={6.5} fill={NUIT} stroke={CREME} strokeWidth={3} />
         </Svg>
         <Texte style={{ position: 'absolute', left: 0, right: 0, top: 84, textAlign: 'center', fontFamily: SERIF_ITALIQUE, fontSize: 50, lineHeight: 54, letterSpacing: -1.2 }} maxFontSizeMultiplier={1}>
@@ -167,9 +167,6 @@ export default function Offre() {
             abonnement
           </Texte>
         </View>
-        <Texte style={{ position: 'absolute', right: 4, top: RAPPEL_Y - 31, fontSize: 12.5, color: DOUX }} maxFontSizeMultiplier={1}>
-          Dans 2 jours : rappel
-        </Texte>
       </View>
 
       <View style={{ marginTop: 20, gap: 10 }}>
@@ -238,13 +235,9 @@ export default function Offre() {
             Version de test : ce bouton ne lance aucun paiement.
           </Texte>
         )}
-        {/* Les pages « Conditions » et « Confidentialité » seront écrites dans le chantier « fiche App Store ». */}
         <View style={{ flexDirection: 'row', gap: 22 }}>
-          {['Conditions', 'Confidentialité'].map((l) => (
-            <View key={l} style={{ height: 32, justifyContent: 'center' }}>
-              <Texte style={{ fontSize: 12, color: DOUX, textDecorationLine: 'underline' }}>{l}</Texte>
-            </View>
-          ))}
+          <LienPage testID="lien-conditions" libelle="Conditions d’utilisation" adresse={PAGE_CONDITIONS} />
+          <LienPage testID="lien-confidentialite" libelle="Confidentialité" adresse={PAGE_CONFIDENTIALITE} />
         </View>
       </View>
     </Page>

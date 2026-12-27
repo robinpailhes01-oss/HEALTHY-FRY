@@ -33,6 +33,7 @@ Session HF-APP-SOCLE. Ce fichier ne parle que du dossier `app/`. L'état du proj
 
 | Différence | Pourquoi |
 |---|---|
+| Pas de « Dans 2 jours : rappel » sur l'offre, ni son point sur le cadran | Rien n'envoie ce rappel. Robin, le 27/12/2026 : « Retire la phrase ». |
 | Pas de lien « J'ai déjà un compte » | Il n'y a pas de compte pour l'instant. |
 | Aucune réponse cochée d'avance (sauf « Je mange de tout ») | Une réponse précochée fausserait ce qu'on apprend, surtout « Comment tu nous as connus ». |
 | Barre d'onglets de l'iPhone au lieu de la barre flottante | Règle du chantier : composants du système quand ils existent. La barre flottante ne sert que dans l'aperçu navigateur. |
@@ -211,7 +212,9 @@ deux formules créées chez Apple avec l'essai de 3 jours, et chez RevenueCat un
 Reste à faire avant la vente :
 - L'écran promet 3 jours offerts à tout le monde ; Apple ne les donne qu'une fois par personne. À adapter pour
   quelqu'un qui a déjà eu son essai.
-- Les liens « Conditions » et « Confidentialité » ne s'ouvrent pas encore.
+- Mettre en ligne la page de confidentialité (OK de Robin), puis écrire son adresse dans `PAGE_CONFIDENTIALITE`
+  (`src/donnees/reglages.ts`). Vide, le lien ne s'affiche pas, et un test échoue si `MODE_TEST` est à non.
+  « Conditions d'utilisation » ouvre le contrat standard d'Apple.
 
 ## Les photos des plats
 
@@ -319,7 +322,7 @@ Corrigé d'après son test du 14/12, mais vu seulement dans l'aperçu navigateur
 6. Avant la sortie : passer `MODE_TEST` à non (le lien « Recommencer depuis le début » disparaît).
 7. Regarder les 36 photos sur l'iPhone et dire si l'une d'elles ne ressemble pas à son plat.
 8. Compte PostHog créé et clé posée chez Expo par Robin le 27/12/2026 (présence vérifiée dans les trois environnements). Reste à couper l'adresse IP dans le projet PostHog, puis à vérifier un envoi réel.
-9. Choisir pour « Dans 2 jours : rappel » sur l'offre : construire la notification, ou retirer la phrase.
+9. Trancher la mesure de ceux qui refusent (demande de Robin du 27/12/2026 : recueillir des données « dans tous les cas »).
 10. Faire confirmer par le comptable l'objet social d'Harmonie Group avant de signer le contrat « Apps payantes ».
 
 ## Chantiers suivants, hors de ce socle

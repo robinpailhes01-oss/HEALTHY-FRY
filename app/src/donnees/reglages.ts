@@ -47,5 +47,14 @@ export const PERSONNES_MAX = 12;
  */
 export const MODE_TEST = true;
 
+/**
+ * L'adresse de la page de confidentialité. Vide : la page n'est pas encore en ligne, le lien ne s'affiche pas.
+ * Obligatoire avant la sortie : un test échoue si MODE_TEST passe à false sans adresse.
+ */
+export const PAGE_CONFIDENTIALITE: string = '';
+
+/** Les conditions d'utilisation : le contrat de licence standard d'Apple (choix de Robin du 13/12/2026). */
+export const PAGE_CONDITIONS = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
+
 /** Ce qu'on suppose déjà dans le placard : jamais dans la liste de courses. */
 export const PLACARD = ['sel', 'poivre', "huile d'olive", 'eau'];

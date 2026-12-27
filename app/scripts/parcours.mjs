@@ -199,6 +199,14 @@ try {
     await visible(page.getByText('29,99 €'));
     await visible(page.getByText('7,99 €').first());
     await visible('mention-test');
+    assert.equal(await page.getByText(/rappel/i).filter({ visible: true }).count(), 0, 'pas de rappel promis (Robin, 27/12)');
+    await contexte.route(/apple\.com/, (route) => route.fulfill({ status: 200, contentType: 'text/html', body: 'page' }));
+    const [pageApple] = await Promise.all([contexte.waitForEvent('page', { timeout: 10000 }), appuyer('lien-conditions')]);
+    await pageApple.waitForURL(/apple/, { timeout: 10000 });
+    const conditions = pageApple.url();
+    await pageApple.close();
+    assert.match(conditions, /apple\.com\/legal/, 'le lien Conditions de l’offre ouvre la page d’Apple');
+    assert.equal(await page.getByTestId('lien-confidentialite').count(), 0, 'pas de lien mort tant que la page n’est pas en ligne');
     assert.equal(await page.getByText(/depuis un lien|import/i).count(), 0, "l'offre ne promet pas l'import");
     await capture('10-offre');
     await appuyer('formule-mensuel');
