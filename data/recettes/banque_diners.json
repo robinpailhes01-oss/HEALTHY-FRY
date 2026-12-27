@@ -13435,7 +13435,9 @@
     ]
    }
   ],
-  "allergenes_a_relire": []
+  "allergenes_a_relire": [
+   "salsa, crème, coriandre, guacamole : Guacamole tout prêt : la recette maison n'a ni lait ni crème, mais des guacamoles du commerce en ajoutent (crème, fromage frais) : lait mis « selon la marque »."
+  ]
  },
  {
   "id": "blancs-de-poulet-citron-feta-origan",
@@ -15043,7 +15045,15 @@
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
   },
-  "allergenes": [],
+  "allergenes": [
+   {
+    "allergene": "poisson",
+    "statut": "présent",
+    "ingredients": [
+     "daurades"
+    ]
+   }
+  ],
   "allergenes_a_relire": []
  },
  {
@@ -21757,7 +21767,9 @@
     ]
    }
   ],
-  "allergenes_a_relire": []
+  "allergenes_a_relire": [
+   "crème fraîche et guacamole : Guacamole tout prêt : la recette maison n'a ni lait ni crème, mais des guacamoles du commerce en ajoutent (crème, fromage frais) : lait mis « selon la marque »."
+  ]
  },
  {
   "id": "pommes-de-terre-au-four-facon-turque-chou-rouge-mais",
@@ -23682,8 +23694,18 @@
    "avis": 34,
    "raison": "34 avis, mais sur un site qui n'est pas dans les trois retenus"
   },
-  "allergenes": [],
-  "allergenes_a_relire": []
+  "allergenes": [
+   {
+    "allergene": "lait",
+    "statut": "selon la marque",
+    "ingredients": [
+     "guacamole"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "guacamole : Guacamole tout prêt : la recette maison n'a ni lait ni crème, mais des guacamoles du commerce en ajoutent (crème, fromage frais) : lait mis « selon la marque »."
+  ]
  },
  {
   "id": "rigatoni-a-la-sicilienne-aubergine-rotie-ricotta",
@@ -26588,7 +26610,8 @@
     "statut": "présent",
     "ingredients": [
      "pâte feuilletée",
-     "pesto"
+     "pesto",
+     "cabécous"
     ]
    },
    {
@@ -27509,10 +27532,18 @@
     "ingredients": [
      "sauce soja"
     ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "selon la marque",
+    "ingredients": [
+     "guacamole"
+    ]
    }
   ],
   "allergenes_a_relire": [
-   "sauce soja : Sauce soja : contient du soja ; presque toutes contiennent aussi du blé, sauf le tamari : gluten « selon la marque »."
+   "sauce soja : Sauce soja : contient du soja ; presque toutes contiennent aussi du blé, sauf le tamari : gluten « selon la marque ».",
+   "guacamole : Guacamole tout prêt : la recette maison n'a ni lait ni crème, mais des guacamoles du commerce en ajoutent (crème, fromage frais) : lait mis « selon la marque »."
   ]
  },
  {
@@ -27988,13 +28019,15 @@
     "statut": "présent",
     "ingredients": [
      "fromage râpé",
+     "guacamole (facultatif)",
      "crème fraîche (facultatif)"
     ]
    }
   ],
   "allergenes_a_relire": [
    "tortillas : Tortillas « de blé ou de maïs » : le blé est proposé, gluten mis « présent ».",
-   "tortillas : Ingrédient avec une alternative (« ou… ») : les allergènes des deux choix sont comptés (ex. yaourt ou mayonnaise -> œufs)."
+   "tortillas : Ingrédient avec une alternative (« ou… ») : les allergènes des deux choix sont comptés (ex. yaourt ou mayonnaise -> œufs).",
+   "guacamole (facultatif) : Guacamole tout prêt : la recette maison n'a ni lait ni crème, mais des guacamoles du commerce en ajoutent (crème, fromage frais) : lait mis « selon la marque »."
   ]
  },
  {
