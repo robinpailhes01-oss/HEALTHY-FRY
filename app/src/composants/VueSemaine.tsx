@@ -69,14 +69,17 @@ export function VueSemaine({ liste }: Props) {
         <Texte style={{ fontSize: 15, lineHeight: 21, color: DOUX }}>{phraseSemaine(reponses, pour)}</Texte>
       </Apparition>
 
-      <View style={[VERRE, { marginTop: 26, height: 224, borderRadius: 34, overflow: 'hidden' }]}>
-        <Texte style={[{ position: 'absolute', left: 20, top: 18, fontSize: 12, letterSpacing: 1.2, textTransform: 'uppercase', color: DORE }, sans('700')]}>
+      {/* La carte grandit avec son texte : un titre sur trois lignes ne monte jamais sur le jour. */}
+      <View style={[VERRE, { marginTop: 26, minHeight: 224, paddingVertical: 18, paddingHorizontal: 20, justifyContent: 'space-between', gap: 10, borderRadius: 34, overflow: 'hidden' }]}>
+        <View pointerEvents="none" style={{ position: 'absolute', right: -88, top: 0, bottom: 0, justifyContent: 'center' }}>
+          <Apparition genre="assiette" delai={0.2}>
+            <Assiette recette={soir} taille={210} ombre="0 24px 34px rgba(0,0,0,0.45)" />
+          </Apparition>
+        </View>
+        <Texte testID="jour-du-soir" style={[{ fontSize: 12, letterSpacing: 1.2, textTransform: 'uppercase', color: DORE }, sans('700')]}>
           {nomDuJour(semaine, aujourdhui)} · ce soir
         </Texte>
-        <Apparition genre="assiette" delai={0.2} style={{ position: 'absolute', right: -88, top: 7 }}>
-          <Assiette recette={soir} taille={210} ombre="0 24px 34px rgba(0,0,0,0.45)" />
-        </Apparition>
-        <View style={{ position: 'absolute', left: 20, bottom: 18, width: 178 }}>
+        <View style={{ width: 178 }}>
           <Pressable accessibilityRole="link" onPress={() => ouvrir(soir)} testID="plat-du-soir">
             <Texte testID={`titre-plat-${aujourdhui}`} numberOfLines={3} style={{ fontFamily: SERIF, fontSize: soir.titre.length > 40 ? 21 : 25, lineHeight: soir.titre.length > 40 ? 23 : 27, letterSpacing: -0.375 }}>
               {soir.titre}

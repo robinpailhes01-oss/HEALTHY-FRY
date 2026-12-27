@@ -516,6 +516,16 @@ try {
     assert.equal(apres.personnes, avant.personnes, 'le nombre de personnes est gardé');
     assert.equal(apres.tunnelFini, true);
     assert.equal(await dessins(), 0, 'plus aucune assiette dessinée');
+
+    // Un titre long, sur trois lignes, ne doit pas monter sur « Lundi · ce soir » (vu par Robin sur son iPhone le 27/12).
+    const long = 'bouchees-de-steak-soja-sucre-roux';
+    await poser({ ...apres, semaine: { ...apres.semaine, plats: [long, ...apres.semaine.plats.slice(1)] } });
+    await rouvrirSurCourses();
+    const jour = await page.getByTestId('jour-du-soir').last().boundingBox();
+    const titre = await page.getByTestId('titre-plat-0').last().boundingBox();
+    assert.ok(titre.y >= jour.y + jour.height, 'le titre du soir ne recouvre pas le jour');
+    await poser(apres);
+    await rouvrirSurCourses();
     assert.equal(await photos(), 7, 'les sept photos sont à l’écran');
   });
 
