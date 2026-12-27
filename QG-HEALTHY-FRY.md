@@ -308,3 +308,4 @@ Cause des photos manquantes chez Robin : semaine gardée depuis la version 2. Co
 - 27/12 : Fiche `d82c2d1` alignée (« chaque semaine », essai, captures conformes). Socle chargé de : afficher le site à côté de chaque note (et refaire les captures 1 et 2), corriger la phrase sur l'identifiant dans la page, vérifier les mots-clés du brouillon.
 - 27/12 : socle `cc223ae` vérifié (313 tests, tsc OK) : e998364 importé. Quand une fiche est corrigée, un plat que la personne ne mange pas quitte la semaine en cours, sauf s'il est déjà cuisiné.
 - 27/12 : socle `b470956` vérifié (313 tests) : chaque note affiche son site, phrase sur l'identifiant corrigée, mots-clés identiques. Décision : captures sans note ni marque tierce. Ouvert pour Robin : le droit de reprendre les notes des autres sites.
+- 27/12 : captures App Store refaites sans note ni marque tierce. Regardées par le QG : propres, de vrais écrans. Soumises à Robin pour validation.
