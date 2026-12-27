@@ -12,7 +12,9 @@ import { BoutonAction } from '@/composants/BoutonAction';
 import { arc, Graduations, point } from '@/composants/Cadran';
 import { Fond } from '@/composants/Fond';
 import { animationsReduites, useValeur } from '@/composants/mouvement';
+import { SemaineFermee } from '@/composants/SemaineFermee';
 import { Etiquette, Texte, Titre } from '@/composants/Texte';
+import { useSemaineFermee } from '@/etat/acces';
 import { useEtat } from '@/etat/magasin';
 import { recette, resume, titreSurDeuxLignes } from '@/logique/recettes';
 import { NB_JOURS, nomDuJour, numeroDuJour } from '@/logique/semaine';
@@ -30,6 +32,10 @@ const angleDe = (t: number) => A0 + ((Math.min(220, Math.max(100, t)) - 100) / 1
 
 /** « Ce soir » : le plat du jour, une assiette, un bouton. */
 export default function CeSoir() {
+  return useSemaineFermee() ? <SemaineFermee titre="Ce soir" /> : <PlatDuSoir />;
+}
+
+function PlatDuSoir() {
   const semaine = useEtat((e) => e.semaine);
   const marque = useEtat((e) => e.reponses.marque);
   const trace = useValeur(animationsReduites() ? 1 : 0);

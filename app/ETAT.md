@@ -116,7 +116,7 @@ Tout ce qui se règle est dans un seul fichier, `src/donnees/reglages.ts` :
 | Plats de la même famille dans une semaine | 2 au plus | Quand le régime le permet. |
 | Personnes au départ | Juste moi : 1 · 2 personnes : 2 · 3 à 4 : 4 · 5 et plus : 5 | Validé par Robin le 15/12. Réglable ensuite de 1 à 12. |
 | Placard (jamais dans la liste de courses) | Sel, poivre, huile d'olive, eau | |
-| Période de test (`MODE_TEST`) | Oui | Affiche en bas de l'onglet Courses le lien « Recommencer depuis le début ». **À passer à non avant la sortie.** |
+| Période de test (`MODE_TEST`) | Oui | Affiche en bas de l'onglet Courses le lien « Recommencer depuis le début ». Laisse aussi la semaine et les courses ouvertes sans abonnement. **À passer à non avant la sortie.** |
 
 Comment la semaine est choisie : d'abord les plats pas encore servis, puis ceux qui ont une photo, puis le niveau de
 preuve, puis, pour qui a coché « Gagner du temps le soir », les plus rapides. Un plat de chaque famille, puis un deuxième.
@@ -199,12 +199,16 @@ Le code RevenueCat est dans `src/etat/abonnement.ts` et branché sur l'écran d'
 | « Restaurer » | Retrouve un abonnement déjà payé. |
 | Mesure | `essai_lance` après un achat réussi. |
 
+**Ce qui est payant** (Robin, 12/12/2026) : le menu de la semaine et la liste de courses. La recette et la cuisson
+restent gratuites. Sans abonnement, « Ma semaine » et « Courses » montrent un écran qui mène à l'offre ou aux recettes.
+Rien n'est fermé tant que `MODE_TEST` est à oui, ni sans clé RevenueCat. La semaine reste montrée avant l'offre, à la
+fin du questionnaire. Sans réseau, l'app garde le dernier état connu de l'abonnement.
+
 Vérifié avec un faux magasin (tests). **Pas vérifié : un vrai achat.** Il faut le contrat « Apps payantes » signé, les
 deux formules créées chez Apple avec l'essai de 3 jours, et chez RevenueCat un droit nommé `abonnement` relié
 à une offre « annual » et « monthly ».
 
-Reste à décider ou à faire avant la vente :
-- **Ce que l'abonnement débloque.** Aujourd'hui, tout est gratuit dans l'app, abonné ou non.
+Reste à faire avant la vente :
 - L'écran promet 3 jours offerts à tout le monde ; Apple ne les donne qu'une fois par personne. À adapter pour
   quelqu'un qui a déjà eu son essai.
 - Les liens « Conditions » et « Confidentialité » ne s'ouvrent pas encore.

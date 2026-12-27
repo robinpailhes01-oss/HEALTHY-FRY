@@ -6,6 +6,7 @@ import { Assiette } from '@/composants/Assiette';
 import { BadgeNote } from '@/composants/BadgeNote';
 import { retour } from '@/composants/navigation';
 import { Texte, Titre } from '@/composants/Texte';
+import { useSemaineFermee } from '@/etat/acces';
 import { changerPlat, useEtat } from '@/etat/magasin';
 import { cran } from '@/etat/vibrations';
 import { LES_DINERS, resume } from '@/logique/recettes';
@@ -21,8 +22,9 @@ export default function Changer() {
   const objectifs = useEtat((e) => e.reponses.objectif);
   const dejaServis = useEtat((e) => e.dejaServis);
   const marges = useSafeAreaInsets();
+  const fermee = useSemaineFermee();
 
-  if (!semaine || !(i >= 0 && i < semaine.plats.length)) return <View />;
+  if (fermee || !semaine || !(i >= 0 && i < semaine.plats.length)) return <View />;
   const choix = remplacants(LES_DINERS, exclus, semaine, i, { objectifs, dejaServis });
 
   return (

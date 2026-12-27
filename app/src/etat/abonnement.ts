@@ -19,6 +19,8 @@ export type Boutique = {
   getOfferings(): Promise<Offres>;
   purchasePackage(p: never): Promise<{ customerInfo: Client }>;
   restorePurchases(): Promise<Client>;
+  getCustomerInfo(): Promise<Client>;
+  addCustomerInfoUpdateListener(f: (c: Client) => void): void;
 };
 
 /** abonne : payé ou en essai. annule : la personne a fermé la fenêtre d'Apple. attente : un parent doit valider. */
@@ -50,6 +52,19 @@ export function venteOuverte(): boolean {
 }
 
 const abonne = (c: Client) => c.entitlements.active[DROIT] !== undefined;
+
+/**
+ * Dit si la personne est abonnée, au lancement puis à chaque changement. Sans réponse (pas de réseau),
+ * `noter` n'est pas appelé : l'app garde ce qu'elle savait.
+ */
+export function suivreAbonnement(noter: (abonne: boolean) => void) {
+  const b = ouvrir();
+  if (!b) return;
+  b.addCustomerInfoUpdateListener((c) => noter(abonne(c)));
+  b.getCustomerInfo()
+    .then((c) => noter(abonne(c)))
+    .catch(() => {});
+}
 
 async function paquets(): Promise<Record<Formule, Paquet | null>> {
   const { current } = await ouvrir()!.getOfferings();

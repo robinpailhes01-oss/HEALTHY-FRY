@@ -12,7 +12,7 @@ import { entrerDansLApp } from '@/composants/navigation';
 import { Page } from '@/composants/Page';
 import { Texte, Titre } from '@/composants/Texte';
 import { acheter, prixApple, restaurer, venteOuverte, type Issue } from '@/etat/abonnement';
-import { finirTunnel, type Formule } from '@/etat/magasin';
+import { finirTunnel, noterAbonne, type Formule } from '@/etat/magasin';
 import { suivre } from '@/etat/mesure';
 import { cran } from '@/etat/vibrations';
 import { CREME, creme, DORE, DOUX, NUIT, sans, SERIF, SERIF_ITALIQUE } from '@/theme';
@@ -71,7 +71,10 @@ export default function Offre() {
     continuer();
   };
   const conclure = (issue: Issue) => {
-    if (issue === 'abonne') return continuer();
+    if (issue === 'abonne') {
+      noterAbonne(true);
+      return continuer();
+    }
     const message = MESSAGES[issue];
     if (message) Alert.alert(...message);
   };

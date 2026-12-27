@@ -1,4 +1,6 @@
-import { acheter, DROIT, prixApple, remplacerBoutique, restaurer, venteOuverte, type Boutique } from '@/etat/abonnement';
+import { lireEtat, noterAbonne, relire, toutEffacer } from '@/etat/magasin';
+import { semaineFermee } from '@/logique/acces';
+import { acheter, DROIT, prixApple, remplacerBoutique, restaurer, suivreAbonnement, venteOuverte, type Boutique } from '@/etat/abonnement';
 
 const client = (actif: boolean) => ({ entitlements: { active: actif ? { [DROIT]: {} } : {} } });
 const annual = { product: { priceString: '29,99 €' } };
@@ -9,6 +11,8 @@ function fausse(remplace: Partial<Record<keyof Boutique, jest.Mock>> = {}) {
     getOfferings: jest.fn(async () => ({ current: { annual, monthly } })),
     purchasePackage: jest.fn(async () => ({ customerInfo: client(true) })),
     restorePurchases: jest.fn(async () => client(true)),
+    getCustomerInfo: jest.fn(async () => client(true)),
+    addCustomerInfoUpdateListener: jest.fn(),
     ...remplace,
   };
   remplacerBoutique(b as unknown as Boutique);
@@ -71,5 +75,34 @@ describe('avec RevenueCat', () => {
     const b = fausse({ getOfferings: jest.fn(async () => ({ current: null })) });
     expect(await acheter('annuel')).toBe('erreur');
     expect(b.purchasePackage).not.toHaveBeenCalled();
+  });
+});
+
+describe('ce qui est payant : la semaine et les courses', () => {
+  it('est fermé seulement si la vente est ouverte, hors période de test, à quelqu’un qui n’est pas abonné', () => {
+    expect(semaineFermee({ modeTest: false, vente: true, abonne: false })).toBe(true);
+    expect(semaineFermee({ modeTest: false, vente: true, abonne: true })).toBe(false);
+    expect(semaineFermee({ modeTest: true, vente: true, abonne: false })).toBe(false);
+    // Pas de clé : impossible de payer, donc rien n'est fermé.
+    expect(semaineFermee({ modeTest: false, vente: false, abonne: false })).toBe(false);
+  });
+
+  it('suit l’abonnement au lancement, puis sa fin', async () => {
+    const b = fausse();
+    const recus: boolean[] = [];
+    suivreAbonnement((a) => recus.push(a));
+    await Promise.resolve();
+    expect(recus).toEqual([true]);
+    b.addCustomerInfoUpdateListener.mock.calls[0][0](client(false));
+    expect(recus).toEqual([true, false]);
+  });
+
+  it('sans réseau, garde ce qui était connu', async () => {
+    await toutEffacer();
+    noterAbonne(true);
+    fausse({ getCustomerInfo: echoue({}) });
+    suivreAbonnement(noterAbonne);
+    await relire();
+    expect(lireEtat().abonne).toBe(true);
   });
 });

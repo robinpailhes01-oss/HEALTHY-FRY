@@ -34,6 +34,8 @@ type Garde = {
   mesure: Accord;
   /** L'identifiant de cette installation chez l'outil de mesure, connu après un oui. Sert à retrouver ses données. */
   idMesure: string | null;
+  /** Le dernier état connu de l'abonnement : sert à l'ouverture, avant la réponse d'Apple, et sans réseau. */
+  abonne: boolean;
 };
 
 export type Etat = Garde & {
@@ -53,6 +55,7 @@ const DEPART: Etat = {
   cuisines: [],
   mesure: null,
   idMesure: null,
+  abonne: false,
   pret: false,
   cuisson: null,
 };
@@ -64,8 +67,8 @@ function publier(suivant: Etat, garder = true) {
   etat = suivant;
   abonnes.forEach((f) => f());
   if (garder && etat.pret) {
-    const { reponses, semaine, tunnelFini, personnes, coches, dejaServis, cuisines, mesure, idMesure } = etat;
-    const garde: Garde = { reponses, semaine, tunnelFini, personnes, coches, dejaServis, cuisines, mesure, idMesure };
+    const { reponses, semaine, tunnelFini, personnes, coches, dejaServis, cuisines, mesure, idMesure, abonne } = etat;
+    const garde: Garde = { reponses, semaine, tunnelFini, personnes, coches, dejaServis, cuisines, mesure, idMesure, abonne };
     AsyncStorage.setItem(CLE_STOCKAGE, JSON.stringify(garde)).catch(() => {});
   }
 }
@@ -108,12 +111,18 @@ export async function relire(): Promise<void> {
       cuisines: textes(garde.cuisines),
       mesure: garde.mesure === 'oui' || garde.mesure === 'non' ? garde.mesure : null,
       idMesure: typeof garde.idMesure === 'string' ? garde.idMesure : null,
+      abonne: garde.abonne === true,
       pret: true,
     },
     false,
   );
   // La mesure ne démarre que si la personne a déjà dit oui.
   reglerMesure(etat.mesure, noterIdMesure);
+}
+
+/** Retient si la personne est abonnée (dit par Apple, à travers RevenueCat). */
+export function noterAbonne(abonne: boolean) {
+  if (abonne !== etat.abonne) publier({ ...etat, abonne });
 }
 
 function noterIdMesure(identifiant: string) {
