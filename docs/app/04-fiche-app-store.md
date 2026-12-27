@@ -197,7 +197,7 @@ Proposition, avec l'app telle qu'elle est aujourd'hui :
 | Choix | Recommandation | Ce que ça change |
 |---|---|---|
 | Demander l'accord avant de mesurer ? | **Oui : un écran « Nous aider à améliorer l'app ? » avant le premier envoi, ou faire relire par un juriste.** | En France, la CNIL demande l'accord pour ce qui n'est pas nécessaire au fonctionnement. Une mesure d'audience peut s'en passer seulement si elle ne produit que des statistiques anonymes, pour nous seuls. Ici on suit un parcours de vente téléphone par téléphone, avec les réponses au questionnaire : je ne peux pas affirmer que l'exemption s'applique. Ce n'est pas un avis juridique. |
-| Couper l'estimation de la ville ? | **Oui.** Un réglage dans l'app et un dans le projet PostHog. | On retire « localisation approximative » de la déclaration Apple, et la phrase « nous ne connaissons pas ta position » devient vraie. |
+| Couper l'estimation de la ville ? | **Oui.** L'estimation se fait à l'arrivée chez PostHog, pas sur le téléphone. Deux façons de la couper, l'une ou l'autre suffit : la désactiver dans le projet PostHog, ou régler `disableGeoip: true` dans l'app, ce qui ajoute `$geoip_disable: true` à chaque envoi (vérifié dans `@posthog/core` 1.74.5 : ce réglage vaut `false` par défaut pour une app). | On retire « localisation approximative » de la déclaration Apple, et la phrase « nous ne connaissons pas ta position » devient vraie. |
 | Envoyer « ce que tu ne manges pas » ? | **Non : envoyer seulement que la question a reçu une réponse.** | On sort les données les plus sensibles de la mesure. On perd le classement des aliments écartés, qui ne sert pas à mesurer la vente. |
 
 Les deux derniers se font dans l'app, pas dans ce fichier : à transmettre à la session de l'app.
