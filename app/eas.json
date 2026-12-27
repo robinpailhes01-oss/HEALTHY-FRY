@@ -5,6 +5,7 @@
   "build": {
     "testflight": {
       "distribution": "store",
+      "environment": "production",
       "autoIncrement": true,
       "channel": "testflight"
     }

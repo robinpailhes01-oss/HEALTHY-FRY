@@ -68,14 +68,14 @@ const questions = async () => {
 try {
   // 1. Pas encore de réponse à la demande d'accord : rien ne part, même pas « application ouverte ».
   await page.goto(url);
-  await appuyer('preparer-ma-semaine');
-  await page.getByTestId('accord-oui').last().waitFor({ state: 'visible' });
+  await page.getByTestId('preparer-ma-semaine').last().waitFor({ state: 'visible' });
   await page.waitForTimeout(UN_ENVOI);
   assert.deepEqual(toutes, [], 'rien ne part avant l’accord');
   console.log('1. Avant l’accord : aucun envoi.');
 
   // 2. Refus : rien ne part, ni maintenant ni au lancement suivant.
-  await appuyer('accord-non');
+  page.once('dialog', (d) => d.dismiss());
+  await appuyer('preparer-ma-semaine');
   await questions();
   await page.waitForTimeout(UN_ENVOI);
   await page.goto(url);
@@ -86,8 +86,8 @@ try {
   // 3. Accord : les étapes arrivent, dans l'ordre.
   await page.evaluate(() => localStorage.clear());
   await page.goto(url);
+  page.once('dialog', (d) => d.accept());
   await appuyer('preparer-ma-semaine');
-  await appuyer('accord-oui');
   await questions();
   await appuyer('voir-ma-semaine');
   await appuyer('garder-ma-semaine');

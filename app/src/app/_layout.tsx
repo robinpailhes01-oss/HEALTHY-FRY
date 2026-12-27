@@ -57,7 +57,6 @@ export default function Racine() {
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: NUIT } }}>
         <Stack.Screen name="index" options={{ animation: 'none' }} />
         <Stack.Screen name="bienvenue" options={transition('fondu', reduit)} />
-        <Stack.Screen name="accord" options={transition('tunnel', reduit)} />
         <Stack.Screen name="questions/[etape]" options={transition('tunnel', reduit)} />
         <Stack.Screen name="preparation" options={{ ...transition('tunnel', reduit), gestureEnabled: false }} />
         <Stack.Screen name="semaine" options={{ ...transition('tunnel', reduit), gestureEnabled: false }} />

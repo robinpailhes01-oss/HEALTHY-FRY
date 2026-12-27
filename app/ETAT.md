@@ -165,14 +165,14 @@ prix. Objectif de départ : 1 000 € par mois, trois mois après la sortie.
 
 | Règle | Dans l'app |
 |---|---|
-| Rien ne part sans un oui | Écran « Nous aider à améliorer l'app ? » après l'accueil (`accord.tsx`). Avant la réponse, ou après un non, l'outil n'est pas démarré, même pas pour compter l'ouverture. L'app marche pareil. |
+| Rien ne part sans un oui | Petite fenêtre du système « Nous aider à améliorer l'app ? » à l'appui sur « Préparer ma semaine » (`demanderAccord.ts`). Robin n'a pas voulu d'une page entière (27/12/2026). Avant la réponse, ou après un non, l'outil n'est pas démarré, même pas pour compter l'ouverture. L'app marche pareil. |
 | On peut changer d'avis | Interrupteur « Aider à améliorer l'app » en bas de l'onglet Courses. Après un refus, les étapes en attente sont jetées. |
 | Pas de ville | `disableGeoip` : chaque envoi porte `$geoip_disable`. À couper aussi dans le projet PostHog. |
 | Ce que la personne ne mange pas reste sur le téléphone | Pour cette question, l'app envoie seulement qu'elle a reçu une réponse. Les quatre autres réponses partent. |
 | Exercer ses droits sans compte | Après un oui, l'identifiant de l'installation s'affiche sous l'interrupteur et se copie. |
 
 Pas de nom, pas d'adresse, pas de compte, pas de fiche par personne. Un téléphone qui avait déjà passé le
-questionnaire ne revoit pas l'écran d'accord : rien n'est envoyé tant que l'interrupteur n'est pas activé.
+questionnaire ne revoit pas la demande d'accord : rien n'est envoyé tant que l'interrupteur n'est pas activé.
 
 **Tant que la clé n'est pas posée, rien n'est envoyé.** La clé du projet PostHog n'est jamais dans le dépôt :
 elle se pose chez Expo, dans les variables du projet, sous le nom `EXPO_PUBLIC_POSTHOG_KEY`. Sans elle
@@ -292,7 +292,7 @@ Corrigé d'après son test du 14/12, mais vu seulement dans l'aperçu navigateur
 5. Dire s'il faut remettre dans les menus les 8 plats des fiches d'origine (ils n'ont pas de portions réglables).
 6. Avant la sortie : passer `MODE_TEST` à non (le lien « Recommencer depuis le début » disparaît).
 7. Regarder les 36 photos sur l'iPhone et dire si l'une d'elles ne ressemble pas à son plat.
-8. Compte PostHog créé par Robin le 27/12/2026. Reste à poser la clé du projet chez Expo sous le nom `EXPO_PUBLIC_POSTHOG_KEY`. Jamais dans le chat ni dans un fichier.
+8. Compte PostHog créé et clé posée chez Expo par Robin le 27/12/2026 (présence vérifiée dans les trois environnements). Reste à couper l'adresse IP dans le projet PostHog, puis à vérifier un envoi réel.
 9. Choisir pour « Dans 2 jours : rappel » sur l'offre : construire la notification, ou retirer la phrase.
 10. Faire confirmer par le comptable l'objet social d'Harmonie Group avant de signer le contrat « Apps payantes ».
 

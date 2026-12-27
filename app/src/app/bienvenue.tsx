@@ -8,6 +8,7 @@ import { Affiche } from '@/composants/Affiche';
 import { Apparition } from '@/composants/Apparition';
 import { BoutonAction } from '@/composants/BoutonAction';
 import { Graduations } from '@/composants/Cadran';
+import { demanderAccord } from '@/composants/demanderAccord';
 import { Fond } from '@/composants/Fond';
 import { animationsReduites, NATIF, useValeur } from '@/composants/mouvement';
 import { Texte, Titre } from '@/composants/Texte';
@@ -166,12 +167,13 @@ export default function Bienvenue() {
           testID="preparer-ma-semaine"
           libelle="Préparer ma semaine"
           onPress={() => {
-            // La mesure demande d'abord l'accord ; quand il est déjà donné ou refusé, on passe aux questions.
-            if (lireEtat().mesure === null) router.push('/accord');
-            else {
+            const commencer = () => {
               suivre({ nom: 'tunnel_commence' });
               router.push({ pathname: '/questions/[etape]', params: { etape: '1' } });
-            }
+            };
+            // On demande l'accord une seule fois, avant de compter quoi que ce soit.
+            if (lireEtat().mesure === null) demanderAccord(commencer);
+            else commencer();
           }}
         />
       </Apparition>

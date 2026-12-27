@@ -110,12 +110,13 @@ try {
     ['07-source', 'TikTok'],
   ];
   await etape('Bouton à glisser de l’accueil', async () => {
+    let demande = '';
+    page.once('dialog', (d) => {
+      demande = d.message();
+      d.dismiss();
+    });
     await appuyer('preparer-ma-semaine');
-    await visible('accord-oui', 'la demande d’accord avant toute mesure');
-    assert.match(page.url(), /\/accord$/);
-    await attendre(900);
-    await capture('01b-accord');
-    await appuyer('accord-non');
+    assert.match(demande, /^Nous aider à améliorer l’app \?/, 'l’accord est demandé avant toute mesure');
     await attendre(600);
     assert.match(page.url(), /\/questions\/1$/);
   });
