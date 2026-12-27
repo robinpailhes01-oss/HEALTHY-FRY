@@ -1461,7 +1461,8 @@
     "allergene": "céleri",
     "statut": "selon la marque",
     "ingredients": [
-     "pâte de curry tikka masala"
+     "pâte de curry tikka masala",
+     "chutney de mangue ou concombre en dés, pour servir"
     ]
    },
    {
@@ -1481,7 +1482,9 @@
    }
   ],
   "allergenes_a_relire": [
-   "chutney de mangue ou concombre en dés, pour servir : Ingrédient avec une alternative (« ou… ») : les allergènes des deux choix sont comptés (ex. yaourt ou mayonnaise -> œufs)."
+   "pâte de curry tikka masala : Pâte de curry thaïe (rouge, verte, jaune) : beaucoup contiennent de la pâte de crevette et parfois de la sauce poisson : crustacés et poisson « selon la marque ».",
+   "chutney de mangue ou concombre en dés, pour servir : Ingrédient avec une alternative (« ou… ») : les allergènes des deux choix sont comptés (ex. yaourt ou mayonnaise -> œufs).",
+   "chutney de mangue ou concombre en dés, pour servir : Chutney : le Branston pickle de la source ne contient pas de céleri, mais d'autres chutneys de légumes en mettent : céleri « selon la marque », avec gluten (vinaigre de malt) et moutarde."
   ]
  },
  {
@@ -2550,7 +2553,8 @@
     "allergene": "lait",
     "statut": "présent",
     "ingredients": [
-     "babeurre"
+     "babeurre",
+     "pains à burger complets"
     ]
    },
    {
@@ -4313,6 +4317,13 @@
     ]
    },
    {
+    "allergene": "crustacés",
+    "statut": "selon la marque",
+    "ingredients": [
+     "grandes feuilles de nori"
+    ]
+   },
+   {
     "allergene": "poisson",
     "statut": "présent",
     "ingredients": [
@@ -4343,11 +4354,19 @@
      "vinaigre de cidre",
      "gingembre mariné"
     ]
+   },
+   {
+    "allergene": "mollusques",
+    "statut": "selon la marque",
+    "ingredients": [
+     "grandes feuilles de nori"
+    ]
    }
   ],
   "allergenes_a_relire": [
    "sauce soja : Sauce soja : contient du soja ; presque toutes contiennent aussi du blé, sauf le tamari : gluten « selon la marque ».",
-   "vinaigre de cidre : Mirin, vin de Shaoxing, cidre : sulfites probables (« présent » pour le cidre, « selon la marque » pour le mirin) ; le Shaoxing est souvent fait avec du blé : gluten « selon la marque »."
+   "vinaigre de cidre : Mirin, vin de Shaoxing, cidre : sulfites probables (« présent » pour le cidre, « selon la marque » pour le mirin) ; le Shaoxing est souvent fait avec du blé : gluten « selon la marque ».",
+   "grandes feuilles de nori : Feuilles de nori : ce n'est pas un ingrédient allergène, mais les algues ramassées en mer portent souvent la mention « peut contenir crustacés, mollusques » : mis « selon la marque » (traces, à lire sur le paquet)."
   ]
  },
  {
@@ -4545,6 +4564,7 @@
     "allergene": "sésame",
     "statut": "présent",
     "ingredients": [
+     "sauce hoisin",
      "huile de sésame"
     ]
    },
@@ -5691,7 +5711,8 @@
     "allergene": "lait",
     "statut": "selon la marque",
     "ingredients": [
-     "chapelure panko assaisonnée"
+     "chapelure panko assaisonnée",
+     "pains à burger complets"
     ]
    },
    {
@@ -10548,6 +10569,20 @@
     ]
    },
    {
+    "allergene": "crustacés",
+    "statut": "selon la marque",
+    "ingredients": [
+     "pâte de curry vert"
+    ]
+   },
+   {
+    "allergene": "poisson",
+    "statut": "selon la marque",
+    "ingredients": [
+     "pâte de curry vert"
+    ]
+   },
+   {
     "allergene": "soja",
     "statut": "présent",
     "ingredients": [
@@ -10570,6 +10605,7 @@
    }
   ],
   "allergenes_a_relire": [
+   "pâte de curry vert : Pâte de curry thaïe (rouge, verte, jaune) : beaucoup contiennent de la pâte de crevette et parfois de la sauce poisson : crustacés et poisson « selon la marque ».",
    "sauce soja : Sauce soja : contient du soja ; presque toutes contiennent aussi du blé, sauf le tamari : gluten « selon la marque »."
   ]
  },
@@ -13053,6 +13089,13 @@
     ]
    },
    {
+    "allergene": "lait",
+    "statut": "selon la marque",
+    "ingredients": [
+     "pains à burger"
+    ]
+   },
+   {
     "allergene": "moutarde",
     "statut": "selon la marque",
     "ingredients": [
@@ -13259,6 +13302,7 @@
     "allergene": "lait",
     "statut": "présent",
     "ingredients": [
+     "pains à burger",
      "yaourt à la grecque"
     ]
    },
@@ -15457,6 +15501,13 @@
     ]
    },
    {
+    "allergene": "poisson",
+    "statut": "selon la marque",
+    "ingredients": [
+     "pâte de curry rouge"
+    ]
+   },
+   {
     "allergene": "céleri",
     "statut": "selon la marque",
     "ingredients": [
@@ -15478,7 +15529,9 @@
     ]
    }
   ],
-  "allergenes_a_relire": []
+  "allergenes_a_relire": [
+   "pâte de curry rouge : Pâte de curry thaïe (rouge, verte, jaune) : beaucoup contiennent de la pâte de crevette et parfois de la sauce poisson : crustacés et poisson « selon la marque »."
+  ]
  },
  {
   "id": "sardines-grillees-legumes-du-soleil",
@@ -19411,7 +19464,9 @@
     ]
    }
   ],
-  "allergenes_a_relire": []
+  "allergenes_a_relire": [
+   "pâte de curry : Pâte de curry thaïe (rouge, verte, jaune) : beaucoup contiennent de la pâte de crevette et parfois de la sauce poisson : crustacés et poisson « selon la marque »."
+  ]
  },
  {
   "id": "cocotte-de-saucisses-vegetales-haricots-blancs",
@@ -21756,6 +21811,7 @@
     "allergene": "lait",
     "statut": "présent",
     "ingredients": [
+     "pains à burger complets",
      "crème fraîche et guacamole"
     ]
    },
@@ -21914,6 +21970,13 @@
     "statut": "selon la marque",
     "ingredients": [
      "mayonnaise allégée"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "chou rouge mariné"
     ]
    }
   ],
@@ -29464,6 +29527,13 @@
     ]
    },
    {
+    "allergene": "œufs",
+    "statut": "selon la marque",
+    "ingredients": [
+     "crozets"
+    ]
+   },
+   {
     "allergene": "lait",
     "statut": "présent",
     "ingredients": [
@@ -30105,6 +30175,13 @@
     ]
    },
    {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "chutney de légumes"
+    ]
+   },
+   {
     "allergene": "moutarde",
     "statut": "selon la marque",
     "ingredients": [
@@ -30119,7 +30196,9 @@
     ]
    }
   ],
-  "allergenes_a_relire": []
+  "allergenes_a_relire": [
+   "chutney de légumes : Chutney : le Branston pickle de la source ne contient pas de céleri, mais d'autres chutneys de légumes en mettent : céleri « selon la marque », avec gluten (vinaigre de malt) et moutarde."
+  ]
  },
  {
   "id": "andouillettes-roties",
@@ -30296,6 +30375,13 @@
     ]
    },
    {
+    "allergene": "œufs",
+    "statut": "selon la marque",
+    "ingredients": [
+     "boudins blancs"
+    ]
+   },
+   {
     "allergene": "soja",
     "statut": "selon la marque",
     "ingredients": [
@@ -30331,7 +30417,9 @@
     ]
    }
   ],
-  "allergenes_a_relire": []
+  "allergenes_a_relire": [
+   "boudins blancs : Boudin blanc : la plupart des recettes lient la farce avec des œufs et du lait : œufs ajoutés « selon la marque », comme le reste."
+  ]
  },
  {
   "id": "boudin-noir-croustillant",
@@ -33476,10 +33564,18 @@
     ]
    },
    {
+    "allergene": "œufs",
+    "statut": "selon la marque",
+    "ingredients": [
+     "tranches de pain d'épices"
+    ]
+   },
+   {
     "allergene": "lait",
     "statut": "présent",
     "ingredients": [
      "beurre doux",
+     "tranches de pain d'épices",
      "lard fumé"
     ]
    },

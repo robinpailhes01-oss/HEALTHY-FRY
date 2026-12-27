@@ -63,7 +63,7 @@ R = [
     # ── crustacés ──
     (r"\b(crevettes?|gambas|crabe|homard|langoustines?|ecrevisses?|scampi|shrimps?|prawns?)\b", {'crustacés': P}),
     (r"\bsurimi\b", {'crustacés': M, 'œufs': M, 'gluten': M}),
-    (r"\b(pate de curry (rouge|verte|jaune|thai)|curry thai)\b", {'crustacés': M}),
+    (r"\b(pate de curry (rouge|vert|jaune|thai|massaman|panang)|curry thai)\b", {'crustacés': M, 'poisson': M}),   # pâte de crevette et sauce poisson dans beaucoup de pâtes thaïes
     # ── mollusques ──
     (r"\b(moules?|calamars?|encornets?|seiches?|poulpes?|saint[- ]jacques|huitres?|palourdes?|coques|bulots?|escargots?|sauce (d')?huitre)\b", {'mollusques': P}),
     # ── arachide (allergène à part, pas un fruit à coque) ──
@@ -73,6 +73,7 @@ R = [
     (r"\bsauce soja\b", {'gluten': M}),
     (r"\b(gochujang|sauce yakitori)\b", {'soja': P, 'gluten': M, 'sulfites': M}),
     (r"\b(teriyaki|hoisin)\b", {'gluten': M}),
+    (r"\bhoisin\b", {'sésame': M}),
     (r"\b(saucisses? vegetales?|steaks? vegetaux|galettes? vegetales?|nuggets? vegetaux|quorn|haché végétal|hache vegetal)\b", {'soja': M, 'gluten': M, 'œufs': M, 'lait': M}),
     (r"\bchocolat\b", {'soja': M}),
     # ── fruits à coque (amande, noisette, noix, cajou, pécan, pistache, macadamia, noix du Brésil) ──
@@ -91,6 +92,11 @@ R = [
     (r"\b(falafels?)\b", {'sésame': M, 'gluten': M}),
     (r"\b(pains? (a )?burger|buns?|bagels?)\b", {'sésame': M}),
     (r"\b(briochee?s?|pains moelleux)\b", {'œufs': M, 'lait': M}),
+    (r"\b(pains? (a )?burger|buns?)\b", {'lait': M}),   # beaucoup de pains à burger contiennent du lait
+    (r"\bpain d'epices\b", {'œufs': M, 'lait': M}),
+    (r"\bcrozets?\b", {'œufs': M}),   # crozets : farine et souvent œufs
+    (r"\bboudins? blancs?\b", {'œufs': M}),   # le boudin blanc est lié aux œufs et au lait dans la plupart des recettes
+    (r"\bnori\b", {'crustacés': M, 'mollusques': M}),   # algues ramassées en mer : les marques indiquent souvent « peut contenir crustacés, mollusques »
     (r"\bchapelure (assaisonnee|aux herbes)|chapelure panko assaisonnee\b", {'lait': M}),
     # ── sulfites ──
     (r"\b(vin|vins|vin blanc|vin rouge|porto|madere|marsala|xeres|sherry|cognac|vermouth|mirin|sake|champagne)\b", {'sulfites': P}),
@@ -120,13 +126,85 @@ R = [
     (r"\b(sriracha|sweet chili|sauce chili|sauce aigre-douce)\b", {'sulfites': M}),
     (r"\bpate de curry\b", {'gluten': M}),
     (r"\b(chutney|pickle|gingembre marine|jalapenos? marines?|poivrons? (rouges? )?grilles en bocal|salmorejo)\b", {'sulfites': M}),
-    (r"\b(chutney|pickle)\b", {'gluten': M, 'moutarde': M}),
+    (r"\b(chutney|pickle)\b", {'gluten': M, 'moutarde': M, 'céleri': M}),
+    (r"\b(chou|choux|oignon|legume|carotte|concombre|piment|radis) (rouge |blanc |vert )?marine\b", {'sulfites': M}),   # légumes au vinaigre
     (r"\b(bouquet garni|epices a volaille|riz precuit a la mexicaine)\b", {'céleri': M}),
     (r"\bpuree de pommes de terre\b", {'lait': M}),
     # ── lupin ──
     (r"\blupin\b", {'lupin': P}),
 ]
-REGLES = [(re.compile(m), d) for m, d in R]
+FIN = '(?:e|s|es|x)?'
+
+
+def souple(motif):
+    """Chaque mot-clé d'un motif accepte ses formes masculin, féminin, singulier, pluriel : « vert » reconnaît vert,
+    verte, verts, vertes ; « oeufs? » reconnaît oeuf, oeufe, oeufs… Les mots de moins de 3 lettres, les crochets et
+    les lookarounds ((?!…), (?<!…)) ne sont pas touchés."""
+    out, i, pile, crochet = [], 0, [], False
+    while i < len(motif):
+        c = motif[i]
+        if c == '\\':
+            out.append(motif[i:i + 2]); i += 2; continue
+        if crochet:
+            out.append(c); crochet = c != ']'; i += 1; continue
+        if c == '[':
+            crochet = True; out.append(c); i += 1; continue
+        if c == '(':
+            look = motif.startswith(('(?=', '(?!', '(?<=', '(?<!'), i)
+            pile.append(look); out.append(c); i += 1; continue
+        if c == ')':
+            if pile: pile.pop()
+            out.append(c); i += 1; continue
+        if c.isalpha() and not any(pile):
+            j = i
+            while j < len(motif) and (motif[j].isalpha() or motif[j] == "'"): j += 1
+            mot = motif[i:j]
+            if motif[i - 1:i] == '?' and motif[i - 2:i] in ('(?', ):   # « (?: » « (?P » : syntaxe, pas un mot
+                out.append(mot); i = j; continue
+            if j < len(motif) and motif[j] == '?' and mot[-1] in 'sx' and len(mot) >= 4:
+                mot = mot[:-1]; j += 1          # « oeufs? » -> « oeuf » + FIN
+            if len(mot) >= 3 and "'" not in mot[-1]:
+                racine = mot[:-1] if mot.endswith('e') and len(mot) >= 4 else mot
+                out.append(racine + FIN)
+            else:
+                out.append(mot)
+            i = j; continue
+        out.append(c); i += 1
+    return ''.join(out)
+
+
+def formes(mot):
+    """Masculin, féminin, pluriels d'un mot-clé (pour le test)."""
+    r = mot[:-1] if mot.endswith('e') and len(mot) >= 4 else mot
+    return {r, r + 'e', r + 's', r + 'es'}
+
+
+# phrases réelles qui doivent toujours être reconnues, sous toutes leurs formes
+EXEMPLES = [("pate de curry vert", 'poisson'), ("pates de curry vertes", 'poisson'), ("pate de curry verte", 'crustacés'),
+            ("daurade", 'poisson'), ("daurades", 'poisson'), ("bar", 'poisson'), ("bars", 'poisson'), ("maquereaux", 'poisson'),
+            ("crevette", 'crustacés'), ("crevettes", 'crustacés'), ("moules", 'mollusques'), ("calamars", 'mollusques'),
+            ("cabecou", 'lait'), ("cabecous", 'lait'), ("boudin blanc", 'œufs'), ("boudins blancs", 'œufs'),
+            ("crozet", 'œufs'), ("crozets", 'œufs'), ("chou rouge marine", 'sulfites'), ("choux rouges marines", 'sulfites'),
+            ("oignons rouges marines", 'sulfites'), ("oeuf", 'œufs'), ("oeufs", 'œufs'), ("noix", 'fruits à coque'),
+            ("pain a burger", 'lait'), ("pains a burger", 'lait'), ("feuille de nori", 'crustacés'), ("sauce hoisin", 'sésame')]
+
+
+def tester_formes():
+    """Liste des erreurs : un mot-clé d'une règle qui ne reconnaît pas l'une de ses formes, ou un exemple non lu."""
+    pb = []
+    for m, d in R:
+        rx = re.compile(souple(m))
+        for mot in set(re.findall(r"(?<![\\?(])\b[a-z][a-z']{2,}", re.sub(r"\[[^]]*\]|\(\?<?[=!][^)]*\)|\\[a-zA-Z]", ' ', m))):
+            base = mot[:-1] if mot.endswith(('s', 'x')) and len(mot) >= 4 and re.search(re.escape(mot) + r"\?", m) else mot
+            for f in formes(base):
+                if not re.compile(souple(re.escape(base).replace('\\ ', ' '))).fullmatch(f):
+                    pb.append(f"forme « {f} » de « {base} » non reconnue")
+    for phrase, a in EXEMPLES:
+        if a not in lire_ingredient(phrase): pb.append(f"« {phrase} » ne donne pas {a}")
+    return pb
+
+
+REGLES = [(re.compile(souple(m)), d) for m, d in R]
 SAUF_RE = re.compile('|'.join(SAUF))
 
 # Corrections faites à l'œil, ingrédient par ingrédient : (début de « nom ; précision » sans accents, {allergène: statut ou None pour retirer})
@@ -147,7 +225,8 @@ CORRECTIONS = [
     ("epices a fajitas", {'gluten': M}),
     ("melange d'epices chili", {'gluten': M}),
     ("mirin", {'sulfites': M}),
-    ("sauce verte aux herbes", {'lait': M, 'œufs': M}),        # sauce péruvienne d'une autre recette de la source : souvent mayonnaise et fromage frais
+    ("sauce verte aux herbes", {'lait': M, 'œufs': M}),
+    ("pains a burger brioches", {'œufs': M, 'lait': M}),        # pain « façon brioche » : œufs et lait selon la marque, pas une brioche        # sauce péruvienne d'une autre recette de la source : souvent mayonnaise et fromage frais
     ("trait de sauce worcestershire ; en version vegetarienne", {'poisson': M}),  # version végétarienne annoncée, mais l'anchois est la règle : à lire sur l'étiquette
 ]
 
@@ -166,6 +245,10 @@ DOUTES = [  # (motif sur « nom ; précision » sans accents, ce qui a été dé
     (r"vinaigre de malt", "Vinaigre de malt : fait à partir d'orge, gluten mis « présent »."),
     (r"melange de cereales", "Mélange de céréales cuites (Jow) : la marque n'est pas donnée ; ces mélanges ont souvent du blé ou de l'épeautre : gluten « selon la marque »."),
     (r"\bou\b", "Ingrédient avec une alternative (« ou… ») : les allergènes des deux choix sont comptés (ex. yaourt ou mayonnaise -> œufs)."),
+    (r"\bnori\b", "Feuilles de nori : ce n'est pas un ingrédient allergène, mais les algues ramassées en mer portent souvent la mention « peut contenir crustacés, mollusques » : mis « selon la marque » (traces, à lire sur le paquet)."),
+    (r"chutney|pickle", "Chutney : le Branston pickle de la source ne contient pas de céleri, mais d'autres chutneys de légumes en mettent : céleri « selon la marque », avec gluten (vinaigre de malt) et moutarde."),
+    (r"boudins? blancs?", "Boudin blanc : la plupart des recettes lient la farce avec des œufs et du lait : œufs ajoutés « selon la marque », comme le reste."),
+    (r"pate de curry", "Pâte de curry thaïe (rouge, verte, jaune) : beaucoup contiennent de la pâte de crevette et parfois de la sauce poisson : crustacés et poisson « selon la marque »."),
     (r"guacamole", "Guacamole tout prêt : la recette maison n'a ni lait ni crème, mais des guacamoles du commerce en ajoutent (crème, fromage frais) : lait mis « selon la marque »."),
     (r"lait ; la source utilise une boisson a la noix de coco|sans lactose", "Lait ou fromage « sans lactose » / lait que la source remplace par une boisson coco : sans lactose ne veut pas dire sans protéines de lait, lait laissé « présent »."),
 ]
