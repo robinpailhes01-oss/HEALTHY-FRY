@@ -129,7 +129,9 @@ Trois points à connaître :
 
 | Point | Détail |
 |---|---|
-| Droits sur l'image | L'icône a été faite avec un outil d'image (Higgsfield). À vérifier : que l'abonnement utilisé autorise un usage commercial. Pas vérifié ici. |
+| Droits sur l'image | L'icône a été faite avec un outil d'image (Higgsfield). Ses conditions d'utilisation, lues le 27/12/2026 (version du 16/12/2026, article 4.4), disent : « Company does not claim ownership of any of your Inputs or Outputs, nor does it restrict your commercial use of Outputs. » Sa page d'aide précise que ce droit ne dépend pas de la formule. L'usage commercial est donc permis. |
+| Ce que ces conditions ne garantissent pas | L'image n'est pas garantie unique : « Other users may receive an Output that is similar or possibly identical to yours. » Higgsfield ne couvre pas une plainte d'un tiers et laisse à l'utilisateur la vérification des droits (article 13.2). Je n'ai trouvé aucune garantie de ce type dans les conditions, y compris pour les entreprises : elles renvoient à un contrat à part, que je n'ai pas lu. Risque jugé faible par le QG. Robin ne l'a pas tranché. |
+| Filigrane | Aucun sur l'icône, vérifié en ouvrant le fichier. D'après l'aide de Higgsfield, seule la formule gratuite peut en poser un. |
 | Ce que l'icône raconte | Elle montre des frites. La fiche, elle, vend des dîners et une semaine décidée. Ce n'est pas une erreur : l'icône dit « airfryer » en un coup d'œil, et le sous-titre porte la promesse. À garder en tête pour la capture 1, qui doit montrer un vrai dîner. |
 | Ressemblance | Je n'ai pas comparé l'icône à celles des apps concurrentes. Apple refuse une icône trop proche d'une autre. |
 
