@@ -80,31 +80,31 @@ Chaque fiche porte deux champs, calculés par `allergenes.py` à partir de ses i
 | Champ | Contenu |
 |---|---|
 | `allergenes` | Une ligne par allergène trouvé : `allergene`, `statut`, et `ingredients` (ceux qui l'apportent). Liste vide si la recette n'en contient aucun (23 fiches : viande, poisson ou légumes simples, vérifiées une par une). |
-| `allergenes_a_relire` | Les cas où la session a hésité, avec la raison. Vide s'il n'y en a pas. 106 fiches en ont au moins un. |
+| `allergenes_a_relire` | Les cas où la session a hésité, avec la raison. Vide s'il n'y en a pas. 110 fiches en ont au moins un. |
 
 - **« présent »** : l'ingrédient contient l'allergène quelle que soit la marque (farine de blé, feta, œuf, tofu, moutarde…).
 - **« selon la marque »** : produit du commerce dont la composition change d'une marque à l'autre (saucisses, boudin, chorizo, pâte feuilletée, bouillon, mélanges d'épices, sauce soja, falafels, chapelure assaisonnée…). Il faut lire l'étiquette du produit acheté. On ne devine pas : on signale.
 - Si un ingrédient apporte un allergène « présent » et un autre le même « selon la marque », la recette dit « présent ».
 - L'**accompagnement proposé** (champ `accompagnement`, sans quantité) n'est pas compté, car il n'est pas dans la liste de courses. Quand il peut apporter un allergène de plus (pain, pâtes, crème…), c'est écrit dans `allergenes_a_relire` (31 fiches).
 - `verifier_banque.py` échoue si une fiche n'a pas ces champs ou s'ils ne correspondent plus à ses ingrédients : après une modification d'ingrédient, relancer `python3 data/recettes/allergenes.py`.
-- Les 980 ingrédients différents de la banque ont été relus à l'œil après le calcul : ceux sans allergène (pour attraper un oubli) et ceux avec (pour attraper une fausse alerte, par exemple « beurre pour le moule » lu comme des moules). Le 27/12, le contrôle du socle a trouvé un oubli (« daurades » au pluriel, liste vide) : chaque nom de poisson et de fromage accepte maintenant son pluriel, et un test met chaque ingrédient au singulier et au pluriel pour vérifier qu'aucun allergène ne disparaît.
+- Les 980 ingrédients différents de la banque ont été relus à l'œil après le calcul : ceux sans allergène (pour attraper un oubli) et ceux avec (pour attraper une fausse alerte, par exemple « beurre pour le moule » lu comme des moules). Le 27/12, le contrôle du socle a trouvé un oubli (« daurades » au pluriel, liste vide) : chaque nom de poisson et de fromage accepte maintenant son pluriel, et un test met chaque ingrédient au singulier et au pluriel pour vérifier qu'aucun allergène ne disparaît. Depuis le second contrôle du socle (27/12), chaque mot-clé des règles reconnaît automatiquement son masculin, son féminin et ses pluriels (« vert » lit vert, verte, verts, vertes), et `verifier_banque.py` échoue si un mot-clé ou un exemple réel (pâte de curry vert, boudins blancs, daurades…) n'est plus reconnu.
 
 | Allergène | Fiches où il est présent | Fiches « selon la marque » seulement |
 |---|---|---|
 | gluten | 118 | 47 |
-| crustacés | 6 | 0 |
-| œufs | 61 | 15 |
-| poisson | 31 | 1 |
+| crustacés | 6 | 2 |
+| œufs | 61 | 18 |
+| poisson | 31 | 3 |
 | arachide | 4 | 0 |
 | soja | 33 | 14 |
-| lait | 127 | 20 |
+| lait | 127 | 21 |
 | fruits à coque | 9 | 5 |
-| céleri | 1 | 58 |
+| céleri | 1 | 59 |
 | moutarde | 24 | 52 |
 | sésame | 20 | 6 |
-| sulfites | 28 | 74 |
+| sulfites | 28 | 75 |
 | lupin | 0 | 0 |
-| mollusques | 2 | 0 |
+| mollusques | 2 | 1 |
 
 **Cas où la session a hésité** (à relire par un humain avant la sortie) :
 
@@ -121,6 +121,10 @@ Chaque fiche porte deux champs, calculés par `allergenes.py` à partir de ses i
 - Vinaigre de malt : fait à partir d'orge, gluten mis « présent ». (1 fiche(s))
 - Mélange de céréales cuites (Jow) : la marque n'est pas donnée ; ces mélanges ont souvent du blé ou de l'épeautre : gluten « selon la marque ». (1 fiche(s))
 - Ingrédient avec une alternative (« ou… ») : les allergènes des deux choix sont comptés (ex. yaourt ou mayonnaise -> œufs). (31 fiche(s))
+- Feuilles de nori : ce n'est pas un ingrédient allergène, mais les algues ramassées en mer portent souvent la mention « peut contenir crustacés, mollusques » : mis « selon la marque » (traces, à lire sur le paquet). (1 fiche(s))
+- Chutney : le Branston pickle de la source ne contient pas de céleri, mais d'autres chutneys de légumes en mettent : céleri « selon la marque », avec gluten (vinaigre de malt) et moutarde. (2 fiche(s))
+- Boudin blanc : la plupart des recettes lient la farce avec des œufs et du lait : œufs ajoutés « selon la marque », comme le reste. (1 fiche(s))
+- Pâte de curry thaïe (rouge, verte, jaune) : beaucoup contiennent de la pâte de crevette et parfois de la sauce poisson : crustacés et poisson « selon la marque ». (4 fiche(s))
 - Guacamole tout prêt : la recette maison n'a ni lait ni crème, mais des guacamoles du commerce en ajoutent (crème, fromage frais) : lait mis « selon la marque ». (5 fiche(s))
 - Lait ou fromage « sans lactose » / lait que la source remplace par une boisson coco : sans lactose ne veut pas dire sans protéines de lait, lait laissé « présent ». (1 fiche(s))
 
@@ -745,7 +749,7 @@ Aucune des 250 recettes n'a encore été cuisinée par Robin. Quand tu en cuisin
 | Au moins 200 recettes | Fait : 250 (67 ✅, 77 ⚠️, 106 sans avis). |
 | Au moins 30 dîners végétariens notés en plus (27/12) | Fait : 44 ajoutés, tous ⚠️ ; 63 végétariens notés en tout (13 ✅, 50 ⚠️). |
 | Un fichier de recettes vérifié par un script | Fait : script sans erreur, 273 pages relues (réglages, notes et avis). |
-| Allergènes UE sur chaque fiche (27/12) | Fait : 250 fiches, 106 avec un point à relire par un humain. |
+| Allergènes UE sur chaque fiche (27/12) | Fait : 250 fiches, 110 avec un point à relire par un humain. |
 | Un tableau des dîners par famille | Fait, ci-dessus. |
 | La liste de ce qui reste à tester | Fait, ci-dessus : les 183 recettes sans ✅, plus 2 recettes ✅ dont le temps sort du repère. |
 | Reddit et X | Fait avec Treg, 0,05 $ sur 1 $. Reddit sert aux repères, X n'a rien donné. |

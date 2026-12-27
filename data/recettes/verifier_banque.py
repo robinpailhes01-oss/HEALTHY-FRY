@@ -346,6 +346,8 @@ def verifier_allergenes(banque):
     correspondre à ce que allergenes.py lit dans ses ingrédients (sinon : relancer allergenes.py)."""
     sys.path.insert(0, ICI)
     import allergenes as A
+    for pb in A.tester_formes():   # chaque mot-clé au masculin, féminin et pluriel, et les exemples réels
+        erreurs.append(f"allergenes.py : {pb}")
     for r in banque:
         if 'allergenes' not in r or not isinstance(r['allergenes'], list):
             err(r, "champ « allergenes » absent : lance python3 data/recettes/allergenes.py"); continue
