@@ -334,7 +334,7 @@ Corrigé d'après son test du 14/12, mais vu seulement dans l'aperçu navigateur
 7. Regarder les 144 photos sur l'iPhone et dire si l'une d'elles ne ressemble pas à son plat.
 8. Compte PostHog créé et clé posée chez Expo par Robin le 27/12/2026 (présence vérifiée dans les trois environnements). Reste à couper l'adresse IP dans le projet PostHog, puis à vérifier un envoi réel.
 9. Avant la sortie : vérifier avec l'outil d'auto-évaluation de la CNIL que les totaux anonymes entrent bien dans la dispense d'accord, et les expliquer dans la page de confidentialité.
-10. Fiche App Store : sous-titre, description, mots-clés, texte promotionnel et catégorie remplis en brouillon le 27/12/2026, rien n'est envoyé en vérification. « Chaque dimanche » y est devenu « chaque semaine », comme sur l'offre : l'app compose la semaine suivante quand l'ancienne est finie. Captures à valider par Robin dans `captures/store/` (`node scripts/captures-store.mjs`), pas encore déposées chez Apple.
+10. Fiche App Store : sous-titre, description, mots-clés, texte promotionnel et catégorie remplis en brouillon le 27/12/2026, rien n'est envoyé en vérification. « Chaque dimanche » y est devenu « chaque semaine », comme sur l'offre : l'app compose la semaine suivante quand l'ancienne est finie. Captures sans aucune note ni nom de site tiers (décision du QG), à valider par Robin dans `captures/store/` (`node scripts/captures-store.mjs`), pas encore déposées chez Apple.
 11. Faire confirmer par le comptable l'objet social d'Harmonie Group avant de signer le contrat « Apps payantes ».
 
 ## Chantiers suivants, hors de ce socle

@@ -1,6 +1,7 @@
 // Les cinq captures de l'App Store, faites avec les vrais écrans de l'app (version web), aux deux tailles qu'Apple demande.
 // Usage : npx expo export -p web, puis node scripts/captures-store.mjs   → captures/store/<largeur>x<hauteur>/
 // Le bas de chaque écran sort du cadre : la barre d'onglets du navigateur n'est pas celle de l'iPhone.
+import assert from 'node:assert/strict';
 import { mkdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, resolve } from 'node:path';
@@ -39,6 +40,9 @@ async function ecrans({ l, h }) {
       await attendre(700);
       await page.waitForTimeout(150);
     }
+    // Aucune note ni nom de site tiers dans la fiche App Store (QG, 27/12/2026) ; l'app, elle, les garde.
+    await page.addStyleTag({ content: '[data-testid="badge-note"]{display:none!important}' });
+    assert.equal(await page.getByTestId('badge-note').filter({ visible: true }).count(), 0, `une note se voit sur ${nom}`);
     vus[nom] = (await page.screenshot()).toString('base64');
   };
 
