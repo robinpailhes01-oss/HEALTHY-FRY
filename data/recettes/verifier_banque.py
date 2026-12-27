@@ -223,7 +223,7 @@ def relire_reglage(qui, url, temperature, temps):
     t = texte_page(url)
     if len(t) < 2000: err(qui, f"page source illisible ({len(t)} caractères) : {url}"); return False
     for temp in nombres(temperature):
-        if not re.search(rf'\b{temp}\s?(?:[°º]\s?[CF]?|[CF]\b|degrees)', t): err(qui, f"{temp}° introuvable sur {url}")
+        if not re.search(rf'\b{temp}\s?(?:[°º]\s?[CF]?|[CFcf]\b|[cC]/|degrees)', t): err(qui, f"{temp}° introuvable sur {url}")
     for duree in nombres(temps):
         # « 8 min », « 6 to 8 minutes », « 4 to 7 more minutes », ou « for 6 to 8 » quand la page oublie l'unité
         motif = (rf'\b{duree}\s?(?:-|–|à|to)?\s?(?:\d+\s?)?(?:more\s|additional\s|extra\s)?(?:min|mins|minutes?)\b'
