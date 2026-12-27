@@ -116,8 +116,8 @@ Chaque ligne est une promesse écrite plus haut. Si elle n'est pas tenue, on ret
 | « Rien ne relie un total à ton téléphone » | Vrai dans ce que l'app envoie. Reste à vérifier chez PostHog, sur le projet de Robin : le réglage qui jette l'adresse IP est bien actif, et un total reçu ne porte ni adresse IP ni ville ni signature du téléphone. |
 | Compter des totaux sans accord est permis | À vérifier avant la sortie avec l'outil d'auto-évaluation de la CNIL (dispense pour la mesure d'audience). Apple l'accepte seulement si la loi européenne est respectée. |
 | « Tu peux arrêter le suivi de ton parcours à tout moment », interrupteur dans les Réglages, rubrique « Confidentialité » | Fait dans l'app (commit `6198892`), relu dans le code. Les Réglages s'ouvrent aussi sans abonnement. |
-| « Donne-nous ton identifiant », affiché sous l'interrupteur, dans les Réglages | Fait dans l'app, relu dans le code. Après « Tout effacer », l'identifiant de mesure n'est plus affiché : voir « Les Réglages ». |
-| « Tout effacer et recommencer » efface du téléphone les réponses, la semaine, la liste et le choix sur la mesure | Fait dans l'app (commit `6198892`), relu dans le code. Sur iPhone, la boîte de confirmation n'a pas été testée (d'après `app/ETAT.md`). |
+| « Donne-nous ton identifiant », affiché sous l'interrupteur, dans les Réglages | Fait dans l'app, relu dans le code. |
+| « Tout effacer et recommencer » efface du téléphone les réponses, la semaine, la liste, le choix sur la mesure et l'identifiant de mesure ; la confirmation montre les identifiants | Fait dans l'app (commits `6198892` à `7dfe878`), relu dans le code. À vérifier sur un vrai iPhone : la boîte de confirmation, le bouton « Copier les identifiants », et le nouvel identifiant après un nouveau oui. |
 | « Ce que tu ne manges pas reste sur ton téléphone » | Fait dans l'app, relu dans le code |
 | « Nous n'enregistrons ni ta position ni ta ville » | Réglé dans l'app. Reste : le réglage dans le projet PostHog, puis la vérification sur un envoi réel (ville absente, adresse IP non gardée). |
 | « L'app interroge RevenueCat à chaque ouverture » et la liste de ce qu'il reçoit | Vrai dans le code de l'app, éteint sans clé. Ce que RevenueCat reçoit vient de ses pages, pas d'un envoi observé : à vérifier sur un achat de test. |
@@ -311,9 +311,9 @@ Trois points à passer :
 | Le texte de l'interrupteur dans l'app | Corrigé dans l'app. Éteint, il affiche maintenant « Seulement des totaux anonymes. » (commit `52dcc9d`). |
 | Pas vérifié | Un vrai achat ; ce que le code de RevenueCat envoie réellement ; s'il lit un identifiant de l'appareil sans qu'on le demande (rien trouvé dans ses pages). |
 
-### Les Réglages (commits `6198892` et `e8a828a`)
+### Les Réglages (commits `6198892` à `7dfe878`)
 
-Relu dans le code le 27/12/2026 (`app/src/app/reglages/index.tsx`, `app/src/composants/effacerTout.ts`, `app/src/etat/magasin.ts`). D'après `app/ETAT.md`, Robin a dit « Oui, construis la page Réglages ».
+Relu dans le code le 27/12/2026 (`app/src/app/reglages/index.tsx`, `app/src/composants/effacerTout.ts`, `app/src/etat/magasin.ts`, `app/src/etat/mesure.ts`). D'après `app/ETAT.md`, Robin a dit « Oui, construis la page Réglages ».
 
 | Ce que le code fait | Détail |
 |---|---|
@@ -321,7 +321,7 @@ Relu dans le code le 27/12/2026 (`app/src/app/reglages/index.tsx`, `app/src/comp
 | Quatre rubriques | Ma cuisine, Mon abonnement, Confidentialité, Mes données. |
 | Confidentialité | L'interrupteur « Aider à améliorer l'app », les deux identifiants à copier, les liens « Confidentialité » et « Conditions d'utilisation ». Plus rien de tout ça dans l'onglet Courses. |
 | Mon abonnement | Pour un abonné : « Gérer ou arrêter chez Apple », qui ouvre la page des abonnements d'Apple. Sinon : « Voir l'offre » et « Restaurer mon abonnement ». |
-| Mes données | « Tout effacer et recommencer », après une confirmation : « Tes réponses, ta semaine et ta liste de courses seront effacées de ce téléphone. Tu repartiras du début. » |
+| Mes données | « Tout effacer et recommencer », après une confirmation : « Tes réponses, ta semaine et ta liste de courses seront effacées de ce téléphone. Tu repartiras du début. » Depuis le commit `b1a210f`, la confirmation affiche aussi les identifiants de mesure et d'abonnement quand ils existent, avec la phrase « Garde-les si tu veux nous demander d'effacer ce que nous avons déjà reçu. » et un bouton « Copier les identifiants ». |
 
 Ce que « Tout effacer » fait exactement :
 
@@ -330,17 +330,17 @@ Ce que « Tout effacer » fait exactement :
 | Les réponses au questionnaire, dont « ce que je ne mange pas » | L'abonnement : il tient au compte Apple |
 | La semaine, la liste de courses et ses cases cochées, les plats cuisinés, le nombre de personnes | Ce que PostHog a déjà reçu : le parcours détaillé d'une personne qui avait dit oui, et les totaux |
 | Le choix oui ou non sur la mesure : le parcours détaillé s'arrête, et la question sera reposée | Ce que RevenueCat a déjà reçu, et son identifiant sur le téléphone |
-| L'identifiant de mesure affiché dans les Réglages | L'identifiant que l'outil PostHog garde de son côté sur le téléphone : je n'ai trouvé aucune remise à zéro dans le code. Après un nouveau oui, le même identifiant devrait revenir. Pas vérifié sur un téléphone. |
+| L'identifiant de mesure : celui affiché dans les Réglages, et celui que l'outil PostHog garde de son côté sur le téléphone (commit `7dfe878`). Un nouveau oui repart avec un nouvel identifiant. Pas vérifié sur un téléphone. | L'identifiant d'abonnement : il reste le même sur le téléphone |
 
 Les totaux anonymes continuent après « Tout effacer ».
 
-Un point à passer à la session de l'app : après « Tout effacer », l'identifiant de mesure disparaît des Réglages, alors que le parcours déjà reçu reste chez PostHog. La personne n'a alors plus le moyen de nous dire quelles données effacer, sauf à redire oui. La page de confidentialité conseille donc de copier ses identifiants avant d'effacer. Le plus propre serait que l'app le dise elle-même dans la confirmation, ou garde l'identifiant affiché.
+Le point signalé le 27/12/2026 est corrigé dans l'app : avant d'effacer, la confirmation montre les identifiants et permet de les copier. Sans eux, la personne ne pourrait plus nous dire quelles données effacer chez PostHog.
 
 Captures prévues : aucune des cinq ne montrait l'interrupteur. La capture 1 (« Ce soir ») et la capture 3 (liste de courses) montreront maintenant le bouton rond des Réglages, en haut à droite. Rien à changer dans les légendes.
 
 ### Texte de la page de confidentialité (brouillon)
 
-Écrit pour l'app au commit `e8a828a`, clés PostHog et RevenueCat posées et période de test terminée. Les passages entre crochets manquent encore. À ne pas mettre en ligne en l'état.
+Écrit pour l'app au commit `7dfe878`, clés PostHog et RevenueCat posées et période de test terminée. Les passages entre crochets manquent encore. À ne pas mettre en ligne en l'état.
 
 > **Confidentialité de Healthy Fry**
 >
@@ -375,7 +375,7 @@ Captures prévues : aucune des cinq ne montrait l'interrupteur. La capture 1 («
 > Tu peux arrêter ou reprendre le suivi de ton parcours à tout moment, avec ou sans abonnement : ouvre les Réglages de l'app (le bouton rond en haut à droite de « Ce soir » ou de « Courses »), va à « Confidentialité », et touche l'interrupteur « Aider à améliorer l'app ». Dès que tu l'éteins, seuls les totaux anonymes continuent.
 >
 > **Effacer ce que ton téléphone garde**
-> Dans les Réglages de l'app, sous « Mes données », le bouton « Tout effacer et recommencer » efface de ton téléphone tes réponses, ta semaine, ta liste de courses et ton choix sur la mesure. L'app repart du début et te reposera la question. Ce bouton n'efface pas ce que nous avons déjà reçu : si tu avais dit oui, ton parcours reste chez PostHog, et tes données d'abonnement restent chez RevenueCat. Pour les faire effacer, copie d'abord tes identifiants (Réglages, « Confidentialité »), puis écris-nous : voir « Tes droits ». Ce bouton n'arrête pas non plus ton abonnement.
+> Dans les Réglages de l'app, sous « Mes données », le bouton « Tout effacer et recommencer » efface de ton téléphone tes réponses, ta semaine, ta liste de courses, ton choix sur la mesure et ton identifiant de mesure. L'app repart du début et te reposera la question ; si tu redis oui, un nouvel identifiant est créé. Ce bouton n'efface pas ce que nous avons déjà reçu : si tu avais dit oui, ton parcours reste chez PostHog, et tes données d'abonnement restent chez RevenueCat. Pour les faire effacer, il nous faut tes identifiants : avant d'effacer, l'app te les montre et te propose de les copier. Écris-nous ensuite : voir « Tes droits ». Ce bouton n'arrête pas ton abonnement.
 >
 > **Qui reçoit ces données**
 > Les totaux et les mesures vont chez PostHog, notre outil de mesure, qui les héberge pour nous sur des serveurs situés dans l'Union européenne (Francfort, en Allemagne). PostHog les traite pour notre compte et ne les utilise pas pour de la publicité. Les données d'abonnement vont chez RevenueCat : voir « L'abonnement » plus bas.
@@ -397,7 +397,7 @@ Captures prévues : aucune des cinq ne montrait l'interrupteur. La capture 1 («
 > Pour effacer tes données d'abonnement, écris-nous à [adresse de contact] en nous donnant ton « Identifiant d'abonnement » : il est affiché dans les Réglages de l'app, rubrique « Confidentialité », et tu peux le copier d'un geste. Effacer ces données n'arrête pas ton abonnement : lui se résilie dans les réglages de ton iPhone.
 >
 > **Tes droits**
-> Tu peux demander à voir, corriger ou effacer les données qui te concernent en écrivant à [adresse de contact]. Comme il n'y a pas de compte, nous ne savons pas quelles mesures viennent de ton téléphone. Pour que nous les retrouvions, donne-nous ton « Identifiant de mesure » : il est affiché dans les Réglages de l'app, rubrique « Confidentialité », et tu peux le copier d'un geste. Il n'apparaît que si tu as dit oui au moins une fois, et il disparaît si tu touches « Tout effacer ». S'il n'y est pas et que tu n'as jamais dit oui, c'est que nous n'avons reçu de ton téléphone que des totaux anonymes : rien ne les relie à toi, nous ne pouvons donc ni les retrouver ni les effacer un par un. Si tu estimes que tes droits ne sont pas respectés, tu peux saisir la CNIL (cnil.fr).
+> Tu peux demander à voir, corriger ou effacer les données qui te concernent en écrivant à [adresse de contact]. Comme il n'y a pas de compte, nous ne savons pas quelles mesures viennent de ton téléphone. Pour que nous les retrouvions, donne-nous ton « Identifiant de mesure » : il est affiché dans les Réglages de l'app, rubrique « Confidentialité », et tu peux le copier d'un geste. Il n'apparaît que si tu as dit oui au moins une fois. Si tu touches « Tout effacer », l'app te le montre une dernière fois avant de l'effacer. S'il n'y est pas et que tu n'as jamais dit oui, c'est que nous n'avons reçu de ton téléphone que des totaux anonymes : rien ne les relie à toi, nous ne pouvons donc ni les retrouver ni les effacer un par un. Si tu estimes que tes droits ne sont pas respectés, tu peux saisir la CNIL (cnil.fr).
 >
 > **Enfants**
 > Healthy Fry ne s'adresse pas aux enfants. [Âge à fixer avec la classification choisie chez Apple.]
