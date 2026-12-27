@@ -259,3 +259,6 @@ Cause des photos manquantes chez Robin : semaine gardée depuis la version 2. Co
 - 27/12, rapport socle : identifiant `com.healthyfry.app` validé par Robin (pas réservé chez Apple). Réglages TestFlight prêts sur la branche socle, rien fabriqué. Règles développeur Apple acceptées.
 - **Pas tranché : qui vend l'app.** Harmonie Group (SAS, objet social qui ne couvre pas la vente d'une app selon Robin) ou sa micro-entreprise. Le socle conseille la micro-entreprise, à faire confirmer par le comptable. Point du QG : le compte Apple doit correspondre au vendeur. Un compte à son nom va avec la micro-entreprise ; vendre au nom de la SAS demande un compte « organisation » (numéro D-U-N-S), donc plus de délai.
 - expo-doctor 19/20 : 7 mises à jour de paquets Expo à prendre avant la première version (chantier du socle).
+- 27/12, suite : vendeur = **Harmonie Group** (Robin). Compte Apple à convertir en organisation + D-U-N-S ; objet social à faire valider par le comptable.
+- TestFlight **en pause** : Robin demande un audit « digne de 10 000 €/mois ». Socle : paquets à jour, 234 tests, expo-doctor 20/20.
+- Trous relevés par l'audit : aucune mesure dans l'app (les 3 chiffres ne sont pas mesurables) ; promesse « Dans 2 jours : rappel » sans notification derrière (à retirer ou à construire) ; 18 dîners végétariens seulement ; aucune recette testée en cuisine.
