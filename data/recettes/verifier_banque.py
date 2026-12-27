@@ -341,6 +341,24 @@ def ecrire_md(banque, reperes, existant, classement):
     print("BANQUE.md mis à jour")
 
 
+def verifier_allergenes(banque):
+    """Chaque fiche doit avoir « allergenes » (les 14 de l'UE) et « allergenes_a_relire », et ils doivent
+    correspondre à ce que allergenes.py lit dans ses ingrédients (sinon : relancer allergenes.py)."""
+    sys.path.insert(0, ICI)
+    import allergenes as A
+    for r in banque:
+        if 'allergenes' not in r or not isinstance(r['allergenes'], list):
+            err(r, "champ « allergenes » absent : lance python3 data/recettes/allergenes.py"); continue
+        if not isinstance(r.get('allergenes_a_relire'), list):
+            err(r, "champ « allergenes_a_relire » absent : lance python3 data/recettes/allergenes.py"); continue
+        for a in r['allergenes']:
+            if a.get('allergene') not in A.ALLERGENES: err(r, f"allergène inconnu : {a.get('allergene')}")
+            if a.get('statut') not in (A.P, A.M): err(r, f"statut d'allergène inconnu : {a.get('statut')}")
+            if not a.get('ingredients'): err(r, f"allergène {a.get('allergene')} sans ingrédient qui l'apporte")
+        if r['allergenes'] != A.allergenes(r) or r['allergenes_a_relire'] != A.a_relire(r, r['allergenes']):
+            err(r, "allergènes pas à jour avec les ingrédients : relance python3 data/recettes/allergenes.py")
+
+
 def main():
     banque = json.load(open(BANQUE, encoding='utf-8'))
     reperes = json.load(open(REPERES, encoding='utf-8'))['reperes']
@@ -352,6 +370,7 @@ def main():
         verifier_doublons(banque, existant)
         verifier_preuves(banque)
         verifier_reperes(banque, reperes)
+        verifier_allergenes(banque)
     if len(banque) < MINIMUM: erreurs.append(f"seulement {len(banque)} recettes : Robin en veut au moins {MINIMUM}")
     manquants = [e['titre'] for e in existant if e['titre'] not in classement]
     if manquants: erreurs.append(f"recettes existantes sans classement : {manquants}")
@@ -367,7 +386,7 @@ def main():
         vus.add(a)
     for e in erreurs: print("ERREUR", e)
     if erreurs: sys.exit(1)
-    print(f"OK : champs présents, pas de doublon, source présente, niveau de preuve juste pour chaque recette "
+    print(f"OK : champs présents, pas de doublon, source présente, niveau de preuve juste et allergènes à jour pour chaque recette "
           f"({len(vus)} point(s) à regarder).")
     if '--md' in sys.argv: ecrire_md(banque, reperes, existant, classement)
 

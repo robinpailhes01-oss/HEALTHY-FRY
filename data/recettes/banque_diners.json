@@ -130,7 +130,41 @@
     20,
     25
    ]
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "farine",
+     "chapelure panko",
+     "spaghettis cuits"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "œuf"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "parmesan râpé",
+     "boule de mozzarella"
+    ]
+   },
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "sauce tomate"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "gyros-de-poulet-frites-tzatziki",
@@ -308,7 +342,27 @@
     20,
     25
    ]
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "frites à cuire au four",
+     "pains pita ou galettes de pain"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "yaourt à la grecque"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "pains pita ou galettes de pain : Ingrédient avec une alternative (« ou… ») : les allergènes des deux choix sont comptés (ex. yaourt ou mayonnaise -> œufs)."
+  ]
  },
  {
   "id": "poulet-a-la-grecque-courgette-pois-chiches-feta",
@@ -454,7 +508,31 @@
    "avis": 45,
    "sources_notees": 1,
    "avis_cumules": 45
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "feta émiettée"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "présent",
+    "ingredients": [
+     "moutarde de Dijon"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "moutarde de Dijon"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "bol-de-poulet-a-la-mediterraneenne-semoule-perlee-crudites",
@@ -614,7 +692,31 @@
     20,
     25
    ]
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "couscous perlé complet"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "yaourt à la grecque"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "présent",
+    "ingredients": [
+     "vinaigre de vin blanc"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "poulet-laque-miel-soja-pommes-de-terre-croustillantes",
@@ -730,7 +832,26 @@
     23,
     23
    ]
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "selon la marque",
+    "ingredients": [
+     "sauce soja"
+    ]
+   },
+   {
+    "allergene": "soja",
+    "statut": "présent",
+    "ingredients": [
+     "sauce soja"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "sauce soja : Sauce soja : contient du soja ; presque toutes contiennent aussi du blé, sauf le tamari : gluten « selon la marque »."
+  ]
  },
  {
   "id": "fajitas-de-poulet-aux-poivrons",
@@ -874,7 +995,41 @@
     15,
     15
    ]
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "épices à fajitas",
+     "tortillas de blé complet"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "crème fraîche épaisse"
+    ]
+   },
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "épices à fajitas"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "selon la marque",
+    "ingredients": [
+     "épices à fajitas"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "épices à fajitas : Ingrédient avec une alternative (« ou… ») : les allergènes des deux choix sont comptés (ex. yaourt ou mayonnaise -> œufs)."
+  ]
  },
  {
   "id": "poulet-sel-poivre-poivrons-pak-choi",
@@ -1019,7 +1174,27 @@
     15,
     15
    ]
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "selon la marque",
+    "ingredients": [
+     "vin de riz de Shaoxing"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "présent",
+    "ingredients": [
+     "vin de riz de Shaoxing"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "vin de riz de Shaoxing : Mirin, vin de Shaoxing, cidre : sulfites probables (« présent » pour le cidre, « selon la marque » pour le mirin) ; le Shaoxing est souvent fait avec du blé : gluten « selon la marque ».",
+   "Accompagnement proposé « Riz et sauce soja » : pas compté dans la liste, mais il peut apporter : soja."
+  ]
  },
  {
   "id": "blancs-de-poulet-au-bacon-sauce-barbecue-cheddar",
@@ -1106,7 +1281,47 @@
     25,
     25
    ]
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "selon la marque",
+    "ingredients": [
+     "sauce barbecue épaisse"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "tranches fines de poitrine fumée",
+     "cheddar râpé"
+    ]
+   },
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "sauce barbecue épaisse"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "selon la marque",
+    "ingredients": [
+     "sauce barbecue épaisse"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "tranches fines de poitrine fumée",
+     "sauce barbecue épaisse"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "poulet-tikka-naans",
@@ -1223,7 +1438,51 @@
     15,
     20
    ]
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "pâte de curry tikka masala",
+     "grand naan",
+     "chutney de mangue ou concombre en dés, pour servir"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "yaourt nature",
+     "grand naan"
+    ]
+   },
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "pâte de curry tikka masala"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "selon la marque",
+    "ingredients": [
+     "pâte de curry tikka masala",
+     "chutney de mangue ou concombre en dés, pour servir"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "chutney de mangue ou concombre en dés, pour servir"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "chutney de mangue ou concombre en dés, pour servir : Ingrédient avec une alternative (« ou… ») : les allergènes des deux choix sont comptés (ex. yaourt ou mayonnaise -> œufs)."
+  ]
  },
  {
   "id": "hauts-de-cuisse-de-poulet-laques-soja-balsamique",
@@ -1340,7 +1599,34 @@
     14,
     14
    ]
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "selon la marque",
+    "ingredients": [
+     "sauce soja allégée en sel"
+    ]
+   },
+   {
+    "allergene": "soja",
+    "statut": "présent",
+    "ingredients": [
+     "sauce soja allégée en sel"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "présent",
+    "ingredients": [
+     "vinaigre balsamique",
+     "sauce sriracha"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "sauce soja allégée en sel : Sauce soja : contient du soja ; presque toutes contiennent aussi du blé, sauf le tamari : gluten « selon la marque »."
+  ]
  },
  {
   "id": "escalopes-de-poulet-milanaises-roquette-au-citron",
@@ -1458,7 +1744,32 @@
     7,
     7
    ]
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "chapelure assaisonnée"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "œuf"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "chapelure assaisonnée",
+     "parmesan râpé"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "hauts-de-cuisse-de-poulet-croustillants-citron-epices",
@@ -1595,7 +1906,9 @@
     24,
     24
    ]
-  }
+  },
+  "allergenes": [],
+  "allergenes_a_relire": []
  },
  {
   "id": "boulettes-de-dinde-a-l-asiatique-riz-edamame",
@@ -1753,7 +2066,50 @@
     8,
     10
    ]
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "chapelure panko",
+     "sauce soja allégée en sel"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "œuf"
+    ]
+   },
+   {
+    "allergene": "soja",
+    "statut": "présent",
+    "ingredients": [
+     "sauce soja allégée en sel",
+     "edamame écossés"
+    ]
+   },
+   {
+    "allergene": "sésame",
+    "statut": "présent",
+    "ingredients": [
+     "huile de sésame",
+     "graines de sésame"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "sauce sriracha (facultatif)"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "sauce soja allégée en sel : Sauce soja : contient du soja ; presque toutes contiennent aussi du blé, sauf le tamari : gluten « selon la marque »."
+  ]
  },
  {
   "id": "blancs-de-poulet-au-paprika-juteux-dores",
@@ -1876,7 +2232,9 @@
    "avis": 852,
    "sources_notees": 3,
    "avis_cumules": 1077
-  }
+  },
+  "allergenes": [],
+  "allergenes_a_relire": []
  },
  {
   "id": "aiguillettes-de-poulet-panees-au-citron",
@@ -1988,7 +2346,33 @@
    "avis": 227,
    "sources_notees": 1,
    "avis_cumules": 227
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "chapelure assaisonnée",
+     "chapelure panko assaisonnée"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "œuf"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "selon la marque",
+    "ingredients": [
+     "chapelure assaisonnée",
+     "chapelure panko assaisonnée"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "burger-de-poulet-croustillant-mayo-sriracha-cornichons",
@@ -2144,7 +2528,56 @@
    "avis": 122,
    "sources_notees": 1,
    "avis_cumules": 122
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "farine",
+     "pains à burger complets"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "œuf",
+     "mayonnaise allégée"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "babeurre"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "selon la marque",
+    "ingredients": [
+     "mayonnaise allégée"
+    ]
+   },
+   {
+    "allergene": "sésame",
+    "statut": "selon la marque",
+    "ingredients": [
+     "pains à burger complets"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "jus de cornichons",
+     "sauce sriracha",
+     "rondelles de cornichon à l'aneth"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "poulet-roti-entier-au-paprika-herbes",
@@ -2257,7 +2690,9 @@
    "avis": 65,
    "sources_notees": 2,
    "avis_cumules": 86
-  }
+  },
+  "allergenes": [],
+  "allergenes_a_relire": []
  },
  {
   "id": "blanc-de-dinde-roti-sur-l-os-epices-a-volaille",
@@ -2356,7 +2791,31 @@
    "avis": 67,
    "sources_notees": 2,
    "avis_cumules": 91
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "selon la marque",
+    "ingredients": [
+     "mélange d'épices pour volaille"
+    ]
+   },
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "mélange d'épices pour volaille"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "selon la marque",
+    "ingredients": [
+     "mélange d'épices pour volaille"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "bouchees-de-poulet-marinees-a-l-italienne",
@@ -2458,7 +2917,24 @@
    "avis": 54,
    "sources_notees": 1,
    "avis_cumules": 54
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "moutarde",
+    "statut": "selon la marque",
+    "ingredients": [
+     "vinaigrette à l'italienne"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "vinaigrette à l'italienne"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "mini-pains-de-viande-a-la-dinde-courgette",
@@ -2578,7 +3054,33 @@
    "avis": 43,
    "sources_notees": 1,
    "avis_cumules": 43
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "flocons d'avoine"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "œuf"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "selon la marque",
+    "ingredients": [
+     "ketchup"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "flocons d'avoine : Flocons d'avoine : l'avoine fait partie des céréales à gluten de la liste UE : gluten « présent »."
+  ]
  },
  {
   "id": "blanc-de-poulet-sur-l-os-marine-au-babeurre-fines-herbes",
@@ -2694,7 +3196,17 @@
    "avis": 36,
    "sources_notees": 1,
    "avis_cumules": 36
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "babeurre"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "hauts-de-cuisse-de-poulet-marines-au-yaourt-epices-cajun",
@@ -2795,7 +3307,38 @@
    "avis": 29,
    "sources_notees": 1,
    "avis_cumules": 29
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "selon la marque",
+    "ingredients": [
+     "épices cajun"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "yaourt à la grecque"
+    ]
+   },
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "épices cajun"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "selon la marque",
+    "ingredients": [
+     "épices cajun"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "pilons-de-poulet-au-paprika-fume-cassonade",
@@ -2910,7 +3453,24 @@
    "avis": 84,
    "sources_notees": 1,
    "avis_cumules": 84
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "moutarde",
+    "statut": "présent",
+    "ingredients": [
+     "moutarde en poudre"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "moutarde en poudre"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "blancs-de-poulet-roules-dans-le-lard",
@@ -2990,7 +3550,24 @@
    "avis": 20,
    "sources_notees": 1,
    "avis_cumules": 20
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "lait",
+    "statut": "selon la marque",
+    "ingredients": [
+     "tranches fines de poitrine fumée"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "tranches fines de poitrine fumée"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "sandwichs-aux-boulettes-de-poulet-sauce-tomate-mozzarella",
@@ -3149,7 +3726,54 @@
    "avis": 12,
    "sources_notees": 2,
    "avis_cumules": 30
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "chapelure",
+     "bouillon de volaille",
+     "petits pains moelleux"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "œuf",
+     "petits pains moelleux"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "pecorino ou parmesan râpé",
+     "petits pains moelleux",
+     "tranches de mozzarella"
+    ]
+   },
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "bouillon de volaille",
+     "sauce tomate"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "selon la marque",
+    "ingredients": [
+     "bouillon de volaille"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "pecorino ou parmesan râpé : Ingrédient avec une alternative (« ou… ») : les allergènes des deux choix sont comptés (ex. yaourt ou mayonnaise -> œufs).",
+   "tranches de mozzarella : Ingrédient avec une alternative (« ou… ») : les allergènes des deux choix sont comptés (ex. yaourt ou mayonnaise -> œufs)."
+  ]
  },
  {
   "id": "tacos-de-poisson-epice-chou-rouge-avocat",
@@ -3336,7 +3960,27 @@
     8,
     10
    ]
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "petites tortillas"
+    ]
+   },
+   {
+    "allergene": "poisson",
+    "statut": "présent",
+    "ingredients": [
+     "poisson blanc ferme"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "poisson blanc ferme : Ingrédient avec une alternative (« ou… ») : les allergènes des deux choix sont comptés (ex. yaourt ou mayonnaise -> œufs).",
+   "petites tortillas : Ingrédient avec une alternative (« ou… ») : les allergènes des deux choix sont comptés (ex. yaourt ou mayonnaise -> œufs)."
+  ]
  },
  {
   "id": "gratin-de-pates-au-thon-mozzarella",
@@ -3462,7 +4106,31 @@
    "avis": 41,
    "sources_notees": 1,
    "avis_cumules": 41
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "pâtes"
+    ]
+   },
+   {
+    "allergene": "poisson",
+    "statut": "présent",
+    "ingredients": [
+     "boîte de thon à l'huile d'olive"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "mozzarella râpée"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "bol-de-riz-au-saumon-laque-edamame-concombre",
@@ -3635,7 +4303,52 @@
     5,
     7
    ]
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "selon la marque",
+    "ingredients": [
+     "sauce soja"
+    ]
+   },
+   {
+    "allergene": "poisson",
+    "statut": "présent",
+    "ingredients": [
+     "filet de saumon"
+    ]
+   },
+   {
+    "allergene": "soja",
+    "statut": "présent",
+    "ingredients": [
+     "sauce soja",
+     "edamame surgelés"
+    ]
+   },
+   {
+    "allergene": "sésame",
+    "statut": "présent",
+    "ingredients": [
+     "huile de sésame",
+     "graines de sésame"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "sauce sriracha",
+     "vinaigre de cidre",
+     "gingembre mariné"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "sauce soja : Sauce soja : contient du soja ; presque toutes contiennent aussi du blé, sauf le tamari : gluten « selon la marque ».",
+   "vinaigre de cidre : Mirin, vin de Shaoxing, cidre : sulfites probables (« présent » pour le cidre, « selon la marque » pour le mirin) ; le Shaoxing est souvent fait avec du blé : gluten « selon la marque »."
+  ]
  },
  {
   "id": "crevettes-kung-pao-aux-cacahuetes",
@@ -3795,7 +4508,60 @@
     6,
     8
    ]
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "sauce soja",
+     "sauce hoisin",
+     "vinaigre de malt"
+    ]
+   },
+   {
+    "allergene": "crustacés",
+    "statut": "présent",
+    "ingredients": [
+     "grosses crevettes crues décortiquées"
+    ]
+   },
+   {
+    "allergene": "arachide",
+    "statut": "présent",
+    "ingredients": [
+     "cacahuètes grillées"
+    ]
+   },
+   {
+    "allergene": "soja",
+    "statut": "présent",
+    "ingredients": [
+     "sauce soja",
+     "sauce hoisin"
+    ]
+   },
+   {
+    "allergene": "sésame",
+    "statut": "présent",
+    "ingredients": [
+     "huile de sésame"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "grosses crevettes crues décortiquées",
+     "vinaigre de malt"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "sauce soja : Sauce soja : contient du soja ; presque toutes contiennent aussi du blé, sauf le tamari : gluten « selon la marque ».",
+   "vinaigre de malt : Vinaigre de malt : fait à partir d'orge, gluten mis « présent ».",
+   "vinaigre de malt : Ingrédient avec une alternative (« ou… ») : les allergènes des deux choix sont comptés (ex. yaourt ou mayonnaise -> œufs)."
+  ]
  },
  {
   "id": "saumon-glace-erable-soja",
@@ -3919,7 +4685,40 @@
     7,
     8
    ]
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "selon la marque",
+    "ingredients": [
+     "sauce soja allégée en sel"
+    ]
+   },
+   {
+    "allergene": "poisson",
+    "statut": "présent",
+    "ingredients": [
+     "pavés de saumon"
+    ]
+   },
+   {
+    "allergene": "soja",
+    "statut": "présent",
+    "ingredients": [
+     "sauce soja allégée en sel"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "sauce sriracha"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "sauce soja allégée en sel : Sauce soja : contient du soja ; presque toutes contiennent aussi du blé, sauf le tamari : gluten « selon la marque »."
+  ]
  },
  {
   "id": "crevettes-cajun-saucisse-fumee-courgettes",
@@ -4026,7 +4825,63 @@
     8,
     8
    ]
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "selon la marque",
+    "ingredients": [
+     "épices cajun",
+     "saucisse fumée déjà cuite"
+    ]
+   },
+   {
+    "allergene": "crustacés",
+    "statut": "présent",
+    "ingredients": [
+     "très grosses crevettes crues décortiquées"
+    ]
+   },
+   {
+    "allergene": "soja",
+    "statut": "selon la marque",
+    "ingredients": [
+     "saucisse fumée déjà cuite"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "selon la marque",
+    "ingredients": [
+     "saucisse fumée déjà cuite"
+    ]
+   },
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "épices cajun",
+     "saucisse fumée déjà cuite"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "selon la marque",
+    "ingredients": [
+     "épices cajun",
+     "saucisse fumée déjà cuite"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "très grosses crevettes crues décortiquées",
+     "saucisse fumée déjà cuite"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "bouchees-de-saumon-aux-epices-cajun",
@@ -4157,7 +5012,17 @@
     5,
     7
    ]
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "poisson",
+    "statut": "présent",
+    "ingredients": [
+     "pavés de saumon"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "croquettes-de-saumon-a-l-aneth",
@@ -4281,7 +5146,58 @@
    "avis": 48,
    "sources_notees": 1,
    "avis_cumules": 48
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "mélange d'épices pour poisson",
+     "chapelure panko"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "œufs",
+     "mayonnaise"
+    ]
+   },
+   {
+    "allergene": "poisson",
+    "statut": "présent",
+    "ingredients": [
+     "saumon cuit ou en conserve"
+    ]
+   },
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "mélange d'épices pour poisson"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "présent",
+    "ingredients": [
+     "mayonnaise",
+     "moutarde de Dijon",
+     "mélange d'épices pour poisson"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "moutarde de Dijon"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "saumon cuit ou en conserve : Ingrédient avec une alternative (« ou… ») : les allergènes des deux choix sont comptés (ex. yaourt ou mayonnaise -> œufs)."
+  ]
  },
  {
   "id": "batonnets-de-cabillaud-panes-sauce-tartare-au-yaourt",
@@ -4436,7 +5352,65 @@
     8,
     8
    ]
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "chapelure panko assaisonnée",
+     "mélange d'épices pour poisson"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "œuf",
+     "mayonnaise allégée"
+    ]
+   },
+   {
+    "allergene": "poisson",
+    "statut": "présent",
+    "ingredients": [
+     "filet de cabillaud"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "chapelure panko assaisonnée",
+     "yaourt à la grecque"
+    ]
+   },
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "mélange d'épices pour poisson"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "présent",
+    "ingredients": [
+     "moutarde de Dijon",
+     "mélange d'épices pour poisson",
+     "mayonnaise allégée"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "moutarde de Dijon",
+     "cornichons hachés"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "saumon-piment-citron-vert",
@@ -4552,7 +5526,17 @@
    "avis": 37,
    "sources_notees": 1,
    "avis_cumules": 37
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "poisson",
+    "statut": "présent",
+    "ingredients": [
+     "pavés de saumon avec la peau"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "burger-de-saumon-pane-mayo-citron-capres",
@@ -4678,7 +5662,61 @@
    "avis": 11,
    "sources_notees": 1,
    "avis_cumules": 11
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "chapelure panko assaisonnée",
+     "pains à burger complets"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "mayonnaise",
+     "blanc d'œuf"
+    ]
+   },
+   {
+    "allergene": "poisson",
+    "statut": "présent",
+    "ingredients": [
+     "filet de saumon sans peau"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "selon la marque",
+    "ingredients": [
+     "chapelure panko assaisonnée"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "selon la marque",
+    "ingredients": [
+     "mayonnaise"
+    ]
+   },
+   {
+    "allergene": "sésame",
+    "statut": "selon la marque",
+    "ingredients": [
+     "pains à burger complets"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "câpres égouttées"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "patates-douces-roties-yaourt-au-tahini-ail-confit",
@@ -4813,7 +5851,24 @@
    "avis": 11,
    "sources_notees": 1,
    "avis_cumules": 11
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "yaourt à la grecque"
+    ]
+   },
+   {
+    "allergene": "sésame",
+    "statut": "présent",
+    "ingredients": [
+     "tahini"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "wraps-de-halloumi-aux-epices-shawarma-chou-rouge-carotte",
@@ -4951,7 +6006,50 @@
     8,
     10
    ]
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "mélange d'épices shawarma",
+     "galettes de blé ou pains plats"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "halloumi",
+     "yaourt ou sauce piquante, coriandre"
+    ]
+   },
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "mélange d'épices shawarma"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "selon la marque",
+    "ingredients": [
+     "mélange d'épices shawarma"
+    ]
+   },
+   {
+    "allergene": "sésame",
+    "statut": "présent",
+    "ingredients": [
+     "houmous"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "galettes de blé ou pains plats : Ingrédient avec une alternative (« ou… ») : les allergènes des deux choix sont comptés (ex. yaourt ou mayonnaise -> œufs).",
+   "yaourt ou sauce piquante, coriandre : Ingrédient avec une alternative (« ou… ») : les allergènes des deux choix sont comptés (ex. yaourt ou mayonnaise -> œufs)."
+  ]
  },
  {
   "id": "falafels-aux-herbes",
@@ -5101,7 +6199,20 @@
     14,
     14
    ]
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "levure chimique",
+     "farine"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "Accompagnement proposé « Pain pita, houmous, tomate, concombre, oignon rouge, sauce tahini (idées de la source) » : pas compté dans la liste, mais il peut apporter : sésame."
+  ]
  },
  {
   "id": "tofu-croustillant-au-curry-sauce-cacahuete-riz-de-chou-fleur",
@@ -5259,7 +6370,56 @@
     12,
     14
    ]
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "selon la marque",
+    "ingredients": [
+     "sauce soja allégée en sel"
+    ]
+   },
+   {
+    "allergene": "arachide",
+    "statut": "présent",
+    "ingredients": [
+     "beurre de cacahuète lisse",
+     "cacahuètes concassées"
+    ]
+   },
+   {
+    "allergene": "soja",
+    "statut": "présent",
+    "ingredients": [
+     "tofu extra-ferme",
+     "sauce soja allégée en sel"
+    ]
+   },
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "curry en poudre"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "selon la marque",
+    "ingredients": [
+     "curry en poudre"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "sauce sriracha"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "sauce soja allégée en sel : Sauce soja : contient du soja ; presque toutes contiennent aussi du blé, sauf le tamari : gluten « selon la marque »."
+  ]
  },
  {
   "id": "tacos-de-chou-fleur-roti-oignons-rouges-marines",
@@ -5421,7 +6581,42 @@
     12,
     15
    ]
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "petites tortillas"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "selon la marque",
+    "ingredients": [
+     "sauce verte aux herbes"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "sauce verte aux herbes",
+     "crème fraîche (facultatif), coriandre"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "vinaigre de cidre"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "vinaigre de cidre : Mirin, vin de Shaoxing, cidre : sulfites probables (« présent » pour le cidre, « selon la marque » pour le mirin) ; le Shaoxing est souvent fait avec du blé : gluten « selon la marque ».",
+   "sauce verte aux herbes : Sauce verte péruvienne : c'est une autre recette de la source, non lue. Ces sauces contiennent souvent mayonnaise et fromage frais : lait et œufs mis « selon la marque »."
+  ]
  },
  {
   "id": "feuilletes-filo-epinards-feta",
@@ -5553,7 +6748,41 @@
    "avis": 15,
    "sources_notees": 1,
    "avis_cumules": 15
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "feuilles de pâte filo"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "œuf"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "une noix de beurre",
+     "feta"
+    ]
+   },
+   {
+    "allergene": "sésame",
+    "statut": "présent",
+    "ingredients": [
+     "graines de sésame ou de nigelle"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "graines de sésame ou de nigelle : Ingrédient avec une alternative (« ou… ») : les allergènes des deux choix sont comptés (ex. yaourt ou mayonnaise -> œufs)."
+  ]
  },
  {
   "id": "poelee-de-patate-douce-rotie-poivron-uf-au-plat",
@@ -5665,7 +6894,17 @@
    "avis": 33,
    "sources_notees": 1,
    "avis_cumules": 33
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "œufs"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "pommes-de-terre-au-four-a-la-peau-croustillante",
@@ -5767,7 +7006,11 @@
     40,
     50
    ]
-  }
+  },
+  "allergenes": [],
+  "allergenes_a_relire": [
+   "Accompagnement proposé « Garniture au choix : beurre, fromage râpé, thon-mayonnaise ou haricots à la tomate (idées de la source, non chiffrées) » : pas compté dans la liste, mais il peut apporter : œufs, lait, poisson, moutarde."
+  ]
  },
  {
   "id": "galettes-de-mais",
@@ -5888,7 +7131,32 @@
    "avis": 16,
    "sources_notees": 1,
    "avis_cumules": 16
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "farine",
+     "levure chimique"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "œuf"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "lait"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "tofu-croustillant-soja-erable",
@@ -6011,7 +7279,36 @@
    "avis": 90,
    "sources_notees": 1,
    "avis_cumules": 90
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "selon la marque",
+    "ingredients": [
+     "sauce soja allégée en sel"
+    ]
+   },
+   {
+    "allergene": "soja",
+    "statut": "présent",
+    "ingredients": [
+     "tofu extra-ferme",
+     "sauce soja allégée en sel"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "vinaigre de riz",
+     "sauce sriracha"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "sauce soja allégée en sel : Sauce soja : contient du soja ; presque toutes contiennent aussi du blé, sauf le tamari : gluten « selon la marque ».",
+   "sauce sriracha : Ingrédient avec une alternative (« ou… ») : les allergènes des deux choix sont comptés (ex. yaourt ou mayonnaise -> œufs)."
+  ]
  },
  {
   "id": "tomates-cerises-roties-burrata-roquette",
@@ -6136,7 +7433,31 @@
    "avis": 15,
    "sources_notees": 1,
    "avis_cumules": 15
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "pain de campagne"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "petite burrata"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "présent",
+    "ingredients": [
+     "crème de balsamique"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "croque-vegetarien-cheddar-gruyere-moutarde-au-yaourt",
@@ -6240,7 +7561,52 @@
    "avis": 19,
    "sources_notees": 1,
    "avis_cumules": 19
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "tranches de pain complet"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "yaourt à la grecque"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "beurre doux",
+     "cheddar affiné râpé",
+     "gruyère râpé",
+     "yaourt à la grecque"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "présent",
+    "ingredients": [
+     "yaourt à la grecque",
+     "moutarde de Dijon"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "moutarde de Dijon"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "gruyère râpé : Ingrédient avec une alternative (« ou… ») : les allergènes des deux choix sont comptés (ex. yaourt ou mayonnaise -> œufs).",
+   "yaourt à la grecque : Ingrédient avec une alternative (« ou… ») : les allergènes des deux choix sont comptés (ex. yaourt ou mayonnaise -> œufs)."
+  ]
  },
  {
   "id": "halloumi-grille-au-paprika-fume",
@@ -6319,7 +7685,19 @@
    "avis": 27,
    "sources_notees": 1,
    "avis_cumules": 27
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "halloumi"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "Accompagnement proposé « Salade de tomates et concombre, pains pita et houmous » : pas compté dans la liste, mais il peut apporter : gluten, sésame."
+  ]
  },
  {
   "id": "cotes-de-porc-panees-croustillantes",
@@ -6459,7 +7837,32 @@
     12,
     12
    ]
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "chapelure panko",
+     "corn flakes écrasés"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "œuf"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "parmesan râpé"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "cotes-de-porc-miel-moutarde-en-croute-de-panko",
@@ -6561,7 +7964,38 @@
     10,
     12
    ]
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "chapelure panko assaisonnée"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "selon la marque",
+    "ingredients": [
+     "chapelure panko assaisonnée"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "présent",
+    "ingredients": [
+     "moutarde de Dijon"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "moutarde de Dijon"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "filet-mignon-de-porc-larde",
@@ -6656,7 +8090,24 @@
     20,
     20
    ]
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "lait",
+    "statut": "selon la marque",
+    "ingredients": [
+     "tranches fines de poitrine fumée"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "tranches fines de poitrine fumée"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "cotes-de-porc-aux-epices-parmesan",
@@ -6787,7 +8238,31 @@
     10,
     13
    ]
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "parmesan râpé fin"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "présent",
+    "ingredients": [
+     "moutarde en poudre"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "moutarde en poudre"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "koftas-de-porc-pomme-de-terre-salade-de-boulgour",
@@ -6971,7 +8446,34 @@
     15,
     18
    ]
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "boulgour"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "tzatziki ou houmous"
+    ]
+   },
+   {
+    "allergene": "sésame",
+    "statut": "présent",
+    "ingredients": [
+     "tzatziki ou houmous"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "boulgour : Ingrédient avec une alternative (« ou… ») : les allergènes des deux choix sont comptés (ex. yaourt ou mayonnaise -> œufs).",
+   "tzatziki ou houmous : Ingrédient avec une alternative (« ou… ») : les allergènes des deux choix sont comptés (ex. yaourt ou mayonnaise -> œufs)."
+  ]
  },
  {
   "id": "frittata-au-bacon-cheddar",
@@ -7080,7 +8582,39 @@
    "avis": 13,
    "sources_notees": 1,
    "avis_cumules": 13
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "mie de pain blanc"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "œufs"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "tranches fines de poitrine fumée",
+     "cheddar affiné râpé"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "tranches fines de poitrine fumée"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "croque-au-jambon-cheddar-moutarde",
@@ -7180,7 +8714,44 @@
    "avis": 46,
    "sources_notees": 1,
    "avis_cumules": 46
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "tranches de pain au levain"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "beurre mou",
+     "cheddar affiné ou gruyère râpé",
+     "tranches épaisses de jambon blanc"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "présent",
+    "ingredients": [
+     "moutarde forte"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "moutarde forte",
+     "tranches épaisses de jambon blanc"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "tranches de pain au levain : Ingrédient avec une alternative (« ou… ») : les allergènes des deux choix sont comptés (ex. yaourt ou mayonnaise -> œufs).",
+   "cheddar affiné ou gruyère râpé : Ingrédient avec une alternative (« ou… ») : les allergènes des deux choix sont comptés (ex. yaourt ou mayonnaise -> œufs)."
+  ]
  },
  {
   "id": "roti-de-porc-a-la-couenne-croustillante",
@@ -7251,7 +8822,26 @@
    "avis": 36,
    "sources_notees": 1,
    "avis_cumules": 36
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "lait",
+    "statut": "selon la marque",
+    "ingredients": [
+     "rôti de porc avec la couenne"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "rôti de porc avec la couenne"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "rôti de porc avec la couenne : Ingrédient avec une alternative (« ou… ») : les allergènes des deux choix sont comptés (ex. yaourt ou mayonnaise -> œufs)."
+  ]
  },
  {
   "id": "poitrine-de-porc-rotie-peau-croustillante-a-l-ail",
@@ -7329,7 +8919,9 @@
    "avis": 36,
    "sources_notees": 1,
    "avis_cumules": 36
-  }
+  },
+  "allergenes": [],
+  "allergenes_a_relire": []
  },
  {
   "id": "filet-mignon-de-porc-au-balsamique-romarin-ail",
@@ -7437,7 +9029,25 @@
    "avis": 61,
    "sources_notees": 1,
    "avis_cumules": 61
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "moutarde",
+    "statut": "présent",
+    "ingredients": [
+     "moutarde de Dijon"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "présent",
+    "ingredients": [
+     "vinaigre balsamique",
+     "moutarde de Dijon"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "saucisses-grillees-a-l-airfryer",
@@ -7493,7 +9103,52 @@
    "avis": 40,
    "sources_notees": 1,
    "avis_cumules": 40
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "selon la marque",
+    "ingredients": [
+     "saucisses"
+    ]
+   },
+   {
+    "allergene": "soja",
+    "statut": "selon la marque",
+    "ingredients": [
+     "saucisses"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "selon la marque",
+    "ingredients": [
+     "saucisses"
+    ]
+   },
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "saucisses"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "selon la marque",
+    "ingredients": [
+     "saucisses"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "saucisses"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "b-uf-croustillant-au-piment",
@@ -7653,7 +9308,49 @@
    "avis": 99,
    "sources_notees": 1,
    "avis_cumules": 99
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "selon la marque",
+    "ingredients": [
+     "sauce soja"
+    ]
+   },
+   {
+    "allergene": "soja",
+    "statut": "présent",
+    "ingredients": [
+     "sauce soja"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "selon la marque",
+    "ingredients": [
+     "ketchup"
+    ]
+   },
+   {
+    "allergene": "sésame",
+    "statut": "présent",
+    "ingredients": [
+     "huile de sésame"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "présent",
+    "ingredients": [
+     "vinaigre de riz",
+     "sauce chili douce"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "vinaigre de riz : Ingrédient avec une alternative (« ou… ») : les allergènes des deux choix sont comptés (ex. yaourt ou mayonnaise -> œufs).",
+   "sauce soja : Sauce soja : contient du soja ; presque toutes contiennent aussi du blé, sauf le tamari : gluten « selon la marque »."
+  ]
  },
  {
   "id": "entrecote-grillee",
@@ -7754,7 +9451,9 @@
     8,
     12
    ]
-  }
+  },
+  "allergenes": [],
+  "allergenes_a_relire": []
  },
  {
   "id": "smash-burgers-fromage-bacon",
@@ -7890,7 +9589,67 @@
     8,
     10
    ]
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "pains à burger briochés",
+     "cornichons en rondelles, oignons frits",
+     "moutarde, ketchup ou sauce burger"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "selon la marque",
+    "ingredients": [
+     "pains à burger briochés"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "tranches fines de poitrine fumée",
+     "tranches de fromage à burger",
+     "pains à burger briochés"
+    ]
+   },
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "moutarde, ketchup ou sauce burger"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "présent",
+    "ingredients": [
+     "moutarde, ketchup ou sauce burger"
+    ]
+   },
+   {
+    "allergene": "sésame",
+    "statut": "selon la marque",
+    "ingredients": [
+     "pains à burger briochés"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "tranches fines de poitrine fumée",
+     "cornichons en rondelles, oignons frits",
+     "moutarde, ketchup ou sauce burger"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "moutarde, ketchup ou sauce burger : Ingrédient avec une alternative (« ou… ») : les allergènes des deux choix sont comptés (ex. yaourt ou mayonnaise -> œufs)."
+  ]
  },
  {
   "id": "boulettes-de-b-uf-saucisse",
@@ -8007,7 +9766,61 @@
     10,
     12
    ]
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "saucisses de bonne qualité",
+     "chapelure de pain frais"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "œuf"
+    ]
+   },
+   {
+    "allergene": "soja",
+    "statut": "selon la marque",
+    "ingredients": [
+     "saucisses de bonne qualité"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "saucisses de bonne qualité",
+     "parmesan râpé fin"
+    ]
+   },
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "saucisses de bonne qualité"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "selon la marque",
+    "ingredients": [
+     "saucisses de bonne qualité"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "saucisses de bonne qualité"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "steak-pane-croustillant",
@@ -8105,7 +9918,31 @@
    "avis": 25,
    "sources_notees": 1,
    "avis_cumules": 25
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "chapelure assaisonnée"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "œufs"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "selon la marque",
+    "ingredients": [
+     "chapelure assaisonnée"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "bouchees-de-steak-soja-sucre-roux",
@@ -8190,7 +10027,26 @@
    "avis": 12,
    "sources_notees": 1,
    "avis_cumules": 12
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "selon la marque",
+    "ingredients": [
+     "sauce soja allégée en sel"
+    ]
+   },
+   {
+    "allergene": "soja",
+    "statut": "présent",
+    "ingredients": [
+     "sauce soja allégée en sel"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "sauce soja allégée en sel : Sauce soja : contient du soja ; presque toutes contiennent aussi du blé, sauf le tamari : gluten « selon la marque »."
+  ]
  },
  {
   "id": "roti-de-b-uf-au-thym-moutarde",
@@ -8289,7 +10145,24 @@
    "avis": 30,
    "sources_notees": 1,
    "avis_cumules": 30
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "moutarde",
+    "statut": "présent",
+    "ingredients": [
+     "moutarde en poudre"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "moutarde en poudre"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "cuisses-de-poulet-roties-butternut-patate-douce",
@@ -8394,7 +10267,9 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [],
+  "allergenes_a_relire": []
  },
  {
   "id": "poulet-basquaise",
@@ -8530,7 +10405,26 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "bouquet garni"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "présent",
+    "ingredients": [
+     "vin blanc sec"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "Accompagnement proposé « Riz ou boulgour » : pas compté dans la liste, mais il peut apporter : gluten."
+  ]
  },
  {
   "id": "poulet-au-curry-vert-lait-de-coco",
@@ -8643,7 +10537,41 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "selon la marque",
+    "ingredients": [
+     "pâte de curry vert",
+     "sauce soja"
+    ]
+   },
+   {
+    "allergene": "soja",
+    "statut": "présent",
+    "ingredients": [
+     "sauce soja"
+    ]
+   },
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "pâte de curry vert"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "selon la marque",
+    "ingredients": [
+     "pâte de curry vert"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "sauce soja : Sauce soja : contient du soja ; presque toutes contiennent aussi du blé, sauf le tamari : gluten « selon la marque »."
+  ]
  },
  {
   "id": "brochettes-de-poulet-marine-aux-poivrons",
@@ -8768,7 +10696,40 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "selon la marque",
+    "ingredients": [
+     "sauce soja"
+    ]
+   },
+   {
+    "allergene": "soja",
+    "statut": "présent",
+    "ingredients": [
+     "sauce soja"
+    ]
+   },
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "curry"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "selon la marque",
+    "ingredients": [
+     "curry"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "sauce soja : Sauce soja : contient du soja ; presque toutes contiennent aussi du blé, sauf le tamari : gluten « selon la marque »."
+  ]
  },
  {
   "id": "poivrons-farcis-au-poulet-parmesan",
@@ -8901,7 +10862,32 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "chapelure"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "fromage frais",
+     "parmesan râpé"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "tomates séchées"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "poulet-croustillant-a-la-coreenne",
@@ -9036,7 +11022,50 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "selon la marque",
+    "ingredients": [
+     "sauce soja",
+     "gochujang"
+    ]
+   },
+   {
+    "allergene": "soja",
+    "statut": "présent",
+    "ingredients": [
+     "sauce soja",
+     "gochujang"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "selon la marque",
+    "ingredients": [
+     "ketchup"
+    ]
+   },
+   {
+    "allergene": "sésame",
+    "statut": "présent",
+    "ingredients": [
+     "huile de sésame",
+     "graines de sésame"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "gochujang"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "sauce soja : Sauce soja : contient du soja ; presque toutes contiennent aussi du blé, sauf le tamari : gluten « selon la marque »."
+  ]
  },
  {
   "id": "escalopes-de-dinde-panees-au-paprika",
@@ -9135,7 +11164,25 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "chapelure",
+     "farine"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "œuf"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "boulettes-de-dinde-carottes-roties-pois-chiches",
@@ -9248,7 +11295,24 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "chapelure"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "yaourt à la grecque"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "aiguillettes-de-poulet-champignons-carottes-au-cumin",
@@ -9339,7 +11403,11 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [],
+  "allergenes_a_relire": [
+   "Accompagnement proposé « Riz ou semoule » : pas compté dans la liste, mais il peut apporter : gluten."
+  ]
  },
  {
   "id": "blancs-de-poulet-rotis-fenouil-pois-chiches",
@@ -9436,7 +11504,9 @@
    "note": 4.7,
    "avis": 12,
    "raison": "12 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [],
+  "allergenes_a_relire": []
  },
  {
   "id": "coquelet-roti-au-citron-confit-herbes",
@@ -9535,7 +11605,9 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [],
+  "allergenes_a_relire": []
  },
  {
   "id": "cordons-bleus-de-poulet-maison",
@@ -9641,7 +11713,40 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "farine",
+     "chapelure"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "œuf"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "tranches de jambon blanc",
+     "tranches de fromage"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "tranches de jambon blanc"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "escalopes-de-dinde-a-la-creme-moutarde",
@@ -9733,7 +11838,33 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "pot de crème semi-épaisse"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "présent",
+    "ingredients": [
+     "moutarde de Dijon"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "moutarde de Dijon"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "Accompagnement proposé « Riz, pâtes ou haricots verts » : pas compté dans la liste, mais il peut apporter : gluten."
+  ]
  },
  {
   "id": "paprikash-de-poulet-spaetzle",
@@ -9856,7 +11987,32 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "spaetzle"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "spaetzle"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "beurre",
+     "crème aigre"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "paupiettes-de-poulet-aux-champignons-carotte",
@@ -9963,7 +12119,31 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "crème semi-épaisse"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "présent",
+    "ingredients": [
+     "moutarde de Dijon"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "moutarde de Dijon"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "pintade-au-cidre-lardons",
@@ -10070,7 +12250,27 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "lait",
+    "statut": "selon la marque",
+    "ingredients": [
+     "lardons fumés"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "présent",
+    "ingredients": [
+     "lardons fumés",
+     "bouteille de cidre doux"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "bouteille de cidre doux : Mirin, vin de Shaoxing, cidre : sulfites probables (« présent » pour le cidre, « selon la marque » pour le mirin) ; le Shaoxing est souvent fait avec du blé : gluten « selon la marque »."
+  ]
  },
  {
   "id": "tajine-de-poulet-aux-olives",
@@ -10191,7 +12391,11 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [],
+  "allergenes_a_relire": [
+   "Accompagnement proposé « Semoule » : pas compté dans la liste, mais il peut apporter : gluten."
+  ]
  },
  {
   "id": "aiguillettes-de-canard-caramelisees-miel-balsamique",
@@ -10296,7 +12500,33 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "selon la marque",
+    "ingredients": [
+     "sauce soja"
+    ]
+   },
+   {
+    "allergene": "soja",
+    "statut": "présent",
+    "ingredients": [
+     "sauce soja"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "présent",
+    "ingredients": [
+     "vinaigre balsamique"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "sauce soja : Sauce soja : contient du soja ; presque toutes contiennent aussi du blé, sauf le tamari : gluten « selon la marque »."
+  ]
  },
  {
   "id": "supremes-de-pintade-a-l-orange-des-de-butternut",
@@ -10418,7 +12648,9 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [],
+  "allergenes_a_relire": []
  },
  {
   "id": "batbouts-farcis-au-poulet-epice-poivrons",
@@ -10580,7 +12812,20 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "farine",
+     "semoule fine"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "Accompagnement proposé « Sauce au yaourt ou sauce piquante, salade verte » : pas compté dans la liste, mais il peut apporter : lait."
+  ]
  },
  {
   "id": "burgers-de-poulet-sel-poivre-salade-croquante-mayo-sriracha",
@@ -10781,7 +13026,58 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "sauce soja",
+     "chapelure panko",
+     "pains à burger"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "gros œuf",
+     "mayonnaise allégée"
+    ]
+   },
+   {
+    "allergene": "soja",
+    "statut": "présent",
+    "ingredients": [
+     "sauce soja"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "selon la marque",
+    "ingredients": [
+     "mayonnaise allégée"
+    ]
+   },
+   {
+    "allergene": "sésame",
+    "statut": "selon la marque",
+    "ingredients": [
+     "pains à burger"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "vinaigre de riz",
+     "sauce sriracha"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "sauce soja : Sauce soja : contient du soja ; presque toutes contiennent aussi du blé, sauf le tamari : gluten « selon la marque »."
+  ]
  },
  {
   "id": "burgers-de-poulet-pane-au-gochujang-salade-croquante",
@@ -10933,7 +13229,57 @@
    "note": 5.0,
    "avis": 6,
    "raison": "6 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "farine",
+     "gochujang",
+     "pain blanc rassis",
+     "pains à burger"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "œuf"
+    ]
+   },
+   {
+    "allergene": "soja",
+    "statut": "présent",
+    "ingredients": [
+     "gochujang"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "yaourt à la grecque"
+    ]
+   },
+   {
+    "allergene": "sésame",
+    "statut": "présent",
+    "ingredients": [
+     "pains à burger",
+     "graines de sésame"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "présent",
+    "ingredients": [
+     "gochujang",
+     "vinaigre de vin rouge"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "blancs-de-poulet-farcis-facon-fajitas-cheddar",
@@ -11057,7 +13403,39 @@
    "note": 5.0,
    "avis": 2,
    "raison": "2 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "selon la marque",
+    "ingredients": [
+     "mélange d'épices chili"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "cheddar",
+     "salsa, crème, coriandre, guacamole"
+    ]
+   },
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "mélange d'épices chili"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "selon la marque",
+    "ingredients": [
+     "mélange d'épices chili"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "blancs-de-poulet-citron-feta-origan",
@@ -11149,7 +13527,19 @@
    "note": 5.0,
    "avis": 1,
    "raison": "1 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "feta émiettée"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "Accompagnement proposé « Riz ou boulgour et salade de concombre-tomate » : pas compté dans la liste, mais il peut apporter : gluten."
+  ]
  },
  {
   "id": "roti-de-dinde-au-paprika-thym",
@@ -11240,7 +13630,11 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [],
+  "allergenes_a_relire": [
+   "Accompagnement proposé « Haricots verts ou purée de pommes de terre » : pas compté dans la liste, mais il peut apporter : lait."
+  ]
  },
  {
   "id": "pilons-de-poulet-marines-soja-miel-romarin",
@@ -11352,7 +13746,33 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "selon la marque",
+    "ingredients": [
+     "sauce soja"
+    ]
+   },
+   {
+    "allergene": "soja",
+    "statut": "présent",
+    "ingredients": [
+     "sauce soja"
+    ]
+   },
+   {
+    "allergene": "sésame",
+    "statut": "présent",
+    "ingredients": [
+     "huile de sésame"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "sauce soja : Sauce soja : contient du soja ; presque toutes contiennent aussi du blé, sauf le tamari : gluten « selon la marque »."
+  ]
  },
  {
   "id": "poulet-entier-roti-aux-epices-a-volaille-romarin",
@@ -11451,7 +13871,17 @@
    "note": 5.0,
    "avis": 1,
    "raison": "1 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "épices à volaille"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "pilons-de-poulet-panes-marines-au-yaourt-paprika",
@@ -11588,7 +14018,41 @@
    "note": 5.0,
    "avis": 1,
    "raison": "1 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "sauce soja",
+     "sachet de chapelure panko"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "œuf"
+    ]
+   },
+   {
+    "allergene": "soja",
+    "statut": "présent",
+    "ingredients": [
+     "sauce soja"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "yaourt nature"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "sauce soja : Sauce soja : contient du soja ; presque toutes contiennent aussi du blé, sauf le tamari : gluten « selon la marque »."
+  ]
  },
  {
   "id": "filets-de-dinde-grilles-marinade-ail-romarin-paprika",
@@ -11679,7 +14143,9 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [],
+  "allergenes_a_relire": []
  },
  {
   "id": "magret-de-canard-laque-miel-vinaigre-balsamique",
@@ -11757,7 +14223,17 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "sulfites",
+    "statut": "présent",
+    "ingredients": [
+     "vinaigre balsamique"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "tenders-de-poulet-en-double-panure-paprika-herbes",
@@ -11854,7 +14330,25 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "chapelure",
+     "farine"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "œuf"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "pintade-rotie-champignons-chataignes",
@@ -11968,7 +14462,11 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [],
+  "allergenes_a_relire": [
+   "Accompagnement proposé « Purée de céleri ou pommes de terre » : pas compté dans la liste, mais il peut apporter : céleri."
+  ]
  },
  {
   "id": "cabillaud-roti-au-paprika-haricots-verts",
@@ -12062,7 +14560,17 @@
    "note": 4.8,
    "avis": 12,
    "raison": "12 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "poisson",
+    "statut": "présent",
+    "ingredients": [
+     "filets de cabillaud"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "fish-and-chips",
@@ -12182,7 +14690,19 @@
    "note": 4.85,
    "avis": 7,
    "raison": "seulement 7 avis de cuisiniers (il en faut 10)"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "poisson",
+    "statut": "présent",
+    "ingredients": [
+     "filets de poisson blanc"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "filets de poisson blanc : Ingrédient avec une alternative (« ou… ») : les allergènes des deux choix sont comptés (ex. yaourt ou mayonnaise -> œufs)."
+  ]
  },
  {
   "id": "saumon-teriyaki-caramelise",
@@ -12279,7 +14799,47 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "selon la marque",
+    "ingredients": [
+     "sauce soja"
+    ]
+   },
+   {
+    "allergene": "poisson",
+    "statut": "présent",
+    "ingredients": [
+     "pavés de saumon frais"
+    ]
+   },
+   {
+    "allergene": "soja",
+    "statut": "présent",
+    "ingredients": [
+     "sauce soja"
+    ]
+   },
+   {
+    "allergene": "sésame",
+    "statut": "présent",
+    "ingredients": [
+     "graines de sésame"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "vinaigre de riz"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "sauce soja : Sauce soja : contient du soja ; presque toutes contiennent aussi du blé, sauf le tamari : gluten « selon la marque »."
+  ]
  },
  {
   "id": "filets-de-maquereau-brocoli-roti-a-l-ail",
@@ -12379,7 +14939,17 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "poisson",
+    "statut": "présent",
+    "ingredients": [
+     "filets de maquereau"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "daurade-grillee-citron-thym",
@@ -12472,7 +15042,9 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [],
+  "allergenes_a_relire": []
  },
  {
   "id": "gnocchis-aux-crevettes-pesto-de-courgette",
@@ -12577,7 +15149,54 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "gnocchis"
+    ]
+   },
+   {
+    "allergene": "crustacés",
+    "statut": "présent",
+    "ingredients": [
+     "crevettes roses"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "selon la marque",
+    "ingredients": [
+     "gnocchis"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "parmesan râpé"
+    ]
+   },
+   {
+    "allergene": "fruits à coque",
+    "statut": "présent",
+    "ingredients": [
+     "amandes"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "crevettes roses"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "gnocchis : Gnocchis : farine de blé dans les gnocchis du commerce (gluten « présent ») ; œufs selon la marque."
+  ]
  },
  {
   "id": "saumon-a-la-toscane-epinards-tomates-sechees",
@@ -12682,7 +15301,34 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "poisson",
+    "statut": "présent",
+    "ingredients": [
+     "pavés de saumon"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "crème liquide",
+     "parmesan râpé"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "tomates séchées"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "Accompagnement proposé « Riz ou pâtes » : pas compté dans la liste, mais il peut apporter : gluten."
+  ]
  },
  {
   "id": "crevettes-au-curry-rouge-lait-de-coco",
@@ -12783,7 +15429,46 @@
    "note": 5.0,
    "avis": 12,
    "raison": "12 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "selon la marque",
+    "ingredients": [
+     "pâte de curry rouge"
+    ]
+   },
+   {
+    "allergene": "crustacés",
+    "statut": "présent",
+    "ingredients": [
+     "crevettes",
+     "pâte de curry rouge"
+    ]
+   },
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "pâte de curry rouge"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "selon la marque",
+    "ingredients": [
+     "pâte de curry rouge"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "crevettes"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "sardines-grillees-legumes-du-soleil",
@@ -12881,7 +15566,19 @@
    "note": 5.0,
    "avis": 13,
    "raison": "13 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "poisson",
+    "statut": "présent",
+    "ingredients": [
+     "sardines fraîches"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "Accompagnement proposé « Pain ou riz » : pas compté dans la liste, mais il peut apporter : gluten."
+  ]
  },
  {
   "id": "bar-en-papillote-de-courgettes-pamplemousse-roti-au-miel",
@@ -13009,7 +15706,17 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "poisson",
+    "statut": "présent",
+    "ingredients": [
+     "filets de bar"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "bricks-au-thon-fromage-frais-persil",
@@ -13116,7 +15823,31 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "feuilles de brick"
+    ]
+   },
+   {
+    "allergene": "poisson",
+    "statut": "présent",
+    "ingredients": [
+     "thon en boîte"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "fromage frais"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "calamars-a-la-romaine",
@@ -13199,7 +15930,31 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "farine"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "œufs"
+    ]
+   },
+   {
+    "allergene": "mollusques",
+    "statut": "présent",
+    "ingredients": [
+     "anneaux de calamars"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "crevettes-caramelisees-sauce-yakitori",
@@ -13290,7 +16045,39 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "selon la marque",
+    "ingredients": [
+     "sauce yakitori"
+    ]
+   },
+   {
+    "allergene": "crustacés",
+    "statut": "présent",
+    "ingredients": [
+     "crevettes"
+    ]
+   },
+   {
+    "allergene": "soja",
+    "statut": "présent",
+    "ingredients": [
+     "sauce yakitori"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "crevettes",
+     "sauce yakitori"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "filets-de-bar-a-l-ail-echalote-persil",
@@ -13390,7 +16177,17 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "poisson",
+    "statut": "présent",
+    "ingredients": [
+     "filets de bar"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "filets-de-merlan-aux-herbes-de-provence-citron",
@@ -13480,7 +16277,17 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "poisson",
+    "statut": "présent",
+    "ingredients": [
+     "filets de merlan"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "cabillaud-en-croute-d-herbes-butternut-hasselback",
@@ -13624,7 +16431,32 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "chapelure"
+    ]
+   },
+   {
+    "allergene": "poisson",
+    "statut": "présent",
+    "ingredients": [
+     "filets de cabillaud"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "parmesan râpé",
+     "beurre fondu"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "moules-mariniere",
@@ -13728,7 +16560,41 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "crème liquide",
+     "beurre"
+    ]
+   },
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "bouquet garni"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "présent",
+    "ingredients": [
+     "vin blanc sec"
+    ]
+   },
+   {
+    "allergene": "mollusques",
+    "statut": "présent",
+    "ingredients": [
+     "moules"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "Accompagnement proposé « Frites ou pain de campagne » : pas compté dans la liste, mais il peut apporter : gluten."
+  ]
  },
  {
   "id": "papillotes-de-cabillaud-carottes-tomates-cerises",
@@ -13828,7 +16694,24 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "poisson",
+    "statut": "présent",
+    "ingredients": [
+     "dos de cabillaud"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "crème liquide"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "tarte-thon-tomate-a-la-moutarde",
@@ -13939,7 +16822,54 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "pâte feuilletée"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "œufs"
+    ]
+   },
+   {
+    "allergene": "poisson",
+    "statut": "présent",
+    "ingredients": [
+     "thon en boîte"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "pâte feuilletée",
+     "crème fraîche",
+     "lait"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "présent",
+    "ingredients": [
+     "moutarde"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "moutarde"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "burgers-de-cabillaud-pane-roquette-sauce-tartare",
@@ -14078,7 +17008,42 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "chapelure panko",
+     "petits pains ronds"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "œuf",
+     "sauce tartare",
+     "mayonnaise allégée"
+    ]
+   },
+   {
+    "allergene": "poisson",
+    "statut": "présent",
+    "ingredients": [
+     "filets de cabillaud sans arêtes"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "selon la marque",
+    "ingredients": [
+     "sauce tartare",
+     "mayonnaise allégée"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "po-boys-aux-crevettes-epicees-remoulade-de-celeri",
@@ -14280,7 +17245,69 @@
    "note": null,
    "avis": 0,
    "raison": "seulement 0 avis de cuisiniers (il en faut 10)"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "farine",
+     "chapelure panko",
+     "mélange d'épices pour poisson",
+     "pains longs type sandwich"
+    ]
+   },
+   {
+    "allergene": "crustacés",
+    "statut": "présent",
+    "ingredients": [
+     "grosses crevettes crues décortiquées"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "mayonnaise",
+     "œuf"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "lait ribot"
+    ]
+   },
+   {
+    "allergene": "céleri",
+    "statut": "présent",
+    "ingredients": [
+     "céleri-rave",
+     "mélange d'épices pour poisson"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "présent",
+    "ingredients": [
+     "mayonnaise",
+     "moutarde de Dijon",
+     "mélange d'épices pour poisson"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "câpres",
+     "moutarde de Dijon",
+     "grosses crevettes crues décortiquées",
+     "cornichons"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "poisson-blanc-au-jambon-cru-haricots-blancs-a-l-ail-epinards",
@@ -14425,7 +17452,43 @@
    "note": 4.33,
    "avis": 9,
    "raison": "9 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "poisson",
+    "statut": "présent",
+    "ingredients": [
+     "filets de poisson blanc"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "parmesan",
+     "tranches de jambon cru"
+    ]
+   },
+   {
+    "allergene": "fruits à coque",
+    "statut": "présent",
+    "ingredients": [
+     "amandes émondées"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "présent",
+    "ingredients": [
+     "tomates séchées à l'huile",
+     "tranches de jambon cru",
+     "vinaigre de vin rouge"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "tranches de jambon cru : Ingrédient avec une alternative (« ou… ») : les allergènes des deux choix sont comptés (ex. yaourt ou mayonnaise -> œufs)."
+  ]
  },
  {
   "id": "saumon-farci-aux-herbes-legumes-verts-salsa-de-poivrons",
@@ -14571,7 +17634,35 @@
    "note": 4.67,
    "avis": 3,
    "raison": "3 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "poisson",
+    "statut": "présent",
+    "ingredients": [
+     "pavés de saumon ou de truite"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "présent",
+    "ingredients": [
+     "moutarde de Dijon"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "gros poivrons rouges grillés en bocal",
+     "câpres",
+     "moutarde de Dijon"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "pavés de saumon ou de truite : Ingrédient avec une alternative (« ou… ») : les allergènes des deux choix sont comptés (ex. yaourt ou mayonnaise -> œufs)."
+  ]
  },
  {
   "id": "saumon-sur-lit-de-pommes-de-terre-croustillantes-au-thym-asperges",
@@ -14672,7 +17763,19 @@
    "note": 4.5,
    "avis": 2,
    "raison": "2 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "poisson",
+    "statut": "présent",
+    "ingredients": [
+     "pavés de saumon"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "Accompagnement proposé « Salade verte et une cuillère de pesto » : pas compté dans la liste, mais il peut apporter : lait, fruits à coque."
+  ]
  },
  {
   "id": "cabillaud-marine-a-l-italienne-curry-paprika",
@@ -14785,7 +17888,39 @@
    "note": 5.0,
    "avis": 3,
    "raison": "3 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "poisson",
+    "statut": "présent",
+    "ingredients": [
+     "filets de cabillaud"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "beurre"
+    ]
+   },
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "curry en poudre"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "selon la marque",
+    "ingredients": [
+     "vinaigrette italienne allégée",
+     "curry en poudre"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "batbouts-farcis-au-thon-olives-uf-dur",
@@ -14972,7 +18107,40 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "farine",
+     "semoule fine"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "œuf dur",
+     "mayonnaise"
+    ]
+   },
+   {
+    "allergene": "poisson",
+    "statut": "présent",
+    "ingredients": [
+     "boîte de thon au naturel"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "selon la marque",
+    "ingredients": [
+     "mayonnaise"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "filets-de-merlu-au-beurre-d-ail-persil",
@@ -15064,7 +18232,24 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "poisson",
+    "statut": "présent",
+    "ingredients": [
+     "filets de merlu"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "beurre doux"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "falafels-maison",
@@ -15195,7 +18380,11 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [],
+  "allergenes_a_relire": [
+   "Accompagnement proposé « Pains pita, crudités et sauce au yaourt » : pas compté dans la liste, mais il peut apporter : gluten, lait."
+  ]
  },
  {
   "id": "aubergines-facon-parmigiana",
@@ -15308,7 +18497,32 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "chapelure"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "mozzarella",
+     "parmesan râpé"
+    ]
+   },
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "sauce tomate"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "moussaka-vegetarienne-a-la-feta",
@@ -15444,7 +18658,19 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "feta",
+     "yaourt à la grecque",
+     "tranches de mozzarella"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "gnocchis-croustillants-au-parmesan-sauce-tomate",
@@ -15573,7 +18799,33 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "gnocchis frais"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "selon la marque",
+    "ingredients": [
+     "gnocchis frais"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "parmesan râpé"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "gnocchis frais : Gnocchis : farine de blé dans les gnocchis du commerce (gluten « présent ») ; œufs selon la marque."
+  ]
  },
  {
   "id": "chakchouka-aux-ufs",
@@ -15672,7 +18924,19 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "œufs"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "Accompagnement proposé « Pain » : pas compté dans la liste, mais il peut apporter : gluten."
+  ]
  },
  {
   "id": "fajitas-aux-legumes-grilles-haricots-rouges",
@@ -15837,7 +19101,24 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "petites tortillas"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "yaourt nature"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "quiche-sans-pate-courgette-feta",
@@ -15944,7 +19225,33 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "farine"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "œufs"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "lait",
+     "feta",
+     "beurre pour le moule"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "curry-de-patate-douce-pois-chiches",
@@ -16070,7 +19377,31 @@
    "note": 3.55,
    "avis": 7,
    "raison": "seulement 7 avis de cuisiniers (il en faut 10)"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "selon la marque",
+    "ingredients": [
+     "pâte de curry"
+    ]
+   },
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "pâte de curry"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "selon la marque",
+    "ingredients": [
+     "pâte de curry"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "cocotte-de-saucisses-vegetales-haricots-blancs",
@@ -16192,7 +19523,71 @@
    "note": 5.0,
    "avis": 3,
    "raison": "seulement 3 avis de cuisiniers (il en faut 10)"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "selon la marque",
+    "ingredients": [
+     "saucisses végétales",
+     "trait de sauce Worcestershire"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "selon la marque",
+    "ingredients": [
+     "saucisses végétales"
+    ]
+   },
+   {
+    "allergene": "poisson",
+    "statut": "selon la marque",
+    "ingredients": [
+     "trait de sauce Worcestershire"
+    ]
+   },
+   {
+    "allergene": "soja",
+    "statut": "selon la marque",
+    "ingredients": [
+     "saucisses végétales"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "selon la marque",
+    "ingredients": [
+     "saucisses végétales"
+    ]
+   },
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "saucisses végétales"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "selon la marque",
+    "ingredients": [
+     "saucisses végétales"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "présent",
+    "ingredients": [
+     "saucisses végétales",
+     "poivrons rouges grillés en bocal",
+     "vinaigre de vin rouge"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "trait de sauce Worcestershire : Sauce Worcestershire « en version végétarienne » : la sauce classique contient de l'anchois. Poisson mis « selon la marque », pas retiré."
+  ]
  },
  {
   "id": "bricks-ricotta-epinards",
@@ -16290,7 +19685,24 @@
    "note": 5.0,
    "avis": 11,
    "raison": "11 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "feuilles de brick"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "ricotta"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "aubergines-facon-pizza-margherita",
@@ -16390,7 +19802,26 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "mozzarella râpée"
+    ]
+   },
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "sauce tomate"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "Accompagnement proposé « Salade verte et pain » : pas compté dans la liste, mais il peut apporter : gluten."
+  ]
  },
  {
   "id": "avocat-grille-aux-pois-chiches-rotis-sauce-tahini",
@@ -16504,7 +19935,33 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "garam masala"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "selon la marque",
+    "ingredients": [
+     "garam masala"
+    ]
+   },
+   {
+    "allergene": "sésame",
+    "statut": "présent",
+    "ingredients": [
+     "tahini"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "Accompagnement proposé « Pain pita grillé ou riz, et une salade » : pas compté dans la liste, mais il peut apporter : gluten."
+  ]
  },
  {
   "id": "galettes-de-courgette-carotte-pomme-de-terre-a-la-feta",
@@ -16633,7 +20090,33 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "farine"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "petit œuf"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "feta émiettée"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "farine : Ingrédient avec une alternative (« ou… ») : les allergènes des deux choix sont comptés (ex. yaourt ou mayonnaise -> œufs)."
+  ]
  },
  {
   "id": "gratin-de-chou-fleur-au-parmesan-paprika-fume",
@@ -16725,7 +20208,21 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "crème fraîche",
+     "parmesan râpé",
+     "emmental râpé"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "Accompagnement proposé « Pain de campagne et salade verte, ou du riz » : pas compté dans la liste, mais il peut apporter : gluten."
+  ]
  },
  {
   "id": "quenelles-gratinees-a-la-bechamel",
@@ -16841,7 +20338,37 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "quenelles nature",
+     "farine"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "quenelles nature"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "quenelles nature",
+     "beurre",
+     "lait",
+     "fromage râpé"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "quenelles nature : Quenelles nature : la source ne donne pas la composition. Des quenelles nature du commerce sont faites de semoule ou farine de blé, d'œufs, de lait et de beurre : gluten, œufs et lait mis « présent »."
+  ]
  },
  {
   "id": "mont-d-or-chaud-a-l-ail-au-vin-blanc",
@@ -16927,7 +20454,24 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "Mont d'Or"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "présent",
+    "ingredients": [
+     "vin blanc sec"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "chou-fleur-katsu-sauce-curry-maison",
@@ -17093,7 +20637,53 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "chapelure panko",
+     "cube de bouillon de légumes",
+     "sauce soja"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "œuf"
+    ]
+   },
+   {
+    "allergene": "soja",
+    "statut": "présent",
+    "ingredients": [
+     "sauce soja"
+    ]
+   },
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "cube de bouillon de légumes",
+     "curry en poudre",
+     "garam masala"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "selon la marque",
+    "ingredients": [
+     "cube de bouillon de légumes",
+     "curry en poudre",
+     "garam masala"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "sauce soja : Sauce soja : contient du soja ; presque toutes contiennent aussi du blé, sauf le tamari : gluten « selon la marque »."
+  ]
  },
  {
   "id": "mini-kyivs-de-tofu-a-l-ail-au-persil",
@@ -17217,7 +20807,51 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "bouillon de légumes concentré",
+     "tranche de pain complet"
+    ]
+   },
+   {
+    "allergene": "soja",
+    "statut": "présent",
+    "ingredients": [
+     "tofu ferme"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "fromage frais",
+     "lait"
+    ]
+   },
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "bouillon de légumes concentré"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "selon la marque",
+    "ingredients": [
+     "bouillon de légumes concentré"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "fromage frais : Lait ou fromage « sans lactose » / lait que la source remplace par une boisson coco : sans lactose ne veut pas dire sans protéines de lait, lait laissé « présent ».",
+   "bouillon de légumes concentré : Ingrédient avec une alternative (« ou… ») : les allergènes des deux choix sont comptés (ex. yaourt ou mayonnaise -> œufs).",
+   "lait : Lait ou fromage « sans lactose » / lait que la source remplace par une boisson coco : sans lactose ne veut pas dire sans protéines de lait, lait laissé « présent »."
+  ]
  },
  {
   "id": "curry-de-chou-fleur-roti-rotis-coco-oignon",
@@ -17421,7 +21055,31 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "farine"
+    ]
+   },
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "curry en poudre"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "selon la marque",
+    "ingredients": [
+     "curry en poudre"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "pates-a-la-feta-rotie-tomates-cerises",
@@ -17545,7 +21203,33 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "pâtes sèches"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "feta"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "présent",
+    "ingredients": [
+     "vinaigre de vin rouge"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "pâtes sèches : Ingrédient avec une alternative (« ou… ») : les allergènes des deux choix sont comptés (ex. yaourt ou mayonnaise -> œufs)."
+  ]
  },
  {
   "id": "macaroni-au-cheddar-gratines",
@@ -17644,7 +21328,42 @@
    "note": 4.75,
    "avis": 4,
    "raison": "seulement 4 avis de cuisiniers (il en faut 10)"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "macaronis",
+     "farine",
+     "chapelure panko"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "lait entier",
+     "beurre",
+     "cheddar affiné râpé"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "présent",
+    "ingredients": [
+     "moutarde forte"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "moutarde forte"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "chou-fleur-du-general-tso-riz",
@@ -17839,7 +21558,57 @@
    "note": 5.0,
    "avis": 1,
    "raison": "1 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "farine",
+     "levure chimique",
+     "sauce soja",
+     "bouillon de légumes"
+    ]
+   },
+   {
+    "allergene": "soja",
+    "statut": "présent",
+    "ingredients": [
+     "sauce soja"
+    ]
+   },
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "bouillon de légumes"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "selon la marque",
+    "ingredients": [
+     "bouillon de légumes"
+    ]
+   },
+   {
+    "allergene": "sésame",
+    "statut": "présent",
+    "ingredients": [
+     "huile de sésame"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "vinaigre de riz"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "sauce soja : Sauce soja : contient du soja ; presque toutes contiennent aussi du blé, sauf le tamari : gluten « selon la marque »."
+  ]
  },
  {
   "id": "burgers-de-haricots-noirs",
@@ -17956,7 +21725,39 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "chapelure",
+     "pains à burger complets"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "petit œuf"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "crème fraîche et guacamole"
+    ]
+   },
+   {
+    "allergene": "sésame",
+    "statut": "selon la marque",
+    "ingredients": [
+     "pains à burger complets"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "pommes-de-terre-au-four-facon-turque-chou-rouge-mais",
@@ -18080,7 +21881,31 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "mayonnaise allégée"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "cheddar râpé"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "selon la marque",
+    "ingredients": [
+     "mayonnaise allégée"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "nouilles-udon-a-l-aubergine-laquee-pak-choi",
@@ -18226,7 +22051,47 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "nouilles udon épaisses"
+    ]
+   },
+   {
+    "allergene": "arachide",
+    "statut": "présent",
+    "ingredients": [
+     "cacahuètes grillées",
+     "huile pimentée aux cacahuètes et sésame"
+    ]
+   },
+   {
+    "allergene": "soja",
+    "statut": "selon la marque",
+    "ingredients": [
+     "huile pimentée aux cacahuètes et sésame"
+    ]
+   },
+   {
+    "allergene": "sésame",
+    "statut": "présent",
+    "ingredients": [
+     "huile pimentée aux cacahuètes et sésame"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "présent",
+    "ingredients": [
+     "sauce chili douce",
+     "vinaigre balsamique"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "tacos-de-patate-douce-haricots-noirs-salsa-de-pasteque",
@@ -18378,7 +22243,46 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "épices cajun",
+     "tortillas de blé"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "feta"
+    ]
+   },
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "épices cajun"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "selon la marque",
+    "ingredients": [
+     "épices cajun"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "présent",
+    "ingredients": [
+     "vinaigre de vin rouge"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "riz-frit-aux-petits-pois-carotte-ufs-brouilles",
@@ -18509,7 +22413,40 @@
    "note": 4.5,
    "avis": 2,
    "raison": "2 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "selon la marque",
+    "ingredients": [
+     "sauce soja"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "œuf"
+    ]
+   },
+   {
+    "allergene": "soja",
+    "statut": "présent",
+    "ingredients": [
+     "sauce soja"
+    ]
+   },
+   {
+    "allergene": "sésame",
+    "statut": "présent",
+    "ingredients": [
+     "huile de sésame"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "sauce soja : Sauce soja : contient du soja ; presque toutes contiennent aussi du blé, sauf le tamari : gluten « selon la marque »."
+  ]
  },
  {
   "id": "tortellini-cremeux-au-curry-coco-epinards",
@@ -18600,7 +22537,45 @@
    "note": 4.1,
    "avis": 137,
    "raison": "137 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "tortellini ricotta-épinards"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "selon la marque",
+    "ingredients": [
+     "tortellini ricotta-épinards"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "tortellini ricotta-épinards"
+    ]
+   },
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "curry en poudre"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "selon la marque",
+    "ingredients": [
+     "curry en poudre"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "patate-douce-garnie-au-pesto-uf-cocotte-feta",
@@ -18716,7 +22691,42 @@
    "note": 4.2,
    "avis": 88,
    "raison": "88 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "œufs"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "feta",
+     "sauce pesto"
+    ]
+   },
+   {
+    "allergene": "fruits à coque",
+    "statut": "selon la marque",
+    "ingredients": [
+     "sauce pesto"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "vinaigre de cidre"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "sauce pesto : Pesto : le parmesan donne le lait ; les pignons ne sont pas un des 14 allergènes, mais des pestos du commerce ajoutent des noix de cajou : fruits à coque « selon la marque ».",
+   "vinaigre de cidre : Mirin, vin de Shaoxing, cidre : sulfites probables (« présent » pour le cidre, « selon la marque » pour le mirin) ; le Shaoxing est souvent fait avec du blé : gluten « selon la marque »."
+  ]
  },
  {
   "id": "ramequins-d-ufs-a-la-creme-pesto-tomates-sechees",
@@ -18830,7 +22840,51 @@
    "note": 4.6,
    "avis": 80,
    "raison": "80 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "pain de mie"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "œufs"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "crème fraîche",
+     "sauce pesto",
+     "mozzarella râpée",
+     "pain de mie",
+     "beurre pour les ramequins"
+    ]
+   },
+   {
+    "allergene": "fruits à coque",
+    "statut": "selon la marque",
+    "ingredients": [
+     "sauce pesto"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "tomates séchées"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "sauce pesto : Pesto : le parmesan donne le lait ; les pignons ne sont pas un des 14 allergènes, mais des pestos du commerce ajoutent des noix de cajou : fruits à coque « selon la marque »."
+  ]
  },
  {
   "id": "ravioles-dorees-creme-de-feta-salade-concombre-tomate",
@@ -18937,7 +22991,33 @@
    "note": 4.1,
    "avis": 71,
    "raison": "71 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "ravioles du Dauphiné"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "selon la marque",
+    "ingredients": [
+     "ravioles du Dauphiné"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "ravioles du Dauphiné",
+     "yaourt à la grecque",
+     "feta"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "pommes-de-terre-roties-aux-tomates-cerises-parmesan-uf-mollet",
@@ -19045,7 +23125,24 @@
    "note": 4.2,
    "avis": 70,
    "raison": "70 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "œufs"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "copeaux de parmesan"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "petit-fromage-cremeux-pane-grenailles-roties",
@@ -19155,7 +23252,32 @@
    "note": 4.8,
    "avis": 67,
    "raison": "67 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "farine",
+     "chapelure"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "œuf"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "fromage ovale à pâte crémeuse"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "gnocchis-gratines-a-l-aubergine-tomate-capres",
@@ -19269,7 +23391,47 @@
    "note": 4.1,
    "avis": 49,
    "raison": "49 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "gnocchis"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "selon la marque",
+    "ingredients": [
+     "gnocchis"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "parmesan râpé"
+    ]
+   },
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "sauce tomate au basilic"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "câpres"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "gnocchis : Gnocchis : farine de blé dans les gnocchis du commerce (gluten « présent ») ; œufs selon la marque."
+  ]
  },
  {
   "id": "potimarron-pommes-de-terre-rotis-salade-balsamique-uf-mollet",
@@ -19384,7 +23546,26 @@
    "note": 4.5,
    "avis": 42,
    "raison": "42 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "œufs"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "présent",
+    "ingredients": [
+     "vinaigre balsamique"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "Accompagnement proposé « Du pain de campagne, la portion de pommes de terre étant légère » : pas compté dans la liste, mais il peut apporter : gluten."
+  ]
  },
  {
   "id": "patates-douces-roties-farcies-haricots-rouges-mais-guacamole",
@@ -19500,7 +23681,9 @@
    "note": 4.2,
    "avis": 34,
    "raison": "34 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [],
+  "allergenes_a_relire": []
  },
  {
   "id": "rigatoni-a-la-sicilienne-aubergine-rotie-ricotta",
@@ -19608,7 +23791,24 @@
    "note": 4.5,
    "avis": 33,
    "raison": "33 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "rigatoni"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "ricotta"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "tortilla-croustillante-aux-trois-fromages",
@@ -19698,7 +23898,33 @@
    "note": 4.9,
    "avis": 31,
    "raison": "31 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "tortillas de blé"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "mozzarella râpée",
+     "roquefort",
+     "bûche de chèvre"
+    ]
+   },
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "sauce tomate au basilic"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "bouchees-de-feta-panee-tomates-cerises-concombre",
@@ -19812,7 +24038,32 @@
    "note": 4.6,
    "avis": 27,
    "raison": "27 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "farine",
+     "chapelure"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "œufs"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "feta"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "feta-en-croute-de-brick-au-miel-salade-balsamique",
@@ -19927,7 +24178,31 @@
    "note": 4.2,
    "avis": 26,
    "raison": "26 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "feuilles de brick"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "bloc de feta"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "présent",
+    "ingredients": [
+     "vinaigre balsamique"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "brochettes-de-legumes-au-paprika-fume-salade-verte",
@@ -20048,7 +24323,11 @@
    "note": 4.8,
    "avis": 23,
    "raison": "23 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [],
+  "allergenes_a_relire": [
+   "Accompagnement proposé « Une semoule, du boulgour ou du pain pita, pour en faire un vrai dîner » : pas compté dans la liste, mais il peut apporter : gluten."
+  ]
  },
  {
   "id": "tartes-rustiques-oignon-rouge-chevre-confiture-de-figue",
@@ -20156,7 +24435,25 @@
    "note": 5.0,
    "avis": 19,
    "raison": "19 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "pâte feuilletée"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "pâte feuilletée",
+     "bûche de chèvre"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "ratatouille-rotie-cereales-uf-mollet",
@@ -20284,7 +24581,26 @@
    "note": 4.2,
    "avis": 18,
    "raison": "18 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "selon la marque",
+    "ingredients": [
+     "mélange de céréales cuites"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "œufs"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "mélange de céréales cuites : Mélange de céréales cuites (Jow) : la marque n'est pas donnée ; ces mélanges ont souvent du blé ou de l'épeautre : gluten « selon la marque »."
+  ]
  },
  {
   "id": "patates-douces-entieres-gratinees-au-roquefort-noix",
@@ -20383,7 +24699,25 @@
    "note": 4.7,
    "avis": 18,
    "raison": "18 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "roquefort",
+     "crème fraîche"
+    ]
+   },
+   {
+    "allergene": "fruits à coque",
+    "statut": "présent",
+    "ingredients": [
+     "cerneaux de noix"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "rondelles-de-patate-douce-au-chevre-miel-romarin",
@@ -20488,7 +24822,26 @@
    "note": 4.5,
    "avis": 17,
    "raison": "17 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "bûche de chèvre"
+    ]
+   },
+   {
+    "allergene": "fruits à coque",
+    "statut": "présent",
+    "ingredients": [
+     "cerneaux de noix"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "Accompagnement proposé « Un peu de pain de campagne, si tu as faim » : pas compté dans la liste, mais il peut apporter : gluten."
+  ]
  },
  {
   "id": "semoule-carottes-roties-chevres-panes-au-tzatziki",
@@ -20596,7 +24949,33 @@
    "note": 4.9,
    "avis": 15,
    "raison": "15 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "chèvres panés",
+     "semoule"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "selon la marque",
+    "ingredients": [
+     "chèvres panés"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "chèvres panés",
+     "tzatziki"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "quinoa-concombre-tofu-croustillant-sauce-cacahuete-soja",
@@ -20711,7 +25090,42 @@
    "note": 3.9,
    "avis": 15,
    "raison": "15 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "farine",
+     "sauce soja sucrée"
+    ]
+   },
+   {
+    "allergene": "arachide",
+    "statut": "présent",
+    "ingredients": [
+     "beurre de cacahuète"
+    ]
+   },
+   {
+    "allergene": "soja",
+    "statut": "présent",
+    "ingredients": [
+     "tofu nature",
+     "sauce soja sucrée"
+    ]
+   },
+   {
+    "allergene": "sésame",
+    "statut": "présent",
+    "ingredients": [
+     "graines de sésame"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "sauce soja sucrée : Sauce soja : contient du soja ; presque toutes contiennent aussi du blé, sauf le tamari : gluten « selon la marque »."
+  ]
  },
  {
   "id": "ufs-cocotte-aux-epinards-feta-mouillettes",
@@ -20817,7 +25231,36 @@
    "note": 4.4,
    "avis": 12,
    "raison": "12 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "tranches de pain de mie"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "œufs"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "crème fraîche",
+     "feta",
+     "tranches de pain de mie",
+     "beurre ou huile pour les ramequins"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "beurre ou huile pour les ramequins : Ingrédient avec une alternative (« ou… ») : les allergènes des deux choix sont comptés (ex. yaourt ou mayonnaise -> œufs)."
+  ]
  },
  {
   "id": "nouilles-sautees-brocoli-carotte-tofu-croustillant",
@@ -20941,7 +25384,35 @@
    "note": 4.2,
    "avis": 11,
    "raison": "11 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "nouilles chinoises aux œufs",
+     "sauce soja sucrée"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "nouilles chinoises aux œufs"
+    ]
+   },
+   {
+    "allergene": "soja",
+    "statut": "présent",
+    "ingredients": [
+     "tofu nature",
+     "sauce soja sucrée"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "sauce soja sucrée : Sauce soja : contient du soja ; presque toutes contiennent aussi du blé, sauf le tamari : gluten « selon la marque »."
+  ]
  },
  {
   "id": "buddha-bowl-au-chevre-pane-patate-douce-quinoa",
@@ -21069,7 +25540,32 @@
    "note": 4.3,
    "avis": 10,
    "raison": "10 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "selon la marque",
+    "ingredients": [
+     "chèvres panés"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "selon la marque",
+    "ingredients": [
+     "chèvres panés"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "chèvres panés",
+     "skyr"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "potimarron-gratine-a-la-fourme-d-ambert",
@@ -21146,7 +25642,20 @@
    "note": 3.7,
    "avis": 10,
    "raison": "10 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "fourme d'Ambert",
+     "crème fraîche"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "Accompagnement proposé « Du pain de campagne grillé et une salade verte, ou un peu de riz » : pas compté dans la liste, mais il peut apporter : gluten."
+  ]
  },
  {
   "id": "salade-tiede-de-patate-douce-feta-noix-de-pecan",
@@ -21252,7 +25761,39 @@
    "note": 4.8,
    "avis": 10,
    "raison": "10 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "feta"
+    ]
+   },
+   {
+    "allergene": "fruits à coque",
+    "statut": "présent",
+    "ingredients": [
+     "noix de pécan"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "présent",
+    "ingredients": [
+     "moutarde à l'ancienne"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "présent",
+    "ingredients": [
+     "moutarde à l'ancienne",
+     "vinaigre balsamique"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "palets-de-legumes-croustillants-salade-mozzarella-pesto",
@@ -21358,7 +25899,56 @@
    "note": 4.7,
    "avis": 9,
    "raison": "9 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "selon la marque",
+    "ingredients": [
+     "galettes de légumes"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "selon la marque",
+    "ingredients": [
+     "galettes de légumes"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "galettes de légumes",
+     "mozzarella",
+     "pesto"
+    ]
+   },
+   {
+    "allergene": "fruits à coque",
+    "statut": "selon la marque",
+    "ingredients": [
+     "pesto"
+    ]
+   },
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "galettes de légumes"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "tomates séchées"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "pesto : Pesto : le parmesan donne le lait ; les pignons ne sont pas un des 14 allergènes, mais des pestos du commerce ajoutent des noix de cajou : fruits à coque « selon la marque »."
+  ]
  },
  {
   "id": "assiette-taboule-falafels-carottes-roties-au-cumin",
@@ -21473,7 +26063,32 @@
    "note": 4.8,
    "avis": 9,
    "raison": "9 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "taboulé",
+     "falafels frais"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "yaourt à la grecque"
+    ]
+   },
+   {
+    "allergene": "sésame",
+    "statut": "selon la marque",
+    "ingredients": [
+     "falafels frais"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "brick-croustillante-chevre-poire-pistaches",
@@ -21586,7 +26201,31 @@
    "note": 4.9,
    "avis": 8,
    "raison": "8 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "feuilles de brick"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "chèvre frais"
+    ]
+   },
+   {
+    "allergene": "fruits à coque",
+    "statut": "présent",
+    "ingredients": [
+     "pistaches grillées"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "bowl-patate-douce-pois-chiches-croustillants-houmous",
@@ -21692,7 +26331,17 @@
    "note": 4.1,
    "avis": 7,
    "raison": "7 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "sésame",
+    "statut": "présent",
+    "ingredients": [
+     "houmous"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "samoussas-chevre-frais-tomates-sechees-miel",
@@ -21799,7 +26448,32 @@
    "note": 4.7,
    "avis": 7,
    "raison": "7 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "feuilles de brick"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "chèvre frais",
+     "fromage frais"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "tomates séchées"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "tartelettes-feuilletees-courgette-pesto-cabecou",
@@ -21900,7 +26574,34 @@
    "note": 4.7,
    "avis": 6,
    "raison": "6 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "pâte feuilletée"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "pâte feuilletée",
+     "pesto"
+    ]
+   },
+   {
+    "allergene": "fruits à coque",
+    "statut": "selon la marque",
+    "ingredients": [
+     "pesto"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "pesto : Pesto : le parmesan donne le lait ; les pignons ne sont pas un des 14 allergènes, mais des pestos du commerce ajoutent des noix de cajou : fruits à coque « selon la marque »."
+  ]
  },
  {
   "id": "tartelettes-rustiques-tomates-cerises-pesto-feta",
@@ -21984,7 +26685,35 @@
    "note": 4.8,
    "avis": 6,
    "raison": "6 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "pâte feuilletée"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "pâte feuilletée",
+     "pesto",
+     "feta"
+    ]
+   },
+   {
+    "allergene": "fruits à coque",
+    "statut": "selon la marque",
+    "ingredients": [
+     "pesto"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "pesto : Pesto : le parmesan donne le lait ; les pignons ne sont pas un des 14 allergènes, mais des pestos du commerce ajoutent des noix de cajou : fruits à coque « selon la marque »."
+  ]
  },
  {
   "id": "salade-de-feta-panee-salmorejo",
@@ -22099,7 +26828,40 @@
    "note": 4.2,
    "avis": 11,
    "raison": "11 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "salmorejo",
+     "farine",
+     "chapelure"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "œufs"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "feta"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "salmorejo"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "nachos-gratines-aux-haricots-noirs-salsa-de-tomate-fraiche",
@@ -22238,7 +27000,43 @@
    "note": 4.6,
    "avis": 5,
    "raison": "seulement 5 avis de cuisiniers (il en faut 10)"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "selon la marque",
+    "ingredients": [
+     "épices cajun",
+     "chips de maïs salées (tortilla chips)"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "cheddar affiné râpé",
+     "mozzarella râpée"
+    ]
+   },
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "épices cajun"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "selon la marque",
+    "ingredients": [
+     "épices cajun"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "épices cajun : Ingrédient avec une alternative (« ou… ») : les allergènes des deux choix sont comptés (ex. yaourt ou mayonnaise -> œufs).",
+   "chips de maïs salées (tortilla chips) : Tortillas et chips de maïs : sans gluten si elles sont 100 % maïs, mais beaucoup de marques ajoutent du blé : gluten « selon la marque »."
+  ]
  },
  {
   "id": "pizza-express-a-la-pate-au-yaourt-sauce-tomate-deux-fromages",
@@ -22361,7 +27159,36 @@
    "note": 4.5,
    "avis": 2,
    "raison": "seulement 2 avis de cuisiniers (il en faut 10)"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "farine à levure incorporée",
+     "levure chimique"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "yaourt à la grecque",
+     "mozzarella râpée",
+     "cheddar râpé"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "garnitures végétariennes au choix (câpres, poivron, champignons…)"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "farine à levure incorporée : Ingrédient avec une alternative (« ou… ») : les allergènes des deux choix sont comptés (ex. yaourt ou mayonnaise -> œufs)."
+  ]
  },
  {
   "id": "aubergines-panees-au-parmesan-pates-sauce-tomate",
@@ -22514,7 +27341,49 @@
    "note": 4.87,
    "avis": 73,
    "raison": "73 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "chapelure panko",
+     "pâtes cuites"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "œuf"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "parmesan râpé"
+    ]
+   },
+   {
+    "allergene": "fruits à coque",
+    "statut": "présent",
+    "ingredients": [
+     "poudre d'amande",
+     "crème de cajou"
+    ]
+   },
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "sauce tomate"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "parmesan râpé : Ingrédient avec une alternative (« ou… ») : les allergènes des deux choix sont comptés (ex. yaourt ou mayonnaise -> œufs)."
+  ]
  },
  {
   "id": "tacos-de-champignons-portobello",
@@ -22624,7 +27493,27 @@
    "note": 5.0,
    "avis": 5,
    "raison": "5 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "petites tortillas",
+     "sauce soja"
+    ]
+   },
+   {
+    "allergene": "soja",
+    "statut": "présent",
+    "ingredients": [
+     "sauce soja"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "sauce soja : Sauce soja : contient du soja ; presque toutes contiennent aussi du blé, sauf le tamari : gluten « selon la marque »."
+  ]
  },
  {
   "id": "bowl-de-chou-fleur-epice-riz-mais-sauce-cremeuse-au-citron-vert",
@@ -22801,7 +27690,46 @@
    "note": 5.0,
    "avis": 6,
    "raison": "6 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "selon la marque",
+    "ingredients": [
+     "piment doux en poudre"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "mayonnaise"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "crème fraîche épaisse"
+    ]
+   },
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "piment doux en poudre"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "selon la marque",
+    "ingredients": [
+     "piment doux en poudre",
+     "mayonnaise"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "patates-douces-farcies-a-la-salsa-de-haricots-noirs-mais",
@@ -22933,7 +27861,11 @@
    "note": 5.0,
    "avis": 2,
    "raison": "2 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [],
+  "allergenes_a_relire": [
+   "Accompagnement proposé « Une cuillère de crème fraîche ou une salade verte » : pas compté dans la liste, mais il peut apporter : lait."
+  ]
  },
  {
   "id": "tostadas-croustillantes-aux-haricots-noirs-fromage-fondu",
@@ -23042,7 +27974,28 @@
    "note": 5.0,
    "avis": 4,
    "raison": "4 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "tortillas"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "fromage râpé",
+     "crème fraîche (facultatif)"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "tortillas : Tortillas « de blé ou de maïs » : le blé est proposé, gluten mis « présent ».",
+   "tortillas : Ingrédient avec une alternative (« ou… ») : les allergènes des deux choix sont comptés (ex. yaourt ou mayonnaise -> œufs)."
+  ]
  },
  {
   "id": "burritos-riz-haricots-frits-fromage",
@@ -23121,7 +28074,32 @@
    "note": 5.0,
    "avis": 5,
    "raison": "5 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "sachet de riz précuit à la mexicaine",
+     "grandes tortillas de blé"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "fromage râpé au choix"
+    ]
+   },
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "sachet de riz précuit à la mexicaine"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "salade-grecque-au-halloumi-grille-roquette",
@@ -23238,7 +28216,19 @@
    "note": 5.0,
    "avis": 1,
    "raison": "1 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "halloumi"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "Accompagnement proposé « Du pain pita ou du pain grillé, pour en faire un vrai dîner » : pas compté dans la liste, mais il peut apporter : gluten."
+  ]
  },
  {
   "id": "galette-de-puree-chou-au-cheddar-bubble-squeak",
@@ -23323,7 +28313,20 @@
    "note": 4.6,
    "avis": 5,
    "raison": "5 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "purée de pommes de terre",
+     "cheddar râpé"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "Accompagnement proposé « Un œuf au plat ou une salade verte » : pas compté dans la liste, mais il peut apporter : œufs."
+  ]
  },
  {
   "id": "quesadillas-haricots-noirs-mais-cheddar",
@@ -23459,7 +28462,48 @@
    "note": 5.0,
    "avis": 3,
    "raison": "3 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "tortillas de blé",
+     "épices à fajitas"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "œuf battu pour dorer"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "cheddar râpé",
+     "crème fraîche épaisse",
+     "mélange de fromages râpés"
+    ]
+   },
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "épices à fajitas"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "selon la marque",
+    "ingredients": [
+     "épices à fajitas"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "cotes-de-porc-a-la-moutarde-grenailles-au-paprika-fume",
@@ -23568,7 +28612,24 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "moutarde",
+    "statut": "présent",
+    "ingredients": [
+     "moutarde de Dijon"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "moutarde de Dijon"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "cotelettes-de-porc-laquees-miel-soja",
@@ -23681,7 +28742,34 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "selon la marque",
+    "ingredients": [
+     "sauce soja"
+    ]
+   },
+   {
+    "allergene": "soja",
+    "statut": "présent",
+    "ingredients": [
+     "sauce soja"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "mirin"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "sauce soja : Sauce soja : contient du soja ; presque toutes contiennent aussi du blé, sauf le tamari : gluten « selon la marque ».",
+   "mirin : Mirin, vin de Shaoxing, cidre : sulfites probables (« présent » pour le cidre, « selon la marque » pour le mirin) ; le Shaoxing est souvent fait avec du blé : gluten « selon la marque »."
+  ]
  },
  {
   "id": "travers-de-porc-laques-soja-miel-gingembre",
@@ -23796,7 +28884,40 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "selon la marque",
+    "ingredients": [
+     "sauce soja"
+    ]
+   },
+   {
+    "allergene": "soja",
+    "statut": "présent",
+    "ingredients": [
+     "sauce soja"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "selon la marque",
+    "ingredients": [
+     "ketchup"
+    ]
+   },
+   {
+    "allergene": "sésame",
+    "statut": "présent",
+    "ingredients": [
+     "huile de sésame"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "sauce soja : Sauce soja : contient du soja ; presque toutes contiennent aussi du blé, sauf le tamari : gluten « selon la marque »."
+  ]
  },
  {
   "id": "rougail-saucisse-express",
@@ -23901,7 +29022,52 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "selon la marque",
+    "ingredients": [
+     "saucisses fumées"
+    ]
+   },
+   {
+    "allergene": "soja",
+    "statut": "selon la marque",
+    "ingredients": [
+     "saucisses fumées"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "selon la marque",
+    "ingredients": [
+     "saucisses fumées"
+    ]
+   },
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "saucisses fumées"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "selon la marque",
+    "ingredients": [
+     "saucisses fumées"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "saucisses fumées"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "saucisses-lentilles-vertes-aux-carottes",
@@ -24028,7 +29194,55 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "selon la marque",
+    "ingredients": [
+     "saucisses",
+     "bouillon de légumes"
+    ]
+   },
+   {
+    "allergene": "soja",
+    "statut": "selon la marque",
+    "ingredients": [
+     "saucisses"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "selon la marque",
+    "ingredients": [
+     "saucisses"
+    ]
+   },
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "saucisses",
+     "bouillon de légumes"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "selon la marque",
+    "ingredients": [
+     "saucisses",
+     "bouillon de légumes"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "saucisses"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "endives-au-jambon-gratinees",
@@ -24112,7 +29326,26 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "tranches de jambon blanc",
+     "gruyère râpé",
+     "crème fraîche épaisse"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "tranches de jambon blanc"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "croziflette",
@@ -24188,7 +29421,32 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "crozets"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "reblochon",
+     "lardons fumés"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "lardons fumés"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "saucisses-a-la-harissa-butternut-chou-kale",
@@ -24320,7 +29578,53 @@
    "note": 2.6,
    "avis": 5,
    "raison": "seulement 5 avis de cuisiniers (il en faut 10)"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "selon la marque",
+    "ingredients": [
+     "saucisses"
+    ]
+   },
+   {
+    "allergene": "soja",
+    "statut": "selon la marque",
+    "ingredients": [
+     "saucisses"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "saucisses",
+     "yaourt nature pour servir"
+    ]
+   },
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "saucisses"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "selon la marque",
+    "ingredients": [
+     "saucisses"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "saucisses"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "gnocchis-gratines-au-jambon-fromage-frais",
@@ -24426,7 +29730,53 @@
    "note": 3.5,
    "avis": 24,
    "raison": "note trop basse : 3,5/5"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "gnocchis frais"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "selon la marque",
+    "ingredients": [
+     "gnocchis frais"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "fromage frais à tartiner",
+     "lait entier",
+     "jambonneau cuit effiloché",
+     "cheddar affiné ou mozzarella, râpé"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "présent",
+    "ingredients": [
+     "moutarde à l'ancienne"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "moutarde à l'ancienne",
+     "jambonneau cuit effiloché"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "gnocchis frais : Gnocchis : farine de blé dans les gnocchis du commerce (gluten « présent ») ; œufs selon la marque.",
+   "jambonneau cuit effiloché : Ingrédient avec une alternative (« ou… ») : les allergènes des deux choix sont comptés (ex. yaourt ou mayonnaise -> œufs).",
+   "cheddar affiné ou mozzarella, râpé : Ingrédient avec une alternative (« ou… ») : les allergènes des deux choix sont comptés (ex. yaourt ou mayonnaise -> œufs)."
+  ]
  },
  {
   "id": "chipolatas-en-pate-doree-toad-in-the-hole",
@@ -24518,7 +29868,61 @@
    "note": 3.85,
    "avis": 22,
    "raison": "note trop basse : 3,85/5"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "chipolatas de porc",
+     "farine"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "œuf"
+    ]
+   },
+   {
+    "allergene": "soja",
+    "statut": "selon la marque",
+    "ingredients": [
+     "chipolatas de porc"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "chipolatas de porc",
+     "lait"
+    ]
+   },
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "chipolatas de porc"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "selon la marque",
+    "ingredients": [
+     "chipolatas de porc"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "chipolatas de porc"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "burgers-de-porc-a-la-pomme-chutney",
@@ -24650,7 +30054,39 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "chutney de légumes",
+     "petits pains complets"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "tranches de cheddar allégé"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "selon la marque",
+    "ingredients": [
+     "chutney de légumes"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "chutney de légumes"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "andouillettes-roties",
@@ -24711,7 +30147,52 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "selon la marque",
+    "ingredients": [
+     "andouillettes"
+    ]
+   },
+   {
+    "allergene": "soja",
+    "statut": "selon la marque",
+    "ingredients": [
+     "andouillettes"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "selon la marque",
+    "ingredients": [
+     "andouillettes"
+    ]
+   },
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "andouillettes"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "selon la marque",
+    "ingredients": [
+     "andouillettes"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "andouillettes"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "boudin-blanc-dore",
@@ -24772,7 +30253,52 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "selon la marque",
+    "ingredients": [
+     "boudins blancs"
+    ]
+   },
+   {
+    "allergene": "soja",
+    "statut": "selon la marque",
+    "ingredients": [
+     "boudins blancs"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "selon la marque",
+    "ingredients": [
+     "boudins blancs"
+    ]
+   },
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "boudins blancs"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "selon la marque",
+    "ingredients": [
+     "boudins blancs"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "boudins blancs"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "boudin-noir-croustillant",
@@ -24825,7 +30351,52 @@
    "note": 5.0,
    "avis": 1,
    "raison": "1 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "selon la marque",
+    "ingredients": [
+     "boudins noirs"
+    ]
+   },
+   {
+    "allergene": "soja",
+    "statut": "selon la marque",
+    "ingredients": [
+     "boudins noirs"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "selon la marque",
+    "ingredients": [
+     "boudins noirs"
+    ]
+   },
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "boudins noirs"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "selon la marque",
+    "ingredients": [
+     "boudins noirs"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "boudins noirs"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "jarret-de-porc-roti-au-vin-blanc-herbes",
@@ -24937,7 +30508,33 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "selon la marque",
+    "ingredients": [
+     "sauce soja"
+    ]
+   },
+   {
+    "allergene": "soja",
+    "statut": "présent",
+    "ingredients": [
+     "sauce soja"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "présent",
+    "ingredients": [
+     "verre de vin blanc sec"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "sauce soja : Sauce soja : contient du soja ; presque toutes contiennent aussi du blé, sauf le tamari : gluten « selon la marque »."
+  ]
  },
  {
   "id": "joues-de-porc-confites-au-miel-thym-romarin",
@@ -25049,7 +30646,26 @@
    "note": 5.0,
    "avis": 1,
    "raison": "1 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "selon la marque",
+    "ingredients": [
+     "sauce soja"
+    ]
+   },
+   {
+    "allergene": "soja",
+    "statut": "présent",
+    "ingredients": [
+     "sauce soja"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "sauce soja : Sauce soja : contient du soja ; presque toutes contiennent aussi du blé, sauf le tamari : gluten « selon la marque »."
+  ]
  },
  {
   "id": "tarte-poireaux-lardons",
@@ -25164,7 +30780,42 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "rouleau de pâte brisée"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "œuf"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "rouleau de pâte brisée",
+     "lardons fumés",
+     "crème fraîche épaisse",
+     "emmental râpé",
+     "beurre pour le moule"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "lardons fumés"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "hot-dogs-maison-petits-pains-aux-amandes",
@@ -25295,7 +30946,75 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "farine",
+     "saucisses à hot-dog",
+     "moutarde, ketchup ou sauce burger"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "œuf"
+    ]
+   },
+   {
+    "allergene": "soja",
+    "statut": "selon la marque",
+    "ingredients": [
+     "saucisses à hot-dog"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "lait",
+     "beurre mou",
+     "saucisses à hot-dog"
+    ]
+   },
+   {
+    "allergene": "fruits à coque",
+    "statut": "présent",
+    "ingredients": [
+     "amandes effilées"
+    ]
+   },
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "saucisses à hot-dog",
+     "moutarde, ketchup ou sauce burger"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "présent",
+    "ingredients": [
+     "saucisses à hot-dog",
+     "moutarde, ketchup ou sauce burger"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "saucisses à hot-dog",
+     "moutarde, ketchup ou sauce burger"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "moutarde, ketchup ou sauce burger : Ingrédient avec une alternative (« ou… ») : les allergènes des deux choix sont comptés (ex. yaourt ou mayonnaise -> œufs)."
+  ]
  },
  {
   "id": "escalopes-de-porc-parmigiana",
@@ -25457,7 +31176,32 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "chapelure panko"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "œuf"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "parmesan râpé fin",
+     "mozzarella"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "brochettes-de-porc-au-parmesan-moutarde",
@@ -25557,7 +31301,32 @@
    "note": 5.0,
    "avis": 2,
    "raison": "2 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "parmesan râpé fin"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "présent",
+    "ingredients": [
+     "moutarde de Dijon"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "présent",
+    "ingredients": [
+     "moutarde de Dijon",
+     "vinaigre de vin rouge"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "medaillons-de-filet-mignon-panes-sauce-abricot-brocoli",
@@ -25676,7 +31445,48 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "chapelure assaisonnée",
+     "vin blanc sec"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "selon la marque",
+    "ingredients": [
+     "chapelure assaisonnée"
+    ]
+   },
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "vin blanc sec"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "selon la marque",
+    "ingredients": [
+     "vin blanc sec"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "présent",
+    "ingredients": [
+     "vin blanc sec"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "vin blanc sec : Ingrédient avec une alternative (« ou… ») : les allergènes des deux choix sont comptés (ex. yaourt ou mayonnaise -> œufs)."
+  ]
  },
  {
   "id": "travers-de-porc-barbecue-rub-paprika-cumin",
@@ -25783,7 +31593,41 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "selon la marque",
+    "ingredients": [
+     "piment en poudre",
+     "sauce barbecue épaisse"
+    ]
+   },
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "piment en poudre",
+     "sauce barbecue épaisse"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "selon la marque",
+    "ingredients": [
+     "piment en poudre",
+     "sauce barbecue épaisse"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "sauce barbecue épaisse"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "tacos-de-poitrine-de-porc-caramelisee-salsa-prune-piment",
@@ -25943,7 +31787,27 @@
    "note": 4.9,
    "avis": 8,
    "raison": "seulement 8 avis de cuisiniers (il en faut 10)"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "selon la marque",
+    "ingredients": [
+     "petites tortillas de maïs"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "crème aigre"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "petites tortillas de maïs : Tortillas et chips de maïs : sans gluten si elles sont 100 % maïs, mais beaucoup de marques ajoutent du blé : gluten « selon la marque ».",
+   "crème aigre : Ingrédient avec une alternative (« ou… ») : les allergènes des deux choix sont comptés (ex. yaourt ou mayonnaise -> œufs)."
+  ]
  },
  {
   "id": "quesadillas-au-chorizo-cheddar",
@@ -26057,7 +31921,54 @@
    "note": 4.9,
    "avis": 8,
    "raison": "seulement 8 avis de cuisiniers (il en faut 10)"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "chorizo",
+     "grandes tortillas de blé"
+    ]
+   },
+   {
+    "allergene": "soja",
+    "statut": "selon la marque",
+    "ingredients": [
+     "chorizo"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "cheddar râpé",
+     "chorizo"
+    ]
+   },
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "chorizo"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "selon la marque",
+    "ingredients": [
+     "chorizo"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "chorizo"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "roti-de-porc-a-la-moutarde-carottes-au-bouillon",
@@ -26159,7 +32070,39 @@
    "note": 5.0,
    "avis": 1,
    "raison": "1 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "selon la marque",
+    "ingredients": [
+     "bouillon de légumes"
+    ]
+   },
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "bouillon de légumes"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "présent",
+    "ingredients": [
+     "moutarde",
+     "bouillon de légumes"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "moutarde"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "poitrine-de-porc-rotie-a-la-couenne-croustillante",
@@ -26252,7 +32195,9 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [],
+  "allergenes_a_relire": []
  },
  {
   "id": "bavette-pommes-de-terre-au-paprika-fume",
@@ -26352,7 +32297,9 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [],
+  "allergenes_a_relire": []
  },
  {
   "id": "hachis-parmentier-gratine",
@@ -26480,7 +32427,25 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "chapelure"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "beurre doux",
+     "emmental râpé"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "keftas-aux-epices-salade-de-poivrons-grilles",
@@ -26631,7 +32596,19 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "pains pita"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "Accompagnement proposé « Sauce au yaourt et à la menthe » : pas compté dans la liste, mais il peut apporter : lait."
+  ]
  },
  {
   "id": "chili-con-carne",
@@ -26764,7 +32741,31 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "selon la marque",
+    "ingredients": [
+     "bouillon de bœuf"
+    ]
+   },
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "bouillon de bœuf"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "selon la marque",
+    "ingredients": [
+     "bouillon de bœuf"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "courgettes-farcies-au-b-uf",
@@ -26876,7 +32877,24 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "chapelure"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "présent",
+    "ingredients": [
+     "vin blanc sec"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "tomates-farcies",
@@ -26998,7 +33016,31 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "chapelure"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "œuf"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "crème fraîche"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "bricks-croustillantes-au-b-uf-persil",
@@ -27097,7 +33139,17 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "feuilles de brick"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "cannellonis-a-la-viande-gratines",
@@ -27227,7 +33279,31 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "cannellonis"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "selon la marque",
+    "ingredients": [
+     "cannellonis"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "fromage râpé"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "carbonade-flamande-a-la-biere-brune",
@@ -27356,7 +33432,48 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "bière brune",
+     "tranches de pain d'épices"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "beurre doux",
+     "lard fumé"
+    ]
+   },
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "bouquet garni"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "présent",
+    "ingredients": [
+     "moutarde"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "lard fumé",
+     "moutarde"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "cote-de-b-uf-au-vin-rouge-echalotes-roties",
@@ -27476,7 +33593,31 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "farine"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "beurre doux"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "présent",
+    "ingredients": [
+     "vin rouge"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "steaks-haches-au-paprika",
@@ -27546,7 +33687,9 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [],
+  "allergenes_a_relire": []
  },
  {
   "id": "tournedos-saignants",
@@ -27608,7 +33751,9 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [],
+  "allergenes_a_relire": []
  },
  {
   "id": "paupiettes-de-veau-carottes-panais",
@@ -27720,7 +33865,39 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "selon la marque",
+    "ingredients": [
+     "paupiettes de veau"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "selon la marque",
+    "ingredients": [
+     "paupiettes de veau"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "selon la marque",
+    "ingredients": [
+     "paupiettes de veau"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "présent",
+    "ingredients": [
+     "paupiettes de veau",
+     "petit verre de vin blanc sec"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "roti-de-veau-petits-legumes-au-paprika",
@@ -27847,7 +34024,9 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [],
+  "allergenes_a_relire": []
  },
  {
   "id": "osso-bucco-de-veau-au-vin-blanc",
@@ -27960,7 +34139,24 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "bouquet garni"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "présent",
+    "ingredients": [
+     "vin blanc sec"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "moussaka-express-au-b-uf",
@@ -28083,7 +34279,19 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "fromage râpé"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "Accompagnement proposé « Salade verte et pain » : pas compté dans la liste, mais il peut apporter : gluten."
+  ]
  },
  {
   "id": "mini-pains-de-viande-glaces-au-ketchup",
@@ -28213,7 +34421,46 @@
    "note": 5.0,
    "avis": 5,
    "raison": "5 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "biscuits salés écrasés",
+     "sauce Worcestershire"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "œuf"
+    ]
+   },
+   {
+    "allergene": "poisson",
+    "statut": "présent",
+    "ingredients": [
+     "sauce Worcestershire"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "lait demi-écrémé"
+    ]
+   },
+   {
+    "allergene": "moutarde",
+    "statut": "selon la marque",
+    "ingredients": [
+     "ketchup"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "fajitas-de-b-uf-salsa-fraiche-au-citron-vert",
@@ -28344,7 +34591,17 @@
    "note": 5.0,
    "avis": 1,
    "raison": "1 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "tortillas de blé complet"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "tournedos-au-lard-sauce-champignons-whisky",
@@ -28490,7 +34747,41 @@
    "note": 5.0,
    "avis": 2,
    "raison": "2 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "selon la marque",
+    "ingredients": [
+     "sauce soja allégée en sel"
+    ]
+   },
+   {
+    "allergene": "soja",
+    "statut": "présent",
+    "ingredients": [
+     "sauce soja allégée en sel"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "tranches fines de poitrine fumée",
+     "beurre doux"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "tranches fines de poitrine fumée"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "sauce soja allégée en sel : Sauce soja : contient du soja ; presque toutes contiennent aussi du blé, sauf le tamari : gluten « selon la marque »."
+  ]
  },
  {
   "id": "brochettes-de-b-uf-au-gingembre-sriracha",
@@ -28614,7 +34905,42 @@
    "note": 4.0,
    "avis": 1,
    "raison": "1 avis, mais sur un site qui n'est pas dans les trois retenus"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "selon la marque",
+    "ingredients": [
+     "sauce soja"
+    ]
+   },
+   {
+    "allergene": "soja",
+    "statut": "présent",
+    "ingredients": [
+     "sauce soja"
+    ]
+   },
+   {
+    "allergene": "sésame",
+    "statut": "présent",
+    "ingredients": [
+     "huile de sésame",
+     "graines de sésame et oignon nouveau émincé (facultatif)"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "vinaigre de riz",
+     "sauce sriracha"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "sauce soja : Sauce soja : contient du soja ; presque toutes contiennent aussi du blé, sauf le tamari : gluten « selon la marque »."
+  ]
  },
  {
   "id": "carre-d-agneau-en-croute-de-pistaches-romarin",
@@ -28715,7 +35041,24 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "œuf"
+    ]
+   },
+   {
+    "allergene": "fruits à coque",
+    "statut": "présent",
+    "ingredients": [
+     "pistaches décortiquées"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "gozleme-a-l-agneau-poivron-vert-sumac",
@@ -28822,7 +35165,19 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "farine"
+    ]
+   }
+  ],
+  "allergenes_a_relire": [
+   "Accompagnement proposé « Salade de tomates et concombre, yaourt nature » : pas compté dans la liste, mais il peut apporter : lait."
+  ]
  },
  {
   "id": "boureks-a-la-viande-hachee-au-fromage-fondu",
@@ -28960,7 +35315,31 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "feuilles de brick"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "œuf"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "portions de fromage fondu"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "bricks-marocaines-au-b-uf-uf-harissa",
@@ -29090,7 +35469,31 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "feuilles de brick"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "œuf"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "emmental râpé"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "empanadas-au-b-uf-jalapenos-cheddar",
@@ -29276,7 +35679,41 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "farine",
+     "levure chimique"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "présent",
+    "ingredients": [
+     "œuf"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "beurre doux",
+     "cheddar râpé",
+     "gruyère râpé"
+    ]
+   },
+   {
+    "allergene": "sulfites",
+    "statut": "selon la marque",
+    "ingredients": [
+     "jalapeños marinés"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "msemen-farcis-au-b-uf-epice-coriandre",
@@ -29446,7 +35883,25 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "farine",
+     "semoule fine"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "beurre fondu"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  },
  {
   "id": "lasagnes-roulees-facon-cannellonis-bolognaise-bechamel",
@@ -29573,6 +36028,40 @@
    "note": null,
    "avis": 0,
    "raison": "fiche sans avis de cuisiniers"
-  }
+  },
+  "allergenes": [
+   {
+    "allergene": "gluten",
+    "statut": "présent",
+    "ingredients": [
+     "feuilles de lasagnes",
+     "farine"
+    ]
+   },
+   {
+    "allergene": "œufs",
+    "statut": "selon la marque",
+    "ingredients": [
+     "feuilles de lasagnes"
+    ]
+   },
+   {
+    "allergene": "lait",
+    "statut": "présent",
+    "ingredients": [
+     "beurre",
+     "lait",
+     "gruyère râpé"
+    ]
+   },
+   {
+    "allergene": "céleri",
+    "statut": "selon la marque",
+    "ingredients": [
+     "sauce tomate"
+    ]
+   }
+  ],
+  "allergenes_a_relire": []
  }
 ]

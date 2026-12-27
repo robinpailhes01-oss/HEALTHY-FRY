@@ -21,7 +21,8 @@ _Mis à jour le 27/12/2026 par la session HF-RECETTES._
 |---|---|
 | `banque_diners.json` | Les 250 recettes. Même forme que `recettes.json`, avec des champs en plus. C'est le fichier à donner à l'app. |
 | `reperes_cuisson.json` | 20 aliments (haut de cuisse, pavé de saumon, côte de porc…) avec la fourchette de température et de temps tirée des fiches notées, plus des retours lus sur Reddit. |
-| `verifier_banque.py` | Le script qui contrôle la banque et les repères, et réécrit les tableaux de cette page. |
+| `allergenes.py` | Calcule les allergènes de chaque fiche (14 allergènes de l'UE) à partir de ses ingrédients. |
+| `verifier_banque.py` | Le script qui contrôle la banque, les allergènes et les repères, et réécrit les tableaux de cette page. |
 | `classement_existant.json` | Le type de repas et la famille de chacune des 72 recettes d'origine. `recettes.json` n'est pas touché. |
 
 Pour vérifier :
@@ -71,6 +72,56 @@ Les champs de `recettes.json` sont tous là (`titre`, `categorie`, `portions`, `
 | `sources` | Pour chaque source : l'adresse, le site, le titre d'origine, le nombre de portions, la température et le temps tels qu'ils sont écrits sur la page, la note, le nombre d'avis et la date de consultation. |
 
 Les 12 rayons : Fruits et légumes, Boucherie et volaille, Poissonnerie, Charcuterie, Crèmerie et œufs, Épicerie salée, Épicerie sucrée, Épices et condiments, Boulangerie, Surgelés, Rayon frais, Boissons.
+
+## Les allergènes
+
+Chaque fiche porte deux champs, calculés par `allergenes.py` à partir de ses ingrédients (nom et précision), pour les **14 allergènes réglementaires de l'UE** : gluten, crustacés, œufs, poisson, arachide, soja, lait, fruits à coque, céleri, moutarde, sésame, sulfites, lupin, mollusques. L'arachide est comptée à part, jamais dans les fruits à coque.
+
+| Champ | Contenu |
+|---|---|
+| `allergenes` | Une ligne par allergène trouvé : `allergene`, `statut`, et `ingredients` (ceux qui l'apportent). Liste vide si la recette n'en contient aucun (25 fiches : viande, poisson ou légumes simples, vérifiées une par une). |
+| `allergenes_a_relire` | Les cas où la session a hésité, avec la raison. Vide s'il n'y en a pas. 103 fiches en ont au moins un. |
+
+- **« présent »** : l'ingrédient contient l'allergène quelle que soit la marque (farine de blé, feta, œuf, tofu, moutarde…).
+- **« selon la marque »** : produit du commerce dont la composition change d'une marque à l'autre (saucisses, boudin, chorizo, pâte feuilletée, bouillon, mélanges d'épices, sauce soja, falafels, chapelure assaisonnée…). Il faut lire l'étiquette du produit acheté. On ne devine pas : on signale.
+- Si un ingrédient apporte un allergène « présent » et un autre le même « selon la marque », la recette dit « présent ».
+- L'**accompagnement proposé** (champ `accompagnement`, sans quantité) n'est pas compté, car il n'est pas dans la liste de courses. Quand il peut apporter un allergène de plus (pain, pâtes, crème…), c'est écrit dans `allergenes_a_relire` (31 fiches).
+- `verifier_banque.py` échoue si une fiche n'a pas ces champs ou s'ils ne correspondent plus à ses ingrédients : après une modification d'ingrédient, relancer `python3 data/recettes/allergenes.py`.
+- Les 980 ingrédients différents de la banque ont été relus à l'œil après le calcul : ceux sans allergène (pour attraper un oubli) et ceux avec (pour attraper une fausse alerte, par exemple « beurre pour le moule » lu comme des moules).
+
+| Allergène | Fiches où il est présent | Fiches « selon la marque » seulement |
+|---|---|---|
+| gluten | 117 | 48 |
+| crustacés | 6 | 0 |
+| œufs | 61 | 15 |
+| poisson | 30 | 1 |
+| arachide | 4 | 0 |
+| soja | 33 | 14 |
+| lait | 127 | 18 |
+| fruits à coque | 9 | 5 |
+| céleri | 1 | 58 |
+| moutarde | 24 | 52 |
+| sésame | 20 | 6 |
+| sulfites | 28 | 74 |
+| lupin | 0 | 0 |
+| mollusques | 2 | 0 |
+
+**Cas où la session a hésité** (à relire par un humain avant la sortie) :
+
+- Quenelles nature : la source ne donne pas la composition. Des quenelles nature du commerce sont faites de semoule ou farine de blé, d'œufs, de lait et de beurre : gluten, œufs et lait mis « présent ». (1 fiche(s))
+- Sauce Worcestershire « en version végétarienne » : la sauce classique contient de l'anchois. Poisson mis « selon la marque », pas retiré. (1 fiche(s))
+- Sauce verte péruvienne : c'est une autre recette de la source, non lue. Ces sauces contiennent souvent mayonnaise et fromage frais : lait et œufs mis « selon la marque ». (1 fiche(s))
+- Tortillas et chips de maïs : sans gluten si elles sont 100 % maïs, mais beaucoup de marques ajoutent du blé : gluten « selon la marque ». (2 fiche(s))
+- Tortillas « de blé ou de maïs » : le blé est proposé, gluten mis « présent ». (1 fiche(s))
+- Gnocchis : farine de blé dans les gnocchis du commerce (gluten « présent ») ; œufs selon la marque. (4 fiche(s))
+- Sauce soja : contient du soja ; presque toutes contiennent aussi du blé, sauf le tamari : gluten « selon la marque ». (30 fiche(s))
+- Mirin, vin de Shaoxing, cidre : sulfites probables (« présent » pour le cidre, « selon la marque » pour le mirin) ; le Shaoxing est souvent fait avec du blé : gluten « selon la marque ». (6 fiche(s))
+- Pesto : le parmesan donne le lait ; les pignons ne sont pas un des 14 allergènes, mais des pestos du commerce ajoutent des noix de cajou : fruits à coque « selon la marque ». (5 fiche(s))
+- Flocons d'avoine : l'avoine fait partie des céréales à gluten de la liste UE : gluten « présent ». (1 fiche(s))
+- Vinaigre de malt : fait à partir d'orge, gluten mis « présent ». (1 fiche(s))
+- Mélange de céréales cuites (Jow) : la marque n'est pas donnée ; ces mélanges ont souvent du blé ou de l'épeautre : gluten « selon la marque ». (1 fiche(s))
+- Ingrédient avec une alternative (« ou… ») : les allergènes des deux choix sont comptés (ex. yaourt ou mayonnaise -> œufs). (31 fiche(s))
+- Lait ou fromage « sans lactose » / lait que la source remplace par une boisson coco : sans lactose ne veut pas dire sans protéines de lait, lait laissé « présent ». (1 fiche(s))
 
 ## Les règles suivies
 
@@ -674,6 +725,7 @@ Aucune des 250 recettes n'a encore été cuisinée par Robin. Quand tu en cuisin
 - **13/12/2026 — Plafond Treg pour ce chantier : 1 $.** Raison : Reddit et X ne se lisent qu'avec cet outil payant, et une recherche coûte 0,001 à 0,002 $. Dépensé : 0,05 $.
 - **13/12/2026 — Robin veut des recettes dont il n'a pas à vérifier les temps lui-même.** Raison : il ne peut pas cuisiner 50 plats avant de sortir l'app. Conséquence : une recette n'entre dans la banque que si sa fiche est notée 4/5 ou plus par au moins 10 cuisiniers sur un des trois sites retenus ; les autres passent en réserve. « testée : non » reste écrit, parce que personne chez nous ne l'a cuisinée : c'est la preuve qui change, pas l'étiquette.
 - **13/12/2026 — Il faut au moins 200 recettes dans la banque, y compris celles qui n'ont pas de preuve.** Raison, avec les mots de Robin : « même si elles ne sont pas testées, il nous faut au moins 200 recettes ». Conséquence : les recettes sans avis de cuisiniers entrent dans la banque, chacune avec son niveau de preuve écrit, pour que l'app puisse les distinguer.
+- **27/12/2026 — Allergènes sur chaque fiche** (demande de Robin transmise par le QG). Raison : l'app devinait les allergènes par mots-clés et a raté du gluten sur 5 plats ; c'est une question de sécurité. Fait : champs `allergenes` et `allergenes_a_relire` sur les 250 fiches, script qui échoue si un champ manque.
 - **27/12/2026 — « Rajoute des dîners végétariens »** (demande de Robin transmise par le QG : au moins 30 nouveaux dîners végétariens notés). Raison : la banque n'en avait que 19 utilisables dans les menus. Fait : 44 ajoutés, tous notés (⚠️), soit 63 végétariens notés en tout. Treg : 0 $ de plus.
 
 ## Choix faits par la session, à confirmer par Robin
@@ -692,6 +744,7 @@ Aucune des 250 recettes n'a encore été cuisinée par Robin. Quand tu en cuisin
 | Au moins 200 recettes | Fait : 250 (67 ✅, 77 ⚠️, 106 sans avis). |
 | Au moins 30 dîners végétariens notés en plus (27/12) | Fait : 44 ajoutés, tous ⚠️ ; 63 végétariens notés en tout (13 ✅, 50 ⚠️). |
 | Un fichier de recettes vérifié par un script | Fait : script sans erreur, 273 pages relues (réglages, notes et avis). |
+| Allergènes UE sur chaque fiche (27/12) | Fait : 250 fiches, 103 avec un point à relire par un humain. |
 | Un tableau des dîners par famille | Fait, ci-dessus. |
 | La liste de ce qui reste à tester | Fait, ci-dessus : les 183 recettes sans ✅, plus 2 recettes ✅ dont le temps sort du repère. |
 | Reddit et X | Fait avec Treg, 0,05 $ sur 1 $. Reddit sert aux repères, X n'a rien donné. |
