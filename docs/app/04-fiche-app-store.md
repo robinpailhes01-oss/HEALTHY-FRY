@@ -111,13 +111,14 @@ Chaque ligne est une promesse écrite plus haut. Si elle n'est pas tenue, on ret
 | « Les quantités pour ta tablée » | Plusieurs recettes sans quantités précises |
 | « Refaite chaque dimanche » | À construire |
 | « Pavé de saumon en 10 minutes », filet mignon, lasagnes | Recettes présentes dans `data/recettes/recettes.json` |
-| « Si tu dis non, rien ne nous est envoyé » (page de confidentialité) | Fait dans l'app (commit `3224389`), relu dans le code. À vérifier sur un vrai iPhone. |
+| « Si tu dis non, aucune mesure ne nous est envoyée » (page de confidentialité) | Fait dans l'app (commit `3224389`), relu dans le code. À vérifier sur un vrai iPhone. |
 | « Tu peux arrêter la mesure à tout moment », interrupteur en bas de l'onglet Courses | Fait dans l'app, relu dans le code |
 | « Donne-nous ton identifiant », affiché sous l'interrupteur | Fait dans l'app, relu dans le code |
 | « Ce que tu ne manges pas reste sur ton téléphone » | Fait dans l'app, relu dans le code |
 | « Nous n'enregistrons ni ta position ni ta ville » | Réglé dans l'app. Reste : le réglage dans le projet PostHog, puis la vérification sur un envoi réel (ville absente, adresse IP non gardée). |
-| « L'app contacte RevenueCat dès que l'écran de l'offre s'ouvre » et la liste de ce qu'il reçoit | Vrai dans le code de l'app, éteint sans clé. Ce que RevenueCat reçoit vient de ses pages, pas d'un envoi observé : à vérifier sur un achat de test. |
+| « L'app interroge RevenueCat à chaque ouverture » et la liste de ce qu'il reçoit | Vrai dans le code de l'app, éteint sans clé. Ce que RevenueCat reçoit vient de ses pages, pas d'un envoi observé : à vérifier sur un achat de test. |
 | « Écris-nous pour effacer tes données d'abonnement » | Il manque l'affichage de l'identifiant RevenueCat dans l'app |
+| « Healthy Fry+ ouvre Ma semaine et Courses, les recettes et la cuisson restent gratuites » | Fait dans l'app (commit `cde972e`), relu dans le code. Inactif pendant la période de test et sans clé. |
 | Prix et essai | Décidés (voir `docs/decisions.md`). Les montants ne sont plus écrits dans la description : ils s'affichent sur l'écran d'offre de l'app. |
 
 ## Relecture du 13/12/2026
@@ -223,7 +224,7 @@ La fenêtre ne donne plus de détails : c'est la page de confidentialité qui le
 | Autres données d'utilisation | Oui | Analyse | Non |
 | Autres types de données (réponses au questionnaire : foyer, marque, objectif, comment tu nous as connus) | Oui | Analyse | Non |
 | Localisation approximative (ville, par la mesure) | Non. Coupée dans l'app ; reste à la couper dans le projet PostHog et à vérifier sur un envoi réel. | | |
-| Achats (historique d'achats) | Oui, dès que la clé RevenueCat est posée. Demandé par RevenueCat à toutes les apps qui l'utilisent. | Analyse et Fonctionnement de l'app (les deux, d'après RevenueCat) | Non : identifiant au hasard, pas de compte |
+| Achats (historique d'achats) | Oui, dès que la clé RevenueCat est posée. Demandé par RevenueCat à toutes les apps qui l'utilisent. L'app l'interroge à chaque ouverture, avec un identifiant au hasard, que la personne ait accepté la mesure ou non. | Analyse et Fonctionnement de l'app (les deux, d'après RevenueCat) | Non : identifiant au hasard, pas de compte |
 | Localisation approximative (pays) | Oui par prudence, dès que la clé RevenueCat est posée : son guide dit que le pays déduit de l'adresse IP peut compter comme localisation approximative. | Fonctionnement de l'app | Non |
 
 - Suivi publicitaire (« tracking » chez Apple) : **non**. Aucune donnée n'est croisée avec celles d'une autre entreprise pour de la publicité, ni vendue.
@@ -233,15 +234,17 @@ La fenêtre ne donne plus de détails : c'est la page de confidentialité qui le
 
 ### L'abonnement (RevenueCat)
 
-Écrit le 27/12/2026 d'après le code de l'app (commit `488a955`, `app/src/etat/abonnement.ts` et `app/src/app/offre.tsx`) et d'après la documentation et le contrat de RevenueCat. Le code de RevenueCat lui-même n'a pas été lu : ce qu'il envoie vient de ses propres pages.
+Écrit le 27/12/2026 d'après le code de l'app (commits `488a955` et `cde972e` ; `app/src/etat/abonnement.ts`, `app/src/etat/acces.ts` et `app/src/app/offre.tsx`) et d'après la documentation et le contrat de RevenueCat. Le code de RevenueCat lui-même n'a pas été lu : ce qu'il envoie vient de ses propres pages.
 
 | Ce que le code de l'app fait | Détail |
 |---|---|
 | Éteint sans clé | Sans la clé RevenueCat chez Expo, RevenueCat n'est jamais contacté. C'est l'état actuel. |
-| Démarre à l'ouverture de l'écran d'offre | Avec une clé, l'app contacte RevenueCat dès que l'écran d'offre s'affiche, pour lire les prix d'Apple. Donc pour toute personne qui voit l'offre, qu'elle s'abonne ou non. |
+| Démarre à chaque ouverture de l'app | Avec une clé, l'app interroge RevenueCat dès son lancement pour savoir si la personne est abonnée, puis à l'écran d'offre pour lire les prix d'Apple. Donc pour toute personne qui ouvre l'app, abonnée ou non. |
 | Ne dépend pas de l'accord de mesure | La fenêtre « Nous aider à améliorer l'app ? » ne règle que la mesure. RevenueCat sert à vendre et à vérifier l'abonnement : il démarre aussi après un « Non merci ». |
 | Aucun compte | L'app ne donne à RevenueCat ni nom, ni e-mail, ni identifiant choisi par nous. RevenueCat crée alors son propre identifiant au hasard, gardé sur le téléphone, différent de celui de la mesure. |
-| Trois actions | Lire les prix, acheter une formule, restaurer un achat. Rien d'autre. |
+| Quatre actions | Savoir si la personne est abonnée, lire les prix, acheter une formule, restaurer un achat. Rien d'autre. |
+| Ce qui est fermé sans abonnement | « Ma semaine » et « Courses ». Les recettes et la cuisson restent ouvertes. Rien n'est fermé pendant la période de test ni sans clé. |
+| L'interrupteur de mesure reste accessible sans abonnement | Il est affiché en bas de l'écran fermé de l'onglet Courses. |
 | Une étape de mesure en plus | « essai lancé », avec la formule, après un achat réussi. Elle part chez PostHog seulement si la personne a dit oui à la mesure. |
 
 | Ce que RevenueCat dit recevoir et faire | Source |
@@ -259,11 +262,12 @@ Trois points à passer :
 |---|---|
 | Les données d'abonnement partent aux États-Unis | La mesure reste en Europe, pas l'abonnement. La page le dit. Le contrat de traitement des données de RevenueCat est à accepter à la création du compte. |
 | Effacer les données d'abonnement d'une personne | Il faut l'identifiant RevenueCat de son téléphone. L'app ne l'affiche pas : seul l'identifiant de la mesure est affiché. À ajouter dans l'app, au même endroit. |
+| Le texte de l'interrupteur dans l'app | Éteint, il affiche « Rien ne nous est envoyé. » Une fois la clé RevenueCat posée, ce n'est plus exact : l'abonnement est vérifié quand même. À remplacer par « Aucune mesure n'est envoyée. » |
 | Pas vérifié | Un vrai achat ; ce que le code de RevenueCat envoie réellement ; s'il lit un identifiant de l'appareil sans qu'on le demande (rien trouvé dans ses pages). |
 
 ### Texte de la page de confidentialité (brouillon)
 
-Écrit pour l'app au commit `488a955`, clé RevenueCat posée. Les passages entre crochets manquent encore. À ne pas mettre en ligne en l'état.
+Écrit pour l'app au commit `cde972e`, clé RevenueCat posée et période de test terminée. Les passages entre crochets manquent encore. À ne pas mettre en ligne en l'état.
 
 > **Confidentialité de Healthy Fry**
 >
@@ -272,13 +276,13 @@ Trois points à passer :
 > Healthy Fry est une app éditée par Harmonie Group. Pour toute question sur tes données : [adresse de contact à donner par Robin].
 >
 > **En bref**
-> Pas de compte, pas de nom, pas d'adresse e-mail. Pas de publicité, et nous ne vendons aucune donnée. Si tu es d'accord, nous comptons comment l'app est utilisée, pour l'améliorer. Si tu dis non, rien ne nous est envoyé.
+> Pas de compte, pas de nom, pas d'adresse e-mail. Pas de publicité, et nous ne vendons aucune donnée. Si tu es d'accord, nous comptons comment l'app est utilisée, pour l'améliorer. Si tu dis non, aucune mesure ne nous est envoyée. À part ça, l'app vérifie seulement si tu es abonné.
 >
 > **Ce qui reste sur ton téléphone**
 > Tes réponses au questionnaire, ta semaine de dîners et ta liste de courses sont gardées sur ton téléphone. Elles servent à composer ta semaine. Ce que tu ne manges pas reste sur ton téléphone : nous ne le recevons jamais. Si tu supprimes l'app, tout est effacé.
 >
 > **Ce que nous mesurons, si tu as dit oui**
-> La première fois que tu touches « Préparer ma semaine », une petite fenêtre s'ouvre : « Nous aider à améliorer l'app ? Nous comptons comment elle est utilisée, sans ton nom. Tu peux changer d'avis dans l'onglet Courses. » Tu réponds « Oui » ou « Non merci ». L'app marche de la même façon dans les deux cas, et la question n'est posée qu'une fois. Avant ta réponse, rien ne nous est envoyé. La fenêtre est courte : le détail est ici.
+> La première fois que tu touches « Préparer ma semaine », une petite fenêtre s'ouvre : « Nous aider à améliorer l'app ? Nous comptons comment elle est utilisée, sans ton nom. Tu peux changer d'avis dans l'onglet Courses. » Tu réponds « Oui » ou « Non merci ». L'app marche de la même façon dans les deux cas, et la question n'est posée qu'une fois. Avant ta réponse, aucune mesure ne nous est envoyée. La fenêtre est courte : le détail est ici.
 >
 > Si tu dis oui, l'app nous envoie :
 > • les étapes de ton parcours : ouverture de l'app, questionnaire, semaine affichée, offre vue ou fermée, essai demandé ou lancé, plat changé, recette ouverte, cuisson lancée ou terminée, liste partagée ;
@@ -292,7 +296,7 @@ Trois points à passer :
 > À comprendre où l'app est claire et où elle ne l'est pas, quelles recettes sont cuisinées, et si l'offre est comprise. À rien d'autre : pas de publicité, pas de profil vendu ou partagé.
 >
 > **Changer d'avis**
-> Tu peux arrêter ou reprendre la mesure à tout moment : ouvre l'onglet Courses, descends tout en bas, et touche l'interrupteur « Aider à améliorer l'app ». Dès que tu l'éteins, plus rien ne nous est envoyé.
+> Tu peux arrêter ou reprendre la mesure à tout moment, avec ou sans abonnement : ouvre l'onglet Courses, descends tout en bas, et touche l'interrupteur « Aider à améliorer l'app ». Dès que tu l'éteins, plus aucune mesure ne nous est envoyée.
 >
 > **Qui reçoit ces données**
 > Les mesures vont chez PostHog, notre outil de mesure, qui les héberge pour nous sur des serveurs situés dans l'Union européenne (Francfort, en Allemagne). PostHog les traite pour notre compte et ne les utilise pas pour de la publicité. Les données d'abonnement vont chez RevenueCat : voir « L'abonnement » plus bas.
@@ -301,9 +305,9 @@ Trois points à passer :
 > [Durée à fixer et à régler dans PostHog. Repère de la CNIL pour une mesure d'audience : 25 mois au plus.]
 >
 > **L'abonnement**
-> Le paiement de Healthy Fry+ passe par ton compte Apple. Nous ne voyons ni ta carte ni tes coordonnées bancaires.
+> Healthy Fry+ ouvre « Ma semaine » et « Courses ». Les recettes et la cuisson restent gratuites. Le paiement passe par ton compte Apple : nous ne voyons ni ta carte ni tes coordonnées bancaires. Ton abonnement se gère et s'annule dans les réglages de ton iPhone : Réglages, ton nom, puis Abonnements.
 >
-> Pour afficher les prix et savoir si tu es abonné, l'app utilise RevenueCat. Elle le contacte dès que l'écran de l'offre s'ouvre, que tu t'abonnes ou non, et quel que soit ton choix sur la mesure : sans lui, l'abonnement ne peut pas fonctionner. RevenueCat reçoit :
+> Pour savoir si tu es abonné et pour afficher les prix, l'app utilise RevenueCat. Elle l'interroge à chaque ouverture, que tu sois abonné ou non, et quel que soit ton choix sur la mesure : sans lui, l'app ne peut pas savoir ce qu'elle doit t'ouvrir. RevenueCat reçoit :
 > • un identifiant créé au hasard pour ton installation, différent de celui de la mesure. Il ne contient ni ton nom ni ton adresse ;
 > • le type de ton téléphone et sa version d'iOS ;
 > • ton pays : celui de ton achat, ou sinon celui de ton adresse IP, qui n'est pas gardée ;
@@ -311,7 +315,7 @@ Trois points à passer :
 >
 > RevenueCat est une entreprise américaine. Ces données sont hébergées aux États-Unis, dans le cadre des clauses contractuelles types de la Commission européenne. RevenueCat les traite pour notre compte et ne s'en sert pas pour de la publicité. Elles sont gardées [durée à fixer ; au plus tard jusqu'à la fin de notre contrat avec RevenueCat].
 >
-> Pour effacer tes données d'abonnement, écris-nous à [adresse de contact]. [À préciser : comment nous donner l'identifiant RevenueCat, que l'app n'affiche pas encore.] Effacer ces données n'arrête pas ton abonnement : il se résilie dans les réglages de ton iPhone.
+> Pour effacer tes données d'abonnement, écris-nous à [adresse de contact]. [À préciser : comment nous donner l'identifiant RevenueCat, que l'app n'affiche pas encore.] Effacer ces données n'arrête pas ton abonnement : lui se résilie dans les réglages de ton iPhone.
 >
 > **Tes droits**
 > Tu peux demander à voir, corriger ou effacer les données qui te concernent en écrivant à [adresse de contact]. Comme il n'y a pas de compte, nous ne savons pas quelles mesures viennent de ton téléphone. Pour que nous les retrouvions, donne-nous ton identifiant : il est affiché sous l'interrupteur « Aider à améliorer l'app », en bas de l'onglet Courses, et tu peux le copier d'un geste. Il n'apparaît que si tu as dit oui au moins une fois. S'il n'y est pas, c'est que nous n'avons rien reçu de ton téléphone. Si tu estimes que tes droits ne sont pas respectés, tu peux saisir la CNIL (cnil.fr).
