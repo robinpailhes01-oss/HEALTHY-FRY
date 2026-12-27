@@ -318,15 +318,15 @@ Corrigé d'après son test du 14/12, mais vu seulement dans l'aperçu navigateur
 - Le partage n'envoie pas les articles déjà cochés (il envoie ce qui reste à acheter).
 - Le minuteur ne sonne pas si l'app est fermée ou le téléphone verrouillé (pas de notification).
 - Une nouvelle semaine est composée gratuitement quand l'ancienne est finie : à brancher sur l'abonnement.
-- Icône provisoire. L'identifiant `com.healthyfry.app` est dans `app.json`, mais pas encore réservé chez Apple : on ne sait pas s'il est libre.
+- Icône : choisie par Robin le 27/12/2026 (panier d'airfryer, trois frites et une feuille sur fond vert, faite avec Nano Banana 3). L'identifiant `com.healthyfry.app` est réservé chez Apple.
 
 ## Ce qui attend Robin
 
 1. Retester sur son iPhone dans « Expo Go », surtout les quatre points du tableau « À vérifier sur l'iPhone ».
    Cette session n'envoie rien sur Expo : c'est le QG qui envoie la version de test, avec l'OK de Robin, sur son
    projet `@robinpailhes/healthy-fry`.
-2. L'accès au compte Apple Developer, le jour où on veut une version installable (TestFlight).
-3. TestFlight : les réglages sont prêts (`app.json`, `eas.json`, profil « testflight »), identifiant choisi avec Robin le 27/12/2026. Rien n'est fabriqué ni envoyé : il faut l'accès Apple (clé dans les secrets, jamais dans un fichier) et l'OK de Robin.
+2. Accès Apple : la clé d'envoi et le certificat sont rangés chez Expo (certificat valable jusqu'au 11/03/2027). Rien dans le dépôt.
+3. TestFlight : première version (0.1.0, build 2) disponible le 27/12/2026, avec l'OK de Robin. Fiche App Store Connect 6852780973, groupe interne « Team (Expo) », Robin seul testeur. `react-native-purchases` reste en version 11 : la 12 ne s'installe plus avec CocoaPods et bloque la fabrication.
 4. Confirmer la règle des niveaux de preuve dans les menus.
 5. Dire s'il faut remettre dans les menus les 8 plats des fiches d'origine (ils n'ont pas de portions réglables).
 6. Avant la sortie : passer `MODE_TEST` à non.
