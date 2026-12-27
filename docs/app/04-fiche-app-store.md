@@ -77,10 +77,10 @@ La capture est la publicité ; la légende dit ce que l'image ne peut pas dire.
 | 1 | Accueil « Ce soir » | > Ce soir, c'est déjà choisi. | 5 |
 | 2 | Sa semaine | > Sept dîners, prêts chaque dimanche. | 5 |
 | 3 | Liste de courses | > Une seule liste, rangée par rayon. | 6 |
-| 4 | Cuisson (cadran) | > 180 °C, 10 minutes. Le cadran veille. | 7 |
+| 4 | Cuisson (cadran) | > 180 °C, 10 minutes. L'écran reste allumé. | 7 |
 | 5 | Recette | > La recette reste gratuite. | 4 |
 
-Les captures se feront sur la vraie app, pas sur la maquette. Cinq captures : celle de l'import d'un lien est retirée, l'import sort après la version 1.
+Aucune capture ne doit montrer ni promettre un rappel ou une notification : l'app n'en envoie pas (choix de Robin du 27/12/2026, la phrase « Dans 2 jours : rappel » est retirée de l'offre). Les captures se feront sur la vraie app, pas sur la maquette. Cinq captures : celle de l'import d'un lien est retirée, l'import sort après la version 1.
 
 ## Variantes
 
@@ -109,7 +109,8 @@ Chaque ligne est une promesse écrite plus haut. Si elle n'est pas tenue, on ret
 |---|---|
 | « Sept dîners pour ta semaine » | Pas assez de vrais dîners dans la banque de recettes |
 | « Les quantités pour ta tablée » | Plusieurs recettes sans quantités précises |
-| « Refaite chaque dimanche » | À construire |
+| « Refaite chaque dimanche », « prêts chaque dimanche » | À construire : au commit `959cb60`, l'app ne refait pas la semaine le dimanche. Et sans notification, « prête » veut dire « prête quand tu ouvres l'app », pas « on te prévient ». |
+| Aucun rappel, aucune notification promis | Vérifié le 27/12/2026 dans le nom, le sous-titre, le texte promotionnel, la description, les légendes et la page de confidentialité. L'app vibre à la fin d'une cuisson seulement si elle est ouverte. |
 | « Pavé de saumon en 10 minutes », filet mignon, lasagnes | Recettes présentes dans `data/recettes/recettes.json` |
 | « Si tu dis non, aucune mesure ne nous est envoyée » (page de confidentialité) | Fait dans l'app (commit `3224389`), relu dans le code. À vérifier sur un vrai iPhone. |
 | « Tu peux arrêter la mesure à tout moment », interrupteur en bas de l'onglet Courses | Fait dans l'app, relu dans le code |
@@ -134,6 +135,10 @@ Chaque fait de la fiche a été revérifié. Ce qui a changé, et pourquoi :
 | Recettes citées | Saumon citron et herbes (180 °C, 10 min), filet mignon miel et romarin (180 °C, 20 min), lasagnes potimarron et ricotta (170 °C, 15 min) : toutes dans `data/recettes/recettes.json`. | Rien à changer. |
 | Limites de caractères | Nom 30, sous-titre 30, texte promotionnel 170, description 4 000, mots-clés 100 : confirmées sur les pages d'Apple. | Compteurs remesurés. |
 | Captures | Apple montre la première à la troisième capture dans les résultats de recherche, 10 au maximum, et elles doivent montrer l'app en train de servir. | L'ordre actuel est le bon : les trois premières portent la promesse payante. |
+
+### Vérification du 27/12/2026 : rappels et notifications
+
+Robin a fait retirer « Dans 2 jours : rappel » de l'offre. La fiche ne promettait aucun rappel ni aucune notification. Une seule légende pouvait le laisser croire : « Le cadran veille. » (capture 4). Elle devient « L'écran reste allumé. », qui est vrai dans l'app.
 
 ### Choix de Robin du 13/12/2026 (transmis par le QG, notés dans `docs/decisions.md`)
 
