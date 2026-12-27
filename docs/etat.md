@@ -34,7 +34,7 @@ Travail de contenu révélé par la maquette (avant de construire) :
 Composants iOS à faire directement dans la vraie app (pas dans la maquette), par ordre d'intérêt : le minuteur sur l'écran verrouillé (Live Activity), la feuille qui monte du bas pour changer un plat, la barre d'onglets en verre du système, les vibrations, le widget « Ce soir ».
 
 Ce qui attend Robin (détail dans `QG-HEALTHY-FRY.md`) :
-- ~~Récupérer l'accès à son compte Apple~~ : fait le 27/12/2026 selon Robin. Vendeur choisi le 27/12 : Harmonie Group. Reste : faire confirmer l'objet social par le comptable, obtenir le numéro D-U-N-S, passer le compte Apple en « organisation », puis signer le contrat des apps payantes. TestFlight en pause en attendant l'audit « 10 000 €/mois » de la session socle.
+- ~~Récupérer l'accès à son compte Apple~~ : fait le 27/12/2026 selon Robin. Vendeur choisi le 27/12 : Harmonie Group. Numéro D-U-N-S obtenu le 27/12. Demande de passage du compte Apple en compte société (HARMONIE GROUP) soumise par Robin le 27/12 : Apple n'a pas encore répondu, et n'annonce pas de délai. Apple peut encore demander des papiers, un site ou un email au nom de la société. Comptable : OK selon Robin, avec un numéro de TVA (pas d'écrit dans le dossier). RevenueCat est configuré (produits healthyfry_annuel et healthyfry_mensuel), la vente reste éteinte. Ensuite : contrat « Apps payantes », abonnements chez Apple, liaison RevenueCat, achat de test sur TestFlight (avec l'OK de Robin). TestFlight en pause en attendant l'audit « 10 000 €/mois » de la session socle.
 - Donner une date de livraison visée. (Objectif fixé le 27/12 : 1 000 €/mois au bout de 3 mois.)
 - Import TikTok/Insta : dans la version 1 ou juste après.
 - Tester le socle de l'app sur son iPhone (Expo Go).
@@ -45,3 +45,10 @@ Ce qui attend Robin (détail dans `QG-HEALTHY-FRY.md`) :
 ## Contenu TikTok
 
 Voir `ANALYSE.md` (analyse du 04/11/2026), `montage/` et `motion/` (vidéos recettes), `data/recettes/` (72 recettes, 56 complètes).
+
+## Point du 27/12/2026 (après-midi)
+- **App** : sur TestFlight depuis le 27/12 (0.1.0 build 3, Robin seul testeur, paiements éteints), et version 6 sur Expo (page Réglages). Branche socle à `7dfe878` : 310 tests. 250 recettes, 144 plats dans les menus, tous avec photo (WebP, 9,5 Mo). Allergènes UE écrits dans chaque fiche et affichés sur la fiche recette.
+- **À relire par un humain avant la sortie** : 106 fiches qui ont un point d'allergène à vérifier.
+- **Icône** : choisie par Robin le 27/12 (« Icône 2 », panier crème et frites sur fond vert), dans l'app depuis TestFlight build 3.
+- **Crédits Higgsfield** : environ 5,5 restants.
+- **Ouvert côté Robin** : adresse de contact, durée de conservation, âge visé, « prête chaque dimanche », règle Apple 5.1.1(ii) et dispense CNIL, contrat des apps payantes.
