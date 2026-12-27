@@ -111,10 +111,11 @@ Chaque ligne est une promesse écrite plus haut. Si elle n'est pas tenue, on ret
 | « Les quantités pour ta tablée » | Plusieurs recettes sans quantités précises |
 | « Refaite chaque dimanche » | À construire |
 | « Pavé de saumon en 10 minutes », filet mignon, lasagnes | Recettes présentes dans `data/recettes/recettes.json` |
-| « Si tu dis non, rien ne nous est envoyé » (page de confidentialité) | À construire dans l'app : écran d'accord avant le premier envoi |
-| « Tu peux arrêter la mesure à tout moment » | À construire dans l'app |
-| « Ce que tu ne manges pas reste sur ton téléphone » | À changer dans l'app : aujourd'hui le contenu de la réponse est envoyé |
-| « Nous n'enregistrons ni ta position ni ta ville » | À régler dans l'app et dans le projet PostHog, puis à vérifier sur un envoi réel (ville absente, adresse IP non gardée) |
+| « Si tu dis non, rien ne nous est envoyé » (page de confidentialité) | Fait dans l'app (commit `3224389`), relu dans le code. À vérifier sur un vrai iPhone. |
+| « Tu peux arrêter la mesure à tout moment », interrupteur en bas de l'onglet Courses | Fait dans l'app, relu dans le code |
+| « Donne-nous ton identifiant », affiché sous l'interrupteur | Fait dans l'app, relu dans le code |
+| « Ce que tu ne manges pas reste sur ton téléphone » | Fait dans l'app, relu dans le code |
+| « Nous n'enregistrons ni ta position ni ta ville » | Réglé dans l'app. Reste : le réglage dans le projet PostHog, puis la vérification sur un envoi réel (ville absente, adresse IP non gardée). |
 | Prix et essai | Décidés (voir `docs/decisions.md`). Les montants ne sont plus écrits dans la description : ils s'affichent sur l'écran d'offre de l'app. |
 
 ## Relecture du 13/12/2026
@@ -156,7 +157,7 @@ Statut : **brouillon, rien n'est en ligne, rien n'est déclaré chez Apple.** É
 
 ### Ce que l'app envoie vraiment
 
-État de l'app au commit `7519b6d`, **avant** les trois changements décidés par Robin plus bas. Tant que la clé PostHog n'est pas posée chez Expo, rien ne part. Une fois posée :
+État de l'app au commit `7519b6d`, **avant** les trois changements décidés par Robin plus bas (faits depuis, au commit `3224389`). Tant que la clé PostHog n'est pas posée chez Expo, rien ne part. Une fois posée :
 
 | Ce qui part | D'où ça vient | Détail |
 |---|---|---|
@@ -192,7 +193,20 @@ Robin a dit « Oui » aux trois recommandations. À noter par le QG dans `docs/d
 
 Raison : la CNIL demande l'accord pour ce qui n'est pas nécessaire au fonctionnement, et ne dispense que les mesures qui produisent uniquement des statistiques anonymes. Ici on suit un parcours de vente téléphone par téléphone. Ce n'est pas un avis juridique.
 
-Ces trois changements ne sont pas encore dans l'app. La déclaration et le texte ci-dessous décrivent l'app **après** ces changements : ils ne sont vrais qu'une fois les changements faits et vérifiés.
+Ces trois changements sont dans l'app depuis le commit `3224389` (branche `claude/intelligent-ptolemy-4djozy`). Relu dans le code le 27/12/2026 :
+
+| Ce que le code fait | Où |
+|---|---|
+| L'outil de mesure n'est démarré qu'après un oui. Avant la réponse, et après un non, rien ne part, pas même « application ouverte ». | `app/src/etat/mesure.ts` |
+| L'écran d'accord « Nous aider à améliorer l'app ? » s'affiche après l'accueil, avant la première question. « Oui, d'accord » et « Non merci » ont le même bouton. | `app/src/app/accord.tsx` |
+| Un interrupteur « Aider à améliorer l'app », en bas de l'onglet Courses, arrête ou reprend la mesure. Après un non, les étapes en attente sont jetées. | `app/src/composants/ReglageMesure.tsx` |
+| L'identifiant de l'installation est affiché sous l'interrupteur et peut être copié. Il n'apparaît qu'après un premier oui, et reste affiché ensuite. | même fichier |
+| La réponse à « ce que tu ne manges pas » n'est jamais envoyée. | `app/src/logique/mesure.ts` |
+| L'estimation de la ville est coupée côté app (`disableGeoip: true`). | `app/src/etat/mesure.ts` |
+
+Pas vérifié : un envoi réel (pas de compte PostHog), donc l'absence de ville et d'adresse IP gardée chez PostHog. La coupure dans le projet PostHog reste à faire à sa création.
+
+À signaler à la session de l'app : l'écran d'accord ne parle ni de l'identifiant ni du modèle du téléphone, et n'a pas de lien vers la page de confidentialité. Un lien « En savoir plus » vers cette page réglerait les deux.
 
 ### Ce qu'on déclarera à Apple (« Confidentialité de l'app »)
 
@@ -201,7 +215,7 @@ Ces trois changements ne sont pas encore dans l'app. La déclaration et le texte
 | Interaction avec le produit | Oui | Analyse | Non |
 | Autres données d'utilisation | Oui | Analyse | Non |
 | Autres types de données (réponses au questionnaire : foyer, marque, objectif, comment tu nous as connus) | Oui | Analyse | Non |
-| Localisation approximative | Non, une fois l'estimation de la ville coupée et vérifiée | | |
+| Localisation approximative | Non. Coupée dans l'app ; reste à la couper dans le projet PostHog et à vérifier sur un envoi réel. | | |
 | Achats | À voir quand l'abonnement (RevenueCat) sera branché. Rien à déclarer aujourd'hui. | | |
 
 - Suivi publicitaire (« tracking » chez Apple) : **non**. Aucune donnée n'est croisée avec celles d'une autre entreprise pour de la publicité, ni vendue.
@@ -211,7 +225,7 @@ Ces trois changements ne sont pas encore dans l'app. La déclaration et le texte
 
 ### Texte de la page de confidentialité (brouillon)
 
-Écrit pour l'app après les trois changements. Les passages entre crochets manquent encore. À ne pas mettre en ligne en l'état.
+Écrit pour l'app au commit `3224389`. Les passages entre crochets manquent encore. À ne pas mettre en ligne en l'état.
 
 > **Confidentialité de Healthy Fry**
 >
@@ -226,7 +240,7 @@ Ces trois changements ne sont pas encore dans l'app. La déclaration et le texte
 > Tes réponses au questionnaire, ta semaine de dîners et ta liste de courses sont gardées sur ton téléphone. Elles servent à composer ta semaine. Ce que tu ne manges pas reste sur ton téléphone : nous ne le recevons jamais. Si tu supprimes l'app, tout est effacé.
 >
 > **Ce que nous mesurons, si tu as dit oui**
-> Au premier lancement, l'app te demande si tu acceptes de nous aider à l'améliorer. Si tu dis oui, elle nous envoie :
+> Après l'écran d'accueil, avant la première question, l'app te demande : « Nous aider à améliorer l'app ? ». Tu réponds « Oui, d'accord » ou « Non merci » : les deux boutons sont identiques, et l'app marche de la même façon dans les deux cas. Si tu dis oui, elle nous envoie :
 > • les étapes de ton parcours : ouverture de l'app, questionnaire, semaine affichée, offre vue ou fermée, essai demandé, plat changé, recette ouverte, cuisson lancée ou terminée, liste partagée ;
 > • quatre réponses au questionnaire : la taille de ton foyer, la marque de ton airfryer, ton objectif et comment tu nous as connus ;
 > • un identifiant créé au hasard quand tu installes l'app. Il ne contient ni ton nom ni ton adresse. Il sert à savoir que plusieurs étapes viennent du même téléphone. Il change si tu réinstalles l'app ;
@@ -238,7 +252,7 @@ Ces trois changements ne sont pas encore dans l'app. La déclaration et le texte
 > À comprendre où l'app est claire et où elle ne l'est pas, quelles recettes sont cuisinées, et si l'offre est comprise. À rien d'autre : pas de publicité, pas de profil vendu ou partagé.
 >
 > **Changer d'avis**
-> Tu peux arrêter la mesure à tout moment dans [endroit de l'app, à préciser quand il existe]. L'app marche de la même façon, que tu dises oui ou non.
+> Tu peux arrêter ou reprendre la mesure à tout moment : ouvre l'onglet Courses, descends tout en bas, et touche l'interrupteur « Aider à améliorer l'app ». Dès que tu l'éteins, plus rien ne nous est envoyé.
 >
 > **Qui reçoit ces données**
 > PostHog, notre outil de mesure, qui les héberge pour nous sur des serveurs situés dans l'Union européenne (Francfort, en Allemagne). PostHog les traite pour notre compte et ne les utilise pas pour de la publicité.
@@ -250,7 +264,7 @@ Ces trois changements ne sont pas encore dans l'app. La déclaration et le texte
 > Le paiement de Healthy Fry+ passe par ton compte Apple. Nous ne voyons ni ta carte ni tes coordonnées bancaires. [Paragraphe à compléter quand l'outil d'abonnement sera branché.]
 >
 > **Tes droits**
-> Tu peux demander à voir, corriger ou effacer les données qui te concernent en écrivant à [adresse de contact]. [À préciser : comment retrouver les données d'un téléphone sans compte. Il faut que l'app puisse afficher son identifiant.] Si tu estimes que tes droits ne sont pas respectés, tu peux saisir la CNIL (cnil.fr).
+> Tu peux demander à voir, corriger ou effacer les données qui te concernent en écrivant à [adresse de contact]. Comme il n'y a pas de compte, nous ne savons pas quelles mesures viennent de ton téléphone. Pour que nous les retrouvions, donne-nous ton identifiant : il est affiché sous l'interrupteur « Aider à améliorer l'app », en bas de l'onglet Courses, et tu peux le copier d'un geste. Il n'apparaît que si tu as dit oui au moins une fois. S'il n'y est pas, c'est que nous n'avons rien reçu de ton téléphone. Si tu estimes que tes droits ne sont pas respectés, tu peux saisir la CNIL (cnil.fr).
 >
 > **Enfants**
 > Healthy Fry ne s'adresse pas aux enfants. [Âge à fixer avec la classification choisie chez Apple.]
