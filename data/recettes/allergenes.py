@@ -55,11 +55,11 @@ R = [
     (r"\b(tortellinis?|ravioles?|raviolis?)\b", {'œufs': M, 'lait': M}),
     # ── lait ──
     (r"\b(lait|creme|beurre|fromages?|yaourts?|yogourt|skyr|babeurre|lactoserum|ghee|bechamel|kefir|petit-suisse)\b", {'lait': P}),
-    (r"\b(parmesan|parmigiano|grana|pecorino|mozzarella|burrata|feta|cheddar|chevre|chevres|camembert|brie|halloumi|ricotta|mascarpone|roquefort|gruyere|emmental|comte|raclette|mont d'or|fourme|cabecou|caprice des dieux|reblochon|beaufort|tomme|cantal|gouda|edam|manchego|philadelphia|kiri|boursin|tzatziki|raita|creme fraiche|cottage|paneer|provolone|monterey|colby|queso|cotija)\b", {'lait': P}),
+    (r"\b(parmesans?|parmigianos?|granas?|pecorinos?|mozzarellas?|burratas?|fetas?|cheddars?|chevres?|chevres|camemberts?|bries?|halloumis?|ricottas?|mascarpones?|roqueforts?|gruyeres?|emmentals?|comtes?|raclettes?|mont d'or|fourmes?|cabecous?|caprice des dieux|reblochons?|beauforts?|tommes?|cantals?|goudas?|edams?|manchegos?|philadelphias?|kiris?|boursins?|tzatzikis?|raitas?|creme fraiche|cottages?|paneers?|provolones?|montereys?|colbys?|quesos?|cotijas?)\b", {'lait': P}),
     (r"\b(margarine|chocolat)\b", {'lait': M}),
     (r"\b(pate feuilletee|pate brisee|pain de mie|naans?|pate a pizza)\b", {'lait': M}),
     # ── poisson ──
-    (r"\b(poissons?|saumon|cabillaud|morue|thon|merlu|colin|lieu noir|lieu jaune|sardines?|maquereaux?|truite|dorade|daurade|bar|loup|sole|flétan|fletan|eglefin|haddock|tilapia|anchois|rouget|merlan|hareng|espadon|surimi|nuoc[- ]mam|sauce poisson|fish sauce|worcestershire|cod)\b", {'poisson': P}),
+    (r"\b(poisson(?:s|x)?|saumon(?:s|x)?|cabillaud(?:s|x)?|morue(?:s|x)?|thon(?:s|x)?|merlu(?:s|x)?|colin(?:s|x)?|lieu noir(?:s|x)?|lieu jaune(?:s|x)?|sardine(?:s|x)?|maquereau(?:s|x)?|truite(?:s|x)?|dorade(?:s|x)?|daurade(?:s|x)?|bar(?:s|x)?|loup(?:s|x)?|sole(?:s|x)?|fletan(?:s|x)?|eglefin(?:s|x)?|haddock(?:s|x)?|tilapia(?:s|x)?|anchois|rouget(?:s|x)?|merlan(?:s|x)?|hareng(?:s|x)?|espadon(?:s|x)?|lotte(?:s|x)?|limande(?:s|x)?|carrelet(?:s|x)?|turbot(?:s|x)?|raie(?:s|x)?|mulet(?:s|x)?|perche(?:s|x)?|sandre(?:s|x)?|brochet(?:s|x)?|sprat(?:s|x)?|eperlan(?:s|x)?|surimi|nuoc[- ]mam|sauce poisson|fish sauce|worcestershire|cod)\b", {'poisson': P}),   # chaque nom accepte son pluriel (s ou x)
     # ── crustacés ──
     (r"\b(crevettes?|gambas|crabe|homard|langoustines?|ecrevisses?|scampi|shrimps?|prawns?)\b", {'crustacés': P}),
     (r"\bsurimi\b", {'crustacés': M, 'œufs': M, 'gluten': M}),
@@ -115,6 +115,7 @@ R = [
     (r"\bshaoxing\b", {'gluten': M}),
     (r"\bworcestershire\b", {'gluten': M}),
     (r"\bchili crisp|huile pimentee\b", {'soja': M}),
+    (r"\bguacamole\b", {'lait': M}),   # des guacamoles du commerce ajoutent crème ou fromage frais
     (r"\b(sauce tomate|ratatouille)\b", {'céleri': M}),
     (r"\b(sriracha|sweet chili|sauce chili|sauce aigre-douce)\b", {'sulfites': M}),
     (r"\bpate de curry\b", {'gluten': M}),
@@ -165,6 +166,7 @@ DOUTES = [  # (motif sur « nom ; précision » sans accents, ce qui a été dé
     (r"vinaigre de malt", "Vinaigre de malt : fait à partir d'orge, gluten mis « présent »."),
     (r"melange de cereales", "Mélange de céréales cuites (Jow) : la marque n'est pas donnée ; ces mélanges ont souvent du blé ou de l'épeautre : gluten « selon la marque »."),
     (r"\bou\b", "Ingrédient avec une alternative (« ou… ») : les allergènes des deux choix sont comptés (ex. yaourt ou mayonnaise -> œufs)."),
+    (r"guacamole", "Guacamole tout prêt : la recette maison n'a ni lait ni crème, mais des guacamoles du commerce en ajoutent (crème, fromage frais) : lait mis « selon la marque »."),
     (r"lait ; la source utilise une boisson a la noix de coco|sans lactose", "Lait ou fromage « sans lactose » / lait que la source remplace par une boisson coco : sans lactose ne veut pas dire sans protéines de lait, lait laissé « présent »."),
 ]
 
