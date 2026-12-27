@@ -6,7 +6,7 @@ import { PHOTOS_BANQUE } from '@/donnees/photos-banque';
 import brut from '@/donnees/recettes.gen.json';
 
 import type { Detail } from './portions';
-import { contenu, contenuDetail, type Regime } from './regimes';
+import { contenu, contenuEcrit, EN_ATTENTE, type Allergene, type Regime } from './regimes';
 import { dureeTotale, ecrireDuree, ecrireTemperatures, lirePhases, lireTemperatures, type Duree } from './temps';
 
 export type Ingredient = { nom: string; quantite: string };
@@ -90,6 +90,22 @@ function titrePropre(titre: string): string {
   return titre.replace(/\s*&\s*/g, ' et ').replace(/\s+/g, ' ').trim();
 }
 
+/** Ce qu'on lit de chaque ingrédient : son nom et sa précision. */
+export function lignesDe(detail: Detail[]): string[] {
+  return detail.map((i) => (i.precision ? `${i.nom} (${i.precision})` : i.nom));
+}
+
+function allergenesDe(r: Brute): Allergene[] {
+  if (!r.allergenes) throw new Error(`Pas d'allergènes écrits pour ${r.id}`);
+  return r.allergenes as Allergene[];
+}
+
+/** Ajoute ce que le champ de la fiche a oublié (voir EN_ATTENTE). */
+function avecOublis(id: string, contient: Regime[]): Regime[] {
+  const oubli = EN_ATTENTE[id];
+  return oubli && !contient.includes(oubli) ? [...contient, oubli] : contient;
+}
+
 function preparer(r: Brute): Recette {
   const fiche = CURATION[r.id] ?? {};
   const titre = fiche.titre ?? titrePropre(r.titre);
@@ -128,7 +144,7 @@ function preparer(r: Brute): Recette {
     preparation: preparation ? Number(preparation[1]) : null,
     photo: fiche.photo ?? PHOTOS_BANQUE[r.id] ?? null,
     contient: detail
-      ? contenuDetail(famille, detail.map((i) => (i.precision ? `${i.nom} (${i.precision})` : i.nom)))
+      ? avecOublis(r.id, contenuEcrit(famille, lignesDe(detail), allergenesDe(r)))
       : contenu(r.titre, r.ingredients as string[]),
     diner: /^d[iî]ner$/i.test(r.type_repas ?? '') && cuisinable,
     cuisinable,

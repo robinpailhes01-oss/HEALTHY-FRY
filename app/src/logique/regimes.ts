@@ -1,7 +1,8 @@
 // Ce qu'un plat contient, deviné à partir des mots de ses ingrédients (et de sa famille quand elle est écrite).
-// ATTENTION : c'est un tri automatique, large exprès (dans le doute, on écarte le plat).
-// Avant la sortie, les allergènes (gluten, lactose, fruits à coque) doivent être relus par un humain,
-// ou venir d'un champ écrit dans la fiche.
+// Les fiches de la banque portent leurs allergènes, écrits par la session Recettes : l'app lit ce champ (voir
+// `contenuEcrit`). Les mots-clés ne servent plus, pour elles, qu'à la viande et au porc, et de contrôle dans les tests.
+// Les 72 fiches d'origine n'ont pas ce champ : pour elles, tout vient encore des mots-clés, larges exprès.
+// Avant la sortie, les allergènes doivent quand même être relus par un humain.
 
 export type Regime = 'viande' | 'porc' | 'poisson' | 'fruits-de-mer' | 'lactose' | 'gluten' | 'fruits-a-coque';
 
@@ -65,7 +66,7 @@ const PAR_FAMILLE: Record<string, Regime[]> = {
 /** Des mots qui contiennent un mot de la liste sans en être. */
 const FAUX_AMIS = [
   'noix de muscade', 'noix de coco', 'patate', 'sweet potato toast', 'beurre de cacahuete',
-  'lait de coco', 'creme de coco', 'pour le moule', 'ble noir',
+  'lait de coco', 'creme de coco', 'pour le moule', 'ble noir', 'ail semoule',
 ];
 
 function nettoyer(s: string): string {
@@ -96,7 +97,7 @@ export function contenu(titre: string, ingredients: string[]): Regime[] {
 }
 
 /**
- * Les fiches de la banque : on lit le nom de chaque ingrédient (pas le titre), plus la famille.
+ * Le contrôle des fiches de la banque : on lit le nom de chaque ingrédient (pas le titre), plus la famille.
  * Un ingrédient « végétal » (saucisses végétales) ne compte pas comme de la viande ou du poisson,
  * mais reste lu pour le gluten, le lactose et les fruits à coque.
  */
@@ -105,6 +106,40 @@ export function contenuDetail(famille: string | null, ingredients: string[]): Re
   const chair = trouve(ingredients.filter((i) => !vegetal(i)).join(' | '), CHAIR);
   const allergenes = trouve(ingredients.join(' | '), ALLERGENES);
   const tout = new Set<Regime>([...(PAR_FAMILLE[famille ?? ''] ?? []), ...chair, ...allergenes]);
+  return TOUS.filter((r) => tout.has(r));
+}
+
+/** Un allergène écrit dans la fiche. « selon la marque » : à lire sur l'étiquette du produit acheté. */
+export type Allergene = { allergene: string; statut: string };
+
+/** Les allergènes de la fiche qui correspondent à une réponse du questionnaire. */
+const PAR_ALLERGENE: Record<string, Regime> = {
+  gluten: 'gluten',
+  lait: 'lactose',
+  'fruits à coque': 'fruits-a-coque',
+  poisson: 'poisson',
+  crustacés: 'fruits-de-mer',
+  mollusques: 'fruits-de-mer',
+};
+
+/**
+ * Les oublis repérés dans le champ des fiches (27/12/2026), signalés à la session Recettes. En attendant sa correction,
+ * l'app reste prudente. Un test échoue dès qu'une ligne n'est plus utile, ou s'il en manque une.
+ */
+export const EN_ATTENTE: Record<string, Regime> = {
+  'daurade-grillee-citron-thym': 'poisson',
+  // Le guacamole tout prêt peut contenir de la crème : « selon la marque ».
+  'patates-douces-roties-farcies-haricots-rouges-mais-guacamole': 'lactose',
+  'tacos-de-champignons-portobello': 'lactose',
+};
+
+/**
+ * Les fiches de la banque : les allergènes viennent du champ écrit, « selon la marque » compris (on reste prudent).
+ * La viande et le porc ne sont pas des allergènes : ils viennent toujours de la famille et des ingrédients.
+ */
+export function contenuEcrit(famille: string | null, ingredients: string[], allergenes: Allergene[]): Regime[] {
+  const tout = new Set<Regime>(contenuDetail(famille, ingredients).filter((r) => r === 'viande' || r === 'porc'));
+  for (const a of allergenes) if (PAR_ALLERGENE[a.allergene]) tout.add(PAR_ALLERGENE[a.allergene]);
   return TOUS.filter((r) => tout.has(r));
 }
 

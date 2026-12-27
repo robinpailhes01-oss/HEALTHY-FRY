@@ -39,6 +39,7 @@ const maison = lire('recettes.json').map((r) => {
     portions: r.portions ?? null,
     ingredients: r.ingredients ?? [],
     detail: null,
+    allergenes: null,
     etapes: r.etapes ?? [],
     temperature: r.temperature ?? null,
     temps_cuisson: r.temps_cuisson ?? null,
@@ -64,6 +65,12 @@ function noteDe(r) {
   return { note: p.note, avis: p.avis, site_note: source?.site ?? null };
 }
 
+/** Les allergènes écrits dans la fiche. Une fiche de la banque sans ce champ arrête tout : on ne devine plus. */
+function allergenesDe(r) {
+  if (!Array.isArray(r.allergenes)) throw new Error(`Pas d'allergènes écrits pour « ${r.titre} »`);
+  return r.allergenes.map((a) => ({ allergene: a.allergene, statut: a.statut }));
+}
+
 const banque = lire('banque_diners.json').map((r) => ({
   id: r.id,
   origine: 'banque',
@@ -80,6 +87,7 @@ const banque = lire('banque_diners.json').map((r) => ({
     rayon: i.rayon,
     ...(i.precision ? { precision: i.precision } : {}),
   })),
+  allergenes: allergenesDe(r),
   etapes: r.etapes ?? [],
   temperature: r.temperature ?? null,
   temps_cuisson: r.temps_cuisson ?? null,

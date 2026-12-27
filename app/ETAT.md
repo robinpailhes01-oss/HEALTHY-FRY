@@ -231,8 +231,9 @@ Reste à faire avant la vente :
 Tous les plats des menus ont une photo : une semaine montre toujours 7 photos, quoi que la personne ne mange pas.
 Une nouvelle photo seule apparaît dans une semaine déjà composée sans la refaire. L'arrivée des 44 dîners végétariens,
 elle, a fait passer `VERSION_DES_DONNEES` à 3 : une semaine pas encore commencée est recomposée au lancement.
-Plats possibles : tout 144, végétarien 62, végétarien sans gluten 18, végétarien sans lactose 15, végétarien sans
-gluten ni lactose 6 (un plat revient alors une deuxième fois dans la semaine).
+Plats possibles : tout 144, sans viande 80, sans porc 117, sans poisson 126, sans fruits de mer 141, sans lactose 51,
+sans gluten 45, sans fruits à coque 133, sans lactose ni gluten 24, végétarien 62, végétarien sans gluten 17,
+végétarien sans lactose 15, végétarien sans gluten ni lactose 6 (un plat revient alors une deuxième fois).
 
 ## Le badge de note
 
@@ -264,7 +265,7 @@ La température, le temps et les étapes ne changent jamais avec le nombre de pe
 |---|---|
 | « Quantités pour 4 personnes. Temps donné pour 2 personnes. Pour plus, fie-toi aussi aux repères de ton airfryer. » | C'est honnête : aucun temps n'est recalculé (décision de Robin du 14/12 : les repères sont inscrits sur l'airfryer). Un panier deux fois plus rempli ne cuit pas forcément dans le même temps. Les nombres écrits dans le texte des étapes (« ajoute les 2 œufs ») ne changent pas non plus. |
 | Le mode affiché (« Sur ton Cosori : mode Air Fry ») | Il vaut pour le cas le plus courant de la marque, pas pour chaque modèle : l'app ne connaît pas le modèle. Certains modèles n'ont pas ce mode (voir le tableau). |
-| Plats écartés (allergies, régimes) | Tri automatique par mots-clés sur les ingrédients et la famille (plus sur le titre), large exprès. Le 27/12, les nouveaux plats ont montré des trous (tortellini, rigatoni, taboulé, céréales, produits panés n'étaient pas vus comme du gluten) : corrigés et testés. **À faire relire par un humain avant la sortie.** À trancher : saucisses, boudin noir et sauce Worcestershire ne sont pas comptés comme gluten ; la cacahuète n'est pas comptée dans « fruits à coque ». |
+| Plats écartés (allergies, régimes) | Depuis le 27/12, les 250 fiches de la banque portent leurs allergènes (champ `allergenes`, écrit par la session Recettes) : l'app lit ce champ, « selon la marque » compris. La viande et le porc viennent toujours de la famille et des ingrédients. Les 72 fiches d'origine n'ont pas ce champ : mots-clés, mais elles ne sont pas dans les menus. Un test échoue si les mots-clés trouvent un allergène absent du champ. Trois oublis signalés, gérés dans l'app en attendant (`EN_ATTENTE`, `src/logique/regimes.ts`) : daurade (poisson), deux plats au guacamole (lait selon la marque). **À faire relire par un humain avant la sortie** (103 fiches ont un point à relire). |
 
 ## À vérifier sur l'iPhone de Robin
 

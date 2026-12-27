@@ -1,5 +1,6 @@
-import { RECETTES } from '@/logique/recettes';
-import { contenu, contenuDetail, convient } from '@/logique/regimes';
+import { LES_DINERS, lignesDe, recette, RECETTES } from '@/logique/recettes';
+import { contenu, contenuDetail, contenuEcrit, convient, EN_ATTENTE, type Allergene, type Regime } from '@/logique/regimes';
+import { dinersPossibles } from '@/logique/semaine';
 
 describe('ce qu’un plat contient', () => {
   it('reconnaît la viande, et le porc comme une viande', () => {
@@ -89,5 +90,60 @@ describe('ce qui convient', () => {
     expect(convient(['viande'], ['porc'])).toBe(true);
     expect(convient([], ['viande', 'gluten'])).toBe(true);
     expect(convient(['lactose'], [])).toBe(true);
+  });
+});
+
+describe('les allergènes écrits dans les fiches de la banque', () => {
+  const FICHES = require('../src/donnees/recettes.gen.json') as { id: string; origine: string; allergenes: Allergene[] | null }[];
+  const ecrits = new Map(FICHES.map((f) => [f.id, f.allergenes]));
+  const BANQUE = RECETTES.filter((r) => r.origine === 'banque');
+
+  it('sont sur chaque fiche, avec un statut connu', () => {
+    for (const r of BANQUE) {
+      expect([r.id, Array.isArray(ecrits.get(r.id))]).toEqual([r.id, true]);
+      for (const a of ecrits.get(r.id)!) expect(['présent', 'selon la marque']).toContain(a.statut);
+    }
+  });
+
+  it('comptent aussi quand c’est « selon la marque »', () => {
+    expect(contenuEcrit('végétarien', ['falafels'], [{ allergene: 'gluten', statut: 'selon la marque' }])).toEqual(['gluten']);
+  });
+
+  it('remplacent les mots-clés, sauf pour la viande et le porc', () => {
+    expect(contenuEcrit('végétarien', ['farine', 'lardons'], [])).toEqual(expect.arrayContaining(['viande', 'porc']));
+    expect(contenuEcrit('végétarien', ['farine'], [])).toEqual([]);
+  });
+
+  it('relient chaque allergène à la bonne réponse du questionnaire', () => {
+    const lu = (allergene: string) => contenuEcrit(null, [], [{ allergene, statut: 'présent' }]);
+    expect(['gluten', 'lait', 'fruits à coque', 'poisson', 'crustacés', 'mollusques'].map(lu)).toEqual([
+      ['gluten'], ['lactose'], ['fruits-a-coque'], ['poisson'], ['fruits-de-mer'], ['fruits-de-mer'],
+    ]);
+  });
+
+  it('contrôle : les mots-clés ne trouvent rien que le champ aurait oublié', () => {
+    // Si ce test échoue : soit la fiche a un oubli (le signaler à la session Recettes, l'ajouter à EN_ATTENTE), soit
+    // le mot-clé se trompe (l'ajouter ici, avec la raison), soit un oubli est corrigé (l'enlever d'EN_ATTENTE).
+    const FAUSSES_ALERTES: Record<string, Regime> = {
+      'po-boys-aux-crevettes-epicees-remoulade-de-celeri': 'poisson', // « mélange d'épices pour poisson »
+      'quenelles-gratinees-a-la-bechamel': 'poisson', // « sans viande ni poisson »
+    };
+    const oublis: Record<string, Regime> = {};
+    for (const r of BANQUE) {
+      const lignes = lignesDe(r.detail!);
+      const champ = contenuEcrit(r.famille, lignes, ecrits.get(r.id)!);
+      for (const x of contenuDetail(r.famille, lignes)) if (!champ.includes(x)) oublis[r.id] = x;
+    }
+    expect(oublis).toEqual({ ...EN_ATTENTE, ...FAUSSES_ALERTES });
+  });
+
+  it('l’app reste prudente sur les oublis signalés', () => {
+    for (const [id, regime] of Object.entries(EN_ATTENTE)) expect(recette(id)!.contient).toContain(regime);
+  });
+
+  it('aucun plat proposé ne porte un allergène écarté', () => {
+    const cas = { gluten: 'gluten', lactose: 'lait', 'fruits-a-coque': 'fruits à coque', poisson: 'poisson' };
+    for (const [reponse, allergene] of Object.entries(cas))
+      for (const r of dinersPossibles(LES_DINERS, [reponse])) expect(ecrits.get(r.id)!.map((a) => a.allergene)).not.toContain(allergene);
   });
 });
