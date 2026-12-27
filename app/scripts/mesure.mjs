@@ -1,4 +1,5 @@
-// Vérifie que les mesures partent vraiment, dans l'ordre du tunnel, de l'accueil à la demande d'essai.
+// Vérifie la mesure de bout en bout : rien avant l'accord, rien après un refus, et les étapes du tunnel
+// dans l'ordre après un oui.
 // Usage : npm run mesure   (construit une version web avec une fausse clé, dans dist-mesure/, et intercepte
 // les envois : rien ne part chez PostHog).
 import assert from 'node:assert/strict';
@@ -16,6 +17,7 @@ const navigateur = await chromium.launch();
 const page = await (await navigateur.newContext({ viewport: { width: 390, height: 844 }, locale: 'fr-FR' })).newPage();
 
 const recus = [];
+const identifiants = new Set();
 const ailleurs = [];
 await page.route(/posthog\.com/, async (route) => {
   const requete = route.request();
@@ -30,7 +32,10 @@ await page.route(/posthog\.com/, async (route) => {
     }
     try {
       assert.equal(requete.headers().authorization, 'Bearer cle-de-test');
-      for (const e of JSON.parse(texte).batch) recus.push({ nom: e.event, details: e.properties ?? {} });
+      for (const e of JSON.parse(texte).batch) {
+        recus.push({ nom: e.event, details: { ...e.properties, ...e.options } });
+        identifiants.add(e.distinct_id);
+      }
     } catch {
       ailleurs.push(requete.url());
     }
@@ -45,35 +50,84 @@ const appuyer = async (id) => {
 };
 const texte = (t) => page.getByText(t, { exact: true }).last();
 
-try {
-  await page.goto(url);
-  await appuyer('preparer-ma-semaine');
+const toutes = [];
+page.on('request', (q) => {
+  if (q.url().includes('posthog')) toutes.push(q.url());
+});
+// L'outil envoie ses paquets environ toutes les 30 secondes : on attend plus longtemps que ça.
+const UN_ENVOI = 36000;
+const metier = () => recus.map((e) => e.nom).filter((n) => !n.startsWith('$') && !n.startsWith('Application'));
+const questions = async () => {
   for (const reponse of ['2 personnes', 'Ninja', 'Gagner du temps le soir', 'Porc', 'TikTok']) {
     await texte(reponse).waitFor({ state: 'visible', timeout: 15000 });
     await texte(reponse).click();
     await appuyer('continuer');
   }
+};
+
+try {
+  // 1. Pas encore de réponse à la demande d'accord : rien ne part, même pas « application ouverte ».
+  await page.goto(url);
+  await appuyer('preparer-ma-semaine');
+  await page.getByTestId('accord-oui').last().waitFor({ state: 'visible' });
+  await page.waitForTimeout(UN_ENVOI);
+  assert.deepEqual(toutes, [], 'rien ne part avant l’accord');
+  console.log('1. Avant l’accord : aucun envoi.');
+
+  // 2. Refus : rien ne part, ni maintenant ni au lancement suivant.
+  await appuyer('accord-non');
+  await questions();
+  await page.waitForTimeout(UN_ENVOI);
+  await page.goto(url);
+  await page.waitForTimeout(5000);
+  assert.deepEqual(toutes, [], 'rien ne part après un refus');
+  console.log('2. Après un refus : aucun envoi, même au lancement suivant.');
+
+  // 3. Accord : les étapes arrivent, dans l'ordre.
+  await page.evaluate(() => localStorage.clear());
+  await page.goto(url);
+  await appuyer('preparer-ma-semaine');
+  await appuyer('accord-oui');
+  await questions();
   await appuyer('voir-ma-semaine');
   await appuyer('garder-ma-semaine');
   await appuyer('formule-mensuel');
   await appuyer('commencer-essai');
   await page.getByTestId('cuisiner').last().waitFor({ state: 'visible', timeout: 15000 });
-  // L'outil envoie par paquets, environ toutes les 30 secondes : on lui laisse le temps de vider sa file.
   for (let i = 0; i < 100 && !recus.some((e) => e.nom === 'essai_demande'); i++) await page.waitForTimeout(500);
-
-  const noms = recus.map((e) => e.nom).filter((n) => !n.startsWith('$') && !n.startsWith('Application'));
-  const attendu = [
-    'tunnel_commence',
-    'question_repondue', 'question_repondue', 'question_repondue', 'question_repondue', 'question_repondue',
-    'semaine_composee', 'semaine_vue', 'offre_vue', 'essai_demande',
-  ];
-  assert.deepEqual(noms, attendu, 'les étapes du tunnel, dans l’ordre');
-  const questions = recus.filter((e) => e.nom === 'question_repondue').map((e) => `${e.details.etape}:${e.details.question}=${e.details.reponse}`);
-  assert.deepEqual(questions, ['1:foyer=deux', '2:marque=ninja', '3:objectif=temps', '4:exclus=porc', '5:source=tiktok']);
+  assert.deepEqual(
+    metier(),
+    [
+      'tunnel_commence',
+      'question_repondue', 'question_repondue', 'question_repondue', 'question_repondue', 'question_repondue',
+      'semaine_composee', 'semaine_vue', 'offre_vue', 'essai_demande',
+    ],
+    'les étapes du tunnel, dans l’ordre',
+  );
+  const lues = recus.filter((e) => e.nom === 'question_repondue').map((e) => `${e.details.etape}:${e.details.question}=${e.details.reponse}`);
+  assert.deepEqual(lues, ['1:foyer=deux', '2:marque=ninja', '3:objectif=temps', '4:exclus=undefined', '5:source=tiktok']);
+  assert.ok(!/porc/i.test(JSON.stringify(recus)), 'ce que la personne ne mange pas n’est jamais envoyé');
+  assert.ok(recus.every((e) => e.details.$geoip_disable === true), 'chaque envoi demande de ne pas estimer la ville');
   assert.equal(recus.find((e) => e.nom === 'essai_demande').details.formule, 'mensuel');
-  assert.equal(recus.find((e) => e.nom === 'semaine_composee').details.photos, 7);
-  console.log(`Mesure : ${noms.length} étapes reçues dans l'ordre, de l'accueil à la demande d'essai.`);
-  console.log('Autres envois de l’outil : ' + [...new Set(recus.map((e) => e.nom).filter((n) => !noms.includes(n)))].join(', '));
+  console.log(`3. Après un oui : ${metier().length} étapes dans l’ordre, sans les aliments écartés ni la ville.`);
+
+  // 4. On change d'avis : une étape encore en attente est jetée, et plus rien ne part.
+  const avant = recus.length;
+  await page.getByLabel('Courses').last().click();
+  await page.getByTestId('identifiant-mesure').last().waitFor({ state: 'visible' });
+  const identifiant = await page.getByTestId('identifiant-mesure').last().innerText();
+  assert.equal(identifiant, [...identifiants][0], 'l’identifiant affiché est celui des envois');
+  assert.equal(identifiants.size, 1);
+  await page.evaluate(() => {
+    navigator.share = () => Promise.resolve();
+  });
+  await appuyer('partager');
+  const nb = toutes.length;
+  await page.getByTestId('reglage-mesure').last().click();
+  await page.waitForTimeout(UN_ENVOI);
+  assert.equal(recus.length, avant, 'l’étape en attente n’est pas partie');
+  assert.equal(toutes.length, nb, 'plus aucun appel après le refus');
+  console.log('4. Après avoir changé d’avis : l’étape en attente est jetée, plus aucun envoi.');
 } catch (e) {
   console.error('La vérification de la mesure a échoué.');
   console.error(e.message);

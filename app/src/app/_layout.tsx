@@ -7,7 +7,6 @@ import { Platform, View } from 'react-native';
 
 import { lireReglageAnimations, useAnimationsReduites } from '@/composants/mouvement';
 import { relire, useEtat } from '@/etat/magasin';
-import { demarrerMesure } from '@/etat/mesure';
 import { transition } from '@/logique/transitions';
 import { CREME, DORE, NUIT } from '@/theme';
 
@@ -41,7 +40,6 @@ export default function Racine() {
 
   useEffect(() => {
     relire();
-    demarrerMesure();
     lireReglageAnimations().finally(() => setReglages(true));
   }, []);
 
@@ -59,6 +57,7 @@ export default function Racine() {
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: NUIT } }}>
         <Stack.Screen name="index" options={{ animation: 'none' }} />
         <Stack.Screen name="bienvenue" options={transition('fondu', reduit)} />
+        <Stack.Screen name="accord" options={transition('tunnel', reduit)} />
         <Stack.Screen name="questions/[etape]" options={transition('tunnel', reduit)} />
         <Stack.Screen name="preparation" options={{ ...transition('tunnel', reduit), gestureEnabled: false }} />
         <Stack.Screen name="semaine" options={{ ...transition('tunnel', reduit), gestureEnabled: false }} />

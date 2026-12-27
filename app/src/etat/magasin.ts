@@ -11,7 +11,7 @@ import { cocher, reponsesConnues, REPONSES_VIDES, type Question, type Reponses }
 import { LES_DINERS, recette, type Recette } from '@/logique/recettes';
 import { creerSemaine, estDepassee, estFinie, remplacer, type Semaine } from '@/logique/semaine';
 
-import { suivre } from './mesure';
+import { reglerMesure, suivre, type Accord } from './mesure';
 
 export const CLE_STOCKAGE = 'healthyfry.etat.v1';
 
@@ -30,6 +30,10 @@ type Garde = {
   dejaServis: string[];
   /** Les plats de la semaine en cours dont la cuisson a été lancée : une semaine commencée n'est plus recomposée. */
   cuisines: string[];
+  /** La réponse à « Nous aider à améliorer l'app ? ». null : pas encore demandé, donc rien n'est envoyé. */
+  mesure: Accord;
+  /** L'identifiant de cette installation chez l'outil de mesure, connu après un oui. Sert à retrouver ses données. */
+  idMesure: string | null;
 };
 
 export type Etat = Garde & {
@@ -47,6 +51,8 @@ const DEPART: Etat = {
   coches: [],
   dejaServis: [],
   cuisines: [],
+  mesure: null,
+  idMesure: null,
   pret: false,
   cuisson: null,
 };
@@ -58,8 +64,8 @@ function publier(suivant: Etat, garder = true) {
   etat = suivant;
   abonnes.forEach((f) => f());
   if (garder && etat.pret) {
-    const { reponses, semaine, tunnelFini, personnes, coches, dejaServis, cuisines } = etat;
-    const garde: Garde = { reponses, semaine, tunnelFini, personnes, coches, dejaServis, cuisines };
+    const { reponses, semaine, tunnelFini, personnes, coches, dejaServis, cuisines, mesure, idMesure } = etat;
+    const garde: Garde = { reponses, semaine, tunnelFini, personnes, coches, dejaServis, cuisines, mesure, idMesure };
     AsyncStorage.setItem(CLE_STOCKAGE, JSON.stringify(garde)).catch(() => {});
   }
 }
@@ -100,10 +106,24 @@ export async function relire(): Promise<void> {
       coches: textes(garde.coches),
       dejaServis: textes(garde.dejaServis),
       cuisines: textes(garde.cuisines),
+      mesure: garde.mesure === 'oui' || garde.mesure === 'non' ? garde.mesure : null,
+      idMesure: typeof garde.idMesure === 'string' ? garde.idMesure : null,
       pret: true,
     },
     false,
   );
+  // La mesure ne démarre que si la personne a déjà dit oui.
+  reglerMesure(etat.mesure, noterIdMesure);
+}
+
+function noterIdMesure(identifiant: string) {
+  if (identifiant && identifiant !== etat.idMesure) publier({ ...etat, idMesure: identifiant });
+}
+
+/** Enregistre la réponse à « Nous aider à améliorer l'app ? », et démarre ou arrête la mesure tout de suite. */
+export function choisirMesure(choix: 'oui' | 'non') {
+  publier({ ...etat, mesure: choix });
+  reglerMesure(choix, noterIdMesure);
 }
 
 export function repondre(q: Question, cle: string) {
@@ -221,4 +241,6 @@ export function appuyerCuisson(maintenant: number) {
 export async function toutEffacer() {
   await AsyncStorage.removeItem(CLE_STOCKAGE).catch(() => {});
   publier({ ...DEPART, pret: true }, false);
+  // L'accord est effacé avec le reste : la mesure s'arrête jusqu'à une nouvelle réponse.
+  reglerMesure(null);
 }

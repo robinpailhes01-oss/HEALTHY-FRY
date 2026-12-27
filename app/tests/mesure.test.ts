@@ -1,6 +1,8 @@
-import { appuyerCuisson, changerPlat, composerSemaine, lireEtat, ouvrirCuisson, relire, toutEffacer } from '@/etat/magasin';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
+import { appuyerCuisson, changerPlat, choisirMesure, composerSemaine, lireEtat, ouvrirCuisson, relire, toutEffacer } from '@/etat/magasin';
 import { remplacerEnvoi, suivre } from '@/etat/mesure';
-import { decrire, ecrireReponse, ETAPES_DU_TUNNEL } from '@/logique/mesure';
+import { decrire, ecrireReponse, ETAPES_DU_TUNNEL, mesureQuestion } from '@/logique/mesure';
 import { LES_DINERS } from '@/logique/recettes';
 
 let recus: { nom: string; details: Record<string, string | number> }[] = [];
@@ -11,6 +13,7 @@ beforeEach(async () => {
   await relire();
   recus = [];
   remplacerEnvoi((nom, details) => recus.push({ nom, details }));
+  choisirMesure('oui');
 });
 afterAll(() => remplacerEnvoi(null));
 
@@ -79,5 +82,58 @@ describe('sans clé (tests, aperçu, version de travail)', () => {
     });
     expect(() => composerSemaine(new Date(2026, 11, 14))).not.toThrow();
     expect(lireEtat().semaine!.plats).toHaveLength(7);
+  });
+});
+
+describe('l’accord', () => {
+  it('rien ne part tant que la personne n’a pas répondu', async () => {
+    await toutEffacer();
+    expect(lireEtat().mesure).toBeNull();
+    suivre({ nom: 'offre_vue' });
+    composerSemaine(new Date(2026, 11, 14));
+    expect(recus).toEqual([]);
+  });
+
+  it('rien ne part après un refus, et l’app marche pareil', () => {
+    choisirMesure('non');
+    composerSemaine(new Date(2026, 11, 14));
+    suivre({ nom: 'offre_vue' });
+    expect(recus).toEqual([]);
+    expect(lireEtat().semaine!.plats).toHaveLength(7);
+  });
+
+  it('on peut changer d’avis dans les deux sens', () => {
+    suivre({ nom: 'semaine_vue' });
+    choisirMesure('non');
+    suivre({ nom: 'offre_vue' });
+    choisirMesure('oui');
+    suivre({ nom: 'offre_fermee' });
+    expect(noms()).toEqual(['semaine_vue', 'offre_fermee']);
+  });
+
+  it('le choix est gardé sur le téléphone', async () => {
+    choisirMesure('non');
+    await relire();
+    expect(lireEtat().mesure).toBe('non');
+  });
+
+  it('un choix gardé illisible vaut « pas de réponse »', async () => {
+    await AsyncStorage.setItem('healthyfry.etat.v1', JSON.stringify({ mesure: true, idMesure: 12 }));
+    await relire();
+    expect(lireEtat().mesure).toBeNull();
+    expect(lireEtat().idMesure).toBeNull();
+  });
+});
+
+describe('ce que la personne ne mange pas', () => {
+  it('n’est jamais envoyé : seulement le fait qu’elle a répondu', () => {
+    suivre(mesureQuestion(4, 'exclus', ['porc', 'lactose']));
+    expect(recus).toEqual([{ nom: 'question_repondue', details: { etape: 4, question: 'exclus' } }]);
+    expect(JSON.stringify(recus)).not.toMatch(/porc|lactose/);
+  });
+
+  it('les autres réponses partent comme avant', () => {
+    suivre(mesureQuestion(2, 'marque', ['ninja']));
+    expect(recus[0].details).toEqual({ etape: 2, question: 'marque', reponse: 'ninja' });
   });
 });

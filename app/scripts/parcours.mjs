@@ -111,6 +111,11 @@ try {
   ];
   await etape('Bouton à glisser de l’accueil', async () => {
     await appuyer('preparer-ma-semaine');
+    await visible('accord-oui', 'la demande d’accord avant toute mesure');
+    assert.match(page.url(), /\/accord$/);
+    await attendre(900);
+    await capture('01b-accord');
+    await appuyer('accord-non');
     await attendre(600);
     assert.match(page.url(), /\/questions\/1$/);
   });

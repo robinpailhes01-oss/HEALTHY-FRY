@@ -5,13 +5,14 @@ import { Animated, Easing, StyleSheet, View } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
 
 import { Affiche } from '@/composants/Affiche';
-import { suivre } from '@/etat/mesure';
 import { Apparition } from '@/composants/Apparition';
 import { BoutonAction } from '@/composants/BoutonAction';
 import { Graduations } from '@/composants/Cadran';
 import { Fond } from '@/composants/Fond';
 import { animationsReduites, NATIF, useValeur } from '@/composants/mouvement';
 import { Texte, Titre } from '@/composants/Texte';
+import { lireEtat } from '@/etat/magasin';
+import { suivre } from '@/etat/mesure';
 import { recette, type Recette } from '@/logique/recettes';
 import { NB_QUESTIONS } from '@/logique/questionnaire';
 import { ecrireDuree, ecrireTemperature } from '@/logique/temps';
@@ -165,8 +166,12 @@ export default function Bienvenue() {
           testID="preparer-ma-semaine"
           libelle="Préparer ma semaine"
           onPress={() => {
-            suivre({ nom: 'tunnel_commence' });
-            router.push({ pathname: '/questions/[etape]', params: { etape: '1' } });
+            // La mesure demande d'abord l'accord ; quand il est déjà donné ou refusé, on passe aux questions.
+            if (lireEtat().mesure === null) router.push('/accord');
+            else {
+              suivre({ nom: 'tunnel_commence' });
+              router.push({ pathname: '/questions/[etape]', params: { etape: '1' } });
+            }
           }}
         />
       </Apparition>
