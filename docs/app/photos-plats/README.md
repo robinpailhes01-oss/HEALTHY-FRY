@@ -15,3 +15,8 @@
 - Relues une par une sur une planche : chaque photo correspond à sa recette.
 - Ce sont des images générées, pas les vrais plats.
 - Il reste sans photo : les 106 recettes qui ne sont que dans l'onglet Recettes, et les futurs végétariens.
+
+## 27/12/2026 — 44 photos des nouveaux végétariens (Higgsfield)
+- Même outil, même consigne, même recadrage que la série précédente. Environ 22 crédits.
+- Elles couvrent les 44 dîners végétariens ajoutés par la session Recettes (commit `4e06592`). Relues une par une sur une planche.
+- Bilan : 144 photos. Toutes les recettes qui peuvent entrer dans un menu ont leur photo.
