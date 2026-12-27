@@ -214,7 +214,7 @@ Le code RevenueCat est dans `src/etat/abonnement.ts` et branché sur l'écran d'
 
 **Ce qui est payant** (Robin, 12/12/2026) : le menu de la semaine et la liste de courses. La recette et la cuisson
 restent gratuites. Sans abonnement, « Ma semaine » et « Courses » montrent un écran qui mène à l'offre ou aux recettes.
-Son identifiant d'abonnement s'affiche et se copie en bas de Courses, à côté de l'identifiant de mesure.
+Son identifiant d'abonnement s'affiche et se copie dans les Réglages, à côté de l'identifiant de mesure.
 Rien n'est fermé tant que `MODE_TEST` est à oui, ni sans clé RevenueCat. La semaine reste montrée avant l'offre, à la
 fin du questionnaire. Sans réseau, l'app garde le dernier état connu de l'abonnement.
 
@@ -228,6 +228,19 @@ Reste à faire avant la vente :
 - Mettre en ligne la page de confidentialité (OK de Robin), puis écrire son adresse dans `PAGE_CONFIDENTIALITE`
   (`src/donnees/reglages.ts`). Vide, le lien ne s'affiche pas, et un test échoue si `MODE_TEST` est à non.
   « Conditions d'utilisation » ouvre le contrat standard d'Apple.
+
+**Projet RevenueCat « Healthy Fry » configuré le 27/12/2026** (clé créée par Robin, rangée dans son environnement, jamais dans le dépôt) :
+
+| Réglage | Valeur |
+|---|---|
+| App iPhone | `com.healthyfry.app` |
+| Droit | `abonnement`, ouvert par les deux formules |
+| Offre courante | `default`, avec `$rc_annual` et `$rc_monthly` |
+| Abonnements à créer chez Apple, avec ces identifiants exacts | `healthyfry_annuel` et `healthyfry_mensuel` |
+
+Les prix se fixent chez Apple, pas dans RevenueCat. Il manque la liaison avec Apple (clé d'achat intégré) et la clé
+publique dans les variables Expo. Ne pas la poser pour la branche `apercu` : dans Expo Go, l'achat ne peut pas marcher.
+L'ancien projet « Airfry Pro » du même compte ne se touche pas.
 
 ## Les photos des plats
 
