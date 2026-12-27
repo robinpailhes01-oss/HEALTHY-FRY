@@ -99,7 +99,7 @@ Aucune capture ne doit montrer ni promettre un rappel ou une notification : l'ap
 | Lien « Conditions d'utilisation » (obligatoire avec un abonnement, dans la fiche et dans l'app) | Celles d'Apple par défaut, choix de Robin du 13/12/2026 : pas de page à écrire. À vérifier dans App Store Connect quand Robin aura récupéré son compte : que l'option existe bien, et que le lien écrit dans la description est le bon. |
 | Adresse de contact pour l'assistance | À donner par Robin |
 | Icône de l'app | À dessiner |
-| Déclaration des données collectées (Apple pose la question) | Proposition dans « Confidentialité de l'app ». À compléter quand l'abonnement sera branché. |
+| Déclaration des données collectées (Apple pose la question) | Proposition dans « Confidentialité de l'app », abonnement et totaux anonymes compris. |
 
 ## Ce qui doit être vrai le jour de la publication
 
@@ -112,13 +112,16 @@ Chaque ligne est une promesse écrite plus haut. Si elle n'est pas tenue, on ret
 | « Refaite chaque dimanche », « prêts chaque dimanche » | À construire : au commit `959cb60`, l'app compose une nouvelle semaine quand l'ancienne est finie (d'après `app/ETAT.md`), pas le dimanche. Et sans notification, « prête » veut dire « prête quand tu ouvres l'app », pas « on te prévient ». |
 | Aucun rappel, aucune notification promis | Vérifié le 27/12/2026 dans le nom, le sous-titre, le texte promotionnel, la description, les légendes et la page de confidentialité. L'app vibre à la fin d'une cuisson seulement si elle est ouverte. |
 | « Pavé de saumon en 10 minutes », filet mignon, lasagnes | Recettes présentes dans `data/recettes/recettes.json` |
-| « Si tu dis non, aucune mesure ne nous est envoyée » (page de confidentialité) | Fait dans l'app (commit `3224389`), relu dans le code. À vérifier sur un vrai iPhone. |
+| « Si tu dis non, nous comptons seulement des totaux anonymes » (page de confidentialité) | Fait dans l'app (commit `52dcc9d`), relu dans le code. À vérifier sur un vrai iPhone. |
+| « Rien ne relie un total à ton téléphone » | Vrai dans ce que l'app envoie. Reste à vérifier chez PostHog, sur le projet de Robin : le réglage qui jette l'adresse IP est bien actif, et un total reçu ne porte ni adresse IP ni ville ni signature du téléphone. |
+| Compter des totaux sans accord est permis | À vérifier avant la sortie avec l'outil d'auto-évaluation de la CNIL (dispense pour la mesure d'audience). Apple l'accepte seulement si la loi européenne est respectée. |
 | « Tu peux arrêter la mesure à tout moment », interrupteur en bas de l'onglet Courses | Fait dans l'app, relu dans le code |
 | « Donne-nous ton identifiant », affiché sous l'interrupteur | Fait dans l'app, relu dans le code |
 | « Ce que tu ne manges pas reste sur ton téléphone » | Fait dans l'app, relu dans le code |
 | « Nous n'enregistrons ni ta position ni ta ville » | Réglé dans l'app. Reste : le réglage dans le projet PostHog, puis la vérification sur un envoi réel (ville absente, adresse IP non gardée). |
 | « L'app interroge RevenueCat à chaque ouverture » et la liste de ce qu'il reçoit | Vrai dans le code de l'app, éteint sans clé. Ce que RevenueCat reçoit vient de ses pages, pas d'un envoi observé : à vérifier sur un achat de test. |
-| « Écris-nous pour effacer tes données d'abonnement » | Il manque l'affichage de l'identifiant RevenueCat dans l'app |
+| « Écris-nous pour effacer tes données d'abonnement », identifiant d'abonnement affiché | Fait dans l'app (commit `325fbbc`), relu dans le code. S'affiche seulement avec la clé RevenueCat. |
+| Lien « Confidentialité » dans l'app | Prévu dans l'app (commit `959cb60`), sous l'interrupteur. Il ne s'affiche pas tant que la page n'a pas d'adresse ; un test empêche de sortir l'app sans elle. |
 | « Healthy Fry+ ouvre Ma semaine et Courses, les recettes et la cuisson restent gratuites » | Fait dans l'app (commit `cde972e`), relu dans le code. Inactif pendant la période de test et sans clé. |
 | Prix et essai | Décidés (voir `docs/decisions.md`). Les montants ne sont plus écrits dans la description : ils s'affichent sur l'écran d'offre de l'app. |
 
@@ -195,20 +198,20 @@ Robin a dit « Oui » aux trois recommandations. À noter par le QG dans `docs/d
 
 | Choix | Ce qui est décidé | Où ça se fait |
 |---|---|---|
-| L'accord avant de mesurer | L'app demande l'accord avant le premier envoi. Sans oui, rien ne part. La personne peut changer d'avis ensuite. D'abord une page entière, puis, à la demande de Robin le même jour, une petite fenêtre du système. | Dans l'app |
+| L'accord avant de mesurer | L'app demande l'accord avant le premier envoi. Sans oui, rien ne part. La personne peut changer d'avis ensuite. D'abord une page entière, puis, à la demande de Robin le même jour, une petite fenêtre du système. **« Sans oui, rien ne part » est remplacé le même jour : voir « Mesure en deux niveaux ».** | Dans l'app |
 | L'estimation de la ville | Coupée. | Dans l'app (`disableGeoip: true`, qui ajoute `$geoip_disable: true` à chaque envoi ; vérifié dans `@posthog/core` 1.74.5, où ce réglage vaut `false` par défaut pour une app) et dans le projet PostHog, par sécurité. |
 | « Ce que tu ne manges pas » | Le contenu de la réponse n'est plus envoyé. L'app envoie seulement que la question a reçu une réponse. | Dans l'app |
 
 Raison : la CNIL demande l'accord pour ce qui n'est pas nécessaire au fonctionnement, et ne dispense que les mesures qui produisent uniquement des statistiques anonymes. Ici on suit un parcours de vente téléphone par téléphone. Ce n'est pas un avis juridique.
 
-Ces trois changements sont dans l'app depuis le commit `3224389`, et la fenêtre d'accord depuis le commit `bbb4401` (branche `claude/intelligent-ptolemy-4djozy`). Relu dans le code le 27/12/2026 :
+Ces trois changements sont dans l'app depuis le commit `3224389`, et la fenêtre d'accord depuis le commit `bbb4401` (branche `claude/intelligent-ptolemy-4djozy`). Relu dans le code le 27/12/2026. Les deux premières lignes décrivent l'app avant le commit `52dcc9d` : elles sont remplacées par « Mesure en deux niveaux ».
 
 | Ce que le code fait | Où |
 |---|---|
 | L'outil de mesure n'est démarré qu'après un oui. Avant la réponse, et après un non, rien ne part, pas même « application ouverte ». | `app/src/etat/mesure.ts` |
 | Une petite fenêtre du système s'ouvre à l'appui sur « Préparer ma semaine », une seule fois, avant tout envoi. Titre : « Nous aider à améliorer l'app ? ». Texte : « Nous comptons comment elle est utilisée, sans ton nom. Tu peux changer d'avis dans l'onglet Courses. » Boutons : « Non merci » et « Oui ». | `app/src/composants/demanderAccord.ts` |
 | Un interrupteur « Aider à améliorer l'app », en bas de l'onglet Courses, arrête ou reprend la mesure. Après un non, les étapes en attente sont jetées. | `app/src/composants/ReglageMesure.tsx` |
-| L'identifiant de l'installation est affiché sous l'interrupteur et peut être copié. Il n'apparaît qu'après un premier oui, et reste affiché ensuite. | même fichier |
+| L'identifiant de l'installation est affiché sous l'interrupteur et peut être copié. Il n'apparaît qu'après un premier oui, et reste affiché ensuite. Depuis le commit `325fbbc`, l'identifiant d'abonnement est affiché au même endroit quand la clé RevenueCat est posée. | même fichier |
 | La réponse à « ce que tu ne manges pas » n'est jamais envoyée. | `app/src/logique/mesure.ts` |
 | L'estimation de la ville est coupée côté app (`disableGeoip: true`). | `app/src/etat/mesure.ts` |
 
@@ -218,8 +221,44 @@ La fenêtre ne donne plus de détails : c'est la page de confidentialité qui le
 
 | Point | Détail |
 |---|---|
-| La page doit se trouver depuis l'app | Une fenêtre du système ne peut pas contenir de lien. Un accord compte mieux quand la personne peut lire le détail avant de répondre. Le plus simple : un lien « Confidentialité » sous l'interrupteur de l'onglet Courses, et la page en ligne avant la sortie. Apple demande de toute façon ce lien dans l'app. |
+| La page doit se trouver depuis l'app | Une fenêtre du système ne peut pas contenir de lien. Un accord compte mieux quand la personne peut lire le détail avant de répondre. Le lien « Confidentialité » est prévu sous l'interrupteur de l'onglet Courses et sur l'écran d'offre (commit `959cb60`) ; il attend l'adresse de la page. Apple demande ce lien dans l'app. |
 | L'abonnement est écrit dans l'app (commit `488a955`), éteint tant que sa clé n'est pas posée | Une nouvelle étape « essai lancé » est comptée. Voir « L'abonnement (RevenueCat) » plus bas. |
+
+### Mesure en deux niveaux (choix de Robin du 27/12/2026, après les trois premiers)
+
+Noté dans `docs/decisions.md` : Robin a dit « Oui », dans la session de l'app. Il veut des données pour améliorer l'app dans tous les cas. Ce choix remplace « rien ne part après un non ».
+
+| Niveau | Pour qui | Ce qui part |
+|---|---|---|
+| Totaux anonymes | Tout le monde, même après un « Non merci », et avant la réponse | Six compteurs : ouverture de l'app, tunnel commencé, semaine vue, offre vue, essai demandé, essai lancé |
+| Parcours détaillé | Seulement après un oui | Comme avant : les étapes, quatre réponses, un identifiant au hasard, les informations sur le téléphone |
+
+Relu dans le code le 27/12/2026 (commit `52dcc9d`, `app/src/logique/mesure.ts` et `app/src/etat/mesure.ts`) :
+
+| Ce que le code fait | Détail |
+|---|---|
+| Un total part directement chez PostHog en Europe, sans démarrer l'outil de mesure | Rien n'est lu ni écrit sur le téléphone pour ça. |
+| Un total contient | La clé du projet, le nom de l'étape, le même mot « total-anonyme » pour tout le monde à la place de l'identifiant, l'ordre de ne pas créer de fiche, l'ordre de ne pas estimer la ville, et une marque « version de test ». Aucune réponse, aucune formule, aucune recette, aucun modèle de téléphone. |
+| L'ouverture est comptée une fois par lancement | Dès le lancement, donc avant que la fenêtre d'accord ait été vue. |
+| Les personnes qui ont dit oui envoient aussi les totaux | En plus du détail. |
+| Éteint sans clé | Sans la clé PostHog chez Expo, rien ne part. C'est l'état actuel. |
+| Nouveau texte de la fenêtre | « Oui : nous voyons ton parcours dans l'app, sans ton nom. Non : seulement des totaux anonymes. Tu peux changer d'avis dans l'onglet Courses. » |
+| Nouveau texte sous l'interrupteur | Allumé : « Nous voyons ton parcours, sans ton nom. » Éteint : « Seulement des totaux anonymes. » |
+
+Ce que le code ne peut pas garantir seul :
+
+| Point | Détail |
+|---|---|
+| L'adresse IP | Chaque envoi est une connexion : PostHog reçoit forcément l'adresse IP du téléphone. Sa documentation dit qu'elle n'est pas gardée quand le réglage « IP data capture » du projet est sur « discard », et que c'est le réglage par défaut des organisations PostHog en Europe. À vérifier sur le projet de Robin. |
+| La signature technique de la connexion | Une connexion annonce d'habitude l'app et la version du système. Je n'ai pas trouvé si PostHog la garde. À regarder sur un total réellement reçu. |
+| Le mot « anonyme » | Il tient seulement si ces deux points sont bons. Pas vérifié : aucun envoi réel n'existe encore. |
+
+Deux règles à connaître. Ce n'est pas un avis juridique.
+
+| Règle | Ce qu'elle dit | Conséquence |
+|---|---|---|
+| Apple, règle 5.1.1 (ii), lue sur sa page le 27/12/2026 | « Apps that collect user or usage data must secure user consent for the collection, even if such data is considered to be anonymous at the time of or immediately following collection. » Puis : une app qui collecte sans accord en s'appuyant sur le RGPD doit respecter toute cette loi. | Apple demande l'accord même pour des données anonymes, sauf si la loi européenne permet de s'en passer. Tout repose donc sur la dispense de la CNIL. Je ne sais pas si Apple contrôle ce point à l'examen. |
+| CNIL, dispense pour la mesure d'audience | La mesure doit être « strictement limitée à la seule mesure de l'audience », « produire des données statistiques anonymes uniquement », sans recoupement avec d'autres traitements ni suivi d'une app à l'autre. La CNIL recommande d'informer les personnes, par exemple dans la politique de confidentialité. | La page de confidentialité décrit les totaux. Deux points à passer dans l'outil d'auto-évaluation : les six totaux servent aussi à lire le tunnel de vente (offre vue, essai demandé, essai lancé), et les personnes qui ont dit oui envoient au même moment un total et un détail. Je n'ai pas lu l'outil lui-même (un fichier PDF, écrit pour les fournisseurs d'outils de mesure). |
 
 ### Ce qu'on déclarera à Apple (« Confidentialité de l'app »)
 
@@ -235,6 +274,7 @@ La fenêtre ne donne plus de détails : c'est la page de confidentialité qui le
 - Suivi publicitaire (« tracking » chez Apple) : **non**. Aucune donnée n'est croisée avec celles d'une autre entreprise pour de la publicité, ni vendue.
 - « Non liée à la personne » tient tant que l'app ne rattache jamais les envois à un compte. Le jour où il y a un compte, la réponse change.
 - L'accord demandé dans l'app ne dispense pas de déclarer : Apple veut la liste de ce qui est collecté quand la personne dit oui.
+- Les totaux anonymes entrent dans « Interaction avec le produit », déjà déclarée. Ils sont collectés chez tout le monde : cette ligne est vraie même pour quelqu'un qui a dit non. La liste des types ne change pas.
 - Un doute reste sur l'identifiant par installation : le guide de PostHog ne demande pas de le déclarer comme identifiant, mais la définition d'Apple (« identifiant attribué à un utilisateur ») peut se lire dans l'autre sens. À trancher au moment de remplir le formulaire.
 
 ### L'abonnement (RevenueCat)
@@ -266,13 +306,13 @@ Trois points à passer :
 | Point | Détail |
 |---|---|
 | Les données d'abonnement partent aux États-Unis | La mesure reste en Europe, pas l'abonnement. La page le dit. Le contrat de traitement des données de RevenueCat est à accepter à la création du compte. |
-| Effacer les données d'abonnement d'une personne | Il faut l'identifiant RevenueCat de son téléphone. L'app ne l'affiche pas : seul l'identifiant de la mesure est affiché. À ajouter dans l'app, au même endroit. |
-| Le texte de l'interrupteur dans l'app | Éteint, il affiche « Rien ne nous est envoyé. » Une fois la clé RevenueCat posée, ce n'est plus exact : l'abonnement est vérifié quand même. À remplacer par « Aucune mesure n'est envoyée. » |
+| Effacer les données d'abonnement d'une personne | Il faut l'identifiant RevenueCat de son téléphone. Fait dans l'app (commit `325fbbc`) : « Identifiant d'abonnement », à copier, sous l'interrupteur de l'onglet Courses. |
+| Le texte de l'interrupteur dans l'app | Corrigé dans l'app. Éteint, il affiche maintenant « Seulement des totaux anonymes. » (commit `52dcc9d`). |
 | Pas vérifié | Un vrai achat ; ce que le code de RevenueCat envoie réellement ; s'il lit un identifiant de l'appareil sans qu'on le demande (rien trouvé dans ses pages). |
 
 ### Texte de la page de confidentialité (brouillon)
 
-Écrit pour l'app au commit `cde972e`, clé RevenueCat posée et période de test terminée. Les passages entre crochets manquent encore. À ne pas mettre en ligne en l'état.
+Écrit pour l'app au commit `52dcc9d`, clés PostHog et RevenueCat posées et période de test terminée. Les passages entre crochets manquent encore. À ne pas mettre en ligne en l'état.
 
 > **Confidentialité de Healthy Fry**
 >
@@ -281,13 +321,16 @@ Trois points à passer :
 > Healthy Fry est une app éditée par Harmonie Group. Pour toute question sur tes données : [adresse de contact à donner par Robin].
 >
 > **En bref**
-> Pas de compte, pas de nom, pas d'adresse e-mail. Pas de publicité, et nous ne vendons aucune donnée. Si tu es d'accord, nous comptons comment l'app est utilisée, pour l'améliorer. Si tu dis non, aucune mesure ne nous est envoyée. À part ça, l'app vérifie seulement si tu es abonné.
+> Pas de compte, pas de nom, pas d'adresse e-mail. Pas de publicité, et nous ne vendons aucune donnée. Pour tout le monde, nous comptons six totaux anonymes, par exemple combien de fois l'app est ouverte. Si tu es d'accord, nous voyons en plus ton parcours dans l'app, sans ton nom, pour l'améliorer. Enfin, l'app vérifie si tu es abonné.
 >
 > **Ce qui reste sur ton téléphone**
 > Tes réponses au questionnaire, ta semaine de dîners et ta liste de courses sont gardées sur ton téléphone. Elles servent à composer ta semaine. Ce que tu ne manges pas reste sur ton téléphone : nous ne le recevons jamais. Si tu supprimes l'app, tout est effacé.
 >
-> **Ce que nous mesurons, si tu as dit oui**
-> La première fois que tu touches « Préparer ma semaine », une petite fenêtre s'ouvre : « Nous aider à améliorer l'app ? Nous comptons comment elle est utilisée, sans ton nom. Tu peux changer d'avis dans l'onglet Courses. » Tu réponds « Oui » ou « Non merci ». L'app marche de la même façon dans les deux cas, et la question n'est posée qu'une fois. Avant ta réponse, aucune mesure ne nous est envoyée. La fenêtre est courte : le détail est ici.
+> **Ce que nous comptons chez tout le monde**
+> Six totaux, que tu aies dit oui ou non, et dès la première ouverture : l'app a été ouverte, le questionnaire a été commencé, la semaine a été vue, l'offre a été vue, un essai a été demandé, un essai a été lancé. Chaque total dit seulement « cette étape a eu lieu une fois de plus ». Il ne contient ni identifiant, ni réponse, ni information sur ton téléphone, et l'app ne lit ni n'écrit rien sur ton téléphone pour l'envoyer. Rien ne relie un total à toi, ni deux totaux entre eux. Ton adresse IP sert à acheminer l'envoi, comme pour toute connexion : elle n'est pas gardée. Ces totaux servent uniquement à savoir combien de personnes utilisent l'app et où elles s'arrêtent. L'interrupteur de l'onglet Courses ne les arrête pas.
+>
+> **Ce que nous mesurons en plus, si tu as dit oui**
+> La première fois que tu touches « Préparer ma semaine », une petite fenêtre s'ouvre : « Nous aider à améliorer l'app ? Oui : nous voyons ton parcours dans l'app, sans ton nom. Non : seulement des totaux anonymes. Tu peux changer d'avis dans l'onglet Courses. » Tu réponds « Oui » ou « Non merci ». L'app marche de la même façon dans les deux cas, et la question n'est posée qu'une fois. La fenêtre est courte : le détail est ici.
 >
 > Si tu dis oui, l'app nous envoie :
 > • les étapes de ton parcours : ouverture de l'app, questionnaire, semaine affichée, offre vue ou fermée, essai demandé ou lancé, plat changé, recette ouverte, cuisson lancée ou terminée, liste partagée ;
@@ -301,10 +344,10 @@ Trois points à passer :
 > À comprendre où l'app est claire et où elle ne l'est pas, quelles recettes sont cuisinées, et si l'offre est comprise. À rien d'autre : pas de publicité, pas de profil vendu ou partagé.
 >
 > **Changer d'avis**
-> Tu peux arrêter ou reprendre la mesure à tout moment, avec ou sans abonnement : ouvre l'onglet Courses, descends tout en bas, et touche l'interrupteur « Aider à améliorer l'app ». Dès que tu l'éteins, plus aucune mesure ne nous est envoyée.
+> Tu peux arrêter ou reprendre le suivi de ton parcours à tout moment, avec ou sans abonnement : ouvre l'onglet Courses, descends tout en bas, et touche l'interrupteur « Aider à améliorer l'app ». Dès que tu l'éteins, seuls les totaux anonymes continuent.
 >
 > **Qui reçoit ces données**
-> Les mesures vont chez PostHog, notre outil de mesure, qui les héberge pour nous sur des serveurs situés dans l'Union européenne (Francfort, en Allemagne). PostHog les traite pour notre compte et ne les utilise pas pour de la publicité. Les données d'abonnement vont chez RevenueCat : voir « L'abonnement » plus bas.
+> Les totaux et les mesures vont chez PostHog, notre outil de mesure, qui les héberge pour nous sur des serveurs situés dans l'Union européenne (Francfort, en Allemagne). PostHog les traite pour notre compte et ne les utilise pas pour de la publicité. Les données d'abonnement vont chez RevenueCat : voir « L'abonnement » plus bas.
 >
 > **Combien de temps**
 > [Durée à fixer et à régler dans PostHog. Repère de la CNIL pour une mesure d'audience : 25 mois au plus.]
@@ -320,10 +363,10 @@ Trois points à passer :
 >
 > RevenueCat est une entreprise américaine. Ces données sont hébergées aux États-Unis, dans le cadre des clauses contractuelles types de la Commission européenne. RevenueCat les traite pour notre compte et ne s'en sert pas pour de la publicité. Elles sont gardées [durée à fixer ; au plus tard jusqu'à la fin de notre contrat avec RevenueCat].
 >
-> Pour effacer tes données d'abonnement, écris-nous à [adresse de contact]. [À préciser : comment nous donner l'identifiant RevenueCat, que l'app n'affiche pas encore.] Effacer ces données n'arrête pas ton abonnement : lui se résilie dans les réglages de ton iPhone.
+> Pour effacer tes données d'abonnement, écris-nous à [adresse de contact] en nous donnant ton « Identifiant d'abonnement » : il est affiché sous l'interrupteur « Aider à améliorer l'app », en bas de l'onglet Courses, et tu peux le copier d'un geste. Effacer ces données n'arrête pas ton abonnement : lui se résilie dans les réglages de ton iPhone.
 >
 > **Tes droits**
-> Tu peux demander à voir, corriger ou effacer les données qui te concernent en écrivant à [adresse de contact]. Comme il n'y a pas de compte, nous ne savons pas quelles mesures viennent de ton téléphone. Pour que nous les retrouvions, donne-nous ton identifiant : il est affiché sous l'interrupteur « Aider à améliorer l'app », en bas de l'onglet Courses, et tu peux le copier d'un geste. Il n'apparaît que si tu as dit oui au moins une fois. S'il n'y est pas, c'est que nous n'avons rien reçu de ton téléphone. Si tu estimes que tes droits ne sont pas respectés, tu peux saisir la CNIL (cnil.fr).
+> Tu peux demander à voir, corriger ou effacer les données qui te concernent en écrivant à [adresse de contact]. Comme il n'y a pas de compte, nous ne savons pas quelles mesures viennent de ton téléphone. Pour que nous les retrouvions, donne-nous ton « Identifiant de mesure » : il est affiché sous l'interrupteur « Aider à améliorer l'app », en bas de l'onglet Courses, et tu peux le copier d'un geste. Il n'apparaît que si tu as dit oui au moins une fois. S'il n'y est pas, c'est que nous n'avons reçu de ton téléphone que des totaux anonymes : rien ne les relie à toi, nous ne pouvons donc ni les retrouver ni les effacer un par un. Si tu estimes que tes droits ne sont pas respectés, tu peux saisir la CNIL (cnil.fr).
 >
 > **Enfants**
 > Healthy Fry ne s'adresse pas aux enfants. [Âge à fixer avec la classification choisie chez Apple.]
@@ -333,7 +376,7 @@ Trois points à passer :
 
 Ce que le texte ne dit pas encore, faute de vérification : ce que le service de mise à jour de l'app (Expo) reçoit quand l'app cherche une nouvelle version.
 
-Sources : code de l'app et de l'outil de mesure ; page d'Apple « App privacy details » ; pages de PostHog « Store privacy details », « Data collection » et « GDPR compliance » ; pages de la CNIL sur les applications mobiles et sur la mesure d'audience (lues le 27/12/2026).
+Sources : code de l'app et de l'outil de mesure ; page d'Apple « App privacy details » et règle 5.1.1 de ses « App Review Guidelines » ; page de PostHog « Capture API » ; pages de PostHog « Store privacy details », « Data collection » et « GDPR compliance » ; pages de la CNIL sur les applications mobiles et sur la mesure d'audience (lues le 27/12/2026).
 
 ## Notes de rédaction
 
