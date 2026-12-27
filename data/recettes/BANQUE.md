@@ -1,17 +1,17 @@
 # Banque de dîners à l'airfryer
 
-_Mis à jour le 13/12/2026 par la session HF-RECETTES._
+_Mis à jour le 27/12/2026 par la session HF-RECETTES._
 
 ## En bref
 
-- **206 dîners**, tous avec des quantités pour 2 personnes, le rayon de chaque ingrédient et l'adresse de la source.
-- Avec les 11 dîners complets déjà présents dans les 72 recettes d'origine, on arrive à **217 dîners** : 31 semaines de 7 dîners sans répéter un plat.
+- **250 dîners**, tous avec des quantités pour 2 personnes, le rayon de chaque ingrédient et l'adresse de la source.
+- Avec les 11 dîners complets déjà présents dans les 72 recettes d'origine, on arrive à **261 dîners** : 37 semaines de 7 dîners sans répéter un plat.
 - Chaque recette dit **à quel point son réglage est sûr**, dans le champ `preuve` :
 
 | Niveau | Combien | Ce que ça veut dire |
 |---|---|---|
 | ✅ « notée par des cuisiniers » | 67 | La fiche d'origine (BBC Good Food, Skinnytaste ou Well Plated) est notée 4/5 ou plus par au moins 10 personnes qui l'ont cuisinée. |
-| ⚠️ « notée, sous la barre » | 33 | La fiche a des avis, mais pas assez, ou une note plus basse, ou elle vient d'un autre site. |
+| ⚠️ « notée, sous la barre » | 77 | La fiche a des avis, mais pas assez, ou une note plus basse, ou elle vient d'un autre site. |
 | « aucune » | 106 | La fiche n'a aucun avis : le temps et la température sont ceux de l'auteur de la fiche, personne ne les a confirmés. |
 
 - « testée » reste à « non » partout : ni Robin ni la session n'ont cuisiné ces plats.
@@ -19,7 +19,7 @@ _Mis à jour le 13/12/2026 par la session HF-RECETTES._
 
 | Fichier | À quoi il sert |
 |---|---|
-| `banque_diners.json` | Les 206 recettes. Même forme que `recettes.json`, avec des champs en plus. C'est le fichier à donner à l'app. |
+| `banque_diners.json` | Les 250 recettes. Même forme que `recettes.json`, avec des champs en plus. C'est le fichier à donner à l'app. |
 | `reperes_cuisson.json` | 20 aliments (haut de cuisse, pavé de saumon, côte de porc…) avec la fourchette de température et de temps tirée des fiches notées, plus des retours lus sur Reddit. |
 | `verifier_banque.py` | Le script qui contrôle la banque et les repères, et réécrit les tableaux de cette page. |
 | `classement_existant.json` | Le type de repas et la famille de chacune des 72 recettes d'origine. `recettes.json` n'est pas touché. |
@@ -34,7 +34,7 @@ python3 data/recettes/verifier_banque.py
 python3 data/recettes/verifier_banque.py --sources
 ```
 
-La première commande contrôle les champs, les doublons, les sources, le niveau de preuve de chaque recette, les repères, et refuse la banque sous 200 recettes. La deuxième relit en plus chaque page sur Internet : la température et chaque durée notées doivent s'y trouver ; pour les recettes ✅, la note et le nombre d'avis doivent toujours passer la barre. Dernier passage le 13/12/2026 : 229 pages relues, aucune erreur.
+La première commande contrôle les champs, les doublons, les sources, le niveau de preuve de chaque recette, les repères, et refuse la banque sous 200 recettes. La deuxième relit en plus chaque page sur Internet : la température et chaque durée notées doivent s'y trouver ; pour les recettes ✅, la note et le nombre d'avis doivent toujours passer la barre. Dernier passage le 27/12/2026 : 273 pages relues, aucune erreur.
 
 ## Les niveaux de preuve
 
@@ -87,16 +87,16 @@ Les 12 rayons : Fruits et légumes, Boucherie et volaille, Poissonnerie, Charcut
 |---|---|---|---|---|---|
 | Poulet | 25 | 32 | 57 | 3 | 60 |
 | Poisson | 11 | 27 | 38 | 3 | 41 |
-| Végétarien | 13 | 27 | 40 | 3 | 43 |
+| Végétarien | 13 | 71 | 84 | 3 | 87 |
 | Porc | 11 | 26 | 37 | 1 | 38 |
 | Bœuf | 7 | 27 | 34 | 1 | 35 |
-| **Total** | **67** | **139** | **206** | **11** | **217** |
+| **Total** | **67** | **183** | **250** | **11** | **261** |
 
-Soit 217 dîners complets : de quoi remplir 31 semaines de 7 dîners sans répéter un plat.
+Soit 261 dîners complets : de quoi remplir 37 semaines de 7 dîners sans répéter un plat.
 
-Niveaux de preuve : « notée par des cuisiniers » 67, « notée, sous la barre » 33, « aucune » 106.
+Niveaux de preuve : « notée par des cuisiniers » 67, « notée, sous la barre » 77, « aucune » 106.
 
-Sources principales : Marmiton (97), BBC Good Food (42), Skinnytaste (29), Taste of Home (11), Pinch of Nom (8), Jamie Oliver (8), Well Plated (6), CuisineAZ (5).
+Sources principales : Marmiton (97), BBC Good Food (44), Jow (33), Skinnytaste (29), Taste of Home (11), Pinch of Nom (8), Jamie Oliver (8), Well Plated (6), CuisineAZ (5), Air Fryer Eats (5), Recipe This (3), Love and Lemons (1).
 
 ## Les recettes de la banque
 
@@ -230,6 +230,50 @@ Sources principales : Marmiton (97), BBC Good Food (42), Skinnytaste (29), Taste
 | Macaroni au cheddar gratinés | 180°C · 15 à 20 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-mac-cheese) | ⚠️ 4,75/5 · 4 avis | — |
 | Chou-fleur du général Tso & riz | 200°C · 10 à 12 min | [Taste of Home](https://www.tasteofhome.com/recipes/air-fryer-general-tso-s-cauliflower/) | ⚠️ 5,0/5 · 1 avis | — |
 | Riz frit aux petits pois, carotte & œufs brouillés | 180°C · 8 min + 12 min | [Marmiton](https://www.marmiton.org/recettes/recette_riz-frit-au-airfryer_536828.aspx) | ⚠️ 4,5/5 · 2 avis | — |
+| Tortellini crémeux au curry, coco & épinards | 200°C · 15 à 20 min | [Jow](https://jow.fr/recipes/tortellini-au-curry-et-lait-de-coco-au-air-fryer-926eklrohoy8034610t1) | ⚠️ 4,1/5 · 137 avis | — |
+| Patate douce garnie au pesto, œuf cocotte & feta | 200°C puis 180°C · 30 à 35 min + 5 à 6 min | [Jow](https://jow.fr/recipes/oeuf-cocotte-et-patate-douce-au-air-fryer-95sg4zbvc5x1hgv60gpv) | ⚠️ 4,2/5 · 88 avis | — |
+| Ramequins d'œufs à la crème, pesto & tomates séchées | 200°C · 6 min | [Jow](https://jow.fr/recipes/oeufs-cocotte-a-l-italienne-au-air-fryer-925w4mik5mfk02tt0o34) | ⚠️ 4,6/5 · 80 avis | — |
+| Ravioles dorées, crème de feta & salade concombre-tomate | 200°C · 6 à 8 min | [Jow](https://jow.fr/recipes/ravioles-croustillantes-au-air-fryer-et-creme-de-feta-95gah2l837d22sut13ov) | ⚠️ 4,1/5 · 71 avis | — |
+| Pommes de terre rôties aux tomates cerises & parmesan, œuf mollet | 200°C · 15 à 20 min + 10 min | [Jow](https://jow.fr/recipes/oeuf-mollet-et-pommes-de-terre-a-l-italienne-au-air-fryer-93ywcyg8f1ne1teu0o14) | ⚠️ 4,2/5 · 70 avis | — |
+| Petit fromage crémeux pané & grenailles rôties | 200°C · 20 min + 15 à 17 min | [Jow](https://jow.fr/recipes/caprice-des-dieux-pane-et-pommes-grenailles-au-air-fryer-97bk9vat0pzreyfs0haz) | ⚠️ 4,8/5 · 67 avis | — |
+| Gnocchis gratinés à l'aubergine, tomate & câpres | 200°C · 10 à 12 min + 7 à 8 min | [Jow](https://jow.fr/recipes/gnocchi-gratines-facon-caponata-au-air-fryer-95x4kwjv2hzy7oqr10x9) | ⚠️ 4,1/5 · 49 avis | — |
+| Potimarron & pommes de terre rôtis, salade balsamique & œuf mollet | 200°C · 15 min + 10 à 15 min | [Jow](https://jow.fr/recipes/salade-de-legumes-rotis-au-air-fryer-et-oeuf-mollet-938jfij3ljvk02u10hv1) | ⚠️ 4,5/5 · 42 avis | — |
+| Patates douces rôties farcies haricots rouges, maïs & guacamole | 200°C · 30 à 35 min | [Jow](https://jow.fr/recipes/patates-douces-au-air-fryer-facon-tex-mex-97af16hk0win2hzh0fa7) | ⚠️ 4,2/5 · 34 avis | — |
+| Rigatoni à la sicilienne, aubergine rôtie & ricotta | 200°C · 10 à 12 min + 5 min | [Jow](https://jow.fr/recipes/pates-a-la-norma-au-air-fryer-944ue1f4a5m28d7x16xe) | ⚠️ 4,5/5 · 33 avis | — |
+| Tortilla croustillante aux trois fromages | 180°C · 5 min | [Jow](https://jow.fr/recipes/tortilla-facon-pizza-3-fromages-au-air-fryer-96ec9pujjl2qksum10vl) | ⚠️ 4,9/5 · 31 avis | — |
+| Bouchées de feta panée, tomates cerises & concombre | 190°C · 10 min | [Jow](https://jow.fr/recipes/salade-de-feta-panee-au-air-fryer-95sg7g0rc5x1hgv60skk) | ⚠️ 4,6/5 · 27 avis | — |
+| Feta en croûte de brick au miel & salade balsamique | 200°C · 8 à 10 min | [Jow](https://jow.fr/recipes/croustillants-de-feta-au-air-fryer-et-salade-9ade96uwcojm7re91aj5) | ⚠️ 4,2/5 · 26 avis | — |
+| Brochettes de légumes au paprika fumé & salade verte | 200°C · 8 à 10 min | [Jow](https://jow.fr/recipes/brochettes-vege-au-air-fryer-et-salade-95c33s19ceoj31160kk4) | ⚠️ 4,8/5 · 23 avis | — |
+| Tartes rustiques oignon rouge, chèvre & confiture de figue | 180°C · 15 à 20 min | [Jow](https://jow.fr/recipes/tartelettes-aux-oignons-chevre-et-figue-au-air-fryer-983t65l16o7k7rjg0jbz) | ⚠️ 5,0/5 · 19 avis | — |
+| Ratatouille rôtie, céréales & œuf mollet | 180°C · 20 min + 10 min | [Jow](https://jow.fr/recipes/oeuf-mollet-et-ratatouille-au-air-fryer-93uwc0tgenhc032x0i6h) | ⚠️ 4,2/5 · 18 avis | — |
+| Patates douces entières gratinées au roquefort & noix | 200°C · 30 à 35 min + 10 min | [Jow](https://jow.fr/recipes/patates-douces-au-roquefort-au-air-fryer-98lelhhn2woumgqk0jpw) | ⚠️ 4,7/5 · 18 avis | — |
+| Rondelles de patate douce au chèvre, miel & romarin | 200°C · 20 min + 10 min | [Jow](https://jow.fr/recipes/patate-douce-chevre-et-miel-au-air-fryer-99i2m4kt8aff72ba0e0x) | ⚠️ 4,5/5 · 17 avis | — |
+| Semoule, carottes rôties & chèvres panés au tzatziki | 200°C · 15 à 20 min | [Jow](https://jow.fr/recipes/bowl-chevre-pane-et-carottes-roties-au-air-fryer-99tcfqpufeas5qz909o1) | ⚠️ 4,9/5 · 15 avis | — |
+| Quinoa, concombre & tofu croustillant, sauce cacahuète-soja | 200°C · 10 à 12 min | [Jow](https://jow.fr/recipes/bowl-quinoa-concombre-et-tofu-au-air-fryer-95si3sfd9dffdvq519qz) | ⚠️ 3,9/5 · 15 avis | — |
+| Œufs cocotte aux épinards, feta & mouillettes | 200°C · 6 min | [Jow](https://jow.fr/recipes/oeuf-cocotte-epinards-et-feta-au-air-fryer-993lfu6k59c74jud115n) | ⚠️ 4,4/5 · 12 avis | — |
+| Nouilles sautées brocoli-carotte & tofu croustillant | 200°C · 10 à 12 min | [Jow](https://jow.fr/recipes/nouilles-sautees-aux-legumes-et-tofu-crispy-au-air-fryer-9by2bobwjhbmm4ay0wq2) | ⚠️ 4,2/5 · 11 avis | — |
+| Buddha bowl au chèvre pané, patate douce & quinoa | 200°C · 20 min | [Jow](https://jow.fr/recipes/buddha-bowl-au-chevre-pane-et-patates-douces-au-air-fryer-99lo0k1v361599430yso) | ⚠️ 4,3/5 · 10 avis | — |
+| Potimarron gratiné à la fourme d'Ambert | 200°C · 25 à 30 min | [Jow](https://jow.fr/recipes/potimarron-a-la-fourme-d-ambert-au-air-fryer-98hche297ho39p2r0i7y) | ⚠️ 3,7/5 · 10 avis | — |
+| Salade tiède de patate douce, feta & noix de pécan | 200°C · 20 min | [Jow](https://jow.fr/recipes/salade-de-patate-douce-rotie-au-air-fryer-98zj0h3g2ghxjaz60z1z) | ⚠️ 4,8/5 · 10 avis | — |
+| Palets de légumes croustillants, salade mozzarella & pesto | 200°C · 10 min | [Jow](https://jow.fr/recipes/palets-vege-express-au-air-fryer-et-salade-99i34u5p8aff72ba125y) | ⚠️ 4,7/5 · 9 avis | — |
+| Assiette taboulé, falafels & carottes rôties au cumin | 200°C · 15 à 20 min | [Jow](https://jow.fr/recipes/taboule-carottes-roties-au-air-fryer-et-sauce-yaourt-9ad9cjie02qr3e4e08mh) | ⚠️ 4,8/5 · 9 avis | — |
+| Brick croustillante chèvre, poire & pistaches | 180°C · 10 min | [Jow](https://jow.fr/recipes/brick-chevre-et-poire-au-air-fryer-98tn3pj9563y85aq15ts) | ⚠️ 4,9/5 · 8 avis | — |
+| Bowl patate douce, pois chiches croustillants & houmous | 200°C · 20 à 25 min | [Jow](https://jow.fr/recipes/bowl-houmous-et-legumes-rotis-au-air-fryer-999zfjy8453baikh0sd9) | ⚠️ 4,1/5 · 7 avis | — |
+| Samoussas chèvre frais, tomates séchées & miel | 200°C · 7 min | [Jow](https://jow.fr/recipes/samoussas-chevre-et-tomates-sechees-au-air-fryer-98zign0s2ghxjaz50nid) | ⚠️ 4,7/5 · 7 avis | — |
+| Tartelettes feuilletées courgette, pesto & cabécou | 180°C · 15 à 20 min | [Jow](https://jow.fr/recipes/tartelette-courgette-pesto-et-cabecou-au-air-fryer-9adb1r2g1wi5di7x0zc9) | ⚠️ 4,7/5 · 6 avis | — |
+| Tartelettes rustiques tomates cerises, pesto & feta | 180°C · 15 à 20 min | [Jow](https://jow.fr/recipes/tartelette-pesto-tomates-au-air-fryer-et-salade-9a684vqa4kbohenn103x) | ⚠️ 4,8/5 · 6 avis | — |
+| Salade de feta panée & salmorejo | 190°C · 10 min | [Jow](https://jow.fr/recipes/salade-de-feta-panee-au-air-fryer-et-salmorejo-9aiei4uq1ucqifp706lp) | ⚠️ 4,2/5 · 11 avis | — |
+| Nachos gratinés aux haricots noirs & salsa de tomate fraîche | 200°C · 8 à 10 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-nachos) | ⚠️ 4,6/5 · 5 avis | — |
+| Pizza express à la pâte au yaourt, sauce tomate & deux fromages | 210°C · 4 à 6 min + 1 min + 6 à 8 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-pizza) | ⚠️ 4,5/5 · 2 avis | — |
+| Aubergines panées au parmesan, pâtes & sauce tomate | 190°C · 17 à 20 min | [Love and Lemons](https://www.loveandlemons.com/air-fryer-eggplant/) | ⚠️ 4,87/5 · 73 avis | — |
+| Tacos de champignons portobello | 180°C · 9 à 11 min | [Air Fryer Eats](https://airfryereats.com/air-fryer-mushroom-tacos/) | ⚠️ 5,0/5 · 5 avis | — |
+| Bowl de chou-fleur épicé, riz, maïs & sauce crémeuse au citron vert | 190°C · 12 à 14 min | [Air Fryer Eats](https://airfryereats.com/airfryertacosbowls/) | ⚠️ 5,0/5 · 6 avis | — |
+| Patates douces farcies à la salsa de haricots noirs & maïs | 200°C · 35 à 40 min | [Air Fryer Eats](https://airfryereats.com/mexican-sweet-potatoes/) | ⚠️ 5,0/5 · 2 avis | — |
+| Tostadas croustillantes aux haricots noirs & fromage fondu | 200°C · 4 min + 1 à 2 min | [Air Fryer Eats](https://airfryereats.com/air-fryer-tostadas/) | ⚠️ 5,0/5 · 4 avis | — |
+| Burritos riz, haricots frits & fromage | 200°C · 5 à 8 min | [Air Fryer Eats](https://airfryereats.com/air-fryer-burrito/) | ⚠️ 5,0/5 · 5 avis | — |
+| Salade grecque au halloumi grillé & roquette | 180°C · 6 min | [Recipe This](https://recipethis.com/air-fryer-halloumi-greek-salad/) | ⚠️ 5,0/5 · 1 avis | — |
+| Galette de purée & chou au cheddar (bubble & squeak) | 180°C puis 200°C · 8 min + 4 min | [Recipe This](https://recipethis.com/leftovers-bubble-squeak-in-the-air-fryer/) | ⚠️ 4,6/5 · 5 avis | — |
+| Quesadillas haricots noirs, maïs & cheddar | 180°C puis 200°C · 4 min + 2 min | [Recipe This](https://recipethis.com/air-fryer-quesadilla/) | ⚠️ 5,0/5 · 3 avis | — |
 | Falafels maison | 180°C · 18 min | [Marmiton](https://www.marmiton.org/recettes/recette_falafels-au-airfryer_537793.aspx) + [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-falafel) | aucun avis | — |
 | Aubergines façon parmigiana | 210°C puis 200°C · 15 min + 8 min + 3 min | [Marmiton](https://www.marmiton.org/recettes/recette_aubergines-parmigiana-express-au-airfryer_537433.aspx) | aucun avis | — |
 | Moussaka végétarienne à la feta | 180°C · 20 min | [Marmiton](https://www.marmiton.org/recettes/recette_moussaka-vegetarienne-savoureuse-et-legere-au-airfryer_538065.aspx) | aucun avis | — |
@@ -382,9 +426,9 @@ Ce que disent les retours Reddit (r/airfryer), avec le nombre de votes du commen
 
 ## Ce qui reste à tester en cuisine
 
-Aucune des 206 recettes n'a encore été cuisinée par Robin. Quand tu en cuisines une, passe « testee » à true dans `banque_diners.json` et corrige le temps si ton airfryer chauffe différemment.
+Aucune des 250 recettes n'a encore été cuisinée par Robin. Quand tu en cuisines une, passe « testee » à true dans `banque_diners.json` et corrige le temps si ton airfryer chauffe différemment.
 
-**En priorité : les 139 recettes sans preuve.** Leur temps et leur température viennent bien de leur fiche, mais aucun groupe de cuisiniers ne les a confirmés. Ce sont elles qu'il faut essayer avant de les mettre en avant dans l'app.
+**En priorité : les 183 recettes sans preuve.** Leur temps et leur température viennent bien de leur fiche, mais aucun groupe de cuisiniers ne les a confirmés. Ce sont elles qu'il faut essayer avant de les mettre en avant dans l'app.
 
 ### Sans preuve — poulet
 
@@ -486,6 +530,50 @@ Aucune des 206 recettes n'a encore été cuisinée par Robin. Quand tu en cuisin
 | Nouilles udon à l'aubergine laquée & pak choï | 200°C · 15 min + 5 min | [Jamie Oliver](https://www.jamieoliver.com/recipes/aubergine/air-fryer-sticky-aubergine-noodles/) | fiche sans avis de cuisiniers |
 | Tacos de patate douce & haricots noirs, salsa de pastèque | 180°C · 30 min | [Jamie Oliver](https://www.jamieoliver.com/recipes/beans/air-fryer-sweet-potato-black-bean-tacos/) | fiche sans avis de cuisiniers |
 | Riz frit aux petits pois, carotte & œufs brouillés | 180°C · 8 min + 12 min | [Marmiton](https://www.marmiton.org/recettes/recette_riz-frit-au-airfryer_536828.aspx) | 2 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Tortellini crémeux au curry, coco & épinards | 200°C · 15 à 20 min | [Jow](https://jow.fr/recipes/tortellini-au-curry-et-lait-de-coco-au-air-fryer-926eklrohoy8034610t1) | 137 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Patate douce garnie au pesto, œuf cocotte & feta | 200°C puis 180°C · 30 à 35 min + 5 à 6 min | [Jow](https://jow.fr/recipes/oeuf-cocotte-et-patate-douce-au-air-fryer-95sg4zbvc5x1hgv60gpv) | 88 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Ramequins d'œufs à la crème, pesto & tomates séchées | 200°C · 6 min | [Jow](https://jow.fr/recipes/oeufs-cocotte-a-l-italienne-au-air-fryer-925w4mik5mfk02tt0o34) | 80 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Ravioles dorées, crème de feta & salade concombre-tomate | 200°C · 6 à 8 min | [Jow](https://jow.fr/recipes/ravioles-croustillantes-au-air-fryer-et-creme-de-feta-95gah2l837d22sut13ov) | 71 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Pommes de terre rôties aux tomates cerises & parmesan, œuf mollet | 200°C · 15 à 20 min + 10 min | [Jow](https://jow.fr/recipes/oeuf-mollet-et-pommes-de-terre-a-l-italienne-au-air-fryer-93ywcyg8f1ne1teu0o14) | 70 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Petit fromage crémeux pané & grenailles rôties | 200°C · 20 min + 15 à 17 min | [Jow](https://jow.fr/recipes/caprice-des-dieux-pane-et-pommes-grenailles-au-air-fryer-97bk9vat0pzreyfs0haz) | 67 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Gnocchis gratinés à l'aubergine, tomate & câpres | 200°C · 10 à 12 min + 7 à 8 min | [Jow](https://jow.fr/recipes/gnocchi-gratines-facon-caponata-au-air-fryer-95x4kwjv2hzy7oqr10x9) | 49 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Potimarron & pommes de terre rôtis, salade balsamique & œuf mollet | 200°C · 15 min + 10 à 15 min | [Jow](https://jow.fr/recipes/salade-de-legumes-rotis-au-air-fryer-et-oeuf-mollet-938jfij3ljvk02u10hv1) | 42 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Patates douces rôties farcies haricots rouges, maïs & guacamole | 200°C · 30 à 35 min | [Jow](https://jow.fr/recipes/patates-douces-au-air-fryer-facon-tex-mex-97af16hk0win2hzh0fa7) | 34 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Rigatoni à la sicilienne, aubergine rôtie & ricotta | 200°C · 10 à 12 min + 5 min | [Jow](https://jow.fr/recipes/pates-a-la-norma-au-air-fryer-944ue1f4a5m28d7x16xe) | 33 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Tortilla croustillante aux trois fromages | 180°C · 5 min | [Jow](https://jow.fr/recipes/tortilla-facon-pizza-3-fromages-au-air-fryer-96ec9pujjl2qksum10vl) | 31 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Bouchées de feta panée, tomates cerises & concombre | 190°C · 10 min | [Jow](https://jow.fr/recipes/salade-de-feta-panee-au-air-fryer-95sg7g0rc5x1hgv60skk) | 27 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Feta en croûte de brick au miel & salade balsamique | 200°C · 8 à 10 min | [Jow](https://jow.fr/recipes/croustillants-de-feta-au-air-fryer-et-salade-9ade96uwcojm7re91aj5) | 26 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Brochettes de légumes au paprika fumé & salade verte | 200°C · 8 à 10 min | [Jow](https://jow.fr/recipes/brochettes-vege-au-air-fryer-et-salade-95c33s19ceoj31160kk4) | 23 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Tartes rustiques oignon rouge, chèvre & confiture de figue | 180°C · 15 à 20 min | [Jow](https://jow.fr/recipes/tartelettes-aux-oignons-chevre-et-figue-au-air-fryer-983t65l16o7k7rjg0jbz) | 19 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Ratatouille rôtie, céréales & œuf mollet | 180°C · 20 min + 10 min | [Jow](https://jow.fr/recipes/oeuf-mollet-et-ratatouille-au-air-fryer-93uwc0tgenhc032x0i6h) | 18 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Patates douces entières gratinées au roquefort & noix | 200°C · 30 à 35 min + 10 min | [Jow](https://jow.fr/recipes/patates-douces-au-roquefort-au-air-fryer-98lelhhn2woumgqk0jpw) | 18 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Rondelles de patate douce au chèvre, miel & romarin | 200°C · 20 min + 10 min | [Jow](https://jow.fr/recipes/patate-douce-chevre-et-miel-au-air-fryer-99i2m4kt8aff72ba0e0x) | 17 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Semoule, carottes rôties & chèvres panés au tzatziki | 200°C · 15 à 20 min | [Jow](https://jow.fr/recipes/bowl-chevre-pane-et-carottes-roties-au-air-fryer-99tcfqpufeas5qz909o1) | 15 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Quinoa, concombre & tofu croustillant, sauce cacahuète-soja | 200°C · 10 à 12 min | [Jow](https://jow.fr/recipes/bowl-quinoa-concombre-et-tofu-au-air-fryer-95si3sfd9dffdvq519qz) | 15 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Œufs cocotte aux épinards, feta & mouillettes | 200°C · 6 min | [Jow](https://jow.fr/recipes/oeuf-cocotte-epinards-et-feta-au-air-fryer-993lfu6k59c74jud115n) | 12 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Nouilles sautées brocoli-carotte & tofu croustillant | 200°C · 10 à 12 min | [Jow](https://jow.fr/recipes/nouilles-sautees-aux-legumes-et-tofu-crispy-au-air-fryer-9by2bobwjhbmm4ay0wq2) | 11 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Buddha bowl au chèvre pané, patate douce & quinoa | 200°C · 20 min | [Jow](https://jow.fr/recipes/buddha-bowl-au-chevre-pane-et-patates-douces-au-air-fryer-99lo0k1v361599430yso) | 10 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Potimarron gratiné à la fourme d'Ambert | 200°C · 25 à 30 min | [Jow](https://jow.fr/recipes/potimarron-a-la-fourme-d-ambert-au-air-fryer-98hche297ho39p2r0i7y) | 10 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Salade tiède de patate douce, feta & noix de pécan | 200°C · 20 min | [Jow](https://jow.fr/recipes/salade-de-patate-douce-rotie-au-air-fryer-98zj0h3g2ghxjaz60z1z) | 10 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Palets de légumes croustillants, salade mozzarella & pesto | 200°C · 10 min | [Jow](https://jow.fr/recipes/palets-vege-express-au-air-fryer-et-salade-99i34u5p8aff72ba125y) | 9 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Assiette taboulé, falafels & carottes rôties au cumin | 200°C · 15 à 20 min | [Jow](https://jow.fr/recipes/taboule-carottes-roties-au-air-fryer-et-sauce-yaourt-9ad9cjie02qr3e4e08mh) | 9 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Brick croustillante chèvre, poire & pistaches | 180°C · 10 min | [Jow](https://jow.fr/recipes/brick-chevre-et-poire-au-air-fryer-98tn3pj9563y85aq15ts) | 8 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Bowl patate douce, pois chiches croustillants & houmous | 200°C · 20 à 25 min | [Jow](https://jow.fr/recipes/bowl-houmous-et-legumes-rotis-au-air-fryer-999zfjy8453baikh0sd9) | 7 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Samoussas chèvre frais, tomates séchées & miel | 200°C · 7 min | [Jow](https://jow.fr/recipes/samoussas-chevre-et-tomates-sechees-au-air-fryer-98zign0s2ghxjaz50nid) | 7 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Tartelettes feuilletées courgette, pesto & cabécou | 180°C · 15 à 20 min | [Jow](https://jow.fr/recipes/tartelette-courgette-pesto-et-cabecou-au-air-fryer-9adb1r2g1wi5di7x0zc9) | 6 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Tartelettes rustiques tomates cerises, pesto & feta | 180°C · 15 à 20 min | [Jow](https://jow.fr/recipes/tartelette-pesto-tomates-au-air-fryer-et-salade-9a684vqa4kbohenn103x) | 6 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Salade de feta panée & salmorejo | 190°C · 10 min | [Jow](https://jow.fr/recipes/salade-de-feta-panee-au-air-fryer-et-salmorejo-9aiei4uq1ucqifp706lp) | 11 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Nachos gratinés aux haricots noirs & salsa de tomate fraîche | 200°C · 8 à 10 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-nachos) | seulement 5 avis de cuisiniers (il en faut 10) |
+| Pizza express à la pâte au yaourt, sauce tomate & deux fromages | 210°C · 4 à 6 min + 1 min + 6 à 8 min | [BBC Good Food](https://www.bbcgoodfood.com/recipes/air-fryer-pizza) | seulement 2 avis de cuisiniers (il en faut 10) |
+| Aubergines panées au parmesan, pâtes & sauce tomate | 190°C · 17 à 20 min | [Love and Lemons](https://www.loveandlemons.com/air-fryer-eggplant/) | 73 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Tacos de champignons portobello | 180°C · 9 à 11 min | [Air Fryer Eats](https://airfryereats.com/air-fryer-mushroom-tacos/) | 5 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Bowl de chou-fleur épicé, riz, maïs & sauce crémeuse au citron vert | 190°C · 12 à 14 min | [Air Fryer Eats](https://airfryereats.com/airfryertacosbowls/) | 6 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Patates douces farcies à la salsa de haricots noirs & maïs | 200°C · 35 à 40 min | [Air Fryer Eats](https://airfryereats.com/mexican-sweet-potatoes/) | 2 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Tostadas croustillantes aux haricots noirs & fromage fondu | 200°C · 4 min + 1 à 2 min | [Air Fryer Eats](https://airfryereats.com/air-fryer-tostadas/) | 4 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Burritos riz, haricots frits & fromage | 200°C · 5 à 8 min | [Air Fryer Eats](https://airfryereats.com/air-fryer-burrito/) | 5 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Salade grecque au halloumi grillé & roquette | 180°C · 6 min | [Recipe This](https://recipethis.com/air-fryer-halloumi-greek-salad/) | 1 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Galette de purée & chou au cheddar (bubble & squeak) | 180°C puis 200°C · 8 min + 4 min | [Recipe This](https://recipethis.com/leftovers-bubble-squeak-in-the-air-fryer/) | 5 avis, mais sur un site qui n'est pas dans les trois retenus |
+| Quesadillas haricots noirs, maïs & cheddar | 180°C puis 200°C · 4 min + 2 min | [Recipe This](https://recipethis.com/air-fryer-quesadilla/) | 3 avis, mais sur un site qui n'est pas dans les trois retenus |
 
 ### Sans preuve — porc
 
@@ -561,15 +649,16 @@ Aucune des 206 recettes n'a encore été cuisinée par Robin. Quand tu en cuisin
 
 ## D'où viennent les recettes et les repères
 
-- **Sites de recettes.** Sources principales : Marmiton 97, BBC Good Food 42, Skinnytaste 29, Taste of Home 11, Pinch of Nom 8, Jamie Oliver 8, Well Plated 6, CuisineAZ 5. 15 recettes ont une deuxième ou une troisième fiche qui donne son propre réglage.
+- **Sites de recettes.** Sources principales : Marmiton 97, BBC Good Food 44, Jow 33, Skinnytaste 29, Taste of Home 11, Pinch of Nom 8, Jamie Oliver 8, Well Plated 6, CuisineAZ 5, Air Fryer Eats 5, Recipe This 3, Love and Lemons 1. 15 recettes ont une deuxième ou une troisième fiche qui donne son propre réglage.
 - **Reddit** (lu avec Treg). 28 recherches et 24 fils de discussion sur r/airfryer. 17 retours avec une température et un temps sont rangés dans `reperes_cuisson.json`, avec leur nombre de votes. Reddit ne donne pas de recettes complètes avec quantités : il sert de contrôle, pas de source.
 - **X** (lu avec Treg). Quelques recherches, rien d'utilisable. Arrêté tout de suite.
-- **Treg : 0,05 $ dépensés sur le plafond de 1 $** (solde lu avant et après).
+- **Treg : 0,05 $ dépensés sur le plafond de 1 $** (solde lu avant et après). Les 44 végétariens du 27/12 n'ont rien coûté : plans de site et pages lus directement.
+- **Végétariens du 27/12/2026.** Jow (site français, chaque fiche porte la note et le nombre d'avis de ses utilisateurs : de 6 à 137 avis), plus BBC Good Food, Love and Lemons, Air Fryer Eats et Recipe This. Une soixantaine de fiches lues, 50 retenues pour l'écriture, 6 écartées (déjà dans la banque).
 - **Sites non lus.** Allrecipes, Delish, Ninja, Tesco, 750g et Cuisine Actuelle refusent la lecture depuis nos outils. Budget Bytes, Feel Good Foodie et Hungry Healthy Happy n'affichent pas leurs notes d'une façon lisible par le script.
 
 ## Ce qui manque
 
-- **Deux tiers des recettes n'ont pas de preuve.** 139 recettes reposent sur une seule fiche peu ou pas notée. Leur réglage n'est pas inventé, mais personne ne l'a confirmé.
+- **La plupart des recettes n'ont pas le niveau ✅.** 183 recettes reposent sur une seule fiche peu ou pas notée. Leur réglage n'est pas inventé, mais personne ne l'a confirmé.
 - **Bœuf** : 34 dîners, dont seulement 7 ✅.
 - **Recettes pour airfryer à deux tiroirs.** Une dizaine de fiches Marmiton et Jamie Oliver cuisent deux choses en même temps. La marche à suivre avec un seul panier est écrite dans `note_cuisson`.
 - **Grosses pièces** (poulet entier, rôtis, dinde sur l'os, poitrine) : elles ne se divisent pas ; elles font plusieurs repas, c'est écrit dans `adaptation`.
@@ -577,6 +666,7 @@ Aucune des 206 recettes n'a encore été cuisinée par Robin. Quand tu en cuisin
 - **Dix fiches BBC Good Food sont dans la rubrique « premium » du site.** Elles se lisaient sans compte le 13/12/2026.
 - **Les 11 dîners d'origine** n'ont ni quantités pour 2 personnes ni rayons. Ce sont les recettes de Robin : les chiffres doivent venir de lui.
 - **Temps « surgelé », par marque et par taille de panier, photos** : aucun.
+- **Végétariens ✅** : toujours 13. Les 44 ajoutés le 27/12 sont tous ⚠️ : notés par des cuisiniers, mais sur des sites hors des trois retenus (Jow surtout) ou avec moins de 10 avis.
 - **Apéros et desserts** : aucun ajouté, c'était voulu.
 
 ## Décisions de Robin (à recopier par le QG dans `docs/decisions.md`)
@@ -584,13 +674,14 @@ Aucune des 206 recettes n'a encore été cuisinée par Robin. Quand tu en cuisin
 - **13/12/2026 — Plafond Treg pour ce chantier : 1 $.** Raison : Reddit et X ne se lisent qu'avec cet outil payant, et une recherche coûte 0,001 à 0,002 $. Dépensé : 0,05 $.
 - **13/12/2026 — Robin veut des recettes dont il n'a pas à vérifier les temps lui-même.** Raison : il ne peut pas cuisiner 50 plats avant de sortir l'app. Conséquence : une recette n'entre dans la banque que si sa fiche est notée 4/5 ou plus par au moins 10 cuisiniers sur un des trois sites retenus ; les autres passent en réserve. « testée : non » reste écrit, parce que personne chez nous ne l'a cuisinée : c'est la preuve qui change, pas l'étiquette.
 - **13/12/2026 — Il faut au moins 200 recettes dans la banque, y compris celles qui n'ont pas de preuve.** Raison, avec les mots de Robin : « même si elles ne sont pas testées, il nous faut au moins 200 recettes ». Conséquence : les recettes sans avis de cuisiniers entrent dans la banque, chacune avec son niveau de preuve écrit, pour que l'app puisse les distinguer.
+- **27/12/2026 — « Rajoute des dîners végétariens »** (demande de Robin transmise par le QG : au moins 30 nouveaux dîners végétariens notés). Raison : la banque n'en avait que 19 utilisables dans les menus. Fait : 44 ajoutés, tous notés (⚠️), soit 63 végétariens notés en tout. Treg : 0 $ de plus.
 
 ## Choix faits par la session, à confirmer par Robin
 
 - La barre du niveau ✅ (trois sites, 10 avis, 4/5) est un choix de la session.
 - Les recettes vont dans un fichier à part (`banque_diners.json`) pour ne pas gêner la session qui construit l'app et qui lit `recettes.json`.
 - La dinde, le canard, la pintade et le coquelet sont rangés avec le poulet ; le veau et l'agneau avec le bœuf ; les crevettes, moules et calamars avec le poisson ; les plats au jambon, au bacon, au chorizo et aux saucisses de porc avec le porc.
-- Les doublons ont été jugés plat par plat : un même plat avec une autre sauce est écarté, une autre viande ou une autre façon de servir est gardée. Le script signale 4 titres proches à regarder à l'œil (poulet à la grecque, croquettes de saumon, filet mignon au balsamique, magret au balsamique) : ils ont été gardés parce que le plat est différent.
+- Les doublons ont été jugés plat par plat : un même plat avec une autre sauce est écarté, une autre viande ou une autre façon de servir est gardée. Le script signale 5 titres proches à regarder à l'œil (poulet à la grecque, croquettes de saumon, filet mignon au balsamique, magret au balsamique, bowl patate douce & houmous) : ils ont été gardés parce que le plat est différent.
 - Une quarantaine de fiches lues ont été écartées : plat déjà présent, page qui se contredit, pas de température d'airfryer, pas de portions, accompagnement ou apéro plutôt que dîner.
 - Quand une source annonce plus de portions que ce que le plat nourrit vraiment au dîner, la quantité est recomptée et c'est écrit dans `adaptation`.
 
@@ -598,8 +689,9 @@ Aucune des 206 recettes n'a encore été cuisinée par Robin. Quand tu en cuisin
 
 | Attendu | État |
 |---|---|
-| Au moins 200 recettes | Fait : 206 (67 ✅, 33 ⚠️, 106 sans avis). |
-| Un fichier de recettes vérifié par un script | Fait : script sans erreur, 229 pages relues (réglages, notes et avis). |
+| Au moins 200 recettes | Fait : 250 (67 ✅, 77 ⚠️, 106 sans avis). |
+| Au moins 30 dîners végétariens notés en plus (27/12) | Fait : 44 ajoutés, tous ⚠️ ; 63 végétariens notés en tout (13 ✅, 50 ⚠️). |
+| Un fichier de recettes vérifié par un script | Fait : script sans erreur, 273 pages relues (réglages, notes et avis). |
 | Un tableau des dîners par famille | Fait, ci-dessus. |
-| La liste de ce qui reste à tester | Fait, ci-dessus : les 139 recettes sans ✅, plus 2 recettes ✅ dont le temps sort du repère. |
+| La liste de ce qui reste à tester | Fait, ci-dessus : les 183 recettes sans ✅, plus 2 recettes ✅ dont le temps sort du repère. |
 | Reddit et X | Fait avec Treg, 0,05 $ sur 1 $. Reddit sert aux repères, X n'a rien donné. |
