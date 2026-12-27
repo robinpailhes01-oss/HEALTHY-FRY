@@ -36,9 +36,12 @@ describe('l’outil de mesure oublie son identifiant', () => {
     avecCle(async (m) => {
       m.reglerMesure('non');
       await m.oublierMesure(true);
-      expect(mockCreer.mock.calls[0][1]).toMatchObject({ defaultOptIn: false });
+      expect(mockCreer.mock.calls[0][1]).toMatchObject({ defaultOptIn: false, disabled: true });
       expect(faux.optIn).not.toHaveBeenCalled();
       expect(faux.reset).toHaveBeenCalledTimes(1);
+      // Un oui donné ensuite ouvre un outil qui compte vraiment.
+      m.reglerMesure('oui');
+      expect(mockCreer.mock.calls[1][1]).toMatchObject({ disabled: false });
     }));
 
   it('jamais ouvert pour quelqu’un qui n’a jamais dit oui', () =>

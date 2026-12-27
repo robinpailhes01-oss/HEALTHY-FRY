@@ -40,6 +40,8 @@ function brancher(noter: (identifiant: string) => void, accorde = true): Envoi |
       // Pas d'estimation de la ville à partir de la connexion.
       disableGeoip: true,
       defaultOptIn: accorde,
+      // Coupé : pas un seul appel vers l'outil, même pas pour lire ses réglages.
+      disabled: !accorde,
       // On ne s'en sert pas : pas d'appel inutile vers l'outil, même après une remise à zéro.
       disableRemoteFeatureFlags: true,
       preloadFeatureFlags: false,
@@ -99,8 +101,11 @@ function jeterAttente(c: Client) {
  */
 export async function oublierMesure(connu: boolean): Promise<void> {
   accord = null;
-  if (!client && connu) envoi = brancher(() => {}, false);
+  const jetable = !client && connu;
+  if (jetable) brancher(() => {}, false);
   const c = client;
+  // Un outil ouvert coupé ne sert qu'ici : un oui donné plus tard en ouvrira un vrai.
+  if (jetable) client = null;
   if (!c) return;
   try {
     await c.ready();
