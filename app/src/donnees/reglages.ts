@@ -42,8 +42,8 @@ export const PERSONNES_MIN = 1;
 export const PERSONNES_MAX = 12;
 
 /**
- * La période de test : affiche en bas de l'onglet Courses le lien « Recommencer depuis le début », qui efface
- * tout ce que le téléphone garde et ramène à l'accueil. À passer à false avant la sortie.
+ * La période de test : la semaine et les courses restent ouvertes sans abonnement, et les totaux anonymes portent
+ * la marque « version de test ». À passer à false avant la sortie.
  */
 export const MODE_TEST = true;
 
@@ -52,6 +52,9 @@ export const MODE_TEST = true;
  * Obligatoire avant la sortie : un test échoue si MODE_TEST passe à false sans adresse.
  */
 export const PAGE_CONFIDENTIALITE: string = '';
+
+/** La page d'Apple où l'on arrête ou change un abonnement. */
+export const PAGE_ABONNEMENTS = 'https://apps.apple.com/account/subscriptions';
 
 /** Les conditions d'utilisation : le contrat de licence standard d'Apple (choix de Robin du 13/12/2026). */
 export const PAGE_CONDITIONS = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';

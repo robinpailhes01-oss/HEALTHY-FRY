@@ -126,17 +126,20 @@ try {
 
   // 4. On change d'avis : une étape encore en attente est jetée, et plus rien ne part.
   const avant = recus.length;
-  await page.getByLabel('Courses').last().click();
+  await appuyer('ouvrir-reglages');
   await page.getByTestId('identifiant-mesure').last().waitFor({ state: 'visible' });
   const identifiant = await page.getByTestId('identifiant-mesure').last().innerText();
   assert.equal(identifiant, [...identifiants][0], 'l’identifiant affiché est celui des envois');
   assert.equal(identifiants.size, 1);
+  await page.getByTestId('retour').last().click();
+  await page.getByLabel('Courses').last().click();
   await page.evaluate(() => {
     navigator.share = () => Promise.resolve();
   });
   await appuyer('partager');
   const nb = toutes.length;
-  await page.getByTestId('reglage-mesure').last().click();
+  await page.getByTestId('ouvrir-reglages').last().click();
+  await appuyer('reglage-mesure');
   await page.waitForTimeout(UN_ENVOI);
   assert.equal(recus.length, avant, 'l’étape en attente n’est pas partie');
   assert.equal(toutes.length, nb, 'plus aucun appel après le refus');

@@ -529,11 +529,57 @@ try {
     assert.equal(await photos(), 7, 'les sept photos sont à l’écran');
   });
 
-  await etape('Période de test : « Recommencer depuis le début » efface tout, après confirmation', async () => {
-    const lien = page.getByTestId('recommencer').last();
+  await etape('Réglages : changer l’airfryer, le nombre de personnes et ce qu’on ne mange pas', async () => {
+    await page.goto(url);
+    await visible('cuisiner');
+    await attendre(1800);
+    // « Ce soir » finit à gauche du bouton, et rien d'invisible ne le recouvre (appuyer échouerait).
+    const boite = async (l) => l.boundingBox();
+    const bouton = await boite(page.getByTestId('ouvrir-reglages').last());
+    assert.ok(bouton.width >= 44 && bouton.height >= 44, 'assez grand pour le doigt');
+    assert.ok(bouton.x + bouton.width <= 390);
+    await capture('16-bouton-reglages');
+    await appuyer('ouvrir-reglages');
+    await visible('etat-abonnement');
+    await attendre(900);
+    assert.equal(await page.getByTestId('etat-abonnement').last().innerText(), 'L’abonnement n’est pas encore ouvert.');
+    for (const id of ['reglages-offre', 'reglages-restaurer', 'gerer-abonnement']) assert.equal(await page.getByTestId(id).count(), 0);
+    await capture('16a-reglages', 1500);
+
+    const avant = await garde();
+    await appuyer('reglage-personnes-plus');
+    assert.equal((await garde()).personnes, (avant.personnes ?? 2) + 1);
+    await appuyer('regler-marque');
+    await texte('Cosori').last().click();
+    await appuyer('enregistrer');
+    await attendre(900);
+    assert.equal(await page.getByTestId('regler-marque-valeur').last().innerText(), 'Cosori');
+    assert.deepEqual((await garde()).semaine, avant.semaine, 'changer d’airfryer ne change pas les plats');
+
+    // Quitter sans enregistrer ne change rien.
+    await appuyer('regler-exclus');
+    await texte('Gluten').last().click();
+    await attendre(900);
+    await capture('16b-reglages-exclus');
+    await page.getByLabel('Retour sans enregistrer').last().click();
+    await attendre(700);
+    assert.deepEqual((await garde()).reponses.exclus, avant.reponses.exclus);
+
+    await appuyer('regler-exclus');
+    for (const t of ['Viande', 'Poisson']) await texte(t).last().click();
+    await appuyer('enregistrer');
+    await attendre(900);
+    const apres = await garde();
+    assert.ok(apres.reponses.exclus.includes('viande') && apres.reponses.exclus.includes('poisson'));
+    assert.notDeepEqual(apres.semaine.plats, avant.semaine.plats, 'les plats écartés sont remplacés');
+    assert.equal(apres.semaine.debut, avant.semaine.debut);
+  });
+
+  await etape('Réglages : « Tout effacer » efface tout, après confirmation', async () => {
+    const lien = page.getByTestId('tout-effacer').last();
     await lien.scrollIntoViewIfNeeded();
     await attendre(400);
-    await capture('14c-recommencer');
+    await capture('16c-reglages-bas');
     const avant = await garde();
     let question = '';
     // Première fois : on répond non. Rien ne change.
@@ -543,7 +589,7 @@ try {
     });
     await lien.click();
     await attendre(600);
-    assert.match(question, /^Recommencer depuis le début \?/);
+    assert.match(question, /^Tout effacer \?/);
     assert.deepEqual(await garde(), avant, 'sans confirmation, rien n’est effacé');
     // Deuxième fois : on confirme.
     page.once('dialog', (d) => d.accept());

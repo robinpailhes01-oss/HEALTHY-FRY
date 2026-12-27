@@ -66,6 +66,8 @@ export default function Racine() {
         <Stack.Screen name="semaine" options={{ ...transition('tunnel', reduit), gestureEnabled: false }} />
         <Stack.Screen name="offre" options={{ ...transition('offre', reduit), gestureEnabled: false }} />
         <Stack.Screen name="(onglets)" options={{ ...transition('fondu', reduit), gestureEnabled: false }} />
+        <Stack.Screen name="reglages/index" options={transition('recette', reduit)} />
+        <Stack.Screen name="reglages/[question]" options={transition('recette', reduit)} />
         <Stack.Screen name="recette/[id]" options={transition('recette', reduit)} />
         <Stack.Screen name="cuisson/[id]" options={transition('recette', reduit)} />
         <Stack.Screen

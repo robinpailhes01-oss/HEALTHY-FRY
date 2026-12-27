@@ -200,3 +200,15 @@ export function Molette({ couleur = DORE, taille = 18 }: P) {
     </Svg>
   );
 }
+
+/** Trois curseurs : la page Réglages. */
+export function Curseurs({ couleur = CREME, taille = 20 }: P) {
+  return (
+    <Svg width={taille} height={taille} viewBox="0 0 20 20">
+      <Path d="M2 4.5h9M16 4.5h2M2 10h2M9 10h9M2 15.5h7M14 15.5h4" stroke={couleur} strokeWidth={1.7} strokeLinecap="round" />
+      <Circle cx={13.5} cy={4.5} r={2.3} stroke={couleur} strokeWidth={1.7} fill="none" />
+      <Circle cx={6.5} cy={10} r={2.3} stroke={couleur} strokeWidth={1.7} fill="none" />
+      <Circle cx={11.5} cy={15.5} r={2.3} stroke={couleur} strokeWidth={1.7} fill="none" />
+    </Svg>
+  );
+}

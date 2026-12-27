@@ -9,7 +9,7 @@ import { appuyer, creerCuisson, enMarche, type Cuisson, type Minuteur } from '@/
 import { bornerPersonnes, personnesDuFoyer } from '@/logique/portions';
 import { cocher, reponsesConnues, REPONSES_VIDES, type Question, type Reponses } from '@/logique/questionnaire';
 import { LES_DINERS, recette, type Recette } from '@/logique/recettes';
-import { creerSemaine, estDepassee, estFinie, remplacer, type Semaine } from '@/logique/semaine';
+import { corriger, creerSemaine, estDepassee, estFinie, remplacer, type Semaine } from '@/logique/semaine';
 
 import { reglerMesure, suivre, type Accord } from './mesure';
 
@@ -141,6 +141,18 @@ export function repondre(q: Question, cle: string) {
   publier({ ...etat, reponses, personnes: q.cle === 'foyer' ? null : etat.personnes });
 }
 
+/**
+ * Enregistre des réponses changées dans les Réglages. Si la personne écarte autre chose, sa semaine en cours suit
+ * tout de suite : un plat qui contient ce qu'elle ne mange pas ne doit pas y rester.
+ */
+export function modifierReponses(reponses: Reponses, aujourdhui = new Date()) {
+  const s = etat.semaine;
+  const envies = { dejaServis: etat.dejaServis, objectifs: reponses.objectif };
+  const semaine = s?.plats.length ? corriger(LES_DINERS, reponses.exclus, s, envies) : s && creerSemaine(LES_DINERS, reponses.exclus, aujourdhui, envies);
+  const liste = listeDeCourses(platsDe(semaine), personnesDe(etat));
+  publier({ ...etat, reponses, semaine, coches: cochesValides(liste, etat.coches) });
+}
+
 /** Pour combien de personnes on cuisine : le réglage à la main s'il existe, sinon la réponse du questionnaire. */
 export function personnesDe(e: Pick<Etat, 'personnes' | 'reponses'>): number {
   return e.personnes ?? personnesDuFoyer(e.reponses.foyer);
@@ -246,7 +258,7 @@ export function appuyerCuisson(maintenant: number) {
   else publier({ ...etat, cuisson }, false);
 }
 
-/** Efface tout : le lien « Recommencer depuis le début » de la période de test, et les tests automatiques. */
+/** Efface tout ce que le téléphone garde : « Tout effacer » dans les Réglages, et les tests automatiques. */
 export async function toutEffacer() {
   await AsyncStorage.removeItem(CLE_STOCKAGE).catch(() => {});
   publier({ ...DEPART, pret: true }, false);

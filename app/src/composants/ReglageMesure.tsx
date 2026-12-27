@@ -2,13 +2,11 @@ import * as Clipboard from 'expo-clipboard';
 import { useEffect, useState } from 'react';
 import { Pressable, Switch, View } from 'react-native';
 
-import { PAGE_CONFIDENTIALITE } from '@/donnees/reglages';
 import { idAbonnement } from '@/etat/abonnement';
 import { choisirMesure, useEtat } from '@/etat/magasin';
 import { touche } from '@/etat/vibrations';
 import { CREME, creme, DORE, DOUX, sans } from '@/theme';
 
-import { LienPage } from './LienPage';
 import { Texte } from './Texte';
 
 /**
@@ -25,7 +23,7 @@ export function ReglageMesure() {
   }, []);
 
   return (
-    <View style={{ marginTop: 40, paddingTop: 20, borderTopWidth: 1, borderTopColor: creme(0.14) }}>
+    <View style={{ marginTop: 14 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
         <View style={{ flex: 1 }}>
           <Texte style={[{ fontSize: 15, lineHeight: 21, color: CREME }, sans('500')]}>Aider à améliorer l’app</Texte>
@@ -41,7 +39,6 @@ export function ReglageMesure() {
           trackColor={{ true: DORE, false: creme(0.2) }}
         />
       </View>
-      <LienPage testID="lien-confidentialite-courses" libelle="Confidentialité" adresse={PAGE_CONFIDENTIALITE} />
       {identifiant || abonnement ? (
         <Texte style={{ marginTop: 12, fontSize: 13, lineHeight: 18, color: DOUX }}>
           Pour voir ou effacer tes données, donne-nous :

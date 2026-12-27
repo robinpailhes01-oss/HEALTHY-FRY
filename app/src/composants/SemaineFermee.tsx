@@ -1,19 +1,23 @@
 import { router } from 'expo-router';
-import type { ReactNode } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { CREME, DOUX, sans } from '@/theme';
 
 import { BoutonAction } from './BoutonAction';
+import { BoutonReglages } from './BoutonReglages';
 import { Fond } from './Fond';
 import { CocheFine } from './Icones';
 import { Page } from './Page';
 import { Texte, Titre } from './Texte';
 
 /** À la place de « Ce soir » et de « Courses » pour quelqu'un qui n'est pas abonné. */
-export function SemaineFermee({ titre, children }: { titre: string; children?: ReactNode }) {
+export function SemaineFermee({ titre }: { titre: string }) {
   return (
     <Page defile sousOnglets haut={88} bas={30} fond={<Fond x={0.76} y={0.3} rx={0.7} ry={0.38} />} style={{ flexGrow: 1 }}>
+      {/* Les Réglages restent ouverts sans abonnement : la confidentialité et « Restaurer » y sont. */}
+      <View style={{ height: 44, marginTop: -36, marginBottom: -8 }}>
+        <BoutonReglages style={{ right: 0 }} />
+      </View>
       <Titre taille={48} interligne={1} accessibilityRole="header">
         {titre}
       </Titre>
@@ -38,7 +42,6 @@ export function SemaineFermee({ titre, children }: { titre: string; children?: R
           <Texte style={[{ fontSize: 15, color: CREME }, sans('500')]}>Voir les recettes gratuites</Texte>
         </Pressable>
       </View>
-      {children}
     </Page>
   );
 }

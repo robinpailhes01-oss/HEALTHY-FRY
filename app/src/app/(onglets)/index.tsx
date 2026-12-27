@@ -8,6 +8,7 @@ import { Apparition } from '@/composants/Apparition';
 import { Assiette } from '@/composants/Assiette';
 import { BadgeNote } from '@/composants/BadgeNote';
 import { PastilleMode } from '@/composants/PastilleMode';
+import { BoutonReglages } from '@/composants/BoutonReglages';
 import { BoutonAction } from '@/composants/BoutonAction';
 import { arc, Graduations, point } from '@/composants/Cadran';
 import { Fond } from '@/composants/Fond';
@@ -59,9 +60,10 @@ function PlatDuSoir() {
             Ce soir
           </Titre>
           <Texte style={{ marginTop: 16, fontSize: 15, lineHeight: 21, color: DOUX }}>
-            Aucun de nos dîners ne correspond à tes choix pour l’instant. Tu peux piocher dans l’onglet Recettes.
+            Aucun de nos dîners ne correspond à tes choix pour l’instant. Tu peux les changer dans les Réglages, ou piocher dans l’onglet Recettes.
           </Texte>
         </View>
+        <BoutonReglages style={{ top: 44 }} />
       </Affiche>
     );
   }
@@ -149,6 +151,9 @@ function PlatDuSoir() {
           />
         </Apparition>
       </View>
+
+      {/* En dernier : les couches du cadran couvrent tout l'écran et prendraient l'appui. */}
+      <BoutonReglages style={{ top: 78 }} />
     </Affiche>
   );
 }

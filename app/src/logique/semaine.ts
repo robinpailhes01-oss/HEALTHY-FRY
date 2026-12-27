@@ -156,6 +156,21 @@ export function remplacants(diners: Recette[], exclus: string[], s: Semaine, i: 
   return [...absents, ...presents];
 }
 
+/**
+ * La semaine après un changement de « ce que je ne mange pas » : les plats qui ne conviennent plus sont remplacés,
+ * les autres restent à leur jour. Si plus aucun dîner ne convient, la semaine est vide.
+ */
+export function corriger(diners: Recette[], exclus: string[], s: Semaine, envies: Envies = {}): Semaine {
+  const possibles = new Set(dinersPossibles(diners, exclus, envies).map((r) => r.id));
+  if (possibles.size === 0) return { ...s, plats: [] };
+  const gardes = s.plats.filter((id) => possibles.has(id));
+  if (gardes.length === s.plats.length) return s;
+  const choix = choisirPlats(diners, exclus, { ...envies, dejaServis: [...(envies.dejaServis ?? []), ...gardes] });
+  // D'abord des plats absents de la semaine ; s'il n'y en a pas assez, un plat qui convient revient.
+  const neufs = [...choix.filter((id) => !gardes.includes(id)), ...choix];
+  return { ...s, plats: s.plats.map((id) => (possibles.has(id) ? id : neufs.shift()!)) };
+}
+
 export function remplacer(s: Semaine, i: number, id: string): Semaine {
   return { ...s, plats: s.plats.map((p, k) => (k === i ? id : p)) };
 }

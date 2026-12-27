@@ -153,6 +153,14 @@ export function reponsesConnues(garde: unknown): Reponses {
   };
 }
 
+/** La réponse écrite en clair pour la page Réglages : « Ninja », « Porc, gluten », « Je mange de tout ». */
+export function resumeReponse(cle: Question['cle'], r: Reponses): string {
+  const q = QUESTIONS.find((x) => x.cle === cle)!;
+  const coches = choix(q, r);
+  const libelles = q.options.filter((o) => coches.includes(o.cle)).map((o) => o.libelle);
+  return libelles.length ? libelles.map((l, i) => (i ? l.toLowerCase() : l)).join(', ') : 'À choisir';
+}
+
 export function aRepondu(q: Question, r: Reponses): boolean {
   return choix(q, r).length > 0;
 }

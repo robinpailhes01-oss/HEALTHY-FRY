@@ -6,9 +6,9 @@ Session HF-APP-SOCLE. Ce fichier ne parle que du dossier `app/`. L'état du proj
 
 | Critère | Résultat |
 |---|---|
-| L'app se lance, on va de l'accueil à la fin d'une cuisson sans erreur | Oui, dans l'aperçu navigateur : `npm run parcours`, 21 étapes, aucune erreur. Robin l'a testée une première fois sur son iPhone (Expo Go) le 14/12 ; **les corrections faites depuis ne sont pas encore revues sur iPhone** (voir plus bas). |
+| L'app se lance, on va de l'accueil à la fin d'une cuisson sans erreur | Oui, dans l'aperçu navigateur : `npm run parcours`, 22 étapes, aucune erreur. Robin l'a testée une première fois sur son iPhone (Expo Go) le 14/12 ; **les corrections faites depuis ne sont pas encore revues sur iPhone** (voir plus bas). |
 | Des captures de chaque écran sont comparées à la maquette | Oui : 12 images dans `captures/comparaison/`, plus 11 écrans annexes dans `captures/app/`. Refaites le 15/12. |
-| Les tests automatiques passent | Oui : 234 tests (`npm test`). Types, style et `expo-doctor` (20 sur 20) passent aussi. |
+| Les tests automatiques passent | Oui : 306 tests (`npm test`). Types, style et `expo-doctor` (20 sur 20) passent aussi. |
 
 ## Ce qui marche
 
@@ -25,6 +25,7 @@ Session HF-APP-SOCLE. Ce fichier ne parle que du dossier `app/`. L'état du proj
 | Cuisson | Minuteur : lancer, pause, +1 / −1 min, fin avec vibration. Une cuisson en plusieurs temps (« 15 min + 5 à 10 min ») s'enchaîne temps par temps : rien ne repart tout seul. Le mode est rappelé dans le cadran. L'écran reste allumé. |
 | Courses | Une seule liste pour la semaine : quantités additionnées par ingrédient, rangée par rayon, pour le nombre de personnes du foyer (réglable). Cases à cocher gardées sur le téléphone. Bouton « Partager la liste » : la feuille de partage de l'iPhone, avec la liste en texte. |
 | Onglets | Ma semaine, Recettes (260 recettes cuisinables), Courses (barre d'onglets de l'iPhone). |
+| Réglages | Ouverts par le petit rond en haut de « Ce soir » et de « Courses », même sans abonnement. Quatre parties, voir « Les Réglages » plus bas. |
 | Transitions | Fondu de 250 ms entre les écrans du tunnel, fondu qui monte à l'ouverture d'une recette. Coupées si « Réduire les animations » est actif sur l'iPhone. |
 | Vibrations | Légères : à chaque réponse cochée, au − / +, à chaque article coché, quand le bouton à glisser arrive au bout, à la fin d'un temps de cuisson. |
 | Mémoire | On ferme, on rouvre : réponses, semaine, nombre de personnes et cases cochées sont là. Semaine finie : une nouvelle est composée, avec d'autres plats. |
@@ -117,7 +118,7 @@ Tout ce qui se règle est dans un seul fichier, `src/donnees/reglages.ts` :
 | Plats de la même famille dans une semaine | 2 au plus | Quand le régime le permet. |
 | Personnes au départ | Juste moi : 1 · 2 personnes : 2 · 3 à 4 : 4 · 5 et plus : 5 | Validé par Robin le 15/12. Réglable ensuite de 1 à 12. |
 | Placard (jamais dans la liste de courses) | Sel, poivre, huile d'olive, eau | |
-| Période de test (`MODE_TEST`) | Oui | Affiche en bas de l'onglet Courses le lien « Recommencer depuis le début ». Laisse aussi la semaine et les courses ouvertes sans abonnement. **À passer à non avant la sortie.** |
+| Période de test (`MODE_TEST`) | Oui | Laisse la semaine et les courses ouvertes sans abonnement. **À passer à non avant la sortie.** |
 
 Comment la semaine est choisie : d'abord les plats pas encore servis, puis ceux qui ont une photo, puis le niveau de
 preuve, puis, pour qui a coché « Gagner du temps le soir », les plus rapides. Un plat de chaque famille, puis un deuxième.
@@ -139,9 +140,19 @@ composée avant les photos en montre 3 à 6 sur 7 selon les réponses.
 | Si un plat a déjà été cuisiné | La semaine reste telle quelle jusqu'à sa fin : les courses sont peut-être faites. |
 | À ne pas oublier | Augmenter le numéro d'un à chaque changement de la banque ou des photos. Un test échoue si on oublie. |
 
-Lien « Recommencer depuis le début » (période de test seulement) : en bas de l'onglet Courses. Il demande une
-confirmation, efface tout ce que le téléphone garde (réponses, semaine, courses) et ramène à l'accueil. Il disparaît
-en passant `MODE_TEST` à `false` dans `src/donnees/reglages.ts`.
+## Les Réglages
+
+Robin, le 27/12/2026 : « Oui, construis la page Réglages ». Pas de compte ni de mot de passe : tout est sur le téléphone.
+
+| Partie | Ce qu'on peut y faire |
+|---|---|
+| Ma cuisine | Changer son airfryer, le nombre de personnes, ce qu'on ne mange pas. Rien n'est enregistré avant « Enregistrer ». |
+| Mon abonnement | Voir s'il est actif, l'arrêter chez Apple, le restaurer. Sans la clé RevenueCat : « L'abonnement n'est pas encore ouvert. », sans bouton. |
+| Confidentialité | L'interrupteur « Aider à améliorer l'app », les identifiants à copier, les liens vers les pages. |
+| Mes données | Tout effacer, après confirmation, et repartir de l'accueil. Remplace le lien de test « Recommencer depuis le début ». Un abonnement n'est pas perdu. |
+
+Quand on écarte un aliment, les plats de la semaine qui ne conviennent plus sont remplacés tout de suite, même si la
+semaine est commencée ; les autres restent à leur jour et la liste de courses suit (`corriger` dans `src/logique/semaine.ts`).
 
 ## La mesure : savoir où les gens s'arrêtent
 
@@ -168,7 +179,7 @@ prix. Objectif de départ : 1 000 € par mois, trois mois après la sortie.
 |---|---|
 | Des totaux anonymes chez tout le monde | Robin, « Oui » le 27/12/2026. Six compteurs : ouverture, tunnel commencé, semaine vue, offre vue, essai demandé, essai lancé (`total_…`). Aucun détail, le même mot à la place de l'identifiant, rien de gardé sur le téléphone. Ils partent même après un non. `version_test` sépare les essais de Robin. |
 | Le détail ne part pas sans un oui | Petite fenêtre du système « Nous aider à améliorer l'app ? » à l'appui sur « Préparer ma semaine » (`demanderAccord.ts`). Robin n'a pas voulu d'une page entière (27/12/2026). Avant la réponse, ou après un non, l'outil n'est pas démarré, il ne reste que les totaux ci-dessus. L'app marche pareil. |
-| On peut changer d'avis | Interrupteur « Aider à améliorer l'app » en bas de l'onglet Courses. Après un refus, les étapes en attente sont jetées. |
+| On peut changer d'avis | Interrupteur « Aider à améliorer l'app » dans les Réglages. Après un refus, les étapes en attente sont jetées. |
 | Pas de ville | `disableGeoip` : chaque envoi porte `$geoip_disable`. À couper aussi dans le projet PostHog. |
 | Ce que la personne ne mange pas reste sur le téléphone | Pour cette question, l'app envoie seulement qu'elle a reçu une réponse. Les quatre autres réponses partent. |
 | Exercer ses droits sans compte | Après un oui, l'identifiant de l'installation s'affiche sous l'interrupteur et se copie. |
@@ -281,7 +292,7 @@ Corrigé d'après son test du 14/12, mais vu seulement dans l'aperçu navigateur
 | Pastille dorée du mode, badge de note | Vus dans le navigateur. | La lisibilité sur l'écran du téléphone, surtout avec un long nom de mode. |
 | Feuille de partage | Le bouton appelle le partage du système. Dans le navigateur, seul le texte envoyé a pu être vérifié. | Que la feuille s'ouvre bien et que la liste arrive dans Notes ou Messages. |
 | Cases à cocher, − / + | Marchent dans le navigateur. | Le confort au doigt, les vibrations. |
-| « Recommencer depuis le début » | Vérifié dans le navigateur avec sa boîte de confirmation. Sur l'iPhone, c'est la boîte du système (« Annuler » / « Tout effacer ») : pas testée ici. | Que la boîte s'ouvre et que l'app revient bien à l'accueil. |
+| « Tout effacer » (Réglages) | Vérifié dans le navigateur avec sa boîte de confirmation. Sur l'iPhone, c'est la boîte du système (« Annuler » / « Tout effacer ») : pas testée ici. | Que la boîte s'ouvre et que l'app revient bien à l'accueil. |
 | Semaine refaite au lancement | Vérifié dans le navigateur avec une semaine d'avant les photos. | Que la semaine de Robin a bien ses 7 photos après la mise à jour. |
 
 ## Limites connues
@@ -305,7 +316,7 @@ Corrigé d'après son test du 14/12, mais vu seulement dans l'aperçu navigateur
 3. TestFlight : les réglages sont prêts (`app.json`, `eas.json`, profil « testflight »), identifiant choisi avec Robin le 27/12/2026. Rien n'est fabriqué ni envoyé : il faut l'accès Apple (clé dans les secrets, jamais dans un fichier) et l'OK de Robin.
 4. Confirmer la règle des niveaux de preuve dans les menus.
 5. Dire s'il faut remettre dans les menus les 8 plats des fiches d'origine (ils n'ont pas de portions réglables).
-6. Avant la sortie : passer `MODE_TEST` à non (le lien « Recommencer depuis le début » disparaît).
+6. Avant la sortie : passer `MODE_TEST` à non.
 7. Regarder les 144 photos sur l'iPhone et dire si l'une d'elles ne ressemble pas à son plat.
 8. Compte PostHog créé et clé posée chez Expo par Robin le 27/12/2026 (présence vérifiée dans les trois environnements). Reste à couper l'adresse IP dans le projet PostHog, puis à vérifier un envoi réel.
 9. Avant la sortie : vérifier avec l'outil d'auto-évaluation de la CNIL que les totaux anonymes entrent bien dans la dispense d'accord, et les expliquer dans la page de confidentialité.

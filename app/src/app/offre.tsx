@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Alert, Animated, Easing, Pressable, View } from 'react-native';
+import { Animated, Easing, Pressable, View } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
 
 import { Apparition } from '@/composants/Apparition';
@@ -8,6 +8,7 @@ import { arc, Graduations } from '@/composants/Cadran';
 import { Fond } from '@/composants/Fond';
 import { CocheFine, Croix } from '@/composants/Icones';
 import { LienPage } from '@/composants/LienPage';
+import { direIssue } from '@/composants/direIssue';
 import { animationsReduites, useValeur } from '@/composants/mouvement';
 import { entrerDansLApp } from '@/composants/navigation';
 import { Page } from '@/composants/Page';
@@ -25,13 +26,6 @@ const AnimatedPath = Animated.createAnimatedComponent(Path);
 const FORMULES: Record<Formule, { nom: string; prix: string; par: string; detail?: string; legal: (prix: string) => string }> = {
   annuel: { nom: 'Annuel', prix: '29,99 €', par: ' / an', detail: 'soit 2,50 € par mois', legal: (p) => `3 jours gratuits, puis ${p} par an.` },
   mensuel: { nom: 'Mensuel', prix: '7,99 €', par: ' / mois', legal: (p) => `3 jours gratuits, puis ${p} par mois.` },
-};
-
-// Ce qu'on dit quand l'achat ou la restauration n'aboutit pas. Une annulation ne dit rien.
-const MESSAGES: Partial<Record<Issue, [string, string]>> = {
-  attente: ['Achat en attente', 'Il doit encore être validé. Ton abonnement s’activera ensuite.'],
-  rien: ['Aucun abonnement trouvé', 'Vérifie que tu utilises le même compte Apple que lors de l’achat.'],
-  erreur: ['Ça n’a pas marché', 'Vérifie ta connexion, puis réessaie.'],
 };
 
 const memePrix = (a: string, b: string) => a.replace(/\s/g, '') === b.replace(/\s/g, '');
@@ -76,8 +70,7 @@ export default function Offre() {
       noterAbonne(true);
       return continuer();
     }
-    const message = MESSAGES[issue];
-    if (message) Alert.alert(...message);
+    direIssue(issue);
   };
   const essayer = async () => {
     if (occupe) return;

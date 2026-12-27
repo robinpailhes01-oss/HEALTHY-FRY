@@ -3,7 +3,7 @@ import { Alert, Platform } from 'react-native';
 import { choisirMesure } from '@/etat/magasin';
 
 const TITRE = 'Nous aider à améliorer l’app ?';
-const MESSAGE = 'Oui : nous voyons ton parcours dans l’app, sans ton nom. Non : seulement des totaux anonymes. Tu peux changer d’avis dans l’onglet Courses.';
+const MESSAGE = 'Oui : nous voyons ton parcours dans l’app, sans ton nom. Non : seulement des totaux anonymes. Tu peux changer d’avis dans les Réglages.';
 
 /** La petite fenêtre du système, avant toute mesure (choix de Robin du 27/12/2026 : pas de page entière). */
 export function demanderAccord(ensuite: () => void) {
