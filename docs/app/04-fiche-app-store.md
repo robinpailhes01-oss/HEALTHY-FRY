@@ -1,6 +1,6 @@
 # Fiche App Store — premier jet relu (13/12/2026)
 
-Statut : **brouillon, rien n'est publié.** Relu et vérifié le 13/12/2026, puis mis à jour avec les trois choix de Robin du même jour (nom en deux mots, import après la version 1, conditions d'Apple) : tout est listé dans « Relecture » plus bas. Tout ce qui est en citation (trait à gauche) est du texte prêt à coller. Le reste est du commentaire.
+Statut : **brouillon, rien n'est publié.** Relu et vérifié le 13/12/2026, puis mis à jour avec les trois choix de Robin du même jour (nom en deux mots, import après la version 1, conditions d'Apple) : tout est listé dans « Relecture » plus bas. Le 27/12/2026 : ajout de la partie « Confidentialité de l'app », écrite d'après le code de l'app. Tout ce qui est en citation (trait à gauche) est du texte prêt à coller. Le reste est du commentaire.
 Demande de Robin : « commence aussi à travailler les fiches App Store ».
 
 ## L'idée
@@ -95,11 +95,11 @@ Les captures se feront sur la vraie app, pas sur la maquette. Cinq captures : ce
 | Élément | État |
 |---|---|
 | Catégorie | Proposition : Cuisine et boissons |
-| Page « Confidentialité » en ligne (obligatoire, dans la fiche et dans l'app) | À créer |
+| Page « Confidentialité » en ligne (obligatoire, dans la fiche et dans l'app) | Texte en brouillon dans « Confidentialité de l'app ». Pas en ligne. Il manque l'adresse de contact, la durée de conservation et trois choix de Robin. |
 | Lien « Conditions d'utilisation » (obligatoire avec un abonnement, dans la fiche et dans l'app) | Celles d'Apple par défaut, choix de Robin du 13/12/2026 : pas de page à écrire. À vérifier dans App Store Connect quand Robin aura récupéré son compte : que l'option existe bien, et que le lien écrit dans la description est le bon. |
 | Adresse de contact pour l'assistance | À donner par Robin |
 | Icône de l'app | À dessiner |
-| Déclaration des données collectées (Apple pose la question) | À remplir quand l'app existe |
+| Déclaration des données collectées (Apple pose la question) | Proposition dans « Confidentialité de l'app ». À compléter quand l'abonnement sera branché. |
 
 ## Ce qui doit être vrai le jour de la publication
 
@@ -145,6 +145,114 @@ Ce qui reste à surveiller :
 | Quand l'import existera | Remettre la ligne « Tes recettes TikTok et Instagram, importées depuis un lien » dans la description et la capture « Colle un lien. La recette arrive. » |
 
 Sources de la relecture : recherche publique de l'App Store France (13/12/2026) ; pages d'Apple « App Review Guidelines » (règles 2.3.3, 2.3.7, 3.1.2), « Product page », « Search » et « Subscriptions ».
+
+## Confidentialité de l'app (27/12/2026)
+
+Statut : **brouillon, rien n'est en ligne, rien n'est déclaré chez Apple.** Écrit d'après le code de l'app (branche `claude/intelligent-ptolemy-4djozy`, commit `7519b6d`) et d'après le code de l'outil de mesure lui-même (PostHog pour iPhone, version 5.6.2).
+
+### Ce que l'app envoie vraiment
+
+Tant que la clé PostHog n'est pas posée chez Expo, rien ne part. Une fois posée :
+
+| Ce qui part | D'où ça vient | Détail |
+|---|---|---|
+| Les étapes du parcours | Notre code (`app/src/logique/mesure.ts`) | Ouverture de l'app, début du questionnaire, semaine composée et vue, offre vue ou fermée, essai demandé (avec la formule), plat changé, recette ouverte, cuisson lancée ou finie (avec la recette), liste partagée. |
+| Les réponses au questionnaire | Notre code | Taille du foyer, marque de l'airfryer, objectif, **ce que la personne ne mange pas** (viande, porc, lactose, gluten…), comment elle nous a connus. |
+| Un identifiant au hasard par installation | L'outil, tout seul | Créé à la première ouverture, gardé sur le téléphone, joint à chaque envoi. Il change si l'app est réinstallée. Il ne contient ni nom ni compte, mais il relie entre eux tous les envois d'un même téléphone. |
+| Des informations sur le téléphone | L'outil, tout seul | Modèle et fabricant, version d'iOS, version de l'app, langue, fuseau horaire, taille de l'écran. |
+| Une ville et un pays estimés | Les serveurs de PostHog | Calculés à partir de l'adresse IP de chaque envoi. C'est le réglage par défaut : l'app ne l'a pas coupé. |
+
+Ce qui ne part pas : pas de nom, pas d'adresse e-mail, pas de compte, pas de position GPS, pas d'identifiant publicitaire, pas d'enregistrement de l'écran. L'app n'appelle jamais la fonction qui rattache les envois à une personne. Les données sont envoyées à l'adresse européenne de PostHog (`eu.i.posthog.com`, serveurs à Francfort d'après PostHog).
+
+Vérifié dans le code. Pas vérifié : un envoi réel (le compte PostHog n'existe pas encore), ni les réglages du futur projet PostHog.
+
+### Écart avec ce qui a été annoncé
+
+La consigne reçue disait « rien de personnel ». C'est vrai pour le nom, l'adresse et le compte. Ce n'est pas tout à fait vrai pour trois choses, et la page de confidentialité ne peut pas le cacher :
+
+| Point | Pourquoi ça compte |
+|---|---|
+| L'identifiant par installation | Aux yeux de la loi européenne, un identifiant qui suit un téléphone est une donnée personnelle, même sans nom. |
+| La ville estimée par l'adresse IP | Apple demande de déclarer une « localisation approximative » si on la garde. PostHog le dit lui-même pour ce réglage par défaut. |
+| « Ce que tu ne manges pas » | Une intolérance (lactose, gluten, fruits à coque) touche à la santé ; « porc » peut laisser deviner une pratique religieuse. Ce sont les données les plus protégées. |
+
+### Ce qu'on déclarerait à Apple (« Confidentialité de l'app »)
+
+Proposition, avec l'app telle qu'elle est aujourd'hui :
+
+| Type de données (nom chez Apple) | À déclarer ? | Usage | Liée à la personne ? |
+|---|---|---|---|
+| Interaction avec le produit | Oui | Analyse | Non |
+| Autres données d'utilisation | Oui | Analyse | Non |
+| Localisation approximative | **Oui tant que l'estimation par adresse IP est active** | Analyse | Non |
+| Autres types de données (les réponses au questionnaire) | Oui | Analyse | Non |
+| Achats | À voir quand l'abonnement (RevenueCat) sera branché. Rien à déclarer aujourd'hui. | | |
+
+- Suivi publicitaire (« tracking » chez Apple) : **non**. Aucune donnée n'est croisée avec celles d'une autre entreprise pour de la publicité, ni vendue.
+- « Non liée à la personne » tient tant que l'app ne rattache jamais les envois à un compte. Le jour où il y a un compte, la réponse change.
+- Un doute reste sur l'identifiant par installation : le guide de PostHog ne demande pas de le déclarer comme identifiant, mais la définition d'Apple (« identifiant attribué à un utilisateur ») peut se lire dans l'autre sens. À trancher au moment de remplir le formulaire.
+
+### Trois choix pour Robin
+
+| Choix | Recommandation | Ce que ça change |
+|---|---|---|
+| Demander l'accord avant de mesurer ? | **Oui : un écran « Nous aider à améliorer l'app ? » avant le premier envoi, ou faire relire par un juriste.** | En France, la CNIL demande l'accord pour ce qui n'est pas nécessaire au fonctionnement. Une mesure d'audience peut s'en passer seulement si elle ne produit que des statistiques anonymes, pour nous seuls. Ici on suit un parcours de vente téléphone par téléphone, avec les réponses au questionnaire : je ne peux pas affirmer que l'exemption s'applique. Ce n'est pas un avis juridique. |
+| Couper l'estimation de la ville ? | **Oui.** Un réglage dans l'app et un dans le projet PostHog. | On retire « localisation approximative » de la déclaration Apple, et la phrase « nous ne connaissons pas ta position » devient vraie. |
+| Envoyer « ce que tu ne manges pas » ? | **Non : envoyer seulement que la question a reçu une réponse.** | On sort les données les plus sensibles de la mesure. On perd le classement des aliments écartés, qui ne sert pas à mesurer la vente. |
+
+Les deux derniers se font dans l'app, pas dans ce fichier : à transmettre à la session de l'app.
+
+### Texte de la page de confidentialité (brouillon)
+
+Écrit pour l'app telle qu'elle est aujourd'hui. Les passages entre crochets manquent ou dépendent des trois choix ci-dessus. À ne pas mettre en ligne en l'état.
+
+> **Confidentialité de Healthy Fry**
+>
+> Dernière mise à jour : [date de mise en ligne]
+>
+> Healthy Fry est une app éditée par Harmonie Group. Pour toute question sur tes données : [adresse de contact à donner par Robin].
+>
+> **En bref**
+> Pas de compte, pas de nom, pas d'adresse e-mail. Pas de publicité, et nous ne vendons aucune donnée. Nous comptons seulement comment l'app est utilisée, pour l'améliorer.
+>
+> **Ce qui reste sur ton téléphone**
+> Tes réponses au questionnaire, ta semaine de dîners et ta liste de courses sont gardées sur ton téléphone. Elles servent à composer ta semaine. Si tu supprimes l'app, elles sont effacées.
+>
+> **Ce que nous mesurons**
+> Quand tu utilises l'app, elle nous envoie :
+> • les étapes de ton parcours : ouverture de l'app, questionnaire, semaine affichée, offre vue ou fermée, essai demandé, plat changé, recette ouverte, cuisson lancée ou terminée, liste partagée ;
+> • tes réponses au questionnaire : la taille de ton foyer, la marque de ton airfryer, ton objectif, [ce que tu ne manges pas,] et comment tu nous as connus ;
+> • un identifiant créé au hasard quand tu installes l'app. Il ne contient ni ton nom ni ton adresse. Il sert à savoir que plusieurs étapes viennent du même téléphone. Il change si tu réinstalles l'app ;
+> • le modèle de ton téléphone, la version d'iOS et celle de l'app, ta langue, ton fuseau horaire et la taille de ton écran.
+>
+> [Tant que l'estimation par adresse IP est active : « Notre outil de mesure estime aussi ta ville et ton pays à partir de l'adresse IP de ton téléphone. » Si elle est coupée : « Nous ne connaissons pas ta position. »]
+>
+> **À quoi ça sert**
+> À comprendre où l'app est claire et où elle ne l'est pas, quelles recettes sont cuisinées, et si l'offre est comprise. À rien d'autre : pas de publicité, pas de profil vendu ou partagé.
+>
+> [Base légale, selon le choix de Robin : « Nous mesurons seulement si tu as dit oui au premier lancement. Tu peux changer d'avis à tout moment dans [endroit de l'app]. » ou une autre formule validée par un juriste.]
+>
+> **Qui reçoit ces données**
+> PostHog, notre outil de mesure, qui les héberge pour nous sur des serveurs situés dans l'Union européenne (Francfort, en Allemagne). PostHog les traite pour notre compte et ne les utilise pas pour de la publicité.
+>
+> **Combien de temps**
+> [Durée à fixer et à régler dans PostHog. Repère de la CNIL pour une mesure d'audience : 25 mois au plus.]
+>
+> **L'abonnement**
+> Le paiement de Healthy Fry+ passe par ton compte Apple. Nous ne voyons ni ta carte ni tes coordonnées bancaires. [Paragraphe à compléter quand l'outil d'abonnement sera branché.]
+>
+> **Tes droits**
+> Tu peux demander à voir, corriger ou effacer les données qui te concernent, ou t'opposer à la mesure, en écrivant à [adresse de contact]. [À préciser : comment retrouver les données d'un téléphone sans compte. Il faut que l'app puisse afficher son identifiant, ou proposer un bouton « arrêter la mesure ».] Si tu estimes que tes droits ne sont pas respectés, tu peux saisir la CNIL (cnil.fr).
+>
+> **Enfants**
+> Healthy Fry ne s'adresse pas aux enfants. [Âge à fixer avec la classification choisie chez Apple.]
+>
+> **Changements**
+> Si cette page change, la date en haut change aussi.
+
+Ce que le texte ne dit pas encore, faute de vérification : ce que le service de mise à jour de l'app (Expo) reçoit quand l'app cherche une nouvelle version.
+
+Sources : code de l'app et de l'outil de mesure ; page d'Apple « App privacy details » ; pages de PostHog « Store privacy details », « Data collection » et « GDPR compliance » ; pages de la CNIL sur les applications mobiles et sur la mesure d'audience (lues le 27/12/2026).
 
 ## Notes de rédaction
 
