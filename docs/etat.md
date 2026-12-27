@@ -34,7 +34,7 @@ Travail de contenu révélé par la maquette (avant de construire) :
 Composants iOS à faire directement dans la vraie app (pas dans la maquette), par ordre d'intérêt : le minuteur sur l'écran verrouillé (Live Activity), la feuille qui monte du bas pour changer un plat, la barre d'onglets en verre du système, les vibrations, le widget « Ce soir ».
 
 Ce qui attend Robin (détail dans `QG-HEALTHY-FRY.md`) :
-- ~~Récupérer l'accès à son compte Apple~~ : fait le 27/12/2026 selon Robin. Vendeur choisi le 27/12 : Harmonie Group. Numéro D-U-N-S obtenu le 27/12. Passage du compte Apple en « organisation » en cours avec le socle. Restent : signer le contrat des apps payantes, et l'avis du comptable sur l'objet social, que Robin a repoussé à « plus tard ». TestFlight en pause en attendant l'audit « 10 000 €/mois » de la session socle.
+- ~~Récupérer l'accès à son compte Apple~~ : fait le 27/12/2026 selon Robin. Vendeur choisi le 27/12 : Harmonie Group. Numéro D-U-N-S obtenu le 27/12. Demande de passage du compte Apple en compte société (HARMONIE GROUP) soumise par Robin le 27/12 : Apple n'a pas encore répondu, et n'annonce pas de délai. Apple peut encore demander des papiers, un site ou un email au nom de la société. Restent : signer le contrat des apps payantes, et l'avis du comptable sur l'objet social, que Robin a repoussé à « plus tard ». TestFlight en pause en attendant l'audit « 10 000 €/mois » de la session socle.
 - Donner une date de livraison visée. (Objectif fixé le 27/12 : 1 000 €/mois au bout de 3 mois.)
 - Import TikTok/Insta : dans la version 1 ou juste après.
 - Tester le socle de l'app sur son iPhone (Expo Go).
