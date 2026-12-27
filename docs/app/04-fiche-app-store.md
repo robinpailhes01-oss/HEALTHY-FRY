@@ -98,8 +98,40 @@ Aucune capture ne doit montrer ni promettre un rappel ou une notification : l'ap
 | Page « Confidentialité » en ligne (obligatoire, dans la fiche et dans l'app) | Texte en brouillon dans « Confidentialité de l'app ». Pas en ligne. Les trois choix de Robin sont faits (27/12/2026). Il manque l'adresse de contact, la durée de conservation et l'âge visé. |
 | Lien « Conditions d'utilisation » (obligatoire avec un abonnement, dans la fiche et dans l'app) | Celles d'Apple par défaut, choix de Robin du 13/12/2026 : pas de page à écrire. À vérifier dans App Store Connect quand Robin aura récupéré son compte : que l'option existe bien, et que le lien écrit dans la description est le bon. |
 | Adresse de contact pour l'assistance | À donner par Robin |
-| Icône de l'app | À dessiner |
+| Icône de l'app | Choisie par Robin le 27/12/2026 : « Icône 2 ». Fichier `app/assets/images/icon.png` (commit `bd12d83`). Voir « L'icône » plus bas. |
 | Déclaration des données collectées (Apple pose la question) | Proposition dans « Confidentialité de l'app », abonnement et totaux anonymes compris. |
+
+## L'icône (27/12/2026)
+
+Choix de Robin, noté dans `docs/decisions.md` : « Icône 2 », un panier d'airfryer crème avec trois frites et une feuille, sur fond vert. Elle sert aussi d'écran de démarrage.
+
+Vérifié sur le fichier `app/assets/images/icon.png` (commit `bd12d83`) :
+
+| Point | Résultat |
+|---|---|
+| Taille | 1024 × 1024 pixels, ce qu'Apple demande |
+| Transparence | Aucune (image en trois couleurs de base, sans couche transparente) |
+| Coins | Carrés, image pleine : c'est Apple qui arrondit les coins |
+| Texte dans l'image | Aucun |
+| Lisibilité en petit | Réduite à 60 pixels, on distingue encore le panier, les trois frites, la feuille et la poignée |
+
+Couleurs mesurées, comparées à celles de l'app :
+
+| Élément | Icône | App (`app/src/theme.ts`) | Accord |
+|---|---|---|---|
+| Fond vert | de `#33774A` en haut à `#183F28` en bas | fond `#14281B`, halo `#254A33` | Même famille de vert. L'icône est plus claire que les écrans. |
+| Panier | `#EEE2CF` | crème `#F4EFE4` | Très proche |
+| Poignée | `#EB9646` | doré `#F4A259` | Très proche |
+
+Captures : elles sont prises sur la vraie app, donc sur son fond vert foncé. À côté de l'icône, dans les résultats de recherche, l'ensemble reste dans la même famille de couleurs. Si un jour on encadre les captures d'un fond, prendre le vert foncé de l'app ou le vert de l'icône, pas une autre couleur. Aucune légende ne change.
+
+Trois points à connaître :
+
+| Point | Détail |
+|---|---|
+| Droits sur l'image | L'icône a été faite avec un outil d'image (Higgsfield). À vérifier : que l'abonnement utilisé autorise un usage commercial. Pas vérifié ici. |
+| Ce que l'icône raconte | Elle montre des frites. La fiche, elle, vend des dîners et une semaine décidée. Ce n'est pas une erreur : l'icône dit « airfryer » en un coup d'œil, et le sous-titre porte la promesse. À garder en tête pour la capture 1, qui doit montrer un vrai dîner. |
+| Ressemblance | Je n'ai pas comparé l'icône à celles des apps concurrentes. Apple refuse une icône trop proche d'une autre. |
 
 ## Ce qui doit être vrai le jour de la publication
 
