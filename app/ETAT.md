@@ -147,7 +147,7 @@ en passant `MODE_TEST` à `false` dans `src/donnees/reglages.ts`.
 Décidé le 27/12/2026 : Robin a dit « Oui » à RevenueCat (abonnement) et PostHog (mesure), après avoir vu les
 prix. Objectif de départ : 1 000 € par mois, trois mois après la sortie.
 
-**Construit ici : la mesure avec PostHog (hébergement en Europe).** L'abonnement (RevenueCat) n'est pas branché.
+**Construit ici : la mesure avec PostHog (hébergement en Europe).** L'abonnement a sa propre partie, plus bas.
 
 | Ce que l'app compte | Quand |
 |---|---|
@@ -186,6 +186,28 @@ encore), ni le comptage sur un vrai iPhone. Les étapes partent par paquets, env
 À faire ensuite : dire dans la page de confidentialité et dans la fiche App Store (« Confidentialité de
 l'app ») que l'app collecte des données d'usage anonymes ; début d'essai, achat et désabonnement réels
 viendront de RevenueCat.
+
+## L'abonnement : écrit, éteint
+
+Le code RevenueCat est dans `src/etat/abonnement.ts` et branché sur l'écran d'offre. Sans la variable
+`EXPO_PUBLIC_REVENUECAT_KEY` chez Expo, rien ne change : le bouton fait entrer dans l'app sans payer.
+
+| Avec une clé | Ce qui se passe |
+|---|---|
+| « Commencer l'essai gratuit » | Ouvre la fenêtre de paiement d'Apple. Annuler ne fait rien ; une panne ou un achat en attente est dit simplement. |
+| Prix | Ceux d'Apple remplacent ceux de l'app. S'ils diffèrent, « −68 % » et « soit 2,50 € par mois » disparaissent. |
+| « Restaurer » | Retrouve un abonnement déjà payé. |
+| Mesure | `essai_lance` après un achat réussi. |
+
+Vérifié avec un faux magasin (tests). **Pas vérifié : un vrai achat.** Il faut le contrat « Apps payantes » signé, les
+deux formules créées chez Apple avec l'essai de 3 jours, et chez RevenueCat un droit nommé `abonnement` relié
+à une offre « annual » et « monthly ».
+
+Reste à décider ou à faire avant la vente :
+- **Ce que l'abonnement débloque.** Aujourd'hui, tout est gratuit dans l'app, abonné ou non.
+- L'écran promet 3 jours offerts à tout le monde ; Apple ne les donne qu'une fois par personne. À adapter pour
+  quelqu'un qui a déjà eu son essai.
+- Les liens « Conditions » et « Confidentialité » ne s'ouvrent pas encore.
 
 ## Les photos des plats
 

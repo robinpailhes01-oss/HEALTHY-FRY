@@ -11,6 +11,7 @@ export type Mesure =
   | { nom: 'offre_vue' }
   | { nom: 'offre_fermee' }
   | { nom: 'essai_demande'; formule: string }
+  | { nom: 'essai_lance'; formule: string }
   | { nom: 'plat_change' }
   | { nom: 'recette_ouverte'; recette: string }
   | { nom: 'cuisson_lancee'; recette: string }

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Animated, Easing, Pressable, View } from 'react-native';
+import { Alert, Animated, Easing, Pressable, View } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
 
 import { Apparition } from '@/composants/Apparition';
@@ -11,6 +11,7 @@ import { animationsReduites, useValeur } from '@/composants/mouvement';
 import { entrerDansLApp } from '@/composants/navigation';
 import { Page } from '@/composants/Page';
 import { Texte, Titre } from '@/composants/Texte';
+import { acheter, prixApple, restaurer, venteOuverte, type Issue } from '@/etat/abonnement';
 import { finirTunnel, type Formule } from '@/etat/magasin';
 import { suivre } from '@/etat/mesure';
 import { cran } from '@/etat/vibrations';
@@ -18,11 +19,20 @@ import { CREME, creme, DORE, DOUX, NUIT, sans, SERIF, SERIF_ITALIQUE } from '@/t
 
 const AnimatedPath = Animated.createAnimatedComponent(Path);
 
-// Prix validés par Robin le 13/12/2026 (docs/decisions.md). Le paiement lui-même est un autre chantier.
-const FORMULES: Record<Formule, { nom: string; prix: string; par: string; detail?: string; legal: string }> = {
-  annuel: { nom: 'Annuel', prix: '29,99 €', par: ' / an', detail: 'soit 2,50 € par mois', legal: '3 jours gratuits, puis 29,99 € par an.' },
-  mensuel: { nom: 'Mensuel', prix: '7,99 €', par: ' / mois', legal: '3 jours gratuits, puis 7,99 € par mois.' },
+// Prix validés par Robin le 13/12/2026 (docs/decisions.md). Quand la vente est ouverte, ceux d'Apple les remplacent.
+const FORMULES: Record<Formule, { nom: string; prix: string; par: string; detail?: string; legal: (prix: string) => string }> = {
+  annuel: { nom: 'Annuel', prix: '29,99 €', par: ' / an', detail: 'soit 2,50 € par mois', legal: (p) => `3 jours gratuits, puis ${p} par an.` },
+  mensuel: { nom: 'Mensuel', prix: '7,99 €', par: ' / mois', legal: (p) => `3 jours gratuits, puis ${p} par mois.` },
 };
+
+// Ce qu'on dit quand l'achat ou la restauration n'aboutit pas. Une annulation ne dit rien.
+const MESSAGES: Partial<Record<Issue, [string, string]>> = {
+  attente: ['Achat en attente', 'Il doit encore être validé. Ton abonnement s’activera ensuite.'],
+  rien: ['Aucun abonnement trouvé', 'Vérifie que tu utilises le même compte Apple que lors de l’achat.'],
+  erreur: ['Ça n’a pas marché', 'Vérifie ta connexion, puis réessaie.'],
+};
+
+const memePrix = (a: string, b: string) => a.replace(/\s/g, '') === b.replace(/\s/g, '');
 
 const CX = 171;
 const CY = 150;
@@ -32,6 +42,12 @@ const [RAPPEL_X, RAPPEL_Y] = point(CX, CY, R, 300);
 
 export default function Offre() {
   const [formule, setFormule] = useState<Formule>('annuel');
+  const [vente] = useState(venteOuverte);
+  const [occupe, setOccupe] = useState(false);
+  const [apple, setApple] = useState<Record<Formule, string> | null>(null);
+  const prix = (cle: Formule) => apple?.[cle] ?? FORMULES[cle].prix;
+  // « −68 % » et « soit 2,50 € par mois » ne sont vrais que pour les prix de l'app.
+  const prixConnus = (Object.keys(FORMULES) as Formule[]).every((c) => memePrix(prix(c), FORMULES[c].prix));
   const trace = useValeur(animationsReduites() ? 1 : 0);
 
   useEffect(() => {
@@ -42,6 +58,9 @@ export default function Offre() {
   }, [trace]);
 
   useEffect(() => suivre({ nom: 'offre_vue' }), []);
+  useEffect(() => {
+    if (vente) prixApple().then(setApple);
+  }, [vente]);
 
   const continuer = () => {
     finirTunnel();
@@ -51,10 +70,28 @@ export default function Offre() {
     suivre({ nom: 'offre_fermee' });
     continuer();
   };
-  // Le paiement n'est pas encore branché : on compte seulement l'intention.
-  const essayer = () => {
+  const conclure = (issue: Issue) => {
+    if (issue === 'abonne') return continuer();
+    const message = MESSAGES[issue];
+    if (message) Alert.alert(...message);
+  };
+  const essayer = async () => {
+    if (occupe) return;
     suivre({ nom: 'essai_demande', formule });
-    continuer();
+    // Tant que la vente est fermée (pas de clé), le bouton fait entrer dans l'app sans rien payer.
+    if (!vente) return continuer();
+    setOccupe(true);
+    const issue = await acheter(formule);
+    setOccupe(false);
+    if (issue === 'abonne') suivre({ nom: 'essai_lance', formule });
+    conclure(issue);
+  };
+  const retrouver = async () => {
+    if (occupe) return;
+    setOccupe(true);
+    const issue = await restaurer();
+    setOccupe(false);
+    conclure(issue);
   };
 
   return (
@@ -68,10 +105,15 @@ export default function Offre() {
           style={{ width: 44, height: 44, marginLeft: -10, alignItems: 'center', justifyContent: 'center' }}>
           <Croix couleur={DOUX} />
         </Pressable>
-        {/* « Restaurer » sera branché avec l'abonnement. */}
-        <View accessibilityRole="button" accessibilityState={{ disabled: true }} style={{ height: 44, justifyContent: 'center' }}>
+        <Pressable
+          testID="restaurer"
+          accessibilityRole="button"
+          accessibilityState={{ disabled: !vente || occupe }}
+          disabled={!vente || occupe}
+          onPress={retrouver}
+          style={{ height: 44, justifyContent: 'center' }}>
           <Texte style={[{ fontSize: 14, color: DOUX }, sans('500')]}>Restaurer</Texte>
-        </View>
+        </Pressable>
       </View>
 
       <Apparition style={{ marginTop: 4 }}>
@@ -166,16 +208,16 @@ export default function Offre() {
               <View style={{ gap: 2 }}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
                   <Texte style={[{ fontSize: 15, color: encre }, sans('600')]}>{f.nom}</Texte>
-                  {cle === 'annuel' ? (
+                  {cle === 'annuel' && prixConnus ? (
                     <View style={{ paddingVertical: 2, paddingHorizontal: 8, borderRadius: 9, backgroundColor: DORE }}>
                       <Texte style={[{ fontSize: 11, color: NUIT }, sans('700')]}>−68 %</Texte>
                     </View>
                   ) : null}
                 </View>
-                {f.detail ? <Texte style={{ fontSize: 12, color: second }}>{f.detail}</Texte> : null}
+                {f.detail && prixConnus ? <Texte style={{ fontSize: 12, color: second }}>{f.detail}</Texte> : null}
               </View>
               <Texte style={{ fontFamily: SERIF, fontSize: 26, letterSpacing: -0.26, color: encre }}>
-                {f.prix}
+                {prix(cle)}
                 <Texte style={{ fontSize: 12, letterSpacing: 0, color: second }}>{f.par}</Texte>
               </Texte>
             </Pressable>
@@ -184,13 +226,15 @@ export default function Offre() {
       </View>
 
       <View style={{ marginTop: 'auto', paddingTop: 12, gap: 8, alignItems: 'center' }}>
-        <BoutonAction testID="commencer-essai" libelle="Commencer l’essai gratuit" onPress={essayer} style={{ alignSelf: 'stretch' }} />
+        <BoutonAction testID="commencer-essai" libelle="Commencer l’essai gratuit" inactif={occupe} onPress={essayer} style={{ alignSelf: 'stretch' }} />
         <Texte style={{ fontSize: 12, lineHeight: 16.8, textAlign: 'center', color: DOUX }}>
-          {FORMULES[formule].legal} Tu annules quand tu veux dans les réglages de ton iPhone.
+          {FORMULES[formule].legal(prix(formule))} Tu annules quand tu veux dans les réglages de ton iPhone.
         </Texte>
-        <Texte style={[{ fontSize: 12, textAlign: 'center', color: CREME }, sans('500')]} testID="mention-test">
-          Version de test : ce bouton ne lance aucun paiement.
-        </Texte>
+        {vente ? null : (
+          <Texte style={[{ fontSize: 12, textAlign: 'center', color: CREME }, sans('500')]} testID="mention-test">
+            Version de test : ce bouton ne lance aucun paiement.
+          </Texte>
+        )}
         {/* Les pages « Conditions » et « Confidentialité » seront écrites dans le chantier « fiche App Store ». */}
         <View style={{ flexDirection: 'row', gap: 22 }}>
           {['Conditions', 'Confidentialité'].map((l) => (
